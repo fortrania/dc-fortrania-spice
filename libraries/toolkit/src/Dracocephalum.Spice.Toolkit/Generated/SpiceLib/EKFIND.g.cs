@@ -11,7 +11,7 @@
 // </auto-generated>
 
 #nullable enable
-#pragma warning disable CS0162, CS0219, CS1717
+#pragma warning disable CS0162, CS0219, CS1717, CS1718
 
 using System;
 using System.Runtime.CompilerServices;

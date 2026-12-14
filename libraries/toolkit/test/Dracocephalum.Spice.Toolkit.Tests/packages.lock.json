@@ -537,14 +537,14 @@
       "dracocephalum.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.172, )"
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.195, )"
         }
       },
       "Dracocephalum.Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.172, )",
-        "resolved": "0.1.0-ci.172",
-        "contentHash": "vGjTLA9CyAUR1LBRpRV4I84Py9epPFJj3/DSCKMUGW5BQ2/5YxKrUXemr+0BoTc6CY+TixG8PnOa7/kt7ztGdg=="
+        "requested": "[0.1.0-ci.195, )",
+        "resolved": "0.1.0-ci.195",
+        "contentHash": "Es8NyPm0NSGrb4NuqOArN4w1fXJJooMSV8Ta+pvvantsqxwpneXUWtaifpb+ZREdzinLBBlqyqzrScolM3Vjlg=="
       },
       "Microsoft.Extensions.Hosting": {
         "type": "CentralTransitive",
