@@ -4,15 +4,15 @@
     "net10.0": {
       "Dracocephalum.Fortrania.Build": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.172, )",
-        "resolved": "0.1.0-ci.172",
-        "contentHash": "JkPmJslNgOyD1Y+IW6MGM3t0NqAyZ49agD1H6zIv1R9ZsX5EfzWrbgZ7YsKNmDclbgteOBFcVYphZCVFY9xCyw=="
+        "requested": "[0.1.0-ci.195, )",
+        "resolved": "0.1.0-ci.195",
+        "contentHash": "WfPiS9sUvuEb0ygkevK2p0Wqu/238pySCoOoE7C/EG015sLaw18U9VeWd78QJre4SOrKT0apuNVBGWPgIgn81Q=="
       },
       "Dracocephalum.Fortrania.Runtime": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.172, )",
-        "resolved": "0.1.0-ci.172",
-        "contentHash": "vGjTLA9CyAUR1LBRpRV4I84Py9epPFJj3/DSCKMUGW5BQ2/5YxKrUXemr+0BoTc6CY+TixG8PnOa7/kt7ztGdg=="
+        "requested": "[0.1.0-ci.195, )",
+        "resolved": "0.1.0-ci.195",
+        "contentHash": "Es8NyPm0NSGrb4NuqOArN4w1fXJJooMSV8Ta+pvvantsqxwpneXUWtaifpb+ZREdzinLBBlqyqzrScolM3Vjlg=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
@@ -29,13 +29,13 @@
       "dracocephalum.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.172, )"
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.195, )"
         }
       },
       "dracocephalum.spice.tspice": {
         "type": "Project",
         "dependencies": {
-          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.172, )",
+          "Dracocephalum.Fortrania.Runtime": "[0.1.0-ci.195, )",
           "Dracocephalum.Spice.Toolkit": "[67.0.0-dev, )"
         }
       }
