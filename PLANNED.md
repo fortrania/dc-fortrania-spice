@@ -1,9 +1,11 @@
-# Pending
+# Planned
 
-Approaches that are decided and not built yet. Each section says how
-something will be done and why, so that whoever builds it does not have to
-decide again. A type or an assembly named here that is not built yet does
-not exist; the name is the one the code is to use.
+What is on the radar and not built yet: approaches decided ahead of the
+code, which promise that a thing is in view and not that it will be built,
+or when. Each section says how something will be done and why, so that
+whoever builds it does not have to decide again. A type or an assembly
+named here that is not built yet does not exist; the name is the one the
+code is to use.
 
 When a section is built, its reasoning moves to [`DESIGN.md`](DESIGN.md) in
 the same change, and the section is deleted here. What is merely owed or
@@ -146,7 +148,7 @@ of what the layer does for a routine follows from the routine's
 arguments and a few facts about them, which are in, which are out and
 how long a result may be. Fortrania may come to write such a layer from a
 description of that kind, and its
-[`PENDING.md`](https://github.com/fortrania/dc-fortrania/blob/main/PENDING.md),
+[`PLANNED.md`](https://github.com/fortrania/dc-fortrania/blob/main/PLANNED.md),
 *A managed layer made from a description*, has the idea. If it does, the
 description is this repository's and what is made from it is under whose
 terms is settled first: it is written by a tool from our description and
@@ -172,7 +174,7 @@ the counterpart pays the cost, a copy for instance, not the core.
 
 ## One caller at a time, and a pool of contexts
 
-Fortrania's [`PENDING.md`](https://github.com/fortrania/dc-fortrania/blob/main/PENDING.md),
+Fortrania's [`PLANNED.md`](https://github.com/fortrania/dc-fortrania/blob/main/PLANNED.md),
 *One caller at a time, and a pool of contexts*, has the plan, which holds
 for any translated program: a check that a context has one caller at a
 time, and a factory that lends contexts whole from a pool. Here the check

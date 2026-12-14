@@ -102,7 +102,7 @@ from the host's registry while they are `-ci.` versions;
   [`docs/rules/translated-code.md`](../../docs/rules/translated-code.md).
 - **The test project holds two tests**, that the translation compiles
   and runs where it is built. What the toolkit computes is checked by its
-  own test program, run by `tools/translation`'s test runner; `PENDING.md`,
+  own test program, run by `tools/translation`'s test runner; `PLANNED.md`,
   *Three components, and every project of the toolkit translated*, has
   what is to become of the two.
 - **The programs compile, and are not yet checked** against the

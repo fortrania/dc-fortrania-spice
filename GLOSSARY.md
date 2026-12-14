@@ -5,7 +5,7 @@ line each. The words of the translator and its runtime, a program unit, a
 context, a library, local buffers and the block mode among them, are
 Fortrania's, and its [`GLOSSARY.md`](https://github.com/fortrania/dc-fortrania/blob/main/GLOSSARY.md) has them. Why
 something is as it is belongs in [`DESIGN.md`](DESIGN.md), and what is
-planned in [`PENDING.md`](PENDING.md).
+planned in [`PLANNED.md`](PLANNED.md).
 
 | Word | Meaning |
 |---|---|
