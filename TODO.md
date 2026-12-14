@@ -62,7 +62,7 @@ undecided adds it here rather than mentioning it once in a conversation.
       tool, for want of a better place.** `tools/translation/README.md`
       says why each is in no solution. The runner's list of slow families
       was measured once, on a machine that was saving power. Close by:
-      `tools/testing` and `Dracocephalum.Spice.Testing`, as `PENDING.md`,
+      `tools/testing` and `Dracocephalum.Spice.Testing`, as `PLANNED.md`,
       *Three components, and every project of the toolkit translated*, has
       it, with `Dracocephalum.Spice.Parity` moved there beside it, and
       measuring the list again there. Whether a family can be a test the

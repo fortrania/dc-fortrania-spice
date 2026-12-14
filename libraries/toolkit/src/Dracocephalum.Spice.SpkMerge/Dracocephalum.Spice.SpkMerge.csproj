@@ -6,7 +6,7 @@
     <!-- Translated code works on pointers, as the FORTRAN worked on addresses. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- A program and no package: it is handed out with the toolkit's other
-         programs as files of a release: PENDING.md, Three components, and
+         programs as files of a release: PLANNED.md, Three components, and
          every project of the toolkit translated. -->
     <IsPackable>false</IsPackable>
   </PropertyGroup>

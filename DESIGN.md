@@ -423,7 +423,7 @@ memory, and not against this.
 
 Everything built on the toolkit carries the reference toolkit's version as
 the first part of its own: the toolkit translated today is N0067, so a
-version here begins with 67. `PENDING.md`, *The toolkit's version leads
+version here begins with 67. `PLANNED.md`, *The toolkit's version leads
 every version here*, has the rule for the other two parts and why; what is
 built of it is where the number is kept.
 

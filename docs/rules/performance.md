@@ -43,7 +43,7 @@ its benchmarks.
 
 Not written yet, and this part is read again before it is: whether the
 layer is written by hand or made by Fortrania from a description is open,
-`PENDING.md`, *Two API layers*, and what is made by Fortrania is measured
+`PLANNED.md`, *Two API layers*, and what is made by Fortrania is measured
 there.
 
 For what is written by hand, on a path a caller takes per evaluation:

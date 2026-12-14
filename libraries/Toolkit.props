@@ -8,7 +8,7 @@
     The version comes first, one for every library, so that each release
     builds them all together: the toolkit's number, then ApiVersion, which
     goes up when what any of them offers a caller breaks, then the release
-    under it, by the rule PENDING.md sets out in "The toolkit's version
+    under it, by the rule PLANNED.md sets out in "The toolkit's version
     leads every version here". ToolkitVersion is
     written by the toolkit's translation from what its sources give in
     TKVRSN, 67 for N0067, and is not changed by hand. The other two parts

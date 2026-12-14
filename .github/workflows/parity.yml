@@ -11,7 +11,7 @@
 # sources, builds them with the reference compiler, and leaves the two
 # outputs as an artifact, to be committed by a pull request. They are
 # numbers the toolkit computes. The sources themselves are in no artifact
-# and no cache: PENDING.md, What a pipeline here may carry.
+# and no cache: PLANNED.md, What a pipeline here may carry.
 #
 # This file is the repository's own, and no copy of a template's.
 name: Parity

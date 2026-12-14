@@ -33,7 +33,7 @@ released.**
   private in the host's registry.
 - **Not yet:** the managed library, and a release. Each version
   published here will begin with the toolkit's number, 67 for N0067;
-  [`ROADMAP.md`](ROADMAP.md) has the order and [`PENDING.md`](PENDING.md)
+  [`ROADMAP.md`](ROADMAP.md) has the order and [`PLANNED.md`](PLANNED.md)
   the rule.
 
 ## Support

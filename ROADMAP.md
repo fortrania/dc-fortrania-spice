@@ -8,13 +8,13 @@ stage far off is a paragraph, and is worked out when it comes near.
 
 | For | Read |
 |---|---|
-| what a stage's parts are and how each is to be built | [`PENDING.md`](PENDING.md), the sections a stage names |
+| what a stage's parts are and how each is to be built | [`PLANNED.md`](PLANNED.md), the sections a stage names |
 | what is owed or undecided now | [`TODO.md`](TODO.md) |
 | what is built, and why it is shaped as it is | [`DESIGN.md`](DESIGN.md) |
 
 A stage is done when its parts are built and their reasoning is in
 `DESIGN.md`; it is then cut down here to a line under *Done*. A stage that
-changes is changed here first, and `PENDING.md` follows.
+changes is changed here first, and `PLANNED.md` follows.
 
 The translator and its runtime, Fortrania, have a roadmap of their own in
 their repository. Where a stage here waits for one there, it says so.
@@ -60,7 +60,7 @@ The first version is `67.0.0`, for the toolkit translated today.
 
 It needs: *A first release* of
 Fortrania's roadmap.
-`PENDING.md`, *The toolkit's version leads every version here*, *What a
+`PLANNED.md`, *The toolkit's version leads every version here*, *What a
 package says of itself* and *What a pipeline here may carry*.
 
 ## The managed library
@@ -71,7 +71,7 @@ toolkit's own names and ways.
 
 - **Whether the second layer is written by hand or made**, looked at
   first: Fortrania may come to write such a layer from a description of
-  it. `PENDING.md`, *Two API layers*.
+  it. `PLANNED.md`, *Two API layers*.
 - **Two layers,** the translated one and one over it that converts,
   checks and throws.
 - **Errors, logging and messages** at the boundary between the two.
@@ -79,23 +79,23 @@ toolkit's own names and ways.
   many.
 
 It needs: *A first package*, since it is released with the translation
-at one version. `PENDING.md`, *Two API layers* and the four sections after it.
+at one version. `PLANNED.md`, *Two API layers* and the four sections after it.
 
 ## Callers outside .NET
 
 - **A C interface**, for a program in any language that can call one.
 - **A COM interface**, on Windows.
 
-It needs: *The managed library*. `PENDING.md`, *A C interface for callers outside .NET*
+It needs: *The managed library*. `PLANNED.md`, *A C interface for callers outside .NET*
 and *A COM interface, on Windows*.
 
 ## Beside the stages
 
 - **A new version of the toolkit.** Its sources are translated in place
   of the last, and every version here starts again from its number.
-  `PENDING.md`, *The toolkit's version leads every version here*.
+  `PLANNED.md`, *The toolkit's version leads every version here*.
 - **The comparison with the reference compiler's build over more of the
-  library.** `PENDING.md`, *The translation is checked against the
+  library.** `PLANNED.md`, *The translation is checked against the
   reference compiler's build*.
 - **The toolkit's tests from a test project**, in `tools/testing`, with
   the comparison beside it, and a failure in a case that compares run
@@ -103,4 +103,4 @@ and *A COM interface, on Windows*.
   machine meanwhile, and the pipeline runs the comparison alone.
   `TODO.md` has the entry.
 - **Kernels mapped into memory**, if a measurement shows it is worth it.
-  `PENDING.md`, *Memory-mapped kernels*.
+  `PLANNED.md`, *Memory-mapped kernels*.
