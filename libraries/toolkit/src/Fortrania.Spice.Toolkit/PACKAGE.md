@@ -46,7 +46,7 @@ Two sets apply, and `LICENSE.md` in this package says which covers what:
 
 ## Where to ask
 
-Questions, faults and requests go to <https://github.com/fortrania/dc-spice/issues>,
+Questions, faults and requests go to <https://github.com/fortrania/dc-fortrania-spice/issues>,
 and only there. Please do not contact NASA, Caltech/JPL or NAIF about it,
 even where a fault looks like the toolkit's: what the translation does is
 this project's to answer for.

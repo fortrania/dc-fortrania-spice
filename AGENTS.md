@@ -1,4 +1,4 @@
-# dc-spice
+# dc-fortrania-spice
 
 An unofficial, pure managed .NET port of NASA's SPICE Toolkit, with no native
 binaries: the original FORTRAN 77 sources are translated to C# by Fortrania,
