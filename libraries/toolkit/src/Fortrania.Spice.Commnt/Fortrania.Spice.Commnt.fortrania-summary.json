@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.Commnt",
+  "ownBytes": 0,
+  "reachBytes": 380184,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Commnt",
+      "namespace": "Fortrania.Spice.Commnt",
+      "class": "CommntMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib","Fortrania.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"CLCOMM","line":3,"arguments":[],"deepest":{"bytes":14238,"chain":"CLCOMM SPCAC DAFARR DAFBFS DAFGSR ZZDAFGSR ZZXLATED ERRINT INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

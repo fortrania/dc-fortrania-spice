@@ -8,12 +8,12 @@ of the translation with the reference compiler's build.
 |---|---|
 | Category | `tools/` |
 | Kind | tool |
-| Solution | `Dracocephalum.Spice.Translation.slnx` |
-| Projects | `src/Dracocephalum.Spice.Translation`, `test/Dracocephalum.Spice.Translation.Tests`, and `src/Dracocephalum.Spice.TestRunner` and `src/Dracocephalum.Spice.Parity`, which are in no solution |
+| Solution | `Fortrania.Spice.Translation.slnx` |
+| Projects | `src/Fortrania.Spice.Translation`, `test/Fortrania.Spice.Translation.Tests`, and `src/Fortrania.Spice.TestRunner` and `src/Fortrania.Spice.Parity`, which are in no solution |
 
 ## What it does
 
-`Dracocephalum.Spice.Translation` is a plugin of Fortrania's,
+`Fortrania.Spice.Translation` is a plugin of Fortrania's,
 `SpicePlugin`, which each project of `libraries/toolkit` refers to and
 Fortrania calls while it translates the project. Before the files are
 written it puts the header NAIF's rules ask for into every one, makes each
@@ -28,8 +28,8 @@ repository's version, in `libraries/Toolkit.props`.
 
 ## Run it
 
-    dotnet build Dracocephalum.Spice.Translation.slnx --nologo -v:q
-    dotnet test  Dracocephalum.Spice.Translation.slnx
+    dotnet build Fortrania.Spice.Translation.slnx --nologo -v:q
+    dotnet test  Fortrania.Spice.Translation.slnx
 
 The plugin runs when a project of the toolkit builds:
 [`libraries/toolkit/README.md`](../../libraries/toolkit/README.md) has how.
@@ -51,13 +51,13 @@ project and the count of the other two into the build's output:
 
 ## Run the test families
 
-`Dracocephalum.Spice.TestRunner` runs the families of the toolkit's test
+`Fortrania.Spice.TestRunner` runs the families of the toolkit's test
 program without its main program. It refers to the test program's project
 in `libraries/toolkit`, and is in no solution, since it runs for a minute
 and more and is no test the platform finds. From
 the repository root:
 
-    dotnet run -c Release --project tools/translation/src/Dracocephalum.Spice.TestRunner -- --quick
+    dotnet run -c Release --project tools/translation/src/Fortrania.Spice.TestRunner -- --quick
 
 With no arguments it runs all 400 families, each in an instance of its own
 with its files in memory, as many at once as there are processors, and
@@ -77,12 +77,12 @@ prints what each failed family wrote. It leaves nothing on disk.
 
 The exit code is 0 when every family passed, 1 when one failed, and 2 for
 a command line it cannot read or a family it does not know. The
-toolkit's own program, built from `Dracocephalum.Spice.TSpice` and run on
+toolkit's own program, built from `Fortrania.Spice.TSpice` and run on
 disk, stays the full check.
 
 ## Compare with the reference compiler's build
 
-`Dracocephalum.Spice.Parity` is a program of this repository's,
+`Fortrania.Spice.Parity` is a program of this repository's,
 `fortran/parity.pgm`, which calls some 25 of the toolkit's routines over
 40 epochs and prints 8,604 values to 17 significant digits. Its project
 translates it as it builds, against the test program's project for the
@@ -94,8 +94,8 @@ for byte. At `-O2` the compiler is told `-ffp-contract=off` and
 and the system it targets: `DESIGN.md`, *The translation is checked
 against the reference compiler's build*. From the repository root:
 
-    dotnet build tools/translation/src/Dracocephalum.Spice.Parity -c Release --nologo -v:q
-    sh tools/translation/src/Dracocephalum.Spice.Parity/parity.sh
+    dotnet build tools/translation/src/Fortrania.Spice.Parity -c Release --nologo -v:q
+    sh tools/translation/src/Fortrania.Spice.Parity/parity.sh
 
 Everything it makes is under `cache/parity/`, which git ignores: the
 translation's output, made again on every run, and each native build with
@@ -111,7 +111,7 @@ with the native outputs that are kept,
 that say what made it, the toolkit, the compiler and its target, the
 options and the system, and is written by the script and never by hand:
 
-    sh tools/translation/src/Dracocephalum.Spice.Parity/parity.sh --keep
+    sh tools/translation/src/Fortrania.Spice.Parity/parity.sh --keep
 
 - **One folder for each system and processor**, since what the
   mathematical library gives to the last digit is the system's.
@@ -139,7 +139,7 @@ compared with.
 ## Configuration
 
 The plugin is written against Fortrania's translator package,
-`Dracocephalum.Fortrania`, in the version `Directory.Packages.props` names,
+`Fortrania`, in the version `Directory.Packages.props` names,
 which is the one the toolkit's build package runs. While that is a `-ci.`
 version it comes from the host's registry and not from nuget.org, through
 two files at the repository root that git ignores; without them a restore

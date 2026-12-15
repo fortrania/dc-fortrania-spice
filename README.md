@@ -77,7 +77,7 @@ are not yet where a build finds them:
    [dc-fortrania](https://github.com/fortrania/dc-fortrania), with
    the number that follows `-ci.` in the version named here:
 
-       BuildKind=ci BuildNumber=<number> dotnet pack libraries/core/Dracocephalum.Fortrania.slnx -c Release -o <folder>
+       BuildKind=ci BuildNumber=<number> dotnet pack libraries/core/Fortrania.slnx -c Release -o <folder>
 
    In PowerShell the two are set first, `$env:BuildKind = 'ci'` and
    `$env:BuildNumber = '<number>'`.
@@ -89,7 +89,7 @@ are not yet where a build finds them:
        <add key="fortrania" value="<folder>" />
 
        <packageSource key="fortrania">
-         <package pattern="Dracocephalum.Fortrania*" />
+         <package pattern="Fortrania*" />
        </packageSource>
 
    `Build.local.props` names it as the configuration to restore with:
@@ -105,8 +105,8 @@ are not yet where a build finds them:
    package built elsewhere has another, which a restore refuses with
    `NU1403` until the lock files are written again:
 
-       dotnet restore libraries/toolkit/Dracocephalum.Spice.Toolkit.slnx --force-evaluate
-       dotnet restore tools/translation/Dracocephalum.Spice.Translation.slnx --force-evaluate
+       dotnet restore libraries/toolkit/Fortrania.Spice.Toolkit.slnx --force-evaluate
+       dotnet restore tools/translation/Fortrania.Spice.Translation.slnx --force-evaluate
 
    The lock files it changes are the machine's own, and are not to be
    proposed back.

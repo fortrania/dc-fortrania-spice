@@ -7,13 +7,13 @@ Fortrania, and committed as it was translated.
 |---|---|
 | Category | `libraries/` |
 | Kind | library, the toolkit's test program, and its utility programs |
-| Solution | `Dracocephalum.Spice.Toolkit.slnx` |
-| Projects | `src/Dracocephalum.Spice.Toolkit`, `src/Dracocephalum.Spice.TSpice`, a project for each program in `src/`, `test/Dracocephalum.Spice.Toolkit.Tests` |
+| Solution | `Fortrania.Spice.Toolkit.slnx` |
+| Projects | `src/Fortrania.Spice.Toolkit`, `src/Fortrania.Spice.TSpice`, a project for each program in `src/`, `test/Fortrania.Spice.Toolkit.Tests` |
 
 ## What it does
 
-`Dracocephalum.Spice.Toolkit` is the toolkit's main library, `spicelib`,
-with its support routines; `Dracocephalum.Spice.TSpice` is the toolkit's
+`Fortrania.Spice.Toolkit` is the toolkit's main library, `spicelib`,
+with its support routines; `Fortrania.Spice.TSpice` is the toolkit's
 own test program, with its test utilities, calling into the library. The
 toolkit's programs each have a project named for them, and call into the
 library too:
@@ -29,7 +29,7 @@ library too:
 Each
 project's settings file beside its project file, `*.fortrania.json`, names
 the sources it is made of, and Fortrania's build package,
-`Dracocephalum.Fortrania.Build`, translates them into `Generated/` in the
+`Fortrania.Build`, translates them into `Generated/` in the
 project's folder when a build asks it to. What it wrote is committed, and
 a build that asks for nothing compiles that. The translation's plugin, in `tools/translation`,
 takes part in each run: it puts the header NAIF's rules ask for into every
@@ -41,14 +41,14 @@ memory beside the translated files.
 
 From the repository root:
 
-    dotnet build libraries/toolkit/Dracocephalum.Spice.Toolkit.slnx --nologo -v:q
+    dotnet build libraries/toolkit/Fortrania.Spice.Toolkit.slnx --nologo -v:q
 
 builds every project, the library first, from the translation as it is
 committed: it reads no source of NAIF's and downloads nothing.
 
 To translate again, with a newer translator or a changed plugin:
 
-    dotnet build libraries/toolkit/Dracocephalum.Spice.Toolkit.slnx --nologo -v:q -p:FortraniaTranslate=always
+    dotnet build libraries/toolkit/Fortrania.Spice.Toolkit.slnx --nologo -v:q -p:FortraniaTranslate=always
 
 or one project of it, which translates that project and what it refers
 to. A build that translates downloads NAIF's test
@@ -70,20 +70,20 @@ server. What it changes is committed on its own:
 
 The library packs, as a build that is published nowhere:
 
-    dotnet pack libraries/toolkit/src/Dracocephalum.Spice.Toolkit -c Release -o <a folder outside the repository>
+    dotnet pack libraries/toolkit/src/Fortrania.Spice.Toolkit -c Release -o <a folder outside the repository>
 
-which gives `Dracocephalum.Spice.Toolkit.67.0.0-dev.nupkg`, with its own
+which gives `Fortrania.Spice.Toolkit.67.0.0-dev.nupkg`, with its own
 page from `PACKAGE.md`, the component's `LICENSE.md`, the Apache License's
 text and the root `NOTICE`. A package is never committed.
 
 The toolkit's tests run from `tools/translation`'s test runner, which
 builds the test program, or from the program itself:
 
-    dotnet libraries/toolkit/src/Dracocephalum.Spice.TSpice/bin/Debug/net10.0/Dracocephalum.Spice.TSpice.dll
+    dotnet libraries/toolkit/src/Fortrania.Spice.TSpice/bin/Debug/net10.0/Fortrania.Spice.TSpice.dll
 
 A program runs the same way, with the arguments NAIF's own takes:
 
-    dotnet libraries/toolkit/src/Dracocephalum.Spice.Brief/bin/Debug/net10.0/Dracocephalum.Spice.Brief.dll -h
+    dotnet libraries/toolkit/src/Fortrania.Spice.Brief/bin/Debug/net10.0/Fortrania.Spice.Brief.dll -h
 
 On Windows a text kernel is to have that system's line ends, as NAIF's
 build there asks too.

@@ -1,0 +1,13 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Fortrania.Spice.DskBrief	DskBrief	ATTCMP	384	6466	False	False	ATTCMP > DSKGD > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	CORTAB	30	3801	False	False	CORTAB > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	DSKB04	248	7130	False	False	DSKB04 > DSKD04 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	DSKBRIEF	268	12004	False	False	DSKBRIEF > FURNSH > ZZLDKER > EKLEF > DASCLS > DASSDR > DASADI > DASCUD > DASRRI > ZZDASGRI > ZZDDHHLU > ZZDDHGTU > GETLUN > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	DSKD04	800	6882	False	False	DSKD04 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	DSKI04	0	6082	False	False	DSKI04 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	DSPDSC	1262	5149	False	False	DSPDSC > BODC2N > ZZBODC2N > ZZBODKER > GIPOOL > ERRDP > DPSTR > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	DSPGAP	1412	5220	False	False	DSPGAP > TOSTDO > WRITLN > ERRFNM > ERRCH > ALLOWD
+Fortrania.Spice.DskBrief	DskBrief	GRPSEG	0	3771	True	False	GRPSEG > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	PRCINF	136	3944	False	False	PRCINF > TOSTDO > WRITLN > ERRFNM > ERRCH > ALLOWD
+Fortrania.Spice.DskBrief	DskBrief	SUM02	1028	7230	False	False	SUM02 > DSKB02 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.DskBrief	DskBrief	SUM04	1276	8406	False	False	SUM04 > DSKB04 > DSKD04 > DASRDD > DASRRD > ZZDASGRD > ZZXLATED > ERRINT > INTSTR

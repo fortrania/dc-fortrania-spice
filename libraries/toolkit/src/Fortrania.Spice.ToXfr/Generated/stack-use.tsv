@@ -1,0 +1,2 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Fortrania.Spice.ToXfr	ToXfr	TOXFR	0	11645	False	False	TOXFR > CONVBT > DASBT > DASCLS > DASSDR > DASADI > DASCUD > DASRRI > ZZDASGRI > ZZDDHHLU > ZZDDHGTU > GETLUN > ERRINT > INTSTR

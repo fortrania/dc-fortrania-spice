@@ -12,7 +12,7 @@ Fortrania's:
 |---|---|
 | What the translator emits, and the runtime | Fortrania's [`docs/rules/performance.md`](https://github.com/fortrania/dc-fortrania/blob/main/docs/rules/performance.md). A translation that is slow is mended there and arrives as a newer package; nothing here works around it |
 | The translation's plugin, the test runner and the parity check, in `tools/translation` | none of this one: they run as a project builds or as a check, and follow the C# coding rules unchanged |
-| The managed library, `Dracocephalum.Spice`, once it is written | this one, below |
+| The managed library, `Fortrania.Spice`, once it is written | this one, below |
 
 ## The rule
 

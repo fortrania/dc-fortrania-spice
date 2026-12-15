@@ -39,7 +39,7 @@ never edited by hand and kept in components of its own, is
 
 A project of `libraries/toolkit` is a project file of ours with a settings
 file beside it, `*.fortrania.json`, naming the sources it is made of, and
-Fortrania's build package, `Dracocephalum.Fortrania.Build`, which translates
+Fortrania's build package, `Fortrania.Build`, which translates
 them into the project's `Generated/` when a build asks for it, under the
 project's assembly name; asked with `ifChanged`, only where something it
 was made from changed. A build that asks for nothing compiles what is
@@ -135,9 +135,9 @@ narrower: it never assumes an order —
 
 The translator and the runtime translated code calls are Fortrania's, which
 has a repository of its own and nothing of the toolkit's in it. Here they
-are three packages, `Dracocephalum.Fortrania` for the translation's
-plugin, `Dracocephalum.Fortrania.Build` for translating as a project
-builds and `Dracocephalum.Fortrania.Runtime` for what is translated, of
+are three packages, `Fortrania` for the translation's
+plugin, `Fortrania.Build` for translating as a project
+builds and `Fortrania.Runtime` for what is translated, of
 one version: a translation is written against the runtime of the
 translator that made it, so the three are raised together, in
 `Directory.Packages.props`. A project's file names each with no version,
@@ -320,7 +320,7 @@ Two checks, and neither replaces the other:
   storage where one is written, it prints the same bytes as well, once
   the compiler is kept from the two optimizations the next item names. The program
   and the script that builds and compares the three are in
-  `tools/translation`, `Dracocephalum.Spice.Parity`.
+  `tools/translation`, `Fortrania.Spice.Parity`.
 - **At `-O2` the reference build is told `-ffp-contract=off` and
   `-fno-tree-vectorize`.** FORTRAN lets a compiler compute a product
   and a sum in one rounded step, where the processor it targets has the
