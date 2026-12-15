@@ -5,7 +5,7 @@ binaries: the original FORTRAN 77 sources are translated to C# by Fortrania,
 a translator and runtime library this repository takes as packages, and a
 managed library is written over the translation.
 
-Primary framework: .NET. Namespace prefix: `Dracocephalum`.
+Primary framework: .NET. Namespace prefix: `Fortrania`.
 
 ## Repository layout
 
@@ -123,11 +123,11 @@ replace by excluding, amend by saying so in the document — *Precedence* in
 | Thing | Convention | Example |
 |---|---|---|
 | Directories | lowercase, hyphenated | `proxy-gateway` |
-| Projects, assemblies, namespaces | PascalCase, prefixed | `Dracocephalum.ProxyGateway` |
-| Test projects | `test/<Project>.Tests/` mirrors `src/<Project>/` | `Dracocephalum.ProxyGateway.Tests` |
+| Projects, assemblies, namespaces | PascalCase, prefixed | `Fortrania.ProxyGateway` |
+| Test projects | `test/<Project>.Tests/` mirrors `src/<Project>/` | `Fortrania.ProxyGateway.Tests` |
 
-A trailing `.Core` names the assembly, not the namespace — `Dracocephalum.Core` has
-namespace `Dracocephalum` — applied by `Directory.Build.props`; the full rule and
+A trailing `.Core` names the assembly, not the namespace — `Fortrania.Core` has
+namespace `Fortrania` — applied by `Directory.Build.props`; the full rule and
 its edge cases are in [`agentics/rules/layout/dotnet.md`](agentics/rules/layout/dotnet.md), *The `.Core` exception*.
 
 ## Code intelligence — use what is connected, fall back when it is not

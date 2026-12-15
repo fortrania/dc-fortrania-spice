@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Fortrania.Build": {
+        "type": "Direct",
+        "requested": "[0.1.0-ci.201, )",
+        "resolved": "0.1.0-ci.201",
+        "contentHash": "XsWBQk62IP1+pQnq1GLxZUrFTMQhGT0DAFMgTryZFstXR/hKH6ltv+v6l3JEET/NSpGEkBFb27YC+m+OEoo4eQ=="
+      },
+      "Fortrania.Runtime": {
+        "type": "Direct",
+        "requested": "[0.1.0-ci.201, )",
+        "resolved": "0.1.0-ci.201",
+        "contentHash": "/AX7IhLiAtLB9CUHk4JEmP4hYg/8z6Rk/ftehNXxdKxRJWFUsWT2TAfE7S2JvwmvjAz1Pt4US1pEm5VCKLlFCA=="
+      },
+      "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
+      },
+      "StyleCop.Analyzers": {
+        "type": "Direct",
+        "requested": "[1.3.180, )",
+        "resolved": "1.3.180",
+        "contentHash": "/TDyrO3tUJOsnyTazvaX+qwwBt4aixQLNLtxmkyWQZE94IOZ9PnClHrwKUVn/NSXdXUUWrKMHTtlxUkZ1F8JWg=="
+      },
+      "fortrania.spice.toolkit": {
+        "type": "Project",
+        "dependencies": {
+          "Fortrania.Runtime": "[0.1.0-ci.201, )"
+        }
+      },
+      "fortrania.spice.tspice": {
+        "type": "Project",
+        "dependencies": {
+          "Fortrania.Runtime": "[0.1.0-ci.201, )",
+          "Fortrania.Spice.Toolkit": "[67.0.0-dev, )"
+        }
+      }
+    }
+  }
+}

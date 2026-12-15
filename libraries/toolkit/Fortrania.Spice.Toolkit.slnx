@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fortrania.Spice.Toolkit/Fortrania.Spice.Toolkit.csproj" />
+    <Project Path="src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
+    <Project Path="src/Fortrania.Spice.Brief/Fortrania.Spice.Brief.csproj" />
+    <Project Path="src/Fortrania.Spice.Chronos/Fortrania.Spice.Chronos.csproj" />
+    <Project Path="src/Fortrania.Spice.CKBrief/Fortrania.Spice.CKBrief.csproj" />
+    <Project Path="src/Fortrania.Spice.Commnt/Fortrania.Spice.Commnt.csproj" />
+    <Project Path="src/Fortrania.Spice.Cookbook.Simple/Fortrania.Spice.Cookbook.Simple.csproj" />
+    <Project Path="src/Fortrania.Spice.Cookbook.States/Fortrania.Spice.Cookbook.States.csproj" />
+    <Project Path="src/Fortrania.Spice.Cookbook.Subpt/Fortrania.Spice.Cookbook.Subpt.csproj" />
+    <Project Path="src/Fortrania.Spice.Cookbook.Tictoc/Fortrania.Spice.Cookbook.Tictoc.csproj" />
+    <Project Path="src/Fortrania.Spice.DskBrief/Fortrania.Spice.DskBrief.csproj" />
+    <Project Path="src/Fortrania.Spice.DskExp/Fortrania.Spice.DskExp.csproj" />
+    <Project Path="src/Fortrania.Spice.FrmDiff/Fortrania.Spice.FrmDiff.csproj" />
+    <Project Path="src/Fortrania.Spice.Inspekt/Fortrania.Spice.Inspekt.csproj" />
+    <Project Path="src/Fortrania.Spice.MkDsk/Fortrania.Spice.MkDsk.csproj" />
+    <Project Path="src/Fortrania.Spice.MkSpk/Fortrania.Spice.MkSpk.csproj" />
+    <Project Path="src/Fortrania.Spice.MsopCK/Fortrania.Spice.MsopCK.csproj" />
+    <Project Path="src/Fortrania.Spice.Spacit/Fortrania.Spice.Spacit.csproj" />
+    <Project Path="src/Fortrania.Spice.SpkDiff/Fortrania.Spice.SpkDiff.csproj" />
+    <Project Path="src/Fortrania.Spice.SpkMerge/Fortrania.Spice.SpkMerge.csproj" />
+    <Project Path="src/Fortrania.Spice.ToBin/Fortrania.Spice.ToBin.csproj" />
+    <Project Path="src/Fortrania.Spice.ToXfr/Fortrania.Spice.ToXfr.csproj" />
+    <Project Path="src/Fortrania.Spice.Version/Fortrania.Spice.Version.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Fortrania.Spice.Toolkit.Tests/Fortrania.Spice.Toolkit.Tests.csproj" />
+  </Folder>
+</Solution>

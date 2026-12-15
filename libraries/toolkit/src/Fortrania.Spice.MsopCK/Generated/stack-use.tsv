@@ -1,0 +1,5 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Fortrania.Spice.MsopCK	MsopCK	LINROT_M	168	4157	False	False	LINROT_M > RAXISA > M2Q > ISROT > ERRDP > DPSTR > INTSTR
+Fortrania.Spice.MsopCK	MsopCK	MKFCLK	0	3808	False	False	MKFCLK > WRITLA > WRITLN > ERRFNM > ERRCH > ALLOWD
+Fortrania.Spice.MsopCK	MsopCK	MSOPCK	286	14524	False	False	MSOPCK > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.MsopCK	MsopCK	ZZMCKDMP	0	7218	False	False	ZZMCKDMP > CKGR02 > DAFGDA > DAFGDR > ZZDAFGDR > ZZXLATED > ERRINT > INTSTR

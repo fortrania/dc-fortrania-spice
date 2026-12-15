@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.DskExp",
+  "ownBytes": 1408,
+  "reachBytes": 381592,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "DskExp",
+      "namespace": "Fortrania.Spice.DskExp",
+      "class": "DskExpMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib","Fortrania.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"USAGE","line":597,"arguments":[],"deepest":{"bytes":4928,"chain":"USAGE TOSTDO WRITLN ERRFNM ERRCH ALLOWD","isRecursive":false}}
+      ]
+    }
+  ]
+}

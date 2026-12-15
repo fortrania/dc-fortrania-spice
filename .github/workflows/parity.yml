@@ -1,6 +1,6 @@
 # Compares what the toolkit computes in its translation with what the
 # reference compiler's build of the same sources computes: the program of
-# tools/translation, Dracocephalum.Spice.Parity, and its script. dev.yml
+# tools/translation, Fortrania.Spice.Parity, and its script. dev.yml
 # and ci.yml call it, and nothing is deployed that does not pass it.
 #
 # As it is called, it needs no compiler and none of NAIF's sources: the
@@ -49,7 +49,7 @@ permissions:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
-  PROGRAM: tools/translation/src/Dracocephalum.Spice.Parity
+  PROGRAM: tools/translation/src/Fortrania.Spice.Parity
   # Started by hand, the outputs are always made again.
   KEEP: ${{ github.event_name == 'workflow_dispatch' || inputs.keep }}
 
@@ -80,7 +80,7 @@ jobs:
       # has the entry.
       - name: Point the restore at the host's registry
         env:
-          PACKAGES: 'Dracocephalum.Fortrania*'
+          PACKAGES: 'Fortrania*'
         run: |
           sed -e 's|</packageSources>|  <add key="github" value="https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" />\n  </packageSources>|' \
               -e 's|</packageSourceMapping>|  <packageSource key="github">\n      <package pattern="'"$PACKAGES"'" />\n    </packageSource>\n  </packageSourceMapping>\n  <packageSourceCredentials>\n    <github>\n      <add key="Username" value="token" />\n      <add key="ClearTextPassword" value="%GITHUB_PACKAGES_TOKEN%" />\n    </github>\n  </packageSourceCredentials>|' \
@@ -106,7 +106,7 @@ jobs:
       # is made from them. What it translates again is not kept.
       - name: Download NAIF's sources
         if: env.KEEP == 'true'
-        run: dotnet build libraries/toolkit/src/Dracocephalum.Spice.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
+        run: dotnet build libraries/toolkit/src/Fortrania.Spice.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
       - name: Build
         run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
       # A level of optimization that has nothing to be compared with fails
@@ -124,7 +124,7 @@ jobs:
         with:
           name: parity-reference
           path: |
-            tools/translation/src/Dracocephalum.Spice.Parity/reference/*/gfortran-O0.txt
-            tools/translation/src/Dracocephalum.Spice.Parity/reference/*/gfortran-O2.txt
+            tools/translation/src/Fortrania.Spice.Parity/reference/*/gfortran-O0.txt
+            tools/translation/src/Fortrania.Spice.Parity/reference/*/gfortran-O2.txt
           if-no-files-found: error
           retention-days: 7

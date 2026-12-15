@@ -70,7 +70,7 @@ jobs:
       # PACKAGES is the pattern of the packages that come from the registry.
       - name: Point the restore at the host's registry
         env:
-          PACKAGES: 'Dracocephalum.Fortrania*'
+          PACKAGES: 'Fortrania*'
         run: |
           sed -e 's|</packageSources>|  <add key="github" value="https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" />\n  </packageSources>|' \
               -e 's|</packageSourceMapping>|  <packageSource key="github">\n      <package pattern="'"$PACKAGES"'" />\n    </packageSource>\n  </packageSourceMapping>\n  <packageSourceCredentials>\n    <github>\n      <add key="Username" value="token" />\n      <add key="ClearTextPassword" value="%GITHUB_PACKAGES_TOKEN%" />\n    </github>\n  </packageSourceCredentials>|' \

@@ -65,7 +65,7 @@ package says of itself* and *What a pipeline here may carry*.
 
 ## The managed library
 
-`Dracocephalum.Spice`, in `libraries/core`: the toolkit as a .NET caller
+`Fortrania.Spice`, in `libraries/core`: the toolkit as a .NET caller
 wants it, over the translation, which passes addresses and keeps the
 toolkit's own names and ways.
 

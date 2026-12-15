@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.Parity",
+  "ownBytes": 760,
+  "reachBytes": 1928288,
+  "references": ["Fortrania.Spice.TSpice","Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Parity",
+      "namespace": "Fortrania.Spice.Parity",
+      "class": "ParityMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib","Fortrania.Spice.TSpice.TestUtil"],
+      "procedures": [
+        {"name":"PARPUT","line":123,"arguments":[{"name":"LABEL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"N","kind":"variable","type":"integer","rank":0,"uses":"read"},{"name":"VALUES","kind":"array","type":"doublePrecision","rank":1,"uses":"read"}],"deepest":{"bytes":0,"chain":"PARPUT","isRecursive":false}}
+      ]
+    }
+  ]
+}

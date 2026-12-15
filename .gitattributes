@@ -124,7 +124,7 @@ licenses/** -text
 
 # The native outputs the parity check keeps are compared line by line, and
 # are the same bytes on every machine.
-tools/translation/src/Dracocephalum.Spice.Parity/reference/** text eol=lf
+tools/translation/src/Fortrania.Spice.Parity/reference/** text eol=lf
 
 # The toolkit's translation: written by the translator and never by hand, so
 # a host folds its changes away and counts it in no statistic of the

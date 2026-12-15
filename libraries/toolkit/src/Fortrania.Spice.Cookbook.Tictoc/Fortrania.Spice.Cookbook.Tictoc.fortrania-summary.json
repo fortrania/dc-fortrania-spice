@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.Cookbook.Tictoc",
+  "ownBytes": 72,
+  "reachBytes": 380256,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Tictoc",
+      "namespace": "Fortrania.Spice.Cookbook.Tictoc",
+      "class": "TictocMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

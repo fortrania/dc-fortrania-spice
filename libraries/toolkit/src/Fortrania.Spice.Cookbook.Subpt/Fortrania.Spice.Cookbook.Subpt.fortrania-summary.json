@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.Cookbook.Subpt",
+  "ownBytes": 808,
+  "reachBytes": 380992,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Subpt",
+      "namespace": "Fortrania.Spice.Cookbook.Subpt",
+      "class": "SubptMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Fortrania.Spice.Commnt	Commnt	CLCOMM	0	14238	False	False	CLCOMM > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR
+Fortrania.Spice.Commnt	Commnt	COMMNT	0	14238	False	False	COMMNT > CLCOMM > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR

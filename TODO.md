@@ -31,7 +31,7 @@ undecided adds it here rather than mentioning it once in a conversation.
       the restore. Each Fortrania package was given this repository under
       its own *Manage Actions access*, and a package Fortrania adds later
       needs the same before a solution here restores it. The build
-      package, `Dracocephalum.Fortrania.Build`, has it too: the pipeline
+      package, `Fortrania.Build`, has it too: the pipeline
       restores it for the solution of `libraries/toolkit`. Close by: Fortrania's first
       release, with the entry on the `-ci.` reference above; all of it
       then goes.
@@ -62,9 +62,9 @@ undecided adds it here rather than mentioning it once in a conversation.
       tool, for want of a better place.** `tools/translation/README.md`
       says why each is in no solution. The runner's list of slow families
       was measured once, on a machine that was saving power. Close by:
-      `tools/testing` and `Dracocephalum.Spice.Testing`, as `PLANNED.md`,
+      `tools/testing` and `Fortrania.Spice.Testing`, as `PLANNED.md`,
       *Three components, and every project of the toolkit translated*, has
-      it, with `Dracocephalum.Spice.Parity` moved there beside it, and
+      it, with `Fortrania.Spice.Parity` moved there beside it, and
       measuring the list again there. Whether a family can be a test the
       platform finds is to be tried then. It is put off, `ROADMAP.md`,
       *Beside the stages*: until it is done no pipeline runs the test

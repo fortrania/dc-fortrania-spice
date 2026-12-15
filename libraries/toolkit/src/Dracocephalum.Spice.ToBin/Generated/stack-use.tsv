@@ -1,3 +1,0 @@
-project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
-Dracocephalum.Spice.ToBin	ToBin	TOBIN	0	14493	False	False	TOBIN > ZZCONVTB > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR
-Dracocephalum.Spice.ToBin	ToBin	ZZCONVTB	255	14493	False	False	ZZCONVTB > SPCAC > DAFARR > DAFBFS > DAFGSR > ZZDAFGSR > ZZXLATED > ERRINT > INTSTR

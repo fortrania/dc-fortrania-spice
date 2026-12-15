@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.Cookbook.States",
+  "ownBytes": 0,
+  "reachBytes": 380184,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "States",
+      "namespace": "Fortrania.Spice.Cookbook.States",
+      "class": "StatesMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+project	source	procedure	own bytes	deepest bytes	takes procedures	recursive	deepest chain
+Fortrania.Spice.Version	Version	VERSION	1065	4873	False	False	VERSION > TOSTDO > WRITLN > ERRFNM > ERRCH > ALLOWD

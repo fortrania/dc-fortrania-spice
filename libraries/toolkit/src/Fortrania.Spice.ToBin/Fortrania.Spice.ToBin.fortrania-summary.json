@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "project": "Fortrania.Spice.ToBin",
+  "ownBytes": 256,
+  "reachBytes": 380440,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "ToBin",
+      "namespace": "Fortrania.Spice.ToBin",
+      "class": "ToBinMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib","Fortrania.Spice.Toolkit.Support"],
+      "procedures": [
+        {"name":"ZZCONVTB","line":3,"arguments":[{"name":"TXTFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"ARCH","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"TYPE","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"BINFIL","kind":"variable","type":"character","rank":0,"uses":"read"},{"name":"NUMBER","kind":"variable","type":"integer","rank":0,"uses":"read"}],"deepest":{"bytes":14493,"chain":"ZZCONVTB SPCAC DAFARR DAFBFS DAFGSR ZZDAFGSR ZZXLATED ERRINT INTSTR","isRecursive":false}}
+      ]
+    }
+  ]
+}

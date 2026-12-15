@@ -18,7 +18,7 @@ names the sections here that hold each stage's detail.
 | Component | Holds | Terms |
 |---|---|---|
 | `libraries/toolkit` | the translation, every project of the reference sources, the libraries and the programs alike, with the project files of ours that build it | the toolkit's for what is translated and ours for the rest, in its own `LICENSE.md` |
-| `libraries/core` | `Dracocephalum.Spice`, the managed library over the translation | the repository's |
+| `libraries/core` | `Fortrania.Spice`, the managed library over the translation | the repository's |
 | `tools/translation` | the translation's plugin, which does what a translation needs beyond translating, and for now the runner of the toolkit's tests and the comparison with the reference compiler's build | the repository's |
 
 The programs are translated with the libraries and stay beside them:
@@ -52,7 +52,7 @@ waits for that pipeline.
 - **Each program is a project of `libraries/toolkit` that builds a
   program**, as the test program is, twenty-one beside it: the seventeen
   utility programs, and the four of the cookbook. Each is named for its
-  program, and so is its file for now, `Dracocephalum.Spice.Brief`; what
+  program, and so is its file for now, `Fortrania.Spice.Brief`; what
   a program is called in the archive is to be said when that is made. The
   library's package holds the library alone.
 - **The archive holds every program with what it needs of ours**, the
@@ -85,7 +85,7 @@ commit of its own each time: `DESIGN.md`, *Translated code is committed,
 and it is an intermediate product*.
 
 **The toolkit's tests are to be run from a test project.** The runner that
-calls the test families by name becomes `Dracocephalum.Spice.Testing`, in
+calls the test families by name becomes `Fortrania.Spice.Testing`, in
 `tools/testing`, and where it proves feasible a family becomes a test the
 platform can find and run by itself, with the runner as what it calls.
 Until then `libraries/toolkit` has a test project of two tests, which
@@ -118,9 +118,9 @@ project of its own.
 
 ## Two API layers
 
-    ISpiceCore    Dracocephalum.Spice            hand-written, managed    converts, validates, throws
+    ISpiceCore    Fortrania.Spice            hand-written, managed    converts, validates, throws
         |
-    ISpiceLib     Dracocephalum.Spice.Toolkit    generated, FORTRAN-shaped    pointers, no conversion
+    ISpiceLib     Fortrania.Spice.Toolkit    generated, FORTRAN-shaped    pointers, no conversion
 
 Neither interface is built: today the translated library is the class
 `SpiceLib`, reached through a context.
