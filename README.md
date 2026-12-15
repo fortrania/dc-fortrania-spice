@@ -1,6 +1,6 @@
-# dc-spice
+# dc-fortrania-spice
 
-[![CI](https://github.com/fortrania/dc-spice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fortrania/dc-spice/actions/workflows/ci.yml)
+[![CI](https://github.com/fortrania/dc-fortrania-spice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fortrania/dc-fortrania-spice/actions/workflows/ci.yml)
 
 > Initialized with <https://github.com/dracocephalum/dc-agentics>. The
 > choices made, and the toolkit commit, are in
@@ -39,7 +39,7 @@ released.**
 ## Support
 
 Questions, faults and requests about this port go to this repository's
-[issues](https://github.com/fortrania/dc-spice/issues), and only there.
+[issues](https://github.com/fortrania/dc-fortrania-spice/issues), and only there.
 NASA, Caltech/JPL and NAIF have no part in it and do not support it, so
 please do not contact them about it, even where a fault looks like the
 toolkit's: what the translation does is this repository's to answer for.
