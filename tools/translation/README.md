@@ -89,10 +89,11 @@ translates it as it builds, against the test program's project for the
 test utilities that make its kernels; like the runner, it is in no
 solution. Its script runs the translation, builds the program natively with
 gfortran without optimization and at `-O2`, and compares the outputs byte
-for byte. At `-O2` the compiler is told `-ffp-contract=off` and
-`-fno-tree-vectorize`, without which its output depends on the processor
-and the system it targets: `DESIGN.md`, *The translation is checked
-against the reference compiler's build*. From the repository root:
+for byte. At `-O2` the compiler is told `-ffp-contract=off`,
+`-fno-tree-vectorize` and `-finline-matmul-limit=2147483647`, without which
+its output depends on the processor and the system it targets: `DESIGN.md`,
+*The translation is checked against the reference compiler's build*. From
+the repository root:
 
     dotnet build tools/translation/src/Fortrania.Spice.Parity -c Release --nologo -v:q
     sh tools/translation/src/Fortrania.Spice.Parity/parity.sh
