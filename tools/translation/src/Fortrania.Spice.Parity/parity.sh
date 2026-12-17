@@ -74,13 +74,17 @@ fail() {
 # change the last digits by the machine it targets: computing a product and
 # a sum in one rounded step, where the processor has the instruction, and
 # vectorizing. Seen on Linux, where both together moved seven values in
-# ten; the translation does neither. What is left of -O2 is what the
-# comparison is for: that no two arguments are taken to be the same
-# storage. DESIGN.md, The translation is checked against the reference
-# compiler's build, has what was measured.
+# ten; the translation does neither. It is also told to write every MATMUL
+# in line, as it does a small one at -O2: its library adds several products
+# at once, in an order it chooses for the processor as the program runs,
+# and its line adds them one after another, as the definition has it and the
+# translation does. What is left of -O2 is what the comparison is for: that
+# no two arguments are taken to be the same storage. DESIGN.md, The
+# translation is checked against the reference compiler's build, has what
+# was measured.
 options_at() {
     case "$1" in
-        O2) echo "-O2 -ffp-contract=off -fno-tree-vectorize" ;;
+        O2) echo "-O2 -ffp-contract=off -fno-tree-vectorize -finline-matmul-limit=2147483647" ;;
         *) echo "-$1" ;;
     esac
 }

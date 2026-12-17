@@ -338,6 +338,22 @@ Two checks, and neither replaces the other:
   compiler targets the plain processor and whose system has no such
   routines, the two options change nothing. What is left of `-O2` is
   what the comparison is for.
+- **It is also told `-finline-matmul-limit=2147483647`**, to write
+  every `MATMUL` in line, as it writes a small one at `-O2` by itself.
+  Its library adds several products at once, in an order it chooses
+  for the processor as the program runs; in line it adds them one after
+  another, as the definition has it and the translation does. Measured
+  for dc-fortrania's `VARIANCES.md`, *Where a result is one of
+  several*: the library differed from that order in the last bits of
+  168,602 of 215,616 elements of products of four sizes, and the build
+  told to write them in line in none. Three forms it does not write
+  in line: a product of two arrays both given by `TRANSPOSE`, and of an
+  array so given and an array of one dimension, either way round. The
+  toolkit has no `MATMUL`, so its outputs are the same either way; the
+  option is there for the translations that have one. The build without
+  optimization is left without it: there the option needs the
+  compiler's front-end optimizations turned on, which that build is for
+  having none of.
 - **Each pipeline runs the comparison, on Linux, and nothing is
   deployed that does not pass it**: `parity.yml`, which `dev.yml` and
   `ci.yml` call. It compares with the kept outputs of the next item, so
