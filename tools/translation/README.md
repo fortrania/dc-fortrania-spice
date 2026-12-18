@@ -92,8 +92,10 @@ gfortran without optimization and at `-O2`, and compares the outputs byte
 for byte. At `-O2` the compiler is told `-ffp-contract=off`,
 `-fno-tree-vectorize` and `-finline-matmul-limit=2147483647`, without which
 its output depends on the processor and the system it targets: `DESIGN.md`,
-*The translation is checked against the reference compiler's build*. From
-the repository root:
+*The translation is checked against the reference compiler's build*.
+The program says strict arithmetic in its project, as the runtime's own
+comparisons do, so that its output is the textbook's whatever the
+runtime's default arithmetic. From the repository root:
 
     dotnet build tools/translation/src/Fortrania.Spice.Parity -c Release --nologo -v:q
     sh tools/translation/src/Fortrania.Spice.Parity/parity.sh
