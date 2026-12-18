@@ -21,4 +21,10 @@
     <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Set against the reference compiler bit for bit: strict arithmetic,
+         the textbook's, whatever the runtime's default becomes. -->
+    <RuntimeHostConfigurationOption Include="Fortrania.EnableFusedArithmetic" Value="false" />
+  </ItemGroup>
+
 </Project>
