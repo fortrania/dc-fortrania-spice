@@ -16,29 +16,29 @@
       },
       "Dracocephalum.Numerics": {
         "type": "Transitive",
-        "resolved": "0.1.0-ci.9",
-        "contentHash": "6g+7kWBerEN9PoqbGupPOeaMyLSsPYjZyKwwaSidnhkXE+Kq0HuMHuIENotJOpElNm1ip6QZ+0BDMaERzH1Q4A=="
+        "resolved": "0.1.0-ci.12",
+        "contentHash": "OKgijNhn2Ahva3M/5WCn4faIvy+5uA/Xlw4FXMJjUiIXl+/Q9zKZhuB8B8YZX46hBPCeKhN85l1CwXRPERwHIw=="
       },
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.266, )"
+          "Fortrania.Runtime": "[0.1.0-ci.267, )"
         }
       },
       "fortrania.spice.tspice": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.266, )",
+          "Fortrania.Runtime": "[0.1.0-ci.267, )",
           "Fortrania.Spice.Toolkit": "[67.0.0-dev, )"
         }
       },
       "Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.266, )",
-        "resolved": "0.1.0-ci.266",
-        "contentHash": "dkO7NZ3WlB4viGw8O/gToc9bqC99kAykDaz5Y3T3R6J/L5Ryyf3kG37vDnSBwXXmfsfmQEdvBs27+/FF/R6U2A==",
+        "requested": "[0.1.0-ci.267, )",
+        "resolved": "0.1.0-ci.267",
+        "contentHash": "86g2K37d5JgU+RlTb1ON4xjk0xUJ9JNUCnOPvMG2yet9lqC/Bw7p4d7WN99VBzL4gMYPoGw5bxGw/0xANF5icg==",
         "dependencies": {
-          "Dracocephalum.Numerics": "0.1.0-ci.9"
+          "Dracocephalum.Numerics": "0.1.0-ci.12"
         }
       }
     }
