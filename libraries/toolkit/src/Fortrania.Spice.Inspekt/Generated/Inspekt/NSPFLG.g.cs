@@ -30,15 +30,15 @@ public unsafe partial class InspektMain
 
     private static void _NSPFLG_passes_NSPFRP(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
-        InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        InspektMain owner = Unsafe.As<InspektMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPFRP(a1, a2, a3, a3_len, a4);
+            owner.NSPFRP(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -143,7 +143,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 6904 /* "NSPFLG" */, 6);
+        _SpiceLib.CHKIN(_text + 6904 /* RNAME = "NSPFLG" */, 6);
 
         //
         // Determine whether we are in FLAGGED or FLAGGED PRESERVED format
@@ -324,7 +324,7 @@ public unsafe partial class InspektMain
         _Support.PAGPUT(_text + 16 /* " " */, 1);
         _Support.PAGPUT(_text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 6904 /* "NSPFLG" */, 6);
+        _SpiceLib.CHKOUT(_text + 6904 /* RNAME = "NSPFLG" */, 6);
         return;
     }
 

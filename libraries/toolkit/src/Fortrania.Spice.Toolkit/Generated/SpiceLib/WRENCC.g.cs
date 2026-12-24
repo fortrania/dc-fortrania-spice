@@ -637,10 +637,10 @@ public unsafe partial class SpiceLib
             // Initialize the integer values for the special characters
             //
             first_value = 0;
-            intesc_value = zzichr(_text + 76384 /* "@" */);
-            intquo_value = zzichr(_text + 480 /* "'" */);
-            intfpc_value = zzichr(_text + 488 /* " " */);
-            intlpc_value = zzichr(_text + 101016 /* "~" */);
+            intesc_value = zzichr(_text + 76384 /* ESCCHR = "@" */);
+            intquo_value = zzichr(_text + 480 /* QUOTE = "'" */);
+            intfpc_value = zzichr(_text + 488 /* CHRFPC = " " */);
+            intlpc_value = zzichr(_text + 101016 /* CHRLPC = "~" */);
         }
 
         //

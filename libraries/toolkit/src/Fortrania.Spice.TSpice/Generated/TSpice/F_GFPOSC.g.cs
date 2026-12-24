@@ -288,7 +288,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil.T_PCK08(_text + 226776 /* "gfposc.pck" */, 10, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 226776 /* PCK = "gfposc.pck" */, 10, Arg(&_i1, 0), Arg(&_i2, 1));
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 226776 /* "gfposc.pck" */, 10);
+        _SpiceLib.FURNSH(_text + 226776 /* PCK = "gfposc.pck" */, 10);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -308,7 +308,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _TestUtil.NATPCK(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -318,7 +318,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -331,7 +331,7 @@ public unsafe partial class TSpiceMain
         //
         // Create an SPK, load using FURNSH.
         //
-        _TestUtil.TSTSPK(_text + 226792 /* "gfposc.bsp" */, 10, Arg(&_i1, 0), handle);
+        _TestUtil.TSTSPK(_text + 226792 /* SPK = "gfposc.bsp" */, 10, Arg(&_i1, 0), handle);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 226792 /* "gfposc.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 226792 /* SPK = "gfposc.bsp" */, 10);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -351,7 +351,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 0), han1);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 0), han1);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1185,7 +1185,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 226792 /* "gfposc.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 226792 /* SPK = "gfposc.bsp" */, 10);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1195,7 +1195,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 226776 /* "gfposc.pck" */, 10);
+        _SpiceLib.DELFIL(_text + 226776 /* PCK = "gfposc.pck" */, 10);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1205,7 +1205,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1215,7 +1215,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         *j = j_value;
         *k = k_value;

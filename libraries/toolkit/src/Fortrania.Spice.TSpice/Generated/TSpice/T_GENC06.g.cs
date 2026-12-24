@@ -128,7 +128,7 @@ public unsafe partial class TSpiceMain
         // designated by IREF. Those rotations and corresponding angular
         // velocities will be transformed to the requested output frame.
         //
-        samfrm = _SpiceLib.EQSTR(_text /* "J2000" */, 5, frame, frame_len) ? 1 : 0;
+        samfrm = _SpiceLib.EQSTR(_text /* IREF = "J2000" */, 5, frame, frame_len) ? 1 : 0;
 
         //
         // Below we define some parameters used for rotation angle
@@ -195,7 +195,7 @@ public unsafe partial class TSpiceMain
             //
             if (!(samfrm != 0))
             {
-                _SpiceLib.SXFORM(frame, frame_len, _text /* "J2000" */, 5, &epochs[i - 1], xform);
+                _SpiceLib.SXFORM(frame, frame_len, _text /* IREF = "J2000" */, 5, &epochs[i - 1], xform);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
                 _SpiceLib.RAV2XF(cmat, &avvs[i * 3 - 3], xf);

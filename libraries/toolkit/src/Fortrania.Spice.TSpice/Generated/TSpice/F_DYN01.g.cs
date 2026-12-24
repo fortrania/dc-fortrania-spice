@@ -663,10 +663,10 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTLSK_core();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 142176 /* "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -855,7 +855,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.MOVEC(deftxt, 80, Arg(&_i1, 20), deftx2, 80);
 
-        _SpiceLib.REPMC(deftx2 + 19 * 80, 80, _text + 144344 /* "ROTATING" */, 8, _text + 144360 /* "INERTIAL" */, 8, deftx2 + 19 * 80, 80);
+        _SpiceLib.REPMC(deftx2 + 19 * 80, 80, _text + 144344 /* KVROTG = "ROTATING" */, 8, _text + 144360 /* KVINRT = "INERTIAL" */, 8, deftx2 + 19 * 80, 80);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.LMPOOL(deftx2, 80, Arg(&_i1, 20));
@@ -1033,7 +1033,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(deftx2 + 19 * 80, 80, _text + 1072 /* " " */, 1);
 
-        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24, _text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
+        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, _text + 141888 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24, _text + 141832 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
         _SpiceLib.REPMC(deftx2 + 16 * 80, 80, _text + 5176 /* "MARS" */, 4, _text + 138264 /* "SUN" */, 3, deftx2 + 16 * 80, 80);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -1109,7 +1109,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(deftx2 + 19 * 80, 80, _text + 1072 /* " " */, 1);
 
-        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24, _text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
+        _SpiceLib.REPMC(deftx2 + 14 * 80, 80, _text + 141888 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24, _text + 141832 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24, deftx2 + 14 * 80, 80);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.LMPOOL(deftx2, 80, Arg(&_i1, 20));
@@ -1859,9 +1859,9 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.CMPRSS(_text + 116648 /* "'" */, 1, Arg(&_i1, 0), units + (k - 1) * 80, 80, tmpstr, 80);
                             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-                            _SpiceLib.CONVRT(&lat0, tmpstr, 80, _text + 808 /* "RADIANS" */, 7, &lat);
+                            _SpiceLib.CONVRT(&lat0, tmpstr, 80, _text + 808 /* KVRADN = "RADIANS" */, 7, &lat);
                             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-                            _SpiceLib.CONVRT(&lon0, tmpstr, 80, _text + 808 /* "RADIANS" */, 7, &lon);
+                            _SpiceLib.CONVRT(&lon0, tmpstr, 80, _text + 808 /* KVRADN = "RADIANS" */, 7, &lon);
                             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
                             //
@@ -2853,7 +2853,7 @@ public unsafe partial class TSpiceMain
                         // TOL =  DM5
                         tol = dm4;
                     }
-                    else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(pritrg, 32, _text + 5176 /* "MARS" */, 4)) && (IsEqual(privf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(privdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(pritrg, 32, _text + 5176 /* "MARS" */, 4)) && (IsEqual(privf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(privdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         // TOL =  DM4
                         tol = dm6;
@@ -2863,19 +2863,19 @@ public unsafe partial class TSpiceMain
                         // WRITE (*,*) 'IAU_PHOBOS, NPR = ', NPR
                     }
 
-                    if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm4);
                     }
-                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm3);
                     }
-                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 145928 /* "IAU-EARTH" */, 9)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 145928 /* "IAU-EARTH" */, 9)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm3);
                     }
-                    else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         tol = Math.Max(tol, dm2);
                     }
@@ -2933,7 +2933,7 @@ public unsafe partial class TSpiceMain
                     //
                     bigerr = 0;
 
-                    if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 132376 /* "IAU_PHOBOS" */, 10)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         bigerr = 1;
                         tol = dm4;
@@ -2948,12 +2948,12 @@ public unsafe partial class TSpiceMain
                         tol = 0.0;
                         tstdrv = 0;
                     }
-                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         bigerr = 1;
                         tol = dm2;
                     }
-                    else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                    else if ((IsEqual(secobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(sectrg, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(secvf, 32, _text + 141936 /* "PHOBOS_RADIAL" */, 13)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                     {
                         bigerr = 1;
                         tol = dm2;
@@ -2987,13 +2987,13 @@ public unsafe partial class TSpiceMain
                                 bigerr = 1;
                                 tol = dm3;
                             }
-                            else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privdf, 80, _text + 141832 /* "OBSERVER_TARGET_POSITION" */, 24)))
+                            else if ((IsEqual(priobs, 32, _text + 136864 /* "PHOBOS" */, 6)) && (IsEqual(privdf, 80, _text + 141832 /* OTP = "OBSERVER_TARGET_POSITION" */, 24)))
                             {
                                 bigerr = 1;
                                 tol = dm3;
                             }
 
-                            if ((IsEqual(priobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(pritrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(privdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                            if ((IsEqual(priobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(pritrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(privdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                             {
                                 bigerr = 1;
 
@@ -3019,7 +3019,7 @@ public unsafe partial class TSpiceMain
 
                         if (Index(seccor, 15, _text + 141688 /* "S" */, 1) > 0)
                         {
-                            if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvdf, 80, _text + 141888 /* "OBSERVER_TARGET_VELOCITY" */, 24)))
+                            if ((IsEqual(secobs, 32, _text + 5064 /* "EARTH" */, 5)) && (IsEqual(sectrg, 32, _text + 138264 /* "SUN" */, 3)) && (IsEqual(secvdf, 80, _text + 141888 /* OTV = "OBSERVER_TARGET_VELOCITY" */, 24)))
                             {
                                 bigerr = 1;
 

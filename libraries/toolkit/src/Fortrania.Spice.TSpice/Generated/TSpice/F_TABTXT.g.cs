@@ -193,7 +193,6 @@ public unsafe partial class TSpiceMain
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
 
@@ -251,7 +250,7 @@ public unsafe partial class TSpiceMain
         //
         // Open and write the file.
         //
-        _SpiceLib.TXTOPN(_text + 395952 /* "test.ker" */, 8, &unit);
+        _SpiceLib.TXTOPN(_text + 395952 /* TXT = "test.ker" */, 8, &unit);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -276,7 +275,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 395968 /* "Control case: load normal file and check." */, 41);
 
-        _SpiceLib.LDPOOL(_text + 395952 /* "test.ker" */, 8);
+        _SpiceLib.LDPOOL(_text + 395952 /* TXT = "test.ker" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -367,7 +366,7 @@ public unsafe partial class TSpiceMain
         int _last2 = _SpiceLib.CARDC(tabbuf, 60);
         for (i = 1; i <= _last2; i += 1)
         {
-            _SpiceLib.REPLCH(tabbuf + (i + 5) * 60, 60, _text + 1072 /* " " */, 1, Arg(&_c1, tabcde), 1, tabbuf + (i + 5) * 60, 60);
+            _SpiceLib.REPLCH(tabbuf + (i + 5) * 60, 60, _text + 1072 /* " " */, 1, ToCharacter(tabcde), 1, tabbuf + (i + 5) * 60, 60);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             ok_value = *ok;
@@ -423,14 +422,14 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.DELFIL(_text + 395952 /* "test.ker" */, 8);
+        _SpiceLib.DELFIL(_text + 395952 /* TXT = "test.ker" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
         //
         // Open and write the new file containing tabs.
         //
-        _SpiceLib.TXTOPN(_text + 395952 /* "test.ker" */, 8, &unit);
+        _SpiceLib.TXTOPN(_text + 395952 /* TXT = "test.ker" */, 8, &unit);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -454,7 +453,7 @@ public unsafe partial class TSpiceMain
         // Load the new kernel. We don't expect to hit any
         // SPICE errors, even though the file contains tabs.
         //
-        _SpiceLib.LDPOOL(_text + 395952 /* "test.ker" */, 8);
+        _SpiceLib.LDPOOL(_text + 395952 /* TXT = "test.ker" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -548,7 +547,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.DELFIL(_text + 395952 /* "test.ker" */, 8);
+        _SpiceLib.DELFIL(_text + 395952 /* TXT = "test.ker" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 

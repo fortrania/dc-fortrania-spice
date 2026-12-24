@@ -667,10 +667,10 @@ public unsafe partial class TSpiceMain
         //
         // We'll need a generic test PCK and an SPK file.
         //
-        _TestUtil._TSTPCK_core(_text + 402728 /* "edterm.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil._TSTPCK_core(_text + 402728 /* PCK = "edterm.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 402744 /* "edterm.bsp" */, 10, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 402744 /* SPK = "edterm.bsp" */, 10, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1045,7 +1045,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 402744 /* "edterm.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 402744 /* SPK = "edterm.bsp" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

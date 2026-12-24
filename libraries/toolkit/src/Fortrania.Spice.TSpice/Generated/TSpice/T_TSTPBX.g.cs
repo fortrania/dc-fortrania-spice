@@ -97,7 +97,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 635472 /* "T_TSTPBX" */, 8);
+        _SpiceLib.CHKIN(_text + 635472 /* RNAME = "T_TSTPBX" */, 8);
 
         minlat = bounds[2];
         maxlat = bounds[3];
@@ -114,7 +114,7 @@ public unsafe partial class TSpiceMain
             lr_value = *lr;
             lz_value = *lz;
 
-            _SpiceLib.CHKOUT(_text + 635472 /* "T_TSTPBX" */, 8);
+            _SpiceLib.CHKOUT(_text + 635472 /* RNAME = "T_TSTPBX" */, 8);
             *lr = lr_value;
             *lz = lz_value;
             return;
@@ -179,7 +179,7 @@ public unsafe partial class TSpiceMain
 
         *radius = _SpiceLib.VNORM(diag);
 
-        _SpiceLib.CHKOUT(_text + 635472 /* "T_TSTPBX" */, 8);
+        _SpiceLib.CHKOUT(_text + 635472 /* RNAME = "T_TSTPBX" */, 8);
         *lr = lr_value;
         *lz = lz_value;
         return;

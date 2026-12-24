@@ -61,15 +61,15 @@ public unsafe partial class InspektMain
 
     private static void _HLPMEN_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
-        global::Fortrania.Spice.Toolkit.Support library = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPWLN(a1, a1_len);
+            owner.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

@@ -980,7 +980,7 @@ public unsafe partial class SpiceLib
         // The variable ELLPS2 is a flag that indicates whether both targets
         // are represented as ellipsoids.
         //
-        ellps2 = (IsEqual(shap1, 500, _text + 1320 /* "ELLIPSOID" */, 9)) && (IsEqual(shap2, 500, _text + 1320 /* "ELLIPSOID" */, 9)) ? 1 : 0;
+        ellps2 = (IsEqual(shap1, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(shap2, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) ? 1 : 0;
 
         //
         // Parse the input shapes. We need the target ID codes
@@ -1091,7 +1091,7 @@ public unsafe partial class SpiceLib
             // returns a true/false logical indicating if there is an
             // occultation.
             //
-            _ZZGFOCIN_core(_text + 86504 /* "ANY" */, 3, front, 36, fmethd, 500, fframe, 32, back, 36, bmethd, 500, bframe, 32, obsrvr, obsrvr_len, abcorr, abcorr_len);
+            _ZZGFOCIN_core(_text + 86504 /* ANY = "ANY" */, 3, front, 36, fmethd, 500, fframe, 32, back, 36, bmethd, 500, bframe, 32, obsrvr, obsrvr_len, abcorr, abcorr_len);
 
             _ZZGFOCST_core(et, &ocstat);
 
@@ -1150,7 +1150,7 @@ public unsafe partial class SpiceLib
                         //
                     }
                 }
-                else if ((IsEqual(fshape, 500, _text + 1320 /* "ELLIPSOID" */, 9)) || (IsEqual(fshape, 500, _text + 41848 /* "DSK" */, 3)))
+                else if ((IsEqual(fshape, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(fshape, 500, _text + 41848 /* DSSHAP = "DSK" */, 3)))
                 {
                     //
                     // The front target is an ellipsoid or DSK shape: this
@@ -1162,7 +1162,7 @@ public unsafe partial class SpiceLib
                     *ocltid = ocltid_value;
                     return;
                 }
-                else if ((IsEqual(bshape, 500, _text + 1320 /* "ELLIPSOID" */, 9)) || (IsEqual(bshape, 500, _text + 41848 /* "DSK" */, 3)))
+                else if ((IsEqual(bshape, 500, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(bshape, 500, _text + 41848 /* DSSHAP = "DSK" */, 3)))
                 {
                     //
                     // The back target is an ellipsoid or DSK shape: this is an

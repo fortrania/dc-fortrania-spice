@@ -477,7 +477,7 @@ public unsafe partial class SpiceLib
         // Look up the direction of the North pole of the central body.
         // Note that TIPBOD does make use of binary PCK data if available.
         //
-        _TIPBOD_core(_text + 2944 /* "J2000" */, 5, &idcode, et, tipm);
+        _TIPBOD_core(_text + 2944 /* REF = "J2000" */, 5, &idcode, et, tipm);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -487,7 +487,7 @@ public unsafe partial class SpiceLib
         //
         // Get the geometric state of the body relative to the sun.
         //
-        _SPKGEO_core(&idcode, et, _text + 2944 /* "J2000" */, 5, Arg(&_i1, sun), bstate, &lt);
+        _SPKGEO_core(&idcode, et, _text + 2944 /* REF = "J2000" */, 5, Arg(&_i1, sun), bstate, &lt);
 
         //
         // Get the unit direction vector parallel to the angular velocity
@@ -528,7 +528,7 @@ public unsafe partial class SpiceLib
         // aberration corrections, this is not necessarily the negative of
         // the state we've just found.
         //
-        SPKEZR(_text + 83800 /* "SUN" */, 3, et, _text + 2944 /* "J2000" */, 5, abcorr, abcorr_len, body, body_len, sstate, &lt);
+        SPKEZR(_text + 83800 /* "SUN" */, 3, et, _text + 2944 /* REF = "J2000" */, 5, abcorr, abcorr_len, body, body_len, sstate, &lt);
 
         //
         // Now transform the position of the Sun into the "orbit plane

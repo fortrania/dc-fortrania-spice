@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and delete a PCK kernel.
         //
-        _TestUtil._TSTPCK_core(_text + 270312 /* "f_recpgr.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 270312 /* PCK = "f_recpgr.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

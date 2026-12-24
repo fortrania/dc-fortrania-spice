@@ -284,7 +284,6 @@ public unsafe partial class SpiceLib
         byte* _s1 = _locals + 80;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
 
         //
         // Use discovery check-in.
@@ -304,7 +303,7 @@ public unsafe partial class SpiceLib
         for (i = 1; i <= _last1; i += 1)
         {
             _io.WriteFormatted(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-            _io.Write(Concat(_s1, 3).Add(Arg(&_c1, 27), 1).Add(_text + 206128 /* "[B" */, 2).End(&_i1), _i1);
+            _io.Write(Concat(_s1, 3).Add(ToCharacter(27), 1).Add(_text + 206128 /* "[B" */, 2).End(&_i1), _i1);
             _io.Require(_io.EndWrite());
         }
 
@@ -313,7 +312,7 @@ public unsafe partial class SpiceLib
         // This places the cursor at the start of the line that
         // was just written.
         //
-        SUFFIX(Concat(_s1, 3).Add(Arg(&_c1, 27), 1).Add(_text + 206136 /* "[A" */, 2).End(&_i1), _i1, Arg(&_i2, 0), tmpstr, 80);
+        SUFFIX(Concat(_s1, 3).Add(ToCharacter(27), 1).Add(_text + 206136 /* "[A" */, 2).End(&_i1), _i1, Arg(&_i2, 0), tmpstr, 80);
 
         _io.WriteFormatted(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
         _io.Write(tmpstr, RTRIM(tmpstr, 80));
@@ -337,7 +336,7 @@ public unsafe partial class SpiceLib
         for (i = 1; i <= _last2; i += 1)
         {
             _io.WriteFormatted(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-            _io.Write(Concat(_s1, 3).Add(Arg(&_c1, 27), 1).Add(_text + 206128 /* "[B" */, 2).End(&_i1), _i1);
+            _io.Write(Concat(_s1, 3).Add(ToCharacter(27), 1).Add(_text + 206128 /* "[B" */, 2).End(&_i1), _i1);
             _io.Require(_io.EndWrite());
         }
 

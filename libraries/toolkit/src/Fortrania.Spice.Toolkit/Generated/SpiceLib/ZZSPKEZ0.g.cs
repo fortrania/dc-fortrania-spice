@@ -1142,7 +1142,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        CHKIN(_text + 243792 /* "ZZSPKEZ0" */, 8);
+        CHKIN(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
 
         //
         // Counter initialization is done separately.
@@ -1165,7 +1165,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1233,7 +1233,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
                 ERRCH(_text + 992 /* "#" */, 1, @ref, ref_len);
                 SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1248,7 +1248,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1264,7 +1264,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
                 ERRCH(_text + 992 /* "#" */, 1, @ref, ref_len);
                 SIGERR(_text + 114008 /* "SPICE(UNKNOWNFRAME2)" */, 20);
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
 
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
@@ -1283,7 +1283,7 @@ public unsafe partial class SpiceLib
             if (*type == inertl)
             {
                 ZZSPKAC0(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, starg, lt, dlt);
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1311,7 +1311,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1348,7 +1348,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1382,7 +1382,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+                CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
                 *dltctr = dltctr_value;
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1428,7 +1428,7 @@ public unsafe partial class SpiceLib
             MXVG(xform, state, Arg(&_i1, 6), Arg(&_i2, 6), starg);
         }
 
-        CHKOUT(_text + 243792 /* "ZZSPKEZ0" */, 8);
+        CHKOUT(_text + 243792 /* RNAME = "ZZSPKEZ0" */, 8);
         *dltctr = dltctr_value;
         *ltcent = ltcent_value;
         *i = i_value;

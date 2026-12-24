@@ -1373,7 +1373,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 130552 /* "SUBSLR" */, 6);
+        _CHKIN_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -1398,7 +1398,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1414,7 +1414,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 130560 /* "Aberration correction flag # calls for transmission-style corrections." */, 70);
                 _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
                 SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1457,7 +1457,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1471,7 +1471,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1485,7 +1485,7 @@ public unsafe partial class SpiceLib
         {
             SETMSG(_text + 130632 /* "The target body is the sun; the sub-solar point is undefined for this case." */, 75);
             SIGERR(_text + 130712 /* "SPICE(INVALIDTARGET)" */, 20);
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1501,7 +1501,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1513,7 +1513,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
             SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1530,7 +1530,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             _ERRINT_core(_text + 992 /* "#" */, 1, &fixctr);
             SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1571,7 +1571,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1583,7 +1583,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 130736 /* "Sub-solar point type is required but was not found in the method string #." */, 74);
                 _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                 SIGERR(_text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1606,7 +1606,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 72672 /* "Returned shape value from method string was <#>." */, 48);
                 _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
                 SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1637,7 +1637,7 @@ public unsafe partial class SpiceLib
                     _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
                     _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                     SIGERR(_text + 11920 /* "SPICE(INVALIDSUBTYPE)" */, 21);
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1675,7 +1675,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 130888 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the header of SUBSLR for details." */, 145);
             _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
             SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1684,7 +1684,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1733,7 +1733,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1766,7 +1766,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1783,7 +1783,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1804,7 +1804,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -1835,7 +1835,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1848,7 +1848,7 @@ public unsafe partial class SpiceLib
                     _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
                     _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
                     SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1876,7 +1876,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1890,7 +1890,7 @@ public unsafe partial class SpiceLib
                     //
                     SETMSG(_text + 131272 /* "No intercept of sun-target ray was found." */, 41);
                     SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1912,7 +1912,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1925,7 +1925,7 @@ public unsafe partial class SpiceLib
                     _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
                     _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
                     SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -1936,7 +1936,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -1962,7 +1962,7 @@ public unsafe partial class SpiceLib
 
             VSUB(spoint, obspos, srfvec);
 
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2007,7 +2007,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+            _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
             *trgepc = trgepc_value;
             *shape = shape_value;
             *near = near_value;
@@ -2036,7 +2036,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2055,7 +2055,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2096,7 +2096,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2117,7 +2117,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                    _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                     *trgepc = trgepc_value;
                     *shape = shape_value;
                     *near = near_value;
@@ -2149,7 +2149,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2162,7 +2162,7 @@ public unsafe partial class SpiceLib
                         _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
                         _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
                         SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2188,7 +2188,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2202,7 +2202,7 @@ public unsafe partial class SpiceLib
                         //
                         SETMSG(_text + 131272 /* "No intercept of sun-target ray was found." */, 41);
                         SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2224,7 +2224,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2237,7 +2237,7 @@ public unsafe partial class SpiceLib
                         _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
                         _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
                         SIGERR(_text + 129912 /* "SPICE(SUBPOINTNOTFOUND)" */, 23);
-                        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                         *trgepc = trgepc_value;
                         *shape = shape_value;
                         *near = near_value;
@@ -2284,7 +2284,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2303,7 +2303,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2331,7 +2331,7 @@ public unsafe partial class SpiceLib
             near_value = *near;
             if (FAILED())
             {
-                _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+                _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
                 *trgepc = trgepc_value;
                 *shape = shape_value;
                 *near = near_value;
@@ -2345,7 +2345,7 @@ public unsafe partial class SpiceLib
             VSUB(spoint, obspos, srfvec);
         }
 
-        _CHKOUT_core(_text + 130552 /* "SUBSLR" */, 6);
+        _CHKOUT_core(_text + 130552 /* RNAME = "SUBSLR" */, 6);
         *trgepc = trgepc_value;
         *shape = shape_value;
         *near = near_value;

@@ -40,85 +40,85 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZGFCSLV_passes_GFSTEP(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFSTEP(a1, a2);
+            owner.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREFN(a1, a2, a3, a4, a5);
+            owner.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPI(a1, a2, a2_len, a3, a3_len);
+            owner.GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPU(a1, a2, a3);
+            owner.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCSLV_passes_GFREPF(object target)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPF();
+            owner.GFREPF();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_ZZGFCSLV_passes_GFBAIL(object target)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.GFBAIL();
+            return owner.GFBAIL();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -392,12 +392,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 514960 /* "zzgfcslv.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 514960 /* PCK = "zzgfcslv.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 514976 /* "zzgfcslv.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 514976 /* SPK = "zzgfcslv.bsp" */, 12, Arg(&_i1, 1), handle);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -409,8 +409,8 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK and PCK/FK
         // kernels.
         //
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
 
         //
         // Actual DE-based ephemerides yield better comparisons,
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141664 /* "CN+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -793,7 +793,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
         Assign(method, 80, _text + 487016 /* "Near point" */, 10);
 
@@ -821,7 +821,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
         Assign(target, 36, _text + 136856 /* "Mars" */, 4);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
@@ -965,7 +965,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
 
         *i = i_value;
@@ -992,7 +992,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -1028,7 +1028,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -1068,7 +1068,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
 
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11);
         Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
 
@@ -1132,7 +1132,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
         Assign(@ref, 32, _text + 179304 /* "ITRF93" */, 6);
 
@@ -1261,7 +1261,7 @@ public unsafe partial class TSpiceMain
         // This error is detected post-initialization.
         //
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         *trgid = 399;
@@ -1342,7 +1342,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(method, 80, _text + 1072 /* " " */, 1);
         Assign(target, 36, _text + 227632 /* "GAMMA" */, 5);
         Assign(obsrvr, 36, _text + 219176 /* "ALPHA" */, 5);
@@ -1541,7 +1541,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(method, 80, _text + 1072 /* " " */, 1);
         Assign(target, 36, _text + 189984 /* "10" */, 2);
         Assign(obsrvr, 36, _text + 5728 /* "399" */, 3);
@@ -1716,7 +1716,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(method, 80, _text + 1072 /* " " */, 1);
         Assign(target, 36, _text + 138264 /* "SUN" */, 3);
         Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
@@ -2034,7 +2034,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(method, 80, _text + 1072 /* " " */, 1);
         Assign(target, 36, _text + 138264 /* "SUN" */, 3);
         Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
@@ -2298,7 +2298,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 515912 /* "Near point: Ellipsoid" */, 21);
         Assign(target, 36, _text + 5728 /* "399" */, 3);
         Assign(obsrvr, 36, _text + 189984 /* "10" */, 2);
@@ -2520,7 +2520,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 516104 /* "lt+s" */, 4);
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 384336 /* "near point: ellipsoid" */, 21);
         Assign(target, 36, _text + 6032 /* "Earth" */, 5);
         Assign(obsrvr, 36, _text + 220944 /* "Sun" */, 3);
@@ -2782,7 +2782,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5728 /* "399" */, 3);
         Assign(obsrvr, 36, _text + 189984 /* "10" */, 2);
@@ -3059,7 +3059,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
@@ -3337,7 +3337,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
@@ -3554,7 +3554,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
@@ -3787,7 +3787,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
@@ -3948,7 +3948,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
@@ -4076,7 +4076,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 514976 /* "zzgfcslv.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 514976 /* SPK = "zzgfcslv.bsp" */, 12);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -4092,7 +4092,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

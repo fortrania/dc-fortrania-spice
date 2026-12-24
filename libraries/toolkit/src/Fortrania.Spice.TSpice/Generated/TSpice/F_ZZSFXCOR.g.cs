@@ -64,43 +64,43 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZSFXCOR_passes_ZZRAYNP(object target, double* a1, double* a2, double* a3, double* a4, double* a5)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZRAYNP(a1, a2, a3, a4, a5);
+            owner.ZZRAYNP(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZSFXCOR_passes_ZZMAXRAD(object target, double* a1)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZMAXRAD(a1);
+            owner.ZZMAXRAD(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZSFXCOR_passes_ZZRAYSFX(object target, double* a1, double* a2, double* a3, double* a4, int* a5)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZRAYSFX(a1, a2, a3, a4, a5);
+            owner.ZZRAYSFX(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -375,19 +375,19 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 235944 /* "Setup:  create SPK, PCK file." */, 29);
 
-        _TestUtil._TSTSPK_core(_text + 370528 /* "srfxpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
+        _TestUtil._TSTSPK_core(_text + 370528 /* SPK1 = "srfxpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Create the PCK file, load it, and delete it.
         //
-        if (_SpiceLib.EXISTS(_text + 11768 /* "test_0008.tpc" */, 13))
+        if (_SpiceLib.EXISTS(_text + 11768 /* PCK = "test_0008.tpc" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 11768 /* "test_0008.tpc" */, 13);
+            _SpiceLib.DELFIL(_text + 11768 /* PCK = "test_0008.tpc" */, 13);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil._T_PCK08_core(_text + 11768 /* "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(_text + 11768 /* PCK = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -406,13 +406,13 @@ public unsafe partial class TSpiceMain
         //
         // Create a Mars orbiter SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 235992 /* "orbiter.bsp" */, 11))
+        if (_SpiceLib.EXISTS(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 235992 /* "orbiter.bsp" */, 11);
+            _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.SPKOPN(_text + 235992 /* "orbiter.bsp" */, 11, _text + 235992 /* "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
+        _SpiceLib.SPKOPN(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, _text + 235992 /* SPK2 = "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -449,7 +449,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the new SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 235992 /* "orbiter.bsp" */, 11, &handle[1]);
+        _SpiceLib.SPKLEF(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1380,10 +1380,10 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
         _SpiceLib.SPKUEF(&handle[0]);
-        _SpiceLib.DELFIL(_text + 370528 /* "srfxpt_spk.bsp" */, 14);
+        _SpiceLib.DELFIL(_text + 370528 /* SPK1 = "srfxpt_spk.bsp" */, 14);
 
         _SpiceLib.SPKUEF(&handle[1]);
-        _SpiceLib.DELFIL(_text + 235992 /* "orbiter.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
 
         _TestUtil.T_SUCCESS(ok);
     }

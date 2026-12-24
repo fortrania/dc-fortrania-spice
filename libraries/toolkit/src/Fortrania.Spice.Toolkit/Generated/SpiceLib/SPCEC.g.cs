@@ -287,7 +287,6 @@ public unsafe partial class SpiceLib
         int pos = 0;
         int rec = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
 
@@ -352,8 +351,8 @@ public unsafe partial class SpiceLib
         // In the comment area, NULL means end-of-line, and EOT means
         // end-of-transmission, or in other words, end-of-comments.
         //
-        *@null = *Arg(&_c1, 0);
-        *eot = *Arg(&_c1, 4);
+        *@null = *ToCharacter(0);
+        *eot = *ToCharacter(4);
 
         Assign(line, 1000, _text + 488 /* " " */, 1);
         Assign(record, 1000, _text + 488 /* " " */, 1);

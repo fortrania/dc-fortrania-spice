@@ -265,13 +265,12 @@ public unsafe partial class Support
         int last = 0;
         int free = 0;
         int _i1 = 0;
-        byte _c1 = 0;
 
         //
         // Initial values
         //
-        *eocmrk = *Arg(&_c1, inteoc);
-        *eolmrk = *Arg(&_c1, inteol);
+        *eocmrk = *ToCharacter(inteoc);
+        *eolmrk = *ToCharacter(inteol);
 
         //
         // Standard SPICE error handling.

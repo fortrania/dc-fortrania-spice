@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         //
         // Open a new EK.
         //
-        _SpiceLib.EKOPN(_text + 167960 /* "test1.ek" */, 8, _text + 167960 /* "test1.ek" */, 8, Arg(&_i1, 0), handle);
+        _SpiceLib.EKOPN(_text + 167960 /* EK1 = "test1.ek" */, 8, _text + 167960 /* EK1 = "test1.ek" */, 8, Arg(&_i1, 0), handle);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -418,7 +418,7 @@ public unsafe partial class TSpiceMain
         // it's easier to use the load entry point from the query
         // manager.
         //
-        _SpiceLib.EKLEF(_text + 167960 /* "test1.ek" */, 8, handle);
+        _SpiceLib.EKLEF(_text + 167960 /* EK1 = "test1.ek" */, 8, handle);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -1593,7 +1593,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 167960 /* "test1.ek" */, 8);
+        _SpiceLib.DELFIL(_text + 167960 /* EK1 = "test1.ek" */, 8);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;

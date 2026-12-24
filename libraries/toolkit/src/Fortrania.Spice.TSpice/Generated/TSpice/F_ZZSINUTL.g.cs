@@ -238,13 +238,13 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 487248 /* "Set-up: create PCK." */, 19);
 
-        if (_SpiceLib.EXISTS(_text + 585128 /* "zzsinutl.tpc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 585128 /* "zzsinutl.tpc" */, 12);
+            _SpiceLib.DELFIL(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_PCK08(_text + 585128 /* "zzsinutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -252,9 +252,9 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 585144 /* "Set-up: create Mars DSK." */, 24);
 
-        if (_SpiceLib.EXISTS(_text + 585176 /* "zzsinutl_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 585176 /* "zzsinutl_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585176 /* "zzsinutl_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -275,9 +275,9 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 585192 /* "Set-up: create scaled-down Mars DSK." */, 36);
 
-        if (_SpiceLib.EXISTS(_text + 585232 /* "zzsinutl_1.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 585232 /* "zzsinutl_1.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
@@ -308,7 +308,7 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585232 /* "zzsinutl_1.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -382,8 +382,8 @@ public unsafe partial class TSpiceMain
         //
         // Load DSKs.
         //
-        _SpiceLib.FURNSH(_text + 585176 /* "zzsinutl_0.bds" */, 14);
-        _SpiceLib.FURNSH(_text + 585232 /* "zzsinutl_1.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1365,19 +1365,19 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
-        _SpiceLib.DELFIL(_text + 585128 /* "zzsinutl.tpc" */, 12);
+        _SpiceLib.DELFIL(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 585176 /* "zzsinutl_0.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 585176 /* "zzsinutl_0.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 585232 /* "zzsinutl_1.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 585232 /* "zzsinutl_1.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

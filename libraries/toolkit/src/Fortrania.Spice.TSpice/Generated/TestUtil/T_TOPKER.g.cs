@@ -288,7 +288,6 @@ public unsafe partial class TestUtil
         int unit = 0;
         int found = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nsites_value = *nsites;
 
@@ -391,7 +390,7 @@ public unsafe partial class TestUtil
         //
         // Write ID word.
         //
-        _SpiceLib.WRITLN(_text + 197800 /* "KPL/FK" */, 6, &unit);
+        _SpiceLib.WRITLN(_text + 197800 /* IDWORD = "KPL/FK" */, 6, &unit);
 
         _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
 
@@ -406,8 +405,8 @@ public unsafe partial class TestUtil
         //
         // Initialize data and text markers.
         //
-        Concat(begdat, 10).Add(Arg(&_c1, bslash), 1).Add(_text /* "begindata" */, 9).Pad();
-        Concat(begtxt, 10).Add(Arg(&_c1, bslash), 1).Add(_text + 16 /* "begintext" */, 9).Pad();
+        Concat(begdat, 10).Add(ToCharacter(bslash), 1).Add(_text /* "begindata" */, 9).Pad();
+        Concat(begtxt, 10).Add(ToCharacter(bslash), 1).Add(_text + 16 /* "begintext" */, 9).Pad();
 
         //
         // Create a body-name mapping for each central body, in case the
@@ -429,8 +428,8 @@ public unsafe partial class TestUtil
         {
             _SpiceLib.UCASE(sitnms + (i - 1) * sitnms_len, sitnms_len, bname, 36);
 
-            _SpiceLib.PREFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), bname, 36);
-            _SpiceLib.SUFFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), bname, 36);
+            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), bname, 36);
+            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), bname, 36);
 
             _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
 
@@ -507,8 +506,8 @@ public unsafe partial class TestUtil
 
             _SpiceLib.LJUCRS(Arg(&_i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 42, 213);
 
-            _SpiceLib.PREFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
-            _SpiceLib.SUFFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
@@ -559,8 +558,8 @@ public unsafe partial class TestUtil
 
             _SpiceLib.LJUCRS(Arg(&_i1, 0), sitfnm + (i - 1) * sitfnm_len, sitfnm_len, outlin + 42, 213);
 
-            _SpiceLib.PREFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
-            _SpiceLib.SUFFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
 
             _SpiceLib.WRITLN(_text + 248 /* " " */, 1, &unit);
             _SpiceLib.WRITLN(outlin, 255, &unit);
@@ -579,8 +578,8 @@ public unsafe partial class TestUtil
 
             Assign(outlin + 42, 213, trgref, trgref_len);
 
-            _SpiceLib.PREFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
-            _SpiceLib.SUFFIX(_text + 197896 /* "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.PREFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
+            _SpiceLib.SUFFIX(_text + 197896 /* SQUOTE = "'" */, 1, Arg(&_i1, 0), outlin + 42, 213);
 
             _SpiceLib.WRITLN(outlin, 255, &unit);
 
@@ -638,7 +637,7 @@ public unsafe partial class TestUtil
             {
                 angle = angles[j + i * 3 - 4] * _SpiceLib.DPR();
 
-                _io.WriteFormatted(angstr + (j - 1) * 25, 25, 1, "(F18.13)"u8);
+                _io.WriteFormatted(angstr + (j - 1) * 25, 25, 1, "(F18.13)"u8 /* FMT1 */);
                 _io.Write(angle);
                 iostat = _io.EndWrite();
 

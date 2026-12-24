@@ -385,7 +385,6 @@ public unsafe partial class SpiceLib
         byte* _s1 = _locals + 96;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double epoch_value = *epoch;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -420,7 +419,7 @@ public unsafe partial class SpiceLib
             // Initialize the backslash character.  We use this for error
             // message construction.
             //
-            *bslash = *Arg(&_c1, 92);
+            *bslash = *ToCharacter(92);
 
             //
             // Set up the parameters that we are going to need often.

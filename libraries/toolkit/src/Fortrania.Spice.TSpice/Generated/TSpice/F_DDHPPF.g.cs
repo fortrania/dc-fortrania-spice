@@ -191,7 +191,6 @@ public unsafe partial class TSpiceMain
         int _i1 = 0;
         int _i2 = 0;
         int _i3 = 0;
-        byte _c1 = 0;
 
         //
         // Start the test family with an open call.
@@ -214,7 +213,7 @@ public unsafe partial class TSpiceMain
         //
         // Setup the null byte character.
         //
-        *@null = *Arg(&_c1, 0);
+        *@null = *ToCharacter(0);
 
         //
         // Initialize NULBFF.
@@ -1031,7 +1030,7 @@ public unsafe partial class TSpiceMain
         *cni = *@null;
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
-        *(cni + 3) = *Arg(&_c1, 128);
+        *(cni + 3) = *ToCharacter(128);
 
         _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 116088 /* "       " */, 7, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
@@ -1082,7 +1081,7 @@ public unsafe partial class TSpiceMain
         *cni = *@null;
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
-        *(cni + 3) = *Arg(&_c1, 128);
+        *(cni + 3) = *ToCharacter(128);
 
         _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), nulbff, 8, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
@@ -1130,7 +1129,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1139,7 +1138,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 12;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1152,10 +1151,10 @@ public unsafe partial class TSpiceMain
         *(cnsum + 1) = *@null;
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
-        *(cnsum + 4) = *Arg(&_c1, 128);
+        *(cnsum + 4) = *ToCharacter(128);
         *(cnsum + 5) = *@null;
-        *(cnsum + 6) = *Arg(&_c1, 64);
-        *(cnsum + 7) = *Arg(&_c1, 80);
+        *(cnsum + 6) = *ToCharacter(64);
+        *(cnsum + 7) = *ToCharacter(80);
 
         _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
@@ -1203,7 +1202,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1212,7 +1211,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 12;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1225,10 +1224,10 @@ public unsafe partial class TSpiceMain
         *(cnsum + 1) = *@null;
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
-        *(cnsum + 4) = *Arg(&_c1, 128);
+        *(cnsum + 4) = *ToCharacter(128);
         *(cnsum + 5) = *@null;
-        *(cnsum + 6) = *Arg(&_c1, 64);
-        *(cnsum + 7) = *Arg(&_c1, 80);
+        *(cnsum + 6) = *ToCharacter(64);
+        *(cnsum + 7) = *ToCharacter(80);
 
         _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
@@ -1276,7 +1275,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1285,7 +1284,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1294,10 +1293,10 @@ public unsafe partial class TSpiceMain
         // Now construct the character NSUM values.  Recall that the first
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
-        *cnsum = *Arg(&_c1, 16);
-        *(cnsum + 1) = *Arg(&_c1, 64);
+        *cnsum = *ToCharacter(16);
+        *(cnsum + 1) = *ToCharacter(64);
         *(cnsum + 2) = *@null;
-        *(cnsum + 3) = *Arg(&_c1, 64);
+        *(cnsum + 3) = *ToCharacter(64);
         *(cnsum + 4) = *@null;
         *(cnsum + 5) = *@null;
         *(cnsum + 6) = *@null;
@@ -1349,7 +1348,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1358,7 +1357,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1367,10 +1366,10 @@ public unsafe partial class TSpiceMain
         // Now construct the character NSUM values.  Recall that the first
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
-        *cnsum = *Arg(&_c1, 16);
-        *(cnsum + 1) = *Arg(&_c1, 64);
+        *cnsum = *ToCharacter(16);
+        *(cnsum + 1) = *ToCharacter(64);
         *(cnsum + 2) = *@null;
-        *(cnsum + 3) = *Arg(&_c1, 64);
+        *(cnsum + 3) = *ToCharacter(64);
         *(cnsum + 4) = *@null;
         *(cnsum + 5) = *@null;
         *(cnsum + 6) = *@null;
@@ -1422,7 +1421,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1431,7 +1430,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1441,7 +1440,7 @@ public unsafe partial class TSpiceMain
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
         *cnsum = *@null;
-        *(cnsum + 1) = *Arg(&_c1, 65);
+        *(cnsum + 1) = *ToCharacter(65);
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
         *(cnsum + 4) = *@null;
@@ -1495,7 +1494,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1504,7 +1503,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1514,7 +1513,7 @@ public unsafe partial class TSpiceMain
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
         *cnsum = *@null;
-        *(cnsum + 1) = *Arg(&_c1, 65);
+        *(cnsum + 1) = *ToCharacter(65);
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
         *(cnsum + 4) = *@null;
@@ -1568,7 +1567,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1577,7 +1576,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1586,8 +1585,8 @@ public unsafe partial class TSpiceMain
         // Now construct the character NSUM values.  Recall that the first
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
-        *cnsum = *Arg(&_c1, 128);
-        *(cnsum + 1) = *Arg(&_c1, 64);
+        *cnsum = *ToCharacter(128);
+        *(cnsum + 1) = *ToCharacter(64);
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
         *(cnsum + 4) = *@null;
@@ -1641,7 +1640,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1650,7 +1649,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1659,8 +1658,8 @@ public unsafe partial class TSpiceMain
         // Now construct the character NSUM values.  Recall that the first
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
-        *cnsum = *Arg(&_c1, 128);
-        *(cnsum + 1) = *Arg(&_c1, 64);
+        *cnsum = *ToCharacter(128);
+        *(cnsum + 1) = *ToCharacter(64);
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
         *(cnsum + 4) = *@null;
@@ -1714,7 +1713,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1723,7 +1722,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1787,7 +1786,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        *cni = *Arg(&_c1, 128);
+        *cni = *ToCharacter(128);
         *(cni + 1) = *@null;
         *(cni + 2) = *@null;
         *(cni + 3) = *@null;
@@ -1796,7 +1795,7 @@ public unsafe partial class TSpiceMain
         // As long as we keep FDREC byte-sized we can do the following.
         //
         fdrec = 20;
-        *cfdrec = *Arg(&_c1, fdrec);
+        *cfdrec = *ToCharacter(fdrec);
         *(cfdrec + 1) = *@null;
         *(cfdrec + 2) = *@null;
         *(cfdrec + 3) = *@null;
@@ -1805,8 +1804,8 @@ public unsafe partial class TSpiceMain
         // Now construct the character NSUM values.  Recall that the first
         // two bytes must be NULL in order to properly represent LTL-IEEE.
         //
-        *cnsum = *Arg(&_c1, 144);
-        *(cnsum + 1) = *Arg(&_c1, 64);
+        *cnsum = *ToCharacter(144);
+        *(cnsum + 1) = *ToCharacter(64);
         *(cnsum + 2) = *@null;
         *(cnsum + 3) = *@null;
         *(cnsum + 4) = *@null;

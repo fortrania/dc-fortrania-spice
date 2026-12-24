@@ -30,15 +30,15 @@ public unsafe partial class SpiceLib
 
     private static bool _ZZDSKSBA_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.ZZDSKBDC(a1, a2, a3);
+            return owner.ZZDSKBDC(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

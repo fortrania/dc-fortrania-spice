@@ -197,7 +197,6 @@ public unsafe partial class ChronosMain
         byte* tmlmsg = _large;
         int stdout = 0;
         int _i1 = 0;
-        byte _c1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -248,26 +247,26 @@ public unsafe partial class ChronosMain
         Assign(usgmsg + 23 * 80, 80, _text + 9712 /* "   The case of command line switches is insignificant. Switches shown within " */, 77);
         Assign(usgmsg + 24 * 80, 80, _text + 9792 /* "   square braces [] are optional. See User's Guide for details on # usage." */, 74);
         Assign(usgmsg + 25 * 80, 80, _text + 216 /* " " */, 1);
-        _SpiceLib.REPMC(usgmsg + 5 * 80, 80, _text + 416 /* "#" */, 1, _text + 224 /* "-SETUP" */, 6, usgmsg + 5 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 232 /* "-FROM" */, 5, usgmsg + 6 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 240 /* "-FROMTYPE" */, 9, usgmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 256 /* "-TO" */, 3, usgmsg + 8 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 264 /* "-TOTYPE" */, 7, usgmsg + 9 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 10 * 80, 80, _text + 416 /* "#" */, 1, _text + 272 /* "-FORMAT" */, 7, usgmsg + 10 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 11 * 80, 80, _text + 416 /* "#" */, 1, _text + 280 /* "-TIME" */, 5, usgmsg + 11 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 11 * 80, 80, _text + 416 /* "#" */, 1, _text + 144 /* "-BATCH" */, 6, usgmsg + 11 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 12 * 80, 80, _text + 416 /* "#" */, 1, _text + 288 /* "-SC" */, 3, usgmsg + 12 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 13 * 80, 80, _text + 416 /* "#" */, 1, _text + 296 /* "-CENTER" */, 7, usgmsg + 13 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 14 * 80, 80, _text + 416 /* "#" */, 1, _text + 304 /* "-LANDINGTIME" */, 12, usgmsg + 14 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 15 * 80, 80, _text + 416 /* "#" */, 1, _text + 320 /* "-SOL1INDEX" */, 10, usgmsg + 15 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 16 * 80, 80, _text + 416 /* "#" */, 1, _text + 152 /* "-NOLABEL" */, 8, usgmsg + 16 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 17 * 80, 80, _text + 416 /* "#" */, 1, _text + 168 /* "-TRACE" */, 6, usgmsg + 17 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 19 * 80, 80, _text + 416 /* "#" */, 1, _text + 88 /* "-HELP" */, 5, usgmsg + 19 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 19 * 80, 80, _text + 416 /* "#" */, 1, _text + 96 /* "-H" */, 2, usgmsg + 19 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 20 * 80, 80, _text + 416 /* "#" */, 1, _text + 56 /* "-USAGE" */, 6, usgmsg + 20 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 20 * 80, 80, _text + 416 /* "#" */, 1, _text + 64 /* "-U" */, 2, usgmsg + 20 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 416 /* "#" */, 1, _text + 112 /* "-TEMPLATE" */, 9, usgmsg + 21 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 24 * 80, 80, _text + 416 /* "#" */, 1, _text + 144 /* "-BATCH" */, 6, usgmsg + 24 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 5 * 80, 80, _text + 416 /* "#" */, 1, _text + 224 /* STPKEY = "-SETUP" */, 6, usgmsg + 5 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 232 /* FRMKEY = "-FROM" */, 5, usgmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 240 /* FRTKEY = "-FROMTYPE" */, 9, usgmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 256 /* TOKEY = "-TO" */, 3, usgmsg + 8 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 264 /* TOTKEY = "-TOTYPE" */, 7, usgmsg + 9 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 10 * 80, 80, _text + 416 /* "#" */, 1, _text + 272 /* FMTKEY = "-FORMAT" */, 7, usgmsg + 10 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 11 * 80, 80, _text + 416 /* "#" */, 1, _text + 280 /* TIMKEY = "-TIME" */, 5, usgmsg + 11 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 11 * 80, 80, _text + 416 /* "#" */, 1, _text + 144 /* BATKEY = "-BATCH" */, 6, usgmsg + 11 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 12 * 80, 80, _text + 416 /* "#" */, 1, _text + 288 /* SIDKEY = "-SC" */, 3, usgmsg + 12 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 13 * 80, 80, _text + 416 /* "#" */, 1, _text + 296 /* BODKEY = "-CENTER" */, 7, usgmsg + 13 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 14 * 80, 80, _text + 416 /* "#" */, 1, _text + 304 /* LSTKEY = "-LANDINGTIME" */, 12, usgmsg + 14 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 15 * 80, 80, _text + 416 /* "#" */, 1, _text + 320 /* SOLKEY = "-SOL1INDEX" */, 10, usgmsg + 15 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 16 * 80, 80, _text + 416 /* "#" */, 1, _text + 152 /* LBLKEY = "-NOLABEL" */, 8, usgmsg + 16 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 17 * 80, 80, _text + 416 /* "#" */, 1, _text + 168 /* TRCKEY = "-TRACE" */, 6, usgmsg + 17 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 19 * 80, 80, _text + 416 /* "#" */, 1, _text + 88 /* HLPKEY = "-HELP" */, 5, usgmsg + 19 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 19 * 80, 80, _text + 416 /* "#" */, 1, _text + 96 /* HKEY = "-H" */, 2, usgmsg + 19 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 20 * 80, 80, _text + 416 /* "#" */, 1, _text + 56 /* USGKEY = "-USAGE" */, 6, usgmsg + 20 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 20 * 80, 80, _text + 416 /* "#" */, 1, _text + 64 /* UKEY = "-U" */, 2, usgmsg + 20 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 416 /* "#" */, 1, _text + 112 /* TMLKEY = "-TEMPLATE" */, 9, usgmsg + 21 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 24 * 80, 80, _text + 416 /* "#" */, 1, _text + 144 /* BATKEY = "-BATCH" */, 6, usgmsg + 24 * 80, 80);
 
         //
         // Help display.
@@ -290,26 +289,26 @@ public unsafe partial class ChronosMain
         Assign(hlpmsg + 15 * 80, 80, _text + 10392 /* "provided via a setup file. Run CHRONOS with the \"#\" switch " */, 59);
         Assign(hlpmsg + 16 * 80, 80, _text + 10456 /* "to display setup file template. " */, 32);
         Assign(hlpmsg + 17 * 80, 80, _text + 216 /* " " */, 1);
-        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 3816 /* "UTC" */, 3, hlpmsg + 6 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 3832 /* "SCET" */, 4, hlpmsg + 6 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 1824 /* "ERT" */, 3, hlpmsg + 6 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 1832 /* "ETT" */, 3, hlpmsg + 6 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 1840 /* "LT" */, 2, hlpmsg + 6 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 3824 /* "ET" */, 2, hlpmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 3832 /* "SCET" */, 4, hlpmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 1824 /* "ERT" */, 3, hlpmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 1832 /* "ETT" */, 3, hlpmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 1840 /* "LT" */, 2, hlpmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 3856 /* "SECONDS" */, 7, hlpmsg + 7 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 1808 /* "SCLK" */, 4, hlpmsg + 8 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 1808 /* "SCLK" */, 4, hlpmsg + 8 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 3840 /* "HEX" */, 3, hlpmsg + 8 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 3848 /* "TICKS" */, 5, hlpmsg + 8 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 1816 /* "LST" */, 3, hlpmsg + 9 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 1816 /* "LST" */, 3, hlpmsg + 9 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 3864 /* "LSUN" */, 4, hlpmsg + 9 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 12 * 80, 80, _text + 416 /* "#" */, 1, _text + 56 /* "-USAGE" */, 6, hlpmsg + 12 * 80, 80);
-        _SpiceLib.REPMC(hlpmsg + 15 * 80, 80, _text + 416 /* "#" */, 1, _text + 112 /* "-TEMPLATE" */, 9, hlpmsg + 15 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 3816 /* UTCSYS = "UTC" */, 3, hlpmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 3832 /* SCTTYP = "SCET" */, 4, hlpmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 1824 /* ERTTYP = "ERT" */, 3, hlpmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 1832 /* ETTTYP = "ETT" */, 3, hlpmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 6 * 80, 80, _text + 416 /* "#" */, 1, _text + 1840 /* LTTYP = "LT" */, 2, hlpmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 3824 /* ETSYS = "ET" */, 2, hlpmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 3832 /* SCTTYP = "SCET" */, 4, hlpmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 1824 /* ERTTYP = "ERT" */, 3, hlpmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 1832 /* ETTTYP = "ETT" */, 3, hlpmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 1840 /* LTTYP = "LT" */, 2, hlpmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 7 * 80, 80, _text + 416 /* "#" */, 1, _text + 3856 /* SECTYP = "SECONDS" */, 7, hlpmsg + 7 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 1808 /* SCLSYS = "SCLK" */, 4, hlpmsg + 8 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 1808 /* SCLTYP = "SCLK" */, 4, hlpmsg + 8 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 3840 /* HEXTYP = "HEX" */, 3, hlpmsg + 8 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 8 * 80, 80, _text + 416 /* "#" */, 1, _text + 3848 /* TIKTYP = "TICKS" */, 5, hlpmsg + 8 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 1816 /* LSTSYS = "LST" */, 3, hlpmsg + 9 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 1816 /* LSTTYP = "LST" */, 3, hlpmsg + 9 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 9 * 80, 80, _text + 416 /* "#" */, 1, _text + 3864 /* LSNTYP = "LSUN" */, 4, hlpmsg + 9 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 12 * 80, 80, _text + 416 /* "#" */, 1, _text + 56 /* USGKEY = "-USAGE" */, 6, hlpmsg + 12 * 80, 80);
+        _SpiceLib.REPMC(hlpmsg + 15 * 80, 80, _text + 416 /* "#" */, 1, _text + 112 /* TMLKEY = "-TEMPLATE" */, 9, hlpmsg + 15 * 80, 80);
 
         //
         // Template diplay
@@ -322,14 +321,14 @@ public unsafe partial class ChronosMain
         Assign(tmlmsg + 5 * 80, 80, _text + 10656 /* "file format specification, i.e. it must contain data formatted as" */, 65);
         Assign(tmlmsg + 6 * 80, 80, _text + 10728 /* "a set of KEYWORD=VALUE assignments enclosed between" */, 51);
         Assign(tmlmsg + 7 * 80, 80, _text + 216 /* " " */, 1);
-        Concat(tmlmsg + 8 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
-        Concat(tmlmsg + 9 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
+        Concat(tmlmsg + 8 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
+        Concat(tmlmsg + 9 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
         Assign(tmlmsg + 10 * 80, 80, _text + 216 /* " " */, 1);
         Assign(tmlmsg + 11 * 80, 80, _text + 10824 /* "markers. Each assignment and marker must be on a line by itself." */, 64);
         Assign(tmlmsg + 12 * 80, 80, _text + 216 /* " " */, 1);
         Assign(tmlmsg + 13 * 80, 80, _text + 10896 /* "The following parameters may be provided in a setup file:" */, 57);
         Assign(tmlmsg + 14 * 80, 80, _text + 216 /* " " */, 1);
-        Concat(tmlmsg + 15 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
+        Concat(tmlmsg + 15 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
         Assign(tmlmsg + 16 * 80, 80, _text + 10960 /* "      # = 'name of a LSK file'" */, 30);
         Assign(tmlmsg + 17 * 80, 80, _text + 10992 /* "      # = 'name of a SCLK file for the mission'" */, 47);
         Assign(tmlmsg + 18 * 80, 80, _text + 11040 /* "      # = 'name of a PCK file'" */, 30);
@@ -340,7 +339,7 @@ public unsafe partial class ChronosMain
         Assign(tmlmsg + 23 * 80, 80, _text + 11256 /* "      # = NAIF ID for the center body" */, 37);
         Assign(tmlmsg + 24 * 80, 80, _text + 11296 /* "      # = 'UTC time of the landing'" */, 35);
         Assign(tmlmsg + 25 * 80, 80, _text + 11336 /* "      # = SOL index of the landing" */, 34);
-        Concat(tmlmsg + 26 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
+        Concat(tmlmsg + 26 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
         Assign(tmlmsg + 27 * 80, 80, _text + 216 /* " " */, 1);
         Assign(tmlmsg + 28 * 80, 80, _text + 11376 /* "Note that either or all of the #, #, #, " */, 40);
         Assign(tmlmsg + 29 * 80, 80, _text + 11424 /* "and # parameters can also be provided using the command" */, 55);
@@ -350,7 +349,7 @@ public unsafe partial class ChronosMain
         Assign(tmlmsg + 33 * 80, 80, _text + 11632 /* "Similarly, the kernels files to be loaded can be provided using the " */, 68);
         Assign(tmlmsg + 34 * 80, 80, _text + 11704 /* "standard SPICE interface -- with the KERNELS_TO_LOAD parameter:" */, 63);
         Assign(tmlmsg + 35 * 80, 80, _text + 216 /* " " */, 1);
-        Concat(tmlmsg + 36 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
+        Concat(tmlmsg + 36 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
         Assign(tmlmsg + 37 * 80, 80, _text + 11768 /* "      KERNELS_TO_LOAD = ( " */, 26);
         Assign(tmlmsg + 38 * 80, 80, _text + 11800 /* "                    'name of a LSK file'," */, 41);
         Assign(tmlmsg + 39 * 80, 80, _text + 11848 /* "                    'name of a SCLK file '," */, 43);
@@ -361,7 +360,7 @@ public unsafe partial class ChronosMain
         Assign(tmlmsg + 44 * 80, 80, _text + 11992 /* "                    '...'," */, 26);
         Assign(tmlmsg + 45 * 80, 80, _text + 12072 /* "                    'name of an FK file'" */, 40);
         Assign(tmlmsg + 46 * 80, 80, _text + 12120 /* "                        )" */, 25);
-        Concat(tmlmsg + 47 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
+        Concat(tmlmsg + 47 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
         Assign(tmlmsg + 48 * 80, 80, _text + 216 /* " " */, 1);
         Assign(tmlmsg + 49 * 80, 80, _text + 12152 /* "or even by simply listing them after the # command line switch. In" */, 66);
         Assign(tmlmsg + 50 * 80, 80, _text + 12224 /* "either of these two cases, specifying the #, #, " */, 48);
@@ -369,30 +368,30 @@ public unsafe partial class ChronosMain
         Assign(tmlmsg + 52 * 80, 80, _text + 12320 /* "is not necessary." */, 17);
         Assign(tmlmsg + 53 * 80, 80, _text + 216 /* " " */, 1);
 
-        _SpiceLib.REPMC(tmlmsg + 16 * 80, 80, _text + 416 /* "#" */, 1, _text + 2288 /* "LEAPSECONDS_FILE" */, 16, tmlmsg + 16 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 17 * 80, 80, _text + 416 /* "#" */, 1, _text + 2592 /* "SCLK_FILE" */, 9, tmlmsg + 17 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 18 * 80, 80, _text + 416 /* "#" */, 1, _text + 3056 /* "PCK_FILE" */, 8, tmlmsg + 18 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 19 * 80, 80, _text + 416 /* "#" */, 1, _text + 2712 /* "SPK_FILES" */, 9, tmlmsg + 19 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 20 * 80, 80, _text + 416 /* "#" */, 1, _text + 2832 /* "CK_FILES" */, 8, tmlmsg + 20 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 21 * 80, 80, _text + 416 /* "#" */, 1, _text + 2944 /* "FRAMES_FILE" */, 11, tmlmsg + 21 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 22 * 80, 80, _text + 416 /* "#" */, 1, _text + 1848 /* "SPACECRAFT_ID" */, 13, tmlmsg + 22 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 23 * 80, 80, _text + 416 /* "#" */, 1, _text + 2000 /* "CENTER_ID" */, 9, tmlmsg + 23 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 24 * 80, 80, _text + 416 /* "#" */, 1, _text + 2152 /* "LANDING_TIME" */, 12, tmlmsg + 24 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 25 * 80, 80, _text + 416 /* "#" */, 1, _text + 2168 /* "LANDING_SOL_INDEX" */, 17, tmlmsg + 25 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 16 * 80, 80, _text + 416 /* "#" */, 1, _text + 2288 /* LSKKWD = "LEAPSECONDS_FILE" */, 16, tmlmsg + 16 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 17 * 80, 80, _text + 416 /* "#" */, 1, _text + 2592 /* SCLKWD = "SCLK_FILE" */, 9, tmlmsg + 17 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 18 * 80, 80, _text + 416 /* "#" */, 1, _text + 3056 /* PCKKWD = "PCK_FILE" */, 8, tmlmsg + 18 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 19 * 80, 80, _text + 416 /* "#" */, 1, _text + 2712 /* SPKKWD = "SPK_FILES" */, 9, tmlmsg + 19 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 20 * 80, 80, _text + 416 /* "#" */, 1, _text + 2832 /* CKKWD = "CK_FILES" */, 8, tmlmsg + 20 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 21 * 80, 80, _text + 416 /* "#" */, 1, _text + 2944 /* FRAKWD = "FRAMES_FILE" */, 11, tmlmsg + 21 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 22 * 80, 80, _text + 416 /* "#" */, 1, _text + 1848 /* SIDKWD = "SPACECRAFT_ID" */, 13, tmlmsg + 22 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 23 * 80, 80, _text + 416 /* "#" */, 1, _text + 2000 /* BODKWD = "CENTER_ID" */, 9, tmlmsg + 23 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 24 * 80, 80, _text + 416 /* "#" */, 1, _text + 2152 /* LSTKWD = "LANDING_TIME" */, 12, tmlmsg + 24 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 25 * 80, 80, _text + 416 /* "#" */, 1, _text + 2168 /* SOLKWD = "LANDING_SOL_INDEX" */, 17, tmlmsg + 25 * 80, 80);
 
-        _SpiceLib.REPMC(tmlmsg + 28 * 80, 80, _text + 416 /* "#" */, 1, _text + 1848 /* "SPACECRAFT_ID" */, 13, tmlmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 28 * 80, 80, _text + 416 /* "#" */, 1, _text + 2000 /* "CENTER_ID" */, 9, tmlmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 28 * 80, 80, _text + 416 /* "#" */, 1, _text + 2152 /* "LANDING_TIME" */, 12, tmlmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 29 * 80, 80, _text + 416 /* "#" */, 1, _text + 2168 /* "LANDING_SOL_INDEX" */, 17, tmlmsg + 29 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 28 * 80, 80, _text + 416 /* "#" */, 1, _text + 1848 /* SIDKWD = "SPACECRAFT_ID" */, 13, tmlmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 28 * 80, 80, _text + 416 /* "#" */, 1, _text + 2000 /* BODKWD = "CENTER_ID" */, 9, tmlmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 28 * 80, 80, _text + 416 /* "#" */, 1, _text + 2152 /* LSTKWD = "LANDING_TIME" */, 12, tmlmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 29 * 80, 80, _text + 416 /* "#" */, 1, _text + 2168 /* SOLKWD = "LANDING_SOL_INDEX" */, 17, tmlmsg + 29 * 80, 80);
 
-        _SpiceLib.REPMC(tmlmsg + 49 * 80, 80, _text + 416 /* "#" */, 1, _text + 224 /* "-SETUP" */, 6, tmlmsg + 49 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 49 * 80, 80, _text + 416 /* "#" */, 1, _text + 224 /* STPKEY = "-SETUP" */, 6, tmlmsg + 49 * 80, 80);
 
-        _SpiceLib.REPMC(tmlmsg + 50 * 80, 80, _text + 416 /* "#" */, 1, _text + 2288 /* "LEAPSECONDS_FILE" */, 16, tmlmsg + 50 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 50 * 80, 80, _text + 416 /* "#" */, 1, _text + 2592 /* "SCLK_FILE" */, 9, tmlmsg + 50 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 3056 /* "PCK_FILE" */, 8, tmlmsg + 51 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 2712 /* "SPK_FILES" */, 9, tmlmsg + 51 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 2832 /* "CK_FILES" */, 8, tmlmsg + 51 * 80, 80);
-        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 2944 /* "FRAMES_FILE" */, 11, tmlmsg + 51 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 50 * 80, 80, _text + 416 /* "#" */, 1, _text + 2288 /* LSKKWD = "LEAPSECONDS_FILE" */, 16, tmlmsg + 50 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 50 * 80, 80, _text + 416 /* "#" */, 1, _text + 2592 /* SCLKWD = "SCLK_FILE" */, 9, tmlmsg + 50 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 3056 /* PCKKWD = "PCK_FILE" */, 8, tmlmsg + 51 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 2712 /* SPKKWD = "SPK_FILES" */, 9, tmlmsg + 51 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 2832 /* CKKWD = "CK_FILES" */, 8, tmlmsg + 51 * 80, 80);
+        _SpiceLib.REPMC(tmlmsg + 51 * 80, 80, _text + 416 /* "#" */, 1, _text + 2944 /* FRAKWD = "FRAMES_FILE" */, 11, tmlmsg + 51 * 80, 80);
 
         //
         // Get STDOUT

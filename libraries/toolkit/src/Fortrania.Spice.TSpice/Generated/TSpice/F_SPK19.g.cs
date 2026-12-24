@@ -305,7 +305,6 @@ public unsafe partial class TSpiceMain
         int* sellst = (int*)(_state + 218822428);
         int _i1 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -419,12 +418,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 344928 /* "test19err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 344928 /* SPK19E = "test19err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 344928 /* "test19err.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 344928 /* SPK19E = "test19err.bsp" */, 13);
         }
 
-        _SpiceLib.SPKOPN(_text + 344928 /* "test19err.bsp" */, 13, _text + 344944 /* "Type 19 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
+        _SpiceLib.SPKOPN(_text + 344928 /* SPK19E = "test19err.bsp" */, 13, _text + 344944 /* "Type 19 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -691,7 +690,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
 
         *nintvl = nintvl_value;
-        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, last, Arg(&_c1, 7), 1, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+        _SpiceLib.SPKW19(handle, xbody, xcentr, xref, 32, first, last, ToCharacter(7), 1, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         nintvl_value = *nintvl;
 
         *endepc = endepc_value;
@@ -1772,7 +1771,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(segid, 60, _text + 344896 /* "SPK type 19 test segment" */, 24);
 
-        _SpiceLib.SPKOPN(_text + 345784 /* "sp19t1.bsp" */, 10, _text + 345784 /* "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, _text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -1925,7 +1924,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2233,7 +2232,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2271,7 +2270,7 @@ public unsafe partial class TSpiceMain
         // Remove the trivial SPK we created; we'll create a new
         // one with more complexity.
         //
-        _SpiceLib.DELFIL(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2351,7 +2350,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346032 /* "sp19t2.bsp" */, 10, _text + 346032 /* "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, _text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -2624,7 +2623,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3202,7 +3201,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3239,7 +3238,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created.
         //
-        _SpiceLib.DELFIL(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3320,7 +3319,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346032 /* "sp19t2.bsp" */, 10, _text + 346032 /* "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, _text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -3602,7 +3601,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4159,7 +4158,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4196,7 +4195,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created.
         //
-        _SpiceLib.DELFIL(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4275,7 +4274,7 @@ public unsafe partial class TSpiceMain
         // The position and velocity data in this segment are defined by
         // exponential functions of time.
         //
-        _SpiceLib.SPKOPN(_text + 345784 /* "sp19t1.bsp" */, 10, _text + 345784 /* "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, _text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4471,7 +4470,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.CLEARD(Arg(&_i1, maxdeg + 1), work);
 
-        _SpiceLib.FURNSH(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4754,7 +4753,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created so we can start over.
         //
-        _SpiceLib.UNLOAD(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4788,7 +4787,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.DELFIL(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -4892,7 +4891,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346848 /* "sp19t0.bsp" */, 10, _text + 346848 /* "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, _text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5175,7 +5174,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5736,7 +5735,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5773,7 +5772,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created so we can start over.
         //
-        _SpiceLib.DELFIL(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5816,7 +5815,7 @@ public unsafe partial class TSpiceMain
         // Repeat the previous cases using a segment for which the
         // first applicable interval is picked.
         //
-        _SpiceLib.SPKOPN(_text + 346848 /* "sp19t0.bsp" */, 10, _text + 346848 /* "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, _text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -5958,7 +5957,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6519,7 +6518,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6556,7 +6555,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the SPK file.
         //
-        _SpiceLib.DELFIL(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6649,7 +6648,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.SPKOPN(_text + 346848 /* "sp19t0.bsp" */, 10, _text + 346848 /* "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, _text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -6929,7 +6928,7 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        _SpiceLib.FURNSH(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -7490,7 +7489,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -7527,7 +7526,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the file we created so we can start over.
         //
-        _SpiceLib.DELFIL(_text + 346848 /* "sp19t0.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *et = et_value;
@@ -7596,9 +7595,9 @@ public unsafe partial class TSpiceMain
         ub_value = *ub;
         winsiz_value = *winsiz;
 
-        if (_SpiceLib.EXISTS(_text + 344928 /* "test19err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 344928 /* SPK19E = "test19err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 344928 /* "test19err.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 344928 /* SPK19E = "test19err.bsp" */, 13);
             *endepc = endepc_value;
             *escale = escale_value;
             *et = et_value;
@@ -7633,9 +7632,9 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
         }
 
-        if (_SpiceLib.EXISTS(_text + 346848 /* "sp19t0.bsp" */, 10))
+        if (_SpiceLib.EXISTS(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 346848 /* "sp19t0.bsp" */, 10);
+            _SpiceLib.DELFIL(_text + 346848 /* SP19T0 = "sp19t0.bsp" */, 10);
             *endepc = endepc_value;
             *escale = escale_value;
             *et = et_value;
@@ -7670,9 +7669,9 @@ public unsafe partial class TSpiceMain
             winsiz_value = *winsiz;
         }
 
-        if (_SpiceLib.EXISTS(_text + 345784 /* "sp19t1.bsp" */, 10))
+        if (_SpiceLib.EXISTS(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 345784 /* "sp19t1.bsp" */, 10);
+            _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
             *endepc = endepc_value;
             *escale = escale_value;
             *et = et_value;

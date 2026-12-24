@@ -653,7 +653,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+            _CHKIN_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
         }
 
         if (pass1_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
@@ -666,7 +666,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+                _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
                 *lt = lt_value;
                 *dlt = dlt_value;
                 *pass1 = pass1_value;
@@ -714,7 +714,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
             _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
             SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+            _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             *pass1 = pass1_value;
@@ -735,7 +735,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+            _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             *pass1 = pass1_value;
@@ -759,7 +759,7 @@ public unsafe partial class SpiceLib
             //
             dlt_value = 0;
 
-            _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+            _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             *pass1 = pass1_value;
@@ -783,7 +783,7 @@ public unsafe partial class SpiceLib
             //
             // LT and DLT are both set, so we can return.
             //
-            _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+            _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             *pass1 = pass1_value;
@@ -837,7 +837,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+                _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
                 *lt = lt_value;
                 *dlt = dlt_value;
                 *pass1 = pass1_value;
@@ -957,7 +957,7 @@ public unsafe partial class SpiceLib
         {
             SETMSG(_text + 115680 /* "Target range rate magnitude is approximately the speed of light. The light time derivative cannot be computed." */, 110);
             SIGERR(_text + 9048 /* "SPICE(DIVIDEBYZERO)" */, 19);
-            _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+            _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
             *lt = lt_value;
             *dlt = dlt_value;
             *pass1 = pass1_value;
@@ -978,7 +978,7 @@ public unsafe partial class SpiceLib
         //
         VLCOM(Arg(&_d1, 1.0 + ltsign * dlt_value), &ssbtrg[3], Arg(&_d2, -1.0), &stobs[3], &starg[3]);
 
-        _CHKOUT_core(_text + 244848 /* "ZZSPKLT0" */, 8);
+        _CHKOUT_core(_text + 244848 /* RNAME = "ZZSPKLT0" */, 8);
         *lt = lt_value;
         *dlt = dlt_value;
         *pass1 = pass1_value;

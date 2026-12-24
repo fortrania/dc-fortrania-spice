@@ -93,7 +93,6 @@ public unsafe partial class TSpiceMain
         double* state = (double*)_locals;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
 
         //
         // Begin every test family with an open call.
@@ -116,7 +115,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 362704 /* "Check that we get reasonable unrecognized frame diagnostics subcase 3." */, 70);
 
-        Concat(@ref, 32).Add(_text + 362776 /* "MY" */, 2).Add(Arg(&_c1, 9), 1).Add(_text + 98024 /* "FRAME" */, 5).Pad();
+        Concat(@ref, 32).Add(_text + 362776 /* "MY" */, 2).Add(ToCharacter(9), 1).Add(_text + 98024 /* "FRAME" */, 5).Pad();
         _SpiceLib.SPKGPS(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 

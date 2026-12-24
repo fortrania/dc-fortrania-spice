@@ -24,43 +24,43 @@ public unsafe partial class InspektMain
 {
     private static void _INSPEKT_windows_passes_NSPINT(object target, byte* a1, int a1_len)
     {
-        InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        InspektMain owner = Unsafe.As<InspektMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPINT(a1, a1_len);
+            owner.NSPINT(a1, a1_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _INSPEKT_windows_passes_PREPRC(object target, byte* a1, int a1_len, byte* a2, int a2_len)
     {
-        InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        InspektMain owner = Unsafe.As<InspektMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.PREPRC(a1, a1_len, a2, a2_len);
+            owner.PREPRC(a1, a1_len, a2, a2_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _INSPEKT_windows_passes_INSPKN(object target, byte* a1, int a1_len, byte* a2, int a2_len)
     {
-        InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        InspektMain owner = Unsafe.As<InspektMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.INSPKN(a1, a1_len, a2, a2_len);
+            owner.INSPKN(a1, a1_len, a2, a2_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

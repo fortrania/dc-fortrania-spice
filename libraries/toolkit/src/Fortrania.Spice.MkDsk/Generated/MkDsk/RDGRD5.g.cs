@@ -344,7 +344,7 @@ public unsafe partial class MkDskMain
                     lineno_value = lineno_value + 1;
 
                     *ntk = ntk_value;
-                    _SpiceLib.LPARSM(line, 255, _text + 19280 /* " ," */, 2, Arg(&_i1, mxtokn), ntk, tokens, 35);
+                    _SpiceLib.LPARSM(line, 255, _text + 19280 /* DELIMS = " ," */, 2, Arg(&_i1, mxtokn), ntk, tokens, 35);
                     ntk_value = *ntk;
 
                     if (_SpiceLib.FAILED())

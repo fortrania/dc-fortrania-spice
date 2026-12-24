@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han1);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), han1);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -383,7 +383,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _TestUtil.TSTSPK(_text + 218232 /* "generic.bsp" */, 11, Arg(&_i1, 1), han2);
+        _TestUtil.TSTSPK(_text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&_i1, 1), han2);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -404,7 +404,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATPCK(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -425,7 +425,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _TestUtil.TSTPCK(_text + 218248 /* "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -3371,7 +3371,7 @@ public unsafe partial class TSpiceMain
         //
         // Now create an SPK file containing a type 8 segment for OCTL.
         //
-        _SpiceLib.SPKOPN(_text + 220904 /* "octl_test.bsp" */, 13, _text + 220904 /* "octl_test.bsp" */, 13, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, _text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, Arg(&_i1, 0), handle);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -3445,7 +3445,7 @@ public unsafe partial class TSpiceMain
         // Get the OCTL ID code from the kernel we just
         // loaded.
         //
-        _SpiceLib.BODN2C(_text + 220920 /* "OCTL" */, 4, octid, found);
+        _SpiceLib.BODN2C(_text + 220920 /* OCTL = "OCTL" */, 4, octid, found);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -3533,7 +3533,7 @@ public unsafe partial class TSpiceMain
         //
         // Now load the OCTL SPK file.
         //
-        _SpiceLib.FURNSH(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -3698,7 +3698,7 @@ public unsafe partial class TSpiceMain
                 // Find the expected result window. Note that the
                 // target is OCTL in this case.
                 //
-                _SpiceLib.GFPA(_text + 220920 /* "OCTL" */, 4, illum, 36, abcorr, 5, obsrvr, 36, relate, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwpa), work, xrsult);
+                _SpiceLib.GFPA(_text + 220920 /* OCTL = "OCTL" */, 4, illum, 36, abcorr, 5, obsrvr, 36, relate, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwpa), work, xrsult);
 
                 *et = et_value;
                 *et0 = et0_value;
@@ -4298,7 +4298,7 @@ public unsafe partial class TSpiceMain
                 // Find the expected result window. Note that the
                 // target is OCTL in this case.
                 //
-                _SpiceLib.GFPOSC(_text + 220920 /* "OCTL" */, 4, srfref, 32, abcorr, 5, obsrvr, 36, corsys, 25, coord, 25, relate, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwmax), work, xrsult);
+                _SpiceLib.GFPOSC(_text + 220920 /* OCTL = "OCTL" */, 4, srfref, 32, abcorr, 5, obsrvr, 36, corsys, 25, coord, 25, relate, 6, refval, adjust, step, cnfine, Arg(&_i1, maxwin), Arg(&_i2, nwmax), work, xrsult);
 
                 *et = et_value;
                 *et0 = et0_value;
@@ -4928,7 +4928,7 @@ public unsafe partial class TSpiceMain
                         et_value = cnfine[i_value + 5];
 
                         *et = et_value;
-                        _SpiceLib.SPKPOS(_text + 220920 /* "OCTL" */, 4, et, _text /* "J2000" */, 5, abcorr, 5, obsrvr, 36, pos, lt);
+                        _SpiceLib.SPKPOS(_text + 220920 /* OCTL = "OCTL" */, 4, et, _text /* "J2000" */, 5, abcorr, 5, obsrvr, 36, pos, lt);
                         et_value = *et;
                         lt_value = *lt;
                         *et = et_value;
@@ -4961,7 +4961,7 @@ public unsafe partial class TSpiceMain
                 // Find the expected result window. Note that the
                 // target is the sun and the observer is OCTL in this case.
                 //
-                _SpiceLib.GFPOSC(_text + 138264 /* "SUN" */, 3, srfref, 32, abcorr, 5, _text + 220920 /* "OCTL" */, 4, corsys, 25, coord, 25, relate, 6, refval, adjust, step, modcfn, Arg(&_i1, maxwin), Arg(&_i2, nwmax), work, xrsult);
+                _SpiceLib.GFPOSC(_text + 138264 /* "SUN" */, 3, srfref, 32, abcorr, 5, _text + 220920 /* OCTL = "OCTL" */, 4, corsys, 25, coord, 25, relate, 6, refval, adjust, step, modcfn, Arg(&_i1, maxwin), Arg(&_i2, nwmax), work, xrsult);
 
                 *et = et_value;
                 *et0 = et0_value;
@@ -5119,7 +5119,7 @@ public unsafe partial class TSpiceMain
                                     // is ET.
                                     //
                                     *et = et_value;
-                                    _SpiceLib.SPKPOS(_text + 220920 /* "OCTL" */, 4, et, _text /* "J2000" */, 5, abcorr, 5, obsrvr, 36, pos, lt);
+                                    _SpiceLib.SPKPOS(_text + 220920 /* OCTL = "OCTL" */, 4, et, _text /* "J2000" */, 5, abcorr, 5, obsrvr, 36, pos, lt);
                                     et_value = *et;
                                     lt_value = *lt;
                                     *et = et_value;
@@ -5813,7 +5813,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -5855,7 +5855,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _SpiceLib.DELFIL(_text + 218232 /* "generic.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 218232 /* SPK2 = "generic.bsp" */, 11);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -5876,7 +5876,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _SpiceLib.UNLOAD(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;
@@ -5897,7 +5897,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         opidx_value = *opidx;
 
-        _SpiceLib.DELFIL(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         *et = et_value;
         *et0 = et0_value;
         *et1 = et1_value;

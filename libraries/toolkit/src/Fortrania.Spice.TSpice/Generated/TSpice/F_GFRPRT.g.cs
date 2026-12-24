@@ -213,7 +213,6 @@ public unsafe partial class TSpiceMain
         double _d1 = 0;
         double _d2 = 0;
         double _d3 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double finish_value = *finish;
@@ -270,9 +269,9 @@ public unsafe partial class TSpiceMain
         //
         // Open a text file to capture the progress report.
         //
-        if (_SpiceLib.EXISTS(_text + 227904 /* "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *delta = delta_value;
             *span = span_value;
             *i = i_value;
@@ -288,7 +287,7 @@ public unsafe partial class TSpiceMain
             nsamp_value = *nsamp;
         }
 
-        _SpiceLib.TXTOPN(_text + 227904 /* "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         *delta = delta_value;
         *span = span_value;
         *i = i_value;
@@ -777,11 +776,11 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        if (_SpiceLib.EXISTS(_text + 227904 /* "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
             _io.Require(_io.Close(ProgramUnits.F_GFRPRT.Value, *xunit));
 
-            _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *delta = delta_value;
             *span = span_value;
             *i = i_value;
@@ -919,7 +918,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        _SpiceLib.GFREPI(window, Concat(_s1, 10).Add(_text + 228536 /* "@-------#" */, 9).Add(Arg(&_c1, 4), 1).End(&_i1), _i1, _text + 1072 /* " " */, 1);
+        _SpiceLib.GFREPI(window, Concat(_s1, 10).Add(_text + 228536 /* "@-------#" */, 9).Add(ToCharacter(4), 1).End(&_i1), _i1, _text + 1072 /* " " */, 1);
 
         *delta = delta_value;
         *span = span_value;
@@ -952,7 +951,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         nsamp_value = *nsamp;
 
-        _SpiceLib.GFREPI(window, _text + 1072 /* " " */, 1, Concat(_s1, 10).Add(_text + 228616 /* "#-------!" */, 9).Add(Arg(&_c1, 5), 1).End(&_i1), _i1);
+        _SpiceLib.GFREPI(window, _text + 1072 /* " " */, 1, Concat(_s1, 10).Add(_text + 228616 /* "#-------!" */, 9).Add(ToCharacter(5), 1).End(&_i1), _i1);
 
         *delta = delta_value;
         *span = span_value;

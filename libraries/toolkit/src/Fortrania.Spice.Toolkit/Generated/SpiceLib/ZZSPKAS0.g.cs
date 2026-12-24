@@ -691,7 +691,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+        _CHKIN_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
 
         if (first_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -703,7 +703,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+                _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
                 *first = first_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
@@ -739,7 +739,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 243568 /* "Aberration correction flag # calls for stellar aberration but not light time corrections. This combination is not expected." */, 123);
                 _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
                 SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+                _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
                 *first = first_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
@@ -750,7 +750,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 243696 /* "Aberration correction flag # calls for relativistic light time correction." */, 74);
                 _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
                 SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+                _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
                 *first = first_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
@@ -770,7 +770,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
             _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
             SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+            _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
             *first = first_value;
             *uselt = uselt_value;
             *usestl = usestl_value;
@@ -785,7 +785,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+            _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
             *first = first_value;
             *uselt = uselt_value;
             *usestl = usestl_value;
@@ -798,7 +798,7 @@ public unsafe partial class SpiceLib
         //
         if (!(usestl_value != 0))
         {
-            _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+            _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
             *first = first_value;
             *uselt = uselt_value;
             *usestl = usestl_value;
@@ -824,7 +824,7 @@ public unsafe partial class SpiceLib
         VADD(dpcorr, &starg[3], corvel);
         VEQU(corvel, &starg[3]);
 
-        _CHKOUT_core(_text + 243552 /* "ZZSPKAS0" */, 8);
+        _CHKOUT_core(_text + 243552 /* RNAME = "ZZSPKAS0" */, 8);
         *first = first_value;
         *uselt = uselt_value;
         *usestl = usestl_value;

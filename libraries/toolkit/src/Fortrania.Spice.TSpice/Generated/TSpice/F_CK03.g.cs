@@ -221,7 +221,6 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         double _d1 = 0;
         double _d2 = 0;
-        byte _c1 = 0;
 
         //
         // Open the test family.
@@ -249,13 +248,13 @@ public unsafe partial class TSpiceMain
         //
         // Open a new CK file.
         //
-        if (_SpiceLib.EXISTS(_text + 80408 /* "test03err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 80408 /* CK03E = "test03err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 80408 /* "test03err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 80408 /* CK03E = "test03err.bc" */, 12);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.CKOPN(_text + 80408 /* "test03err.bc" */, 12, _text + 80424 /* "Type 03 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 80408 /* CK03E = "test03err.bc" */, 12, _text + 80424 /* "Type 03 CK error file" */, 21, Arg(&_i1, 4), handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         *begtim = 2.0;
@@ -405,7 +404,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 80880 /* "CKW03 error case: non-printing characters in SEGID." */, 51);
 
-        *(segid + 2) = *Arg(&_c1, 7);
+        *(segid + 2) = *ToCharacter(7);
 
         _SpiceLib.CKW03(handle, begtim, endtim, inst, @ref, 32, avflag, segid, 60, nrec, sclkdp, quats, avvs, nints, starts);
 
@@ -573,13 +572,13 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 81504 /* "ck03t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 81504 /* "ck03t1.bc" */, 9);
+            _SpiceLib.DELFIL(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.CKOPN(_text + 81504 /* "ck03t1.bc" */, 9, _text + 81504 /* "ck03t1.bc" */, 9, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, _text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, Arg(&_i1, 0), handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -596,7 +595,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the kernel.
         //
-        _SpiceLib.FURNSH(_text + 81504 /* "ck03t1.bc" */, 9);
+        _SpiceLib.FURNSH(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
 
         _SpiceLib.CKGPAV(inst, Arg(&_d1, 4.0), Arg(&_d2, 1.0), _text /* "J2000" */, 5, cmat, av, clkout, found);
 
@@ -609,7 +608,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 79992 /* "AV" */, 2, av, _text + 3432 /* "~" */, 1, &avvs[3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
         _TestUtil.CHCKSL(_text + 8536 /* "FOUND" */, 5, found, Arg(&_i1, 1), ok);
 
-        _SpiceLib.UNLOAD(_text + 81504 /* "ck03t1.bc" */, 9);
+        _SpiceLib.UNLOAD(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -626,7 +625,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the a CK file and get the handle.
         //
-        _SpiceLib.DAFOPR(_text + 81504 /* "ck03t1.bc" */, 9, handle);
+        _SpiceLib.DAFOPR(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -709,7 +708,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the a CK file and get the handle.
         //
-        _SpiceLib.DAFOPR(_text + 81504 /* "ck03t1.bc" */, 9, handle);
+        _SpiceLib.DAFOPR(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9, handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -776,15 +775,15 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DAFCLS(handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        if (_SpiceLib.EXISTS(_text + 80408 /* "test03err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 80408 /* CK03E = "test03err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 80408 /* "test03err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 80408 /* CK03E = "test03err.bc" */, 12);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        if (_SpiceLib.EXISTS(_text + 81504 /* "ck03t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 81504 /* "ck03t1.bc" */, 9);
+            _SpiceLib.DELFIL(_text + 81504 /* CK03T1 = "ck03t1.bc" */, 9);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 

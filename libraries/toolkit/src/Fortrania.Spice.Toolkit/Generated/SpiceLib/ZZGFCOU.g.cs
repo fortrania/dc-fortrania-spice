@@ -952,7 +952,7 @@ public unsafe partial class SpiceLib
         //
         // Check SVVDEF.
         //
-        if ((!IsEqual(svvdef, 32, _text + 70608 /* "POSITION" */, 8)) && (!IsEqual(svvdef, 32, _text + 71400 /* "SUB-OBSERVER POINT" */, 18)) && (!IsEqual(svvdef, 32, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23)))
+        if ((!IsEqual(svvdef, 32, _text + 70608 /* POSDEF = "POSITION" */, 8)) && (!IsEqual(svvdef, 32, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) && (!IsEqual(svvdef, 32, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
         {
             //
             // We don't recognize this vector definition.
@@ -1024,7 +1024,7 @@ public unsafe partial class SpiceLib
         // The remaining work is a function of the vector definition
         // and the coordinate system.
         //
-        if ((IsEqual(svvdef, 32, _text + 71400 /* "SUB-OBSERVER POINT" */, 18)) || (IsEqual(svvdef, 32, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23)) || (IsEqual(svcsys, 32, _text + 150008 /* "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14)))
+        if ((IsEqual(svvdef, 32, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(svvdef, 32, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)) || (IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
         {
             //
             // The coordinate is defined using a sub-observer point or
@@ -1055,7 +1055,7 @@ public unsafe partial class SpiceLib
             // definitions, make sure the input frame's center is
             // the target body.
             //
-            if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23)))
+            if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
             {
                 if (*svrctr != *svtarg)
                 {
@@ -1084,7 +1084,7 @@ public unsafe partial class SpiceLib
             //
             if (!_BODFND_core(svrctr, _text + 78800 /* "RADII" */, 5))
             {
-                if ((IsEqual(svcsys, 32, _text + 150008 /* "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14)))
+                if ((IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
                 {
                     SETMSG(_text + 204632 /* "No RADII data in kernel pool for frame '#' center body #. Geodetic and planetographic coordinates require a reference frame centered on a finite body. Confirm the proper input frame. Bodies {0,..,9} represent barycenters and so lack physical properties." */, 253);
                     _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
@@ -1126,7 +1126,7 @@ public unsafe partial class SpiceLib
             // which are not allowed with geodetic or planetographic
             // coordinates.
             //
-            if ((IsEqual(svcsys, 32, _text + 150008 /* "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14)))
+            if ((IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
             {
                 if (svradi[0] != svradi[1])
                 {
@@ -1163,7 +1163,7 @@ public unsafe partial class SpiceLib
             //
             // Save the computation method, if required.
             //
-            if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23)))
+            if ((IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
             {
                 //
                 // The coordinate is defined using a sub-observer point or
@@ -1188,7 +1188,7 @@ public unsafe partial class SpiceLib
             // coordinates are associated is the center of REF. Find the
             // longitude of the +Y axis.
             //
-            if (IsEqual(svcsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+            if (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 BODC2S(svrctr, svrcnm, 36);
 
@@ -1219,7 +1219,7 @@ public unsafe partial class SpiceLib
         // need to check and store the variables associated with the
         // ray.
         //
-        if (IsEqual(svvdef, 32, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23))
+        if (IsEqual(svvdef, 32, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             if (VZERO(dvec))
             {
@@ -2648,34 +2648,34 @@ public unsafe partial class SpiceLib
         // computed resides in STATE. Convert the position portion of STATE
         // to the specified coordinate system.
         //
-        if (IsEqual(svcsys, 32, _text + 149944 /* "RECTANGULAR" */, 11))
+        if (IsEqual(svcsys, 32, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // No conversion needed for rectangular coordinates.
             //
             MOVED(state, Arg(&_i1, 3), coords);
         }
-        else if (IsEqual(svcsys, 32, _text + 149976 /* "LATITUDINAL" */, 11))
+        else if (IsEqual(svcsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             RECLAT(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 173992 /* "RA/DEC" */, 6))
+        else if (IsEqual(svcsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             RECRAD(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149992 /* "SPHERICAL" */, 9))
+        else if (IsEqual(svcsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             RECSPH(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149960 /* "CYLINDRICAL" */, 11))
+        else if (IsEqual(svcsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             RECCYL(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 150008 /* "GEODETIC" */, 8))
+        else if (IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             _RECGEO_core(state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             _RECPGR_core(svrcnm, 36, state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
@@ -2978,34 +2978,34 @@ public unsafe partial class SpiceLib
         // computed resides in STATE. Convert the position portion of STATE
         // to the specified coordinate system.
         //
-        if (IsEqual(svcsys, 32, _text + 149944 /* "RECTANGULAR" */, 11))
+        if (IsEqual(svcsys, 32, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // No conversion needed for rectangular coordinates.
             //
             MOVED(state, Arg(&_i1, 3), coords);
         }
-        else if (IsEqual(svcsys, 32, _text + 149976 /* "LATITUDINAL" */, 11))
+        else if (IsEqual(svcsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             RECLAT(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 173992 /* "RA/DEC" */, 6))
+        else if (IsEqual(svcsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             RECRAD(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149992 /* "SPHERICAL" */, 9))
+        else if (IsEqual(svcsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             RECSPH(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 149960 /* "CYLINDRICAL" */, 11))
+        else if (IsEqual(svcsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             RECCYL(state, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 150008 /* "GEODETIC" */, 8))
+        else if (IsEqual(svcsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             _RECGEO_core(state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }
-        else if (IsEqual(svcsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(svcsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             _RECPGR_core(svrcnm, 36, state, svre, svf, &coords[0], &coords[1], &coords[2]);
         }

@@ -283,7 +283,7 @@ public unsafe partial class MkSpkMain
                 //
                 _SpiceLib.SETMSG(_text + 13736 /* "Can not recognize token '#' in the value of the setup file keyword '#'. Refer to the User's Guide for the program for complete list of allowed tokens." */, 150);
                 _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, value, 12);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* "DATA_ORDER" */, 10);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10);
                 _SpiceLib.SIGERR(_text + 13888 /* "SPICE(BADDATAORDERTOKEN)" */, 24);
             }
         }

@@ -248,7 +248,6 @@ public unsafe partial class ToXfrMain
         int* numopn = (int*)(_state + 568);
         int* opnset = (int*)(_state + 572);
         int _i1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int basbeg_value = *basbeg;
         int dotpos_value = *dotpos;
@@ -277,7 +276,7 @@ public unsafe partial class ToXfrMain
         //
         // Set the value of the backslash character.
         //
-        *bslash = *Arg(&_c1, ibslsh);
+        *bslash = *ToCharacter(ibslsh);
 
         //
         // Get the command line arguments.

@@ -313,7 +313,6 @@ public unsafe partial class SpiceLib
         int* called = (int*)(_state + 2128);
         int* eocsav = (int*)(_state + 2132);
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int eoc_value = *eoc;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -392,8 +391,8 @@ public unsafe partial class SpiceLib
         // In the comment area, NULL means end-of-line, and EOT means
         // end-of-transmission, or in other words, end-of-comments.
         //
-        *@null = *Arg(&_c1, 0);
-        *eot = *Arg(&_c1, 4);
+        *@null = *ToCharacter(0);
+        *eot = *ToCharacter(4);
 
         //
         // Read the first reserved record.

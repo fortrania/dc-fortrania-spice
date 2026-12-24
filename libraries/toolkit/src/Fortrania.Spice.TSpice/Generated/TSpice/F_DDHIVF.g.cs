@@ -162,7 +162,6 @@ public unsafe partial class TSpiceMain
         int found = 0;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
 
         //
         // Start the test family with an open call.
@@ -185,14 +184,14 @@ public unsafe partial class TSpiceMain
         //
         //    128 64 0 0 0 0 0 0
         //
-        *nsum = *Arg(&_c1, 128);
-        *(nsum + 1) = *Arg(&_c1, 64);
-        *(nsum + 2) = *Arg(&_c1, 0);
-        *(nsum + 3) = *Arg(&_c1, 0);
-        *(nsum + 4) = *Arg(&_c1, 0);
-        *(nsum + 5) = *Arg(&_c1, 0);
-        *(nsum + 6) = *Arg(&_c1, 0);
-        *(nsum + 7) = *Arg(&_c1, 0);
+        *nsum = *ToCharacter(128);
+        *(nsum + 1) = *ToCharacter(64);
+        *(nsum + 2) = *ToCharacter(0);
+        *(nsum + 3) = *ToCharacter(0);
+        *(nsum + 4) = *ToCharacter(0);
+        *(nsum + 5) = *ToCharacter(0);
+        *(nsum + 6) = *ToCharacter(0);
+        *(nsum + 7) = *ToCharacter(0);
 
         //
         // Invoke the module.
@@ -226,14 +225,14 @@ public unsafe partial class TSpiceMain
         //
         //    64 65 0 0 0 0 0 0
         //
-        *nsum = *Arg(&_c1, 64);
-        *(nsum + 1) = *Arg(&_c1, 65);
-        *(nsum + 2) = *Arg(&_c1, 0);
-        *(nsum + 3) = *Arg(&_c1, 0);
-        *(nsum + 4) = *Arg(&_c1, 0);
-        *(nsum + 5) = *Arg(&_c1, 0);
-        *(nsum + 6) = *Arg(&_c1, 0);
-        *(nsum + 7) = *Arg(&_c1, 0);
+        *nsum = *ToCharacter(64);
+        *(nsum + 1) = *ToCharacter(65);
+        *(nsum + 2) = *ToCharacter(0);
+        *(nsum + 3) = *ToCharacter(0);
+        *(nsum + 4) = *ToCharacter(0);
+        *(nsum + 5) = *ToCharacter(0);
+        *(nsum + 6) = *ToCharacter(0);
+        *(nsum + 7) = *ToCharacter(0);
 
         //
         // Invoke the module.
@@ -267,14 +266,14 @@ public unsafe partial class TSpiceMain
         //
         //    40 64 0 0 0 0 0 0
         //
-        *nsum = *Arg(&_c1, 40);
-        *(nsum + 1) = *Arg(&_c1, 64);
-        *(nsum + 2) = *Arg(&_c1, 0);
-        *(nsum + 3) = *Arg(&_c1, 0);
-        *(nsum + 4) = *Arg(&_c1, 0);
-        *(nsum + 5) = *Arg(&_c1, 0);
-        *(nsum + 6) = *Arg(&_c1, 0);
-        *(nsum + 7) = *Arg(&_c1, 0);
+        *nsum = *ToCharacter(40);
+        *(nsum + 1) = *ToCharacter(64);
+        *(nsum + 2) = *ToCharacter(0);
+        *(nsum + 3) = *ToCharacter(0);
+        *(nsum + 4) = *ToCharacter(0);
+        *(nsum + 5) = *ToCharacter(0);
+        *(nsum + 6) = *ToCharacter(0);
+        *(nsum + 7) = *ToCharacter(0);
 
         //
         // Invoke the module.
@@ -308,14 +307,14 @@ public unsafe partial class TSpiceMain
         //
         //   144 64 0 0 0 0 0 0
         //
-        *nsum = *Arg(&_c1, 144);
-        *(nsum + 1) = *Arg(&_c1, 64);
-        *(nsum + 2) = *Arg(&_c1, 0);
-        *(nsum + 3) = *Arg(&_c1, 0);
-        *(nsum + 4) = *Arg(&_c1, 0);
-        *(nsum + 5) = *Arg(&_c1, 0);
-        *(nsum + 6) = *Arg(&_c1, 0);
-        *(nsum + 7) = *Arg(&_c1, 0);
+        *nsum = *ToCharacter(144);
+        *(nsum + 1) = *ToCharacter(64);
+        *(nsum + 2) = *ToCharacter(0);
+        *(nsum + 3) = *ToCharacter(0);
+        *(nsum + 4) = *ToCharacter(0);
+        *(nsum + 5) = *ToCharacter(0);
+        *(nsum + 6) = *ToCharacter(0);
+        *(nsum + 7) = *ToCharacter(0);
 
         //
         // Invoke the module.

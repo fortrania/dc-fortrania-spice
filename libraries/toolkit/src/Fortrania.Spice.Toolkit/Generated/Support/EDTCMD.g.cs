@@ -373,7 +373,6 @@ public unsafe partial class Support
         }
         byte* loccmd = _locals;
         int _i1 = 0;
-        byte _c1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -426,7 +425,7 @@ public unsafe partial class Support
         // linked to a C version of the "system" function, this may
         // save us much grief.
         //
-        _SpiceLib.SUFFIX(Arg(&_c1, 0), 1, Arg(&_i1, 0), loccmd, 255);
+        _SpiceLib.SUFFIX(ToCharacter(0), 1, Arg(&_i1, 0), loccmd, 255);
 
         //
         // Invoke the editor.

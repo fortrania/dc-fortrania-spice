@@ -219,8 +219,6 @@ public unsafe partial class SpiceLib
         int iostat = 0;
         int linect = 0;
         int done = 0;
-        byte _c1 = 0;
-        byte _c2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         int bline_value = *bline;
@@ -324,7 +322,7 @@ public unsafe partial class SpiceLib
                     // Remove the printable characters from the line.  If
                     // any characters remain, signal an error.
                     //
-                    ASTRIP(line, line_len, Arg(&_c1, 32), 1, Arg(&_c2, 126), 1, line, line_len);
+                    ASTRIP(line, line_len, ToCharacter(32), 1, ToCharacter(126), 1, line, line_len);
 
                     if (!IsEqual(line, line_len, _text + 488 /* " " */, 1))
                     {

@@ -219,10 +219,10 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), handle);
+        _TestUtil.NATSPK(_text + 178720 /* SPK = "nat.bsp" */, 7, Arg(&_i1, 1), handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATPCK(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.TSTLSK();
@@ -529,7 +529,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK = "nat.bsp" */, 7);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

@@ -975,7 +975,7 @@ public unsafe partial class SpiceLib
         //
         // NOTE: LPARSM is error-free.
         //
-        LPARSM(clkstr, clkstr_len, _text + 98008 /* ".:-, " */, 5, Arg(&_i1, mxnfld), n, cmp, 30);
+        LPARSM(clkstr, clkstr_len, _text + 98008 /* DELIMS = ".:-, " */, 5, Arg(&_i1, mxnfld), n, cmp, 30);
 
         //
         // If the string has too many fields for the specified spacecraft

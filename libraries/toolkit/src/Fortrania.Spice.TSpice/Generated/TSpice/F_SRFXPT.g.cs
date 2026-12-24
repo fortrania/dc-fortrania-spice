@@ -258,13 +258,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 235944 /* "Setup:  create SPK, PCK file." */, 29);
 
-        _TestUtil._TSTSPK_core(_text + 370528 /* "srfxpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
+        _TestUtil._TSTSPK_core(_text + 370528 /* SPK1 = "srfxpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Create the PCK file, load it, and delete it.
         //
-        _TestUtil._T_PCK08_core(_text + 11768 /* "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(_text + 11768 /* PCK = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -283,7 +283,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a Mars orbiter SPK file.
         //
-        _SpiceLib.SPKOPN(_text + 235992 /* "orbiter.bsp" */, 11, _text + 235992 /* "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
+        _SpiceLib.SPKOPN(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, _text + 235992 /* SPK2 = "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -320,7 +320,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the new SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 235992 /* "orbiter.bsp" */, 11, &handle[1]);
+        _SpiceLib.SPKLEF(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1137,10 +1137,10 @@ public unsafe partial class TSpiceMain
         // Clean up.
         //
         _SpiceLib.SPKUEF(&handle[0]);
-        _SpiceLib.DELFIL(_text + 370528 /* "srfxpt_spk.bsp" */, 14);
+        _SpiceLib.DELFIL(_text + 370528 /* SPK1 = "srfxpt_spk.bsp" */, 14);
 
         _SpiceLib.SPKUEF(&handle[1]);
-        _SpiceLib.DELFIL(_text + 235992 /* "orbiter.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
 
         _TestUtil.T_SUCCESS(ok);
     }

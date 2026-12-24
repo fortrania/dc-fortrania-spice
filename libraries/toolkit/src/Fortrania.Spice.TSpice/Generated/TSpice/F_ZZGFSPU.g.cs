@@ -303,20 +303,20 @@ public unsafe partial class TSpiceMain
         // Create a PCK, load using FURNSH.
         //
 
-        _TestUtil._NATPCK_core(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._NATPCK_core(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Create an SPK, load using FURNSH.
         //
 
-        _TestUtil._NATSPK_core(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), &han1);
+        _TestUtil._NATSPK_core(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), &han1);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -624,10 +624,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

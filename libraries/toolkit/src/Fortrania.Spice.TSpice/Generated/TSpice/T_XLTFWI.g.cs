@@ -236,7 +236,6 @@ public unsafe partial class TSpiceMain
         int space = 0;
         int value = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int numint_value = *numint;
         int outbff_value = *outbff;
@@ -401,18 +400,18 @@ public unsafe partial class TSpiceMain
                     //
                     value = Ishft(input[i - 1], 24);
                     value = Ishft(value, -24);
-                    *(output + j - 1) = *Arg(&_c1, value);
+                    *(output + j - 1) = *ToCharacter(value);
 
                     value = Ishft(input[i - 1], 16);
                     value = Ishft(value, -24);
-                    *(output + (j + 1) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 1) - 1) = *ToCharacter(value);
 
                     value = Ishft(input[i - 1], 8);
                     value = Ishft(value, -24);
-                    *(output + (j + 2) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 2) - 1) = *ToCharacter(value);
 
                     value = Ishft(input[i - 1], -24);
-                    *(output + (j + 3) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 3) - 1) = *ToCharacter(value);
                 }
             }
             else
@@ -507,18 +506,18 @@ public unsafe partial class TSpiceMain
                     //
                     value = Ishft(input[i - 1], 24);
                     value = Ishft(value, -24);
-                    *(output + (j + 3) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 3) - 1) = *ToCharacter(value);
 
                     value = Ishft(input[i - 1], 16);
                     value = Ishft(value, -24);
-                    *(output + (j + 2) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 2) - 1) = *ToCharacter(value);
 
                     value = Ishft(input[i - 1], 8);
                     value = Ishft(value, -24);
-                    *(output + (j + 1) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 1) - 1) = *ToCharacter(value);
 
                     value = Ishft(input[i - 1], -24);
-                    *(output + j - 1) = *Arg(&_c1, value);
+                    *(output + j - 1) = *ToCharacter(value);
                 }
             }
             else

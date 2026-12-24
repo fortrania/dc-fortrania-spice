@@ -30,43 +30,43 @@ public unsafe partial class InspektMain
 
     private static void _NSPTAB_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
-        global::Fortrania.Spice.Toolkit.Support library = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPWLN(a1, a1_len);
+            owner.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _NSPTAB_passes_FETCHA(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
-        InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        InspektMain owner = Unsafe.As<InspektMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.FETCHA(a1, a2, a3, a3_len, a4);
+            owner.FETCHA(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _NSPTAB_passes_NSPTV(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
-        InspektMain library = Unsafe.As<InspektMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        InspektMain owner = Unsafe.As<InspektMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPTV(a1, a2, a3, a3_len, a4);
+            owner.NSPTV(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -233,7 +233,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 13152 /* "NSPTAB" */, 6);
+        _SpiceLib.CHKIN(_text + 13152 /* RNAME = "NSPTAB" */, 6);
 
         Assign(line, 170, _text + 13160 /* "========================================================================================================================================================================" */, 168);
 
@@ -242,7 +242,7 @@ public unsafe partial class InspektMain
             _SpiceLib.SETMSG(_text + 13336 /* "You have requested # or more columns for in the current report. You must keep the total number of columns requested to less than # columns. " */, 140);
             _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, most));
             _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, Arg(&_i1, most));
-            _SpiceLib.CHKOUT(_text + 13152 /* "NSPTAB" */, 6);
+            _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
             return;
         }
 
@@ -300,7 +300,7 @@ public unsafe partial class InspektMain
                 _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, name, 32);
                 _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &width[i]);
                 _SpiceLib.SIGERR(_text + 13576 /* "INSPEKT(BADWIDTH)" */, 17);
-                _SpiceLib.CHKOUT(_text + 13152 /* "NSPTAB" */, 6);
+                _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
                 return;
             }
         }
@@ -400,7 +400,7 @@ public unsafe partial class InspektMain
             _SpiceLib.SETMSG(_text + 13720 /* "The format supplied to NSPTAB was not one that it is prepared to accept. The format requested was: \"#\"." */, 103);
             _SpiceLib.ERRCH(_text + 704 /* "#" */, 1, format, format_len);
             _SpiceLib.SIGERR(_text + 13824 /* "INSPEKT(UNKNOWNFORMAT)" */, 22);
-            _SpiceLib.CHKOUT(_text + 13152 /* "NSPTAB" */, 6);
+            _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
             return;
         }
 
@@ -477,7 +477,7 @@ public unsafe partial class InspektMain
                 _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &pagewd);
                 _SpiceLib.ERRINT(_text + 704 /* "#" */, 1, &total);
                 _SpiceLib.SIGERR(_text + 14168 /* "INSPEKT(REPORTTOOWIDE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 13152 /* "NSPTAB" */, 6);
+                _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
                 return;
             }
             else if (adjval == ask)
@@ -505,7 +505,7 @@ public unsafe partial class InspektMain
 
                 if (!(adjust != 0))
                 {
-                    _SpiceLib.CHKOUT(_text + 13152 /* "NSPTAB" */, 6);
+                    _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
                     return;
                 }
             }
@@ -697,7 +697,7 @@ public unsafe partial class InspektMain
         _Support.PAGPUT(_text + 16 /* " " */, 1);
         _Support.PAGPUT(_text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 13152 /* "NSPTAB" */, 6);
+        _SpiceLib.CHKOUT(_text + 13152 /* RNAME = "NSPTAB" */, 6);
         return;
     }
 

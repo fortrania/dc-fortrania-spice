@@ -57,15 +57,15 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZSPKFUN_passes_F_ZZSPKGET(object target, double* a1, byte* a2, int a2_len, int* a3, double* a4)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.F_ZZSPKGET(a1, a2, a2_len, a3, a4);
+            owner.F_ZZSPKGET(a1, a2, a2_len, a3, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

@@ -378,7 +378,7 @@ public unsafe partial class TSpiceMain
         // Create CK and SCLK kernels. Don't load the kernels; keep
         // the SCLK kernel.
         //
-        _TestUtil._TSTCK3_core(_text + 544040 /* "zznofcon.bc" */, 11, _text + 544056 /* "zznofcon.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), &handle);
+        _TestUtil._TSTCK3_core(_text + 544040 /* CKER = "zznofcon.bc" */, 11, _text + 544056 /* CLKKER = "zznofcon.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), &handle);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -416,12 +416,12 @@ public unsafe partial class TSpiceMain
                     //
                     if (m == 2)
                     {
-                        _SpiceLib.FURNSH(_text + 544056 /* "zznofcon.tsc" */, 12);
+                        _SpiceLib.FURNSH(_text + 544056 /* CLKKER = "zznofcon.tsc" */, 12);
                         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
                     }
                     else
                     {
-                        _SpiceLib.UNLOAD(_text + 544056 /* "zznofcon.tsc" */, 12);
+                        _SpiceLib.UNLOAD(_text + 544056 /* CLKKER = "zznofcon.tsc" */, 12);
                         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
                         _SpiceLib.LMPOOL(kerbuf, 80, Arg(&_i1, bufsiz));

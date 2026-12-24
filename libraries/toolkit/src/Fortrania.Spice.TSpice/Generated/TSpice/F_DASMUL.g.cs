@@ -201,7 +201,6 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         int _i3 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int k_value = *k;
         int nclust_value = *nclust;
@@ -390,7 +389,7 @@ public unsafe partial class TSpiceMain
                     {
                         xidata[k_value - 1] = (*i * filex) + recx * recno_value + k_value;
 
-                        *(xcdata + k_value - 1) = *Arg(&_c1, xidata[k_value - 1] % 128);
+                        *(xcdata + k_value - 1) = *ToCharacter(xidata[k_value - 1] % 128);
                     }
 
                     *k = k_value;

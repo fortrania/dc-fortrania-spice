@@ -366,7 +366,6 @@ public unsafe partial class SpiceLib
         int error = 0;
         int escape = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
         int n_value = *n;
@@ -503,7 +502,7 @@ public unsafe partial class SpiceLib
                         return;
                     }
 
-                    *ch = *Arg(&_c1, intch);
+                    *ch = *ToCharacter(intch);
 
                     //
                     // We now have the decoded character. We are no longer

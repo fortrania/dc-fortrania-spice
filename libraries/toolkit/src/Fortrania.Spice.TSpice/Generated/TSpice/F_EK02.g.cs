@@ -230,15 +230,15 @@ public unsafe partial class TSpiceMain
         // characters is zero. The constant IFNAME is the internal file
         // name.
         //
-        if (_SpiceLib.EXISTS(_text + 167960 /* "test1.ek" */, 8))
+        if (_SpiceLib.EXISTS(_text + 167960 /* EK1 = "test1.ek" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 167960 /* "test1.ek" */, 8);
+            _SpiceLib.DELFIL(_text + 167960 /* EK1 = "test1.ek" */, 8);
         }
 
         //
         // Create an EK.
         //
-        _SpiceLib.EKOPN(_text + 167960 /* "test1.ek" */, 8, _text + 171432 /* "Test EK" */, 7, Arg(&_i1, nresvc), &handle);
+        _SpiceLib.EKOPN(_text + 167960 /* EK1 = "test1.ek" */, 8, _text + 171432 /* IFNAME = "Test EK" */, 7, Arg(&_i1, nresvc), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -266,7 +266,7 @@ public unsafe partial class TSpiceMain
         //
         // Start the segment.
         //
-        _SpiceLib.EKBSEG(&handle, _text + 171920 /* "TEST_DATA" */, 9, Arg(&_i1, ncols), cnames, 32, cdecls, 200, &segno);
+        _SpiceLib.EKBSEG(&handle, _text + 171920 /* TABLE = "TEST_DATA" */, 9, Arg(&_i1, ncols), cnames, 32, cdecls, 200, &segno);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -349,7 +349,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for write access.
         //
-        _SpiceLib.EKOPW(_text + 167960 /* "test1.ek" */, 8, &handle);
+        _SpiceLib.EKOPW(_text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 172168 /* "Opening the file for read access; checking values using the EK low-level readers." */, 81);
 
-        _SpiceLib.EKOPR(_text + 167960 /* "test1.ek" */, 8, &handle);
+        _SpiceLib.EKOPR(_text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         for (i = 0; i <= nrows - 1; i += 1)
@@ -671,7 +671,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 172312 /* "Unload EK from query system." */, 28);
 
-        _SpiceLib.UNLOAD(_text + 167960 /* "test1.ek" */, 8);
+        _SpiceLib.UNLOAD(_text + 167960 /* EK1 = "test1.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

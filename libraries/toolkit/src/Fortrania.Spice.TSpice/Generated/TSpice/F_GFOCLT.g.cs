@@ -303,25 +303,25 @@ public unsafe partial class TSpiceMain
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han1);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), han1);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.TSTSPK(_text + 218232 /* "generic.bsp" */, 11, Arg(&_i1, 1), han2);
+        _TestUtil.TSTSPK(_text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&_i1, 1), han2);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATPCK(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _TestUtil.TSTPCK(_text + 218248 /* "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2644,10 +2644,10 @@ public unsafe partial class TSpiceMain
         //
         // Start by creating the basic DSK.
         //
-        if (_SpiceLib.EXISTS(_text + 225616 /* "gfoclt_nat.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14))
         {
-            _SpiceLib.UNLOAD(_text + 225616 /* "gfoclt_nat.bds" */, 14);
-            _SpiceLib.DELFIL(_text + 225616 /* "gfoclt_nat.bds" */, 14);
+            _SpiceLib.UNLOAD(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
             *left = left_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
@@ -2663,7 +2663,7 @@ public unsafe partial class TSpiceMain
         Assign(aframe, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
         Assign(bframe, 32, _text + 178760 /* "BETAFIXED" */, 9);
 
-        _TestUtil.NATDSK(_text + 225616 /* "gfoclt_nat.bds" */, 14, aframe, 32, nlon, nlat, bframe, 32, nlon, nlat);
+        _TestUtil.NATDSK(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14, aframe, 32, nlon, nlat, bframe, 32, nlon, nlat);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2719,7 +2719,7 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, _text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2748,7 +2748,7 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, _text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, aframe, 32, first, last, corsys, corpar, bounds, c, c, c, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2791,7 +2791,7 @@ public unsafe partial class TSpiceMain
 
         *usepad = 1;
 
-        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, _text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2802,7 +2802,7 @@ public unsafe partial class TSpiceMain
         bounds[2] = _SpiceLib.RPD() * (-2.0);
         bounds[3] = _SpiceLib.RPD() * (2.0);
 
-        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, _text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _TestUtil.T_SECDS2(bodyid, surfid, bframe, 32, first, last, corsys, corpar, bounds, a, a, a, nlon, nlat, makvtl, usepad, _text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2811,7 +2811,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the DSK for subsequent use.
         //
-        _SpiceLib.FURNSH(_text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2967,7 +2967,7 @@ public unsafe partial class TSpiceMain
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
@@ -2979,19 +2979,19 @@ public unsafe partial class TSpiceMain
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DELFIL(_text + 218232 /* "generic.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 218232 /* SPK2 = "generic.bsp" */, 11);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.UNLOAD(_text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         left_value = *left;
 
-        _SpiceLib.DELFIL(_text + 225616 /* "gfoclt_nat.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 225616 /* DSK = "gfoclt_nat.bds" */, 14);
         *left = left_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;

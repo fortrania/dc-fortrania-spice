@@ -234,10 +234,10 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTLSK_core();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._T_PCK08_core(_text + 142176 /* "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(_text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle body name errors.
             //
-            if ((Index(keywrd, 80, _text + 158376 /* "TARGET" */, 6) > 0) || (Index(keywrd, 80, _text + 158384 /* "OBSERVER" */, 8) > 0))
+            if ((Index(keywrd, 80, _text + 158376 /* KWVTRG = "TARGET" */, 6) > 0) || (Index(keywrd, 80, _text + 158384 /* KWVOBS = "OBSERVER" */, 8) > 0))
             {
                 Assign(errmsg, 1840, _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
             }
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle aberration correction errors.
             //
-            if (Index(keywrd, 80, _text + 158400 /* "ABCORR" */, 6) > 0)
+            if (Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
             {
                 Assign(errmsg, 1840, _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
             }
@@ -417,7 +417,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle axis name errors.
             //
-            if (Index(keywrd, 80, _text + 158408 /* "AXIS" */, 4) > 0)
+            if (Index(keywrd, 80, _text + 158408 /* KWVAXI = "AXIS" */, 4) > 0)
             {
                 Assign(errmsg, 1840, _text + 158416 /* "SPICE(INVALIDAXIS)" */, 18);
             }
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle minimum anglular separation errors.
             //
-            if (Index(keywrd, 80, _text + 158448 /* "ANGLE_SEP_TOL" */, 13) > 0)
+            if (Index(keywrd, 80, _text + 158448 /* KWATOL = "ANGLE_SEP_TOL" */, 13) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle aberration correction errors.
             //
-            if ((Index(keywrd, 80, _text + 158400 /* "ABCORR" */, 6) > 0) && (Index(keywrd, 80, _text + 158512 /* "PRI" */, 3) > 0))
+            if ((Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0) && (Index(keywrd, 80, _text + 158512 /* "PRI" */, 3) > 0))
             {
                 //
                 // For this PXFORM case, the error is caught in ZZSPKPA0,
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle body name errors.
             //
-            if ((Index(keywrd, 80, _text + 158376 /* "TARGET" */, 6) > 0) || (Index(keywrd, 80, _text + 158384 /* "OBSERVER" */, 8) > 0))
+            if ((Index(keywrd, 80, _text + 158376 /* KWVTRG = "TARGET" */, 6) > 0) || (Index(keywrd, 80, _text + 158384 /* KWVOBS = "OBSERVER" */, 8) > 0))
             {
                 Assign(errmsg, 1840, _text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
             }
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle aberration correction errors.
             //
-            if (Index(keywrd, 80, _text + 158400 /* "ABCORR" */, 6) > 0)
+            if (Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
             {
                 Assign(errmsg, 1840, _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
             }
@@ -656,7 +656,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle axis name errors.
             //
-            if (Index(keywrd, 80, _text + 158408 /* "AXIS" */, 4) > 0)
+            if (Index(keywrd, 80, _text + 158408 /* KWVAXI = "AXIS" */, 4) > 0)
             {
                 Assign(errmsg, 1840, _text + 158416 /* "SPICE(INVALIDAXIS)" */, 18);
             }
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle minimum anglular separation errors.
             //
-            if (Index(keywrd, 80, _text + 158448 /* "ANGLE_SEP_TOL" */, 13) > 0)
+            if (Index(keywrd, 80, _text + 158448 /* KWATOL = "ANGLE_SEP_TOL" */, 13) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -693,7 +693,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle unit errors.
             //
-            if (Index(keywrd, 80, _text + 159384 /* "UNITS" */, 5) > 0)
+            if (Index(keywrd, 80, _text + 159384 /* KWUNIT = "UNITS" */, 5) > 0)
             {
                 Assign(errmsg, 1840, _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18);
             }
@@ -715,7 +715,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle aberration correction errors.
             //
-            if (Index(keywrd, 80, _text + 158400 /* "ABCORR" */, 6) > 0)
+            if (Index(keywrd, 80, _text + 158400 /* KWVABC = "ABCORR" */, 6) > 0)
             {
                 //
                 // For PXFORM, the error is caught in ZZSPKPA0,
@@ -1222,7 +1222,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle freeze epoch errors.
             //
-            if (Index(keywrd, 80, _text + 147464 /* "FREEZE_EPOCH" */, 12) > 0)
+            if (Index(keywrd, 80, _text + 147464 /* KWFREZ = "FREEZE_EPOCH" */, 12) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -1441,7 +1441,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle epoch errors.
             //
-            if (Index(keywrd, 80, _text + 162016 /* "EPOCH" */, 5) > 0)
+            if (Index(keywrd, 80, _text + 162016 /* KWEPOC = "EPOCH" */, 5) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -1449,7 +1449,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle units errors.
             //
-            if (Index(keywrd, 80, _text + 159384 /* "UNITS" */, 5) > 0)
+            if (Index(keywrd, 80, _text + 159384 /* KWUNIT = "UNITS" */, 5) > 0)
             {
                 Assign(errmsg, 1840, _text + 102160 /* "SPICE(UNITSNOTREC)" */, 18);
             }
@@ -1457,7 +1457,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle axis sequence errors.
             //
-            if (Index(keywrd, 80, _text + 162024 /* "AXES" */, 4) > 0)
+            if (Index(keywrd, 80, _text + 162024 /* KWEUAX = "AXES" */, 4) > 0)
             {
                 Assign(errmsg, 1840, _text + 162032 /* "SPICE(BADAXISNUMBERS)" */, 21);
             }
@@ -1465,7 +1465,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle angle 1 coefficient errors.
             //
-            if (Index(keywrd, 80, _text + 162056 /* "ANGLE_1_COEFFS" */, 14) > 0)
+            if (Index(keywrd, 80, _text + 162056 /* KWEAC1 = "ANGLE_1_COEFFS" */, 14) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -1473,7 +1473,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle angle 2 coefficient errors.
             //
-            if (Index(keywrd, 80, _text + 162072 /* "ANGLE_2_COEFFS" */, 14) > 0)
+            if (Index(keywrd, 80, _text + 162072 /* KWEAC2 = "ANGLE_2_COEFFS" */, 14) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -1481,7 +1481,7 @@ public unsafe partial class TSpiceMain
             //
             // Handle angle 3 coefficient errors.
             //
-            if (Index(keywrd, 80, _text + 162088 /* "ANGLE_3_COEFFS" */, 14) > 0)
+            if (Index(keywrd, 80, _text + 162088 /* KWEAC3 = "ANGLE_3_COEFFS" */, 14) > 0)
             {
                 Assign(errmsg, 1840, _text + 6968 /* "SPICE(BADVARIABLETYPE)" */, 22);
             }
@@ -1511,7 +1511,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 142160 /* "test_dyn.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 142160 /* SPK = "test_dyn.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

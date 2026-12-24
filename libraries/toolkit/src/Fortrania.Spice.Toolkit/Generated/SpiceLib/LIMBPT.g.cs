@@ -2369,7 +2369,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 79608 /* "LIMBPT" */, 6);
+        _CHKIN_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -2396,7 +2396,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2462,7 +2462,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2479,7 +2479,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2498,7 +2498,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 79616 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2517,7 +2517,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2532,7 +2532,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
             SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2552,7 +2552,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
             SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2595,7 +2595,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2621,7 +2621,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
                 _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
                 SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2644,7 +2644,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 79736 /* "Returned limb type from method string was <#>. Value must be TANGENT or GUIDED." */, 79);
                 _ERRCH_core(_text + 992 /* "#" */, 1, lmbstr, 20);
                 SIGERR(_text + 79816 /* "SPICE(INVALIDLIMBTYPE)" */, 22);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2664,7 +2664,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
                 _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                 SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2684,7 +2684,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, trmstr, 20);
                 _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                 SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2717,7 +2717,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 80216 /* "Aberration correction locus <#> was not recognized." */, 51);
                 _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
                 SIGERR(_text + 80272 /* "SPICE(INVALIDLOCUS)" */, 19);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2742,7 +2742,7 @@ public unsafe partial class SpiceLib
         {
             SETMSG(_text + 80296 /* "The reference vector was the zero vector." */, 41);
             SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2766,7 +2766,7 @@ public unsafe partial class SpiceLib
             _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
             maxn_value = *maxn;
             SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2787,7 +2787,7 @@ public unsafe partial class SpiceLib
             _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
             maxn_value = *maxn;
             SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2808,7 +2808,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 80480 /* "The angular search step SCHSTP = #; SCHSTP is required to be positive." */, 70);
                 _ERRDP_core(_text + 992 /* "#" */, 1, schstp);
                 SIGERR(_text + 80552 /* "SPICE(INVALIDSEARCHSTEP)" */, 24);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2823,7 +2823,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 80584 /* "The angular search tolerance SOLTOL = #; SOLTOL is required to be positive." */, 75);
                 _ERRDP_core(_text + 992 /* "#" */, 1, schstp);
                 SIGERR(_text + 70096 /* "SPICE(INVALIDTOLERANCE)" */, 23);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2843,7 +2843,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 80664 /* "The angular roll step is 0.D0. NCUTS = #. ROLSTP is required to be non-zero when NCUTS is greater than 1." */, 105);
             _ERRINT_core(_text + 992 /* "#" */, 1, ncuts);
             SIGERR(_text + 80776 /* "SPICE(INVALIDROLLSTEP)" */, 22);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2880,7 +2880,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 80800 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the description of METHOD in the header of SUBPNT for details." */, 174);
             _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
             SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2892,7 +2892,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2911,7 +2911,7 @@ public unsafe partial class SpiceLib
             _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
             maxn_value = *maxn;
             SIGERR(_text + 4232 /* "SPICE(INVALIDSIZE)" */, 18);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2932,7 +2932,7 @@ public unsafe partial class SpiceLib
             _ERRINT_core(_text + 992 /* "#" */, 1, maxn);
             maxn_value = *maxn;
             SIGERR(_text + 4848 /* "SPICE(INVALIDCOUNT)" */, 19);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -2962,7 +2962,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -2977,7 +2977,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 80976 /* "Number of target radii must be 3 but was #." */, 43);
                 _ERRINT_core(_text + 992 /* "#" */, 1, svnrad);
                 SIGERR(_text + 81024 /* "SPICE(BADRADIUSCOUNT)" */, 21);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -3008,7 +3008,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -3024,7 +3024,7 @@ public unsafe partial class SpiceLib
             _ERRDP_core(_text + 992 /* "#" */, 1, et);
             et_value = *et;
             SIGERR(_text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -3067,7 +3067,7 @@ public unsafe partial class SpiceLib
             {
                 SETMSG(_text + 81136 /* "Input reference vector and observer-target vector are linearly dependent." */, 73);
                 SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -3090,7 +3090,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                    _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                     *lmbtyp = lmbtyp_value;
                     *shape = shape_value;
                     *usecn = usecn_value;
@@ -3184,7 +3184,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3215,7 +3215,7 @@ public unsafe partial class SpiceLib
                         {
                             SETMSG(_text + 81216 /* "Vector defining cutting half plane and ellipsoid limb normal vector are linearly dependent." */, 91);
                             SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3251,7 +3251,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3280,7 +3280,7 @@ public unsafe partial class SpiceLib
                         _ERRINT_core(_text + 992 /* "#" */, 1, lmbtyp);
                         lmbtyp_value = *lmbtyp;
                         SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3305,7 +3305,7 @@ public unsafe partial class SpiceLib
                     {
                         SETMSG(_text + 81216 /* "Vector defining cutting half plane and ellipsoid limb normal vector are linearly dependent." */, 91);
                         SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3323,7 +3323,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3338,7 +3338,7 @@ public unsafe partial class SpiceLib
                         SETMSG(_text + 81344 /* "Limb point not found on reference ellipsoid for cutting half plane at index #. The point should always be found." */, 112);
                         _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                         SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3360,7 +3360,7 @@ public unsafe partial class SpiceLib
                     _ERRINT_core(_text + 992 /* "#" */, 1, shape);
                     shape_value = *shape;
                     SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                    _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                     *lmbtyp = lmbtyp_value;
                     *shape = shape_value;
                     *usecn = usecn_value;
@@ -3380,7 +3380,7 @@ public unsafe partial class SpiceLib
                     _ERRINT_core(_text + 992 /* "#" */, 1, &total);
                     _ERRINT_core(_text + 992 /* "#" */, 1, &room);
                     SIGERR(_text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
-                    _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                    _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                     *lmbtyp = lmbtyp_value;
                     *shape = shape_value;
                     *usecn = usecn_value;
@@ -3435,7 +3435,7 @@ public unsafe partial class SpiceLib
 
                 _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
                 SIGERR(_text + 81784 /* "SPICE(BADLIMBLOCUSMIX)" */, 22);
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -3450,12 +3450,12 @@ public unsafe partial class SpiceLib
             // system barycenter. This state is expressed relative to
             // an inertial reference frame. This state is computed once.
             //
-            SPKSSB(&obscde, et, _text + 2944 /* "J2000" */, 5, stobs);
+            SPKSSB(&obscde, et, _text + 2944 /* IREF = "J2000" */, 5, stobs);
             et_value = *et;
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                 *lmbtyp = lmbtyp_value;
                 *shape = shape_value;
                 *usecn = usecn_value;
@@ -3507,11 +3507,11 @@ public unsafe partial class SpiceLib
                         //
                         epoch = TOUCHD(Arg(&_d1, et_value + s * lt));
 
-                        _SPKGPS_core(&trgcde, &epoch, _text + 2944 /* "J2000" */, 5, Arg(&_i1, ssb), ssbtrg, &ssblt);
+                        _SPKGPS_core(&trgcde, &epoch, _text + 2944 /* IREF = "J2000" */, 5, Arg(&_i1, ssb), ssbtrg, &ssblt);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3579,11 +3579,11 @@ public unsafe partial class SpiceLib
                         // the target body-fixed frame; negate the result. This
                         // gives us the axis for the limb computation.
                         //
-                        PXFORM(_text + 2944 /* "J2000" */, 5, fixref, fixref_len, &epoch, xform);
+                        PXFORM(_text + 2944 /* IREF = "J2000" */, 5, fixref, fixref_len, &epoch, xform);
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3613,7 +3613,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3651,7 +3651,7 @@ public unsafe partial class SpiceLib
                             SETMSG(_text + 81808 /* "Vector defining cutting half plane and ellipsoid limb normal vector are linearly dependent. This error occurred while computing the limb point on the reference ellipsoid in half plane #." */, 186);
                             _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                             SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3668,7 +3668,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3683,7 +3683,7 @@ public unsafe partial class SpiceLib
                             SETMSG(_text + 81344 /* "Limb point not found on reference ellipsoid for cutting half plane at index #. The point should always be found." */, 112);
                             _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                             SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                             *lmbtyp = lmbtyp_value;
                             *shape = shape_value;
                             *usecn = usecn_value;
@@ -3795,7 +3795,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3834,7 +3834,7 @@ public unsafe partial class SpiceLib
                         SETMSG(_text + 82000 /* "Vector defining cutting half plane and ellipsoid limb normal vector are linearly dependent. This occurred while computing the limb point on the reference ellipsoid in half plane #." */, 180);
                         _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                         SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3851,7 +3851,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3866,7 +3866,7 @@ public unsafe partial class SpiceLib
                         SETMSG(_text + 81344 /* "Limb point not found on reference ellipsoid for cutting half plane at index #. The point should always be found." */, 112);
                         _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                         SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3916,7 +3916,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                         *lmbtyp = lmbtyp_value;
                         *shape = shape_value;
                         *usecn = usecn_value;
@@ -3939,7 +3939,7 @@ public unsafe partial class SpiceLib
                     _ERRINT_core(_text + 992 /* "#" */, 1, shape);
                     shape_value = *shape;
                     SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                    _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                    _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                     *lmbtyp = lmbtyp_value;
                     *shape = shape_value;
                     *usecn = usecn_value;
@@ -3959,7 +3959,7 @@ public unsafe partial class SpiceLib
                     _ERRINT_core(_text + 992 /* "#" */, 1, &total);
                     _ERRINT_core(_text + 992 /* "#" */, 1, &room);
                     SIGERR(_text + 81632 /* "SPICE(OUTOFROOM)" */, 16);
-                    _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+                    _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
                     *lmbtyp = lmbtyp_value;
                     *shape = shape_value;
                     *usecn = usecn_value;
@@ -3997,7 +3997,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 82216 /* "Aberration correction locus # is not recognized." */, 48);
             _ERRCH_core(_text + 992 /* "#" */, 1, corloc, corloc_len);
             SIGERR(_text + 80272 /* "SPICE(INVALIDLOCUS)" */, 19);
-            _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+            _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
             *lmbtyp = lmbtyp_value;
             *shape = shape_value;
             *usecn = usecn_value;
@@ -4007,7 +4007,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKOUT_core(_text + 79608 /* "LIMBPT" */, 6);
+        _CHKOUT_core(_text + 79608 /* RNAME = "LIMBPT" */, 6);
         *lmbtyp = lmbtyp_value;
         *shape = shape_value;
         *usecn = usecn_value;

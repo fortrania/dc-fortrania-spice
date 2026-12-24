@@ -289,10 +289,10 @@ public unsafe partial class TSpiceMain
         // environment and register it so that it gets deleted once this
         // test family is finished.
         //
-        _TestUtil._TSTSPK_core(_text + 4312 /* "test.bsp" */, 8, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 4312 /* GENSPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 4328 /* "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 4328 /* GENPCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -321,10 +321,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), &state0[3]);
 
-        _TestUtil.KILFIL(_text + 4432 /* "azlcpv_fix_test.bsp" */, 19);
+        _TestUtil.KILFIL(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.SPKOPN(_text + 4432 /* "azlcpv_fix_test.bsp" */, 19, _text + 4432 /* "azlcpv_fix_test.bsp" */, 19, Arg(&_i1, 0), &fixhan);
+        _SpiceLib.SPKOPN(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19, _text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19, Arg(&_i1, 0), &fixhan);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         srfcde = 777;
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK and the topocentric frames.
         //
-        _SpiceLib.FURNSH(_text + 4432 /* "azlcpv_fix_test.bsp" */, 19);
+        _SpiceLib.FURNSH(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.LMPOOL(text, 160, Arg(&_i1, nlines));
@@ -964,10 +964,10 @@ public unsafe partial class TSpiceMain
         // pool. Note that GENSPK and GENPCK are supposed to be removed
         // automatically.
         //
-        _SpiceLib.UNLOAD(_text + 4432 /* "azlcpv_fix_test.bsp" */, 19);
+        _SpiceLib.UNLOAD(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 4432 /* "azlcpv_fix_test.bsp" */, 19);
+        _SpiceLib.DELFIL(_text + 4432 /* FIXSPK = "azlcpv_fix_test.bsp" */, 19);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.KCLEAR();

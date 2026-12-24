@@ -355,13 +355,13 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTLSK_core();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle[0]);
+        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle[0]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._T_PCK08_core(_text + 142176 /* "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(_text + 142176 /* TXTPCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTCK3_core(_text + 148576 /* "test_ck3.bc" */, 11, _text + 148592 /* "test_ck3.tsc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &handle[1]);
+        _TestUtil._TSTCK3_core(_text + 148576 /* CKNM = "test_ck3.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &handle[1]);
 
         //
         // Define a CK frame associated with instrument -10001; the pointing
@@ -1641,7 +1641,7 @@ public unsafe partial class TSpiceMain
         //
         // Start with the SPK file.  Create but don't load the file.
         //
-        _TestUtil._TSTSPK_core(_text + 157104 /* "tst_dyn2.bsp" */, 12, Arg(&_i1, 0), &handle[2]);
+        _TestUtil._TSTSPK_core(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, Arg(&_i1, 0), &handle[2]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1654,7 +1654,7 @@ public unsafe partial class TSpiceMain
         // Change the frame for the Uranus barycenter to RECUR_3.  This
         // segment should become unusable; we'll check this later.
         //
-        _SpiceLib.DAFOPW(_text + 157104 /* "tst_dyn2.bsp" */, 12, &handle[2]);
+        _SpiceLib.DAFOPW(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, &handle[2]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle[2]);
@@ -1743,7 +1743,7 @@ public unsafe partial class TSpiceMain
         //
         // Load our modified SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 157104 /* "tst_dyn2.bsp" */, 12, &handle[2]);
+        _SpiceLib.SPKLEF(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12, &handle[2]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.STR2ET(_text + 155712 /* "2005 JAN 1" */, 10, &et);
@@ -1832,7 +1832,7 @@ public unsafe partial class TSpiceMain
         //
         // Start with the CK file.  Create but don't load the file.
         //
-        _TestUtil._TSTCK3_core(_text + 157552 /* "tst_dyn2.bc" */, 11, _text + 148592 /* "test_ck3.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle[3]);
+        _TestUtil._TSTCK3_core(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1844,7 +1844,7 @@ public unsafe partial class TSpiceMain
         // Change the frame for the instrument -10000 to RECUR_3.  This
         // segment should become unusable; we'll check this later.
         //
-        _SpiceLib.DAFOPW(_text + 157552 /* "tst_dyn2.bc" */, 11, &handle[3]);
+        _SpiceLib.DAFOPW(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle[3]);
@@ -1916,7 +1916,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the CK containing data of interest.
         //
-        _SpiceLib.CKLPF(_text + 157552 /* "tst_dyn2.bc" */, 11, &handle[3]);
+        _SpiceLib.CKLPF(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1967,7 +1967,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the CK containing data of interest.
         //
-        _SpiceLib.CKLPF(_text + 157552 /* "tst_dyn2.bc" */, 11, &handle[3]);
+        _SpiceLib.CKLPF(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, &handle[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -2066,22 +2066,22 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SPKUEF(&handle[0]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 142160 /* "test_dyn.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 142160 /* SPK = "test_dyn.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.CKUPF(&handle[1]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 148576 /* "test_ck3.bc" */, 11);
+        _SpiceLib.DELFIL(_text + 148576 /* CKNM = "test_ck3.bc" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKUEF(&handle[2]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 157104 /* "tst_dyn2.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 157104 /* SPK2 = "tst_dyn2.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.CKUPF(&handle[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _SpiceLib.DELFIL(_text + 157552 /* "tst_dyn2.bc" */, 11);
+        _SpiceLib.DELFIL(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

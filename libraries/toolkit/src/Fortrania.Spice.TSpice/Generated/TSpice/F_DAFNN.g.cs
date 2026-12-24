@@ -198,7 +198,6 @@ public unsafe partial class TSpiceMain
         int _i3 = 0;
         int _i4 = 0;
         int _i5 = 0;
-        byte _c1 = 0;
 
         //
         // Start the test family with an open call.
@@ -556,7 +555,7 @@ public unsafe partial class TSpiceMain
         //
         for (i = 89; i <= 96; i += 1)
         {
-            *(chars + i - 1) = *Arg(&_c1, 0);
+            *(chars + i - 1) = *ToCharacter(0);
         }
 
         _io.WriteUnformatted(ProgramUnits.F_DAFNN.Value, unit, record: 1);

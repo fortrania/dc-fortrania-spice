@@ -30,15 +30,15 @@ public unsafe partial class SpiceLib
 
     private static void _GFFOVE_passes_ZZGFFVST(object target, double* a1, int* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFFVST(a1, a2);
+            owner.ZZGFFVST(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

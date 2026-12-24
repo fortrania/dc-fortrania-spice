@@ -205,7 +205,6 @@ public unsafe partial class SpiceLib
         int* first = (int*)(_state + 12);
         int i = 0;
         int ich = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int shift_value = *shift;
         int uppera_value = *uppera;
@@ -238,7 +237,7 @@ public unsafe partial class SpiceLib
 
             if ((ich >= uppera_value) && (ich <= upperz_value))
             {
-                *(@out + i - 1) = *Arg(&_c1, ich + shift_value);
+                *(@out + i - 1) = *ToCharacter(ich + shift_value);
             }
         }
 

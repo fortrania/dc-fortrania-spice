@@ -62,99 +62,99 @@ public unsafe partial class TSpiceMain
 
     private static double _F_SPKCOR_passes_T_GETX(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETX(a1);
+            return owner.T_GETX(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETY(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETY(a1);
+            return owner.T_GETY(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETZ(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETZ(a1);
+            return owner.T_GETZ(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETLT(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETLT(a1);
+            return owner.T_GETLT(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETSX(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETSX(a1);
+            return owner.T_GETSX(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETSY(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETSY(a1);
+            return owner.T_GETSY(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _F_SPKCOR_passes_T_GETSZ(object target, double* a1)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETSZ(a1);
+            return owner.T_GETSZ(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -500,15 +500,15 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 352648 /* "Create kernel files." */, 20);
 
-        _TestUtil.KILFIL(_text + 352672 /* "phoenix.bsp" */, 11);
+        _TestUtil.KILFIL(_text + 352672 /* SPK = "phoenix.bsp" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil.KILFIL(_text + 352688 /* "phoenix.tpc" */, 11);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-
-        _TestUtil._TSTSPK_core(_text + 352672 /* "phoenix.bsp" */, 11, Arg(&_i1, 1), &handle);
+        _TestUtil.KILFIL(_text + 352688 /* PCK = "phoenix.tpc" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 352688 /* "phoenix.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTSPK_core(_text + 352672 /* SPK = "phoenix.bsp" */, 11, Arg(&_i1, 1), &handle);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+
+        _TestUtil._TSTPCK_core(_text + 352688 /* PCK = "phoenix.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1561,7 +1561,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 352672 /* "phoenix.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 352672 /* SPK = "phoenix.bsp" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

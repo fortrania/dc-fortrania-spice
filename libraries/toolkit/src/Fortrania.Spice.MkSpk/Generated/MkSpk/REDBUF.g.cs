@@ -407,7 +407,7 @@ public unsafe partial class MkSpkMain
         if (epocfl_value == 3)
         {
             n2 = first - 1;
-            n1 = _SpiceLib.POSR(buffer, buffer_len, _text + 11536 /* "$" */, 1, &n2);
+            n1 = _SpiceLib.POSR(buffer, buffer_len, _text + 11536 /* EORMRK = "$" */, 1, &n2);
             lstbuf_value = last + n2 - n1;
 
             if (n1 != n2)

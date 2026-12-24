@@ -252,7 +252,6 @@ public unsafe partial class TSpiceMain
         int i = 0;
         int iostat = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int addftp_value = *addftp;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -366,7 +365,7 @@ public unsafe partial class TSpiceMain
             //
             for (i = 1; i <= reclen; i += 1)
             {
-                *(record + i - 1) = *Arg(&_c1, 0);
+                *(record + i - 1) = *ToCharacter(0);
             }
 
             if (addftp_value != 0)
@@ -421,7 +420,7 @@ public unsafe partial class TSpiceMain
             //
             for (i = 1; i <= reclen; i += 1)
             {
-                *(record + i - 1) = *Arg(&_c1, 0);
+                *(record + i - 1) = *ToCharacter(0);
             }
 
             //

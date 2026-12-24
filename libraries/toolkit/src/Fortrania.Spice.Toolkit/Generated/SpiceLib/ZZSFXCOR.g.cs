@@ -661,7 +661,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+        _CHKIN_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
 
         //
         // Nothing found yet.
@@ -675,7 +675,7 @@ public unsafe partial class SpiceLib
         {
             SETMSG(_text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
             SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -768,7 +768,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -836,7 +836,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 return;
@@ -867,7 +867,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -892,7 +892,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -917,7 +917,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -1070,7 +1070,7 @@ public unsafe partial class SpiceLib
             _ERRINT_core(_text + 992 /* "#" */, 1, obscde);
             _ERRINT_core(_text + 992 /* "#" */, 1, trgcde);
             SIGERR(_text + 81112 /* "SPICE(NOSEPARATION)" */, 19);
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -1092,7 +1092,7 @@ public unsafe partial class SpiceLib
                 // for a solution to exist, even with a better light time
                 // estimate.
                 //
-                _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 return;
@@ -1111,7 +1111,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -1126,7 +1126,7 @@ public unsafe partial class SpiceLib
         {
             VSUB(spoint, obspos, srfvec);
 
-            _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+            _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             return;
@@ -1169,7 +1169,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                    _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     return;
@@ -1193,7 +1193,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                    _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     return;
@@ -1211,7 +1211,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                    _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     return;
@@ -1241,7 +1241,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                    _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     return;
@@ -1255,7 +1255,7 @@ public unsafe partial class SpiceLib
             //
             if (!(found_value != 0))
             {
-                _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 return;
@@ -1307,7 +1307,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 return;
@@ -1328,7 +1328,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 return;
@@ -1358,7 +1358,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 return;
@@ -1394,7 +1394,7 @@ public unsafe partial class SpiceLib
                     //
                     // We're not going to find an intercept.
                     //
-                    _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+                    _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     return;
@@ -1455,7 +1455,7 @@ public unsafe partial class SpiceLib
         //
         VSCL(&srflen, udir, srfvec);
 
-        _CHKOUT_core(_text + 242128 /* "ZZSFXCOR" */, 8);
+        _CHKOUT_core(_text + 242128 /* RNAME = "ZZSFXCOR" */, 8);
         *trgepc = trgepc_value;
         *found = found_value;
         return;

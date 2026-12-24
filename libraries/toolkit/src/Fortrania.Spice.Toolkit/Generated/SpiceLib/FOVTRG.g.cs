@@ -665,7 +665,7 @@ public unsafe partial class SpiceLib
         //
         // Reject the target shape 'RAY'.
         //
-        if (EQSTR(tshape, tshape_len, _text + 60320 /* "RAY" */, 3))
+        if (EQSTR(tshape, tshape_len, _text + 60320 /* RYSHAP = "RAY" */, 3))
         {
             SETMSG(_text + 60336 /* "The target shape RAY is not supported by this routine. Use the routine FOVRAY instead." */, 86);
             SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);

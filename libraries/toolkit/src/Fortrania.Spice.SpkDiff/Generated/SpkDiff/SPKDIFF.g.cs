@@ -239,7 +239,7 @@ public unsafe partial class SpkDiffMain
         //
         // Check in.
         //
-        _SpiceLib.CHKIN(_text + 1600 /* "spkdiff" */, 7);
+        _SpiceLib.CHKIN(_text + 1600 /* PGMNAM = "spkdiff" */, 7);
 
         //
         // Reset default error messages.
@@ -636,7 +636,7 @@ public unsafe partial class SpkDiffMain
             //
             // For coverage reports, change some wording.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* DGVAL = "dumpg" */, 5))
             {
                 Assign(infmsg + 1 * 1024, 1024, _text + 10416 /* "# Coverage for '$'-referenced geometric states" */, 46);
                 _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
@@ -653,7 +653,7 @@ public unsafe partial class SpkDiffMain
             //
             // Finally, fill in time type for dump and coverage reports.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2808 /* "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2816 /* "stats" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2808 /* BSCVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2816 /* STSVAL = "stats" */, 5))
             {
                 infcnt_value = 16;
             }
@@ -670,7 +670,7 @@ public unsafe partial class SpkDiffMain
                 }
             }
         }
-        else if (_SpiceLib.WNCARD(cmpwin) == 1 && !IsEqual(spk, 1024, _text + 184 /* " " */, 1) && !IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1) && IsEqual(kernls, 1024, _text + 184 /* " " */, 1) && IsEqual(kernls + 1 * 1024, 1024, _text + 184 /* " " */, 1) && (!_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* "dumpc" */, 5)) && (!_SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* "dumpg" */, 5)))
+        else if (_SpiceLib.WNCARD(cmpwin) == 1 && !IsEqual(spk, 1024, _text + 184 /* " " */, 1) && !IsEqual(spk + 1 * 1024, 1024, _text + 184 /* " " */, 1) && IsEqual(kernls, 1024, _text + 184 /* " " */, 1) && IsEqual(kernls + 1 * 1024, 1024, _text + 184 /* " " */, 1) && (!_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* DCVAL = "dumpc" */, 5)) && (!_SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* DGVAL = "dumpg" */, 5)))
         {
             //
             // Done filling out sampling report header.
@@ -941,7 +941,7 @@ public unsafe partial class SpkDiffMain
             //
             // For coverage reports, change some wording.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2840 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2848 /* DGVAL = "dumpg" */, 5))
             {
                 Assign(infmsg + 1 * 1024, 1024, _text + 10896 /* "# Coverage overlap for '$'-referenced geometric states" */, 54);
                 _SpiceLib.REPMC(infmsg + 1 * 1024, 1024, _text + 10408 /* "$" */, 1, frame, 32, infmsg + 1 * 1024, 1024);
@@ -961,7 +961,7 @@ public unsafe partial class SpkDiffMain
             //
             // Finally, fill in time type for dump and coverage reports
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2808 /* "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2816 /* "stats" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, _text + 2808 /* BSCVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 2816 /* STSVAL = "stats" */, 5))
             {
                 infcnt_value = 25;
             }
@@ -1057,8 +1057,8 @@ public unsafe partial class SpkDiffMain
                 }
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk, 1024);
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* "-k" */, 2);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* "-k1" */, 3);
+                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
+                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* KE1KEY = "-k1" */, 3);
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
                 _SpiceLib.SIGERR(_text + 11552 /* "SPICE(NOTENOUGHDATA1)" */, 21);
             }
@@ -1111,8 +1111,8 @@ public unsafe partial class SpkDiffMain
                     _SpiceLib.SETMSG(_text + 11848 /* "The second trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 11992 /* "SPICE(NOTENOUGHDATA2)" */, 21);
                 }
@@ -1171,8 +1171,8 @@ public unsafe partial class SpkDiffMain
                 }
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* "-k" */, 2);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* "-k1" */, 3);
+                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
+                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* KE1KEY = "-k1" */, 3);
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
                 _SpiceLib.SIGERR(_text + 12280 /* "SPICE(NOTENOUGHDATA3)" */, 21);
             }
@@ -1225,8 +1225,8 @@ public unsafe partial class SpkDiffMain
                     _SpiceLib.SETMSG(_text + 11848 /* "The second trajectory to be compared must be computable using the SPK '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, spk + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 12328 /* "SPICE(NOTENOUGHDATA4)" */, 21);
                 }
@@ -1261,8 +1261,8 @@ public unsafe partial class SpkDiffMain
                     _SpiceLib.SETMSG(_text + 12480 /* "The first trajectory to be compared must be computable using the supporting kernels '#' provided after the keys '#' and  '#'. #" */, 127);
                 }
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* "-k" */, 2);
-                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* "-k1" */, 3);
+                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
+                _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 24 /* KE1KEY = "-k1" */, 3);
                 _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
                 _SpiceLib.SIGERR(_text + 12608 /* "SPICE(NOTENOUGHDATA5)" */, 21);
             }
@@ -1292,8 +1292,8 @@ public unsafe partial class SpkDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 12632 /* "The second trajectory to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 127);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 64 /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, _text + 56 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 1592 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 12760 /* "SPICE(NOTENOUGHDATA6)" */, 21);
                 }
@@ -1321,7 +1321,7 @@ public unsafe partial class SpkDiffMain
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text + 1600 /* "spkdiff" */, 7);
+        _SpiceLib.CHKOUT(_text + 1600 /* PGMNAM = "spkdiff" */, 7);
 
         //
         // We are done. :-)

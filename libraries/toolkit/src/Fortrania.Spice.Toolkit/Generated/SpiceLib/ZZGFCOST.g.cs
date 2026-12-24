@@ -419,7 +419,7 @@ public unsafe partial class SpiceLib
         //
         *found = 0;
 
-        if (IsEqual(vecdef, vecdef_len, _text + 70608 /* "POSITION" */, 8))
+        if (IsEqual(vecdef, vecdef_len, _text + 70608 /* POSDEF = "POSITION" */, 8))
         {
             //
             // Find the observer-target state vector.
@@ -428,7 +428,7 @@ public unsafe partial class SpiceLib
 
             *found = 1;
         }
-        else if (IsEqual(vecdef, vecdef_len, _text + 71400 /* "SUB-OBSERVER POINT" */, 18))
+        else if (IsEqual(vecdef, vecdef_len, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
         {
             //
             // The caller has requested the state of a sub-observer point.
@@ -437,7 +437,7 @@ public unsafe partial class SpiceLib
 
             *found = 1;
         }
-        else if (IsEqual(vecdef, vecdef_len, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23))
+        else if (IsEqual(vecdef, vecdef_len, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             //
             // The caller has requested the state of a surface intercept

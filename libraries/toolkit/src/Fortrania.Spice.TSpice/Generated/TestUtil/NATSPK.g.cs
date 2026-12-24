@@ -589,11 +589,11 @@ public unsafe partial class TestUtil
 
         Assign(segid, 40, _text + 22448 /* "Outer object alpha" */, 18);
 
-        _SpiceLib.SPKW05(&myhand, Arg(&_i1, ida), Arg(&_i2, idc), _text + 22472 /* "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), statea, Arg(&_d1, 0.0));
+        _SpiceLib.SPKW05(&myhand, Arg(&_i1, ida), Arg(&_i2, idc), _text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), statea, Arg(&_d1, 0.0));
 
         Assign(segid, 40, _text + 22480 /* "Inner object beta" */, 17);
 
-        _SpiceLib.SPKW05(&myhand, Arg(&_i1, idb), Arg(&_i2, idc), _text + 22472 /* "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), stateb, Arg(&_d1, 0.0));
+        _SpiceLib.SPKW05(&myhand, Arg(&_i1, idb), Arg(&_i2, idc), _text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), stateb, Arg(&_d1, 0.0));
 
         //
         // Create a segment for GAMMA. This object orbits
@@ -615,7 +615,7 @@ public unsafe partial class TestUtil
 
         Assign(segid, 40, _text + 22504 /* "Alpha's moon Gamma" */, 18);
 
-        _SpiceLib.SPKW05(&myhand, Arg(&_i1, idg), Arg(&_i2, ida), _text + 22472 /* "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), stateg, Arg(&_d1, 0.0));
+        _SpiceLib.SPKW05(&myhand, Arg(&_i1, idg), Arg(&_i2, ida), _text + 22472 /* REF = "J2000" */, 5, &first, &last, segid, 40, &mu, Arg(&_i3, 1), stateg, Arg(&_d1, 0.0));
 
         //
         // Create a type 8 segment for the Sun.

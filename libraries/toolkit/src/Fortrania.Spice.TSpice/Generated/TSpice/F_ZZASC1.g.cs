@@ -274,8 +274,6 @@ public unsafe partial class TSpiceMain
         byte* shrtln = _locals + 221;
         byte* xshrtl = _locals + 237;
         int _i1 = 0;
-        byte _c1 = 0;
-        byte _c2 = 0;
 
         //
         // Open the test family.
@@ -301,9 +299,9 @@ public unsafe partial class TSpiceMain
         Assign(files + 1 * 12, 12, _text + 469768 /* "unix.ker" */, 8);
         Assign(files + 2 * 12, 12, _text + 469784 /* "dos.ker" */, 7);
 
-        Assign(termin, 2, Arg(&_c1, 13), 1);
-        Assign(termin + 1 * 2, 2, Arg(&_c1, 10), 1);
-        Concat(termin + 2 * 2, 2).Add(Arg(&_c1, 13), 1).Add(Arg(&_c2, 10), 1).Pad();
+        Assign(termin, 2, ToCharacter(13), 1);
+        Assign(termin + 1 * 2, 2, ToCharacter(10), 1);
+        Concat(termin + 2 * 2, 2).Add(ToCharacter(13), 1).Add(ToCharacter(10), 1).Pad();
 
         Assign(expect, 5, _text + 469792 /* "CR" */, 2);
         Assign(expect + 1 * 5, 5, _text + 469800 /* "LF" */, 2);

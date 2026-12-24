@@ -337,7 +337,7 @@ public unsafe partial class SpiceLib
             // Replace commas with blanks. We make no distinctions between
             // the two.
             //
-            REPLCH(line, 80, _text + 54792 /* "," */, 1, _text + 488 /* " " */, 1, line, 80);
+            REPLCH(line, 80, _text + 54792 /* COMMA = "," */, 1, _text + 488 /* BLANK = " " */, 1, line, 80);
 
             //
             // The first word on the first line should be the name of a
@@ -367,13 +367,13 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 80, cvalue, 30, line, 80);
 
-                if (IsEqual(cvalue, 30, _text + 96640 /* "(" */, 1))
+                if (IsEqual(cvalue, 30, _text + 96640 /* LPAREN = "(" */, 1))
                 {
                     NEXTWD(line, 80, cvalue, 30, line, 80);
                 }
                 else
                 {
-                    Assign(line, 80, _text + 96648 /* ")" */, 1);
+                    Assign(line, 80, _text + 96648 /* RPAREN = ")" */, 1);
                 }
             }
             else
@@ -393,7 +393,7 @@ public unsafe partial class SpiceLib
             //
             // Dates begin with @; anything else is presumed to be a number.
             //
-            while (!IsEqual(cvalue, 30, _text + 96648 /* ")" */, 1) && !IsEqual(cvalue, 30, _text + 488 /* " " */, 1))
+            while (!IsEqual(cvalue, 30, _text + 96648 /* RPAREN = ")" */, 1) && !IsEqual(cvalue, 30, _text + 488 /* BLANK = " " */, 1))
             {
                 if (*cvalue == '@')
                 {
@@ -427,7 +427,7 @@ public unsafe partial class SpiceLib
                 NEXTWD(line, 80, cvalue, 30, line, 80);
             }
 
-            if (IsEqual(cvalue, 30, _text + 96648 /* ")" */, 1))
+            if (IsEqual(cvalue, 30, _text + 96648 /* RPAREN = ")" */, 1))
             {
                 Assign(status, 6, _text + 50448 /* "DONE" */, 4);
             }

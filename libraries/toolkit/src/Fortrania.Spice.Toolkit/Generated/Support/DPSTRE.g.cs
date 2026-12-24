@@ -297,7 +297,7 @@ public unsafe partial class Support
             //
             if (first_value != 0 || maxsig != maxsav_value)
             {
-                Assign(fmtstr, 10, _text + 33792 /* "(1PE#.#)" */, 8);
+                Assign(fmtstr, 10, _text + 33792 /* FMTPIC = "(1PE#.#)" */, 8);
                 _SpiceLib._REPMI_core(fmtstr, 10, _text + 112 /* "#" */, 1, Arg(&_i1, maxsig + 6), fmtstr, 10);
                 _SpiceLib._REPMI_core(fmtstr, 10, _text + 112 /* "#" */, 1, Arg(&_i1, maxsig - 1), fmtstr, 10);
 

@@ -197,7 +197,6 @@ public unsafe partial class SpiceLib
         int inlen = 0;
         int outlen = 0;
         int ich = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -280,7 +279,7 @@ public unsafe partial class SpiceLib
 
                     if ((ich >= lowa_value) && (ich <= lowz_value))
                     {
-                        *(output + j - 1) = *Arg(&_c1, ich + shift_value);
+                        *(output + j - 1) = *ToCharacter(ich + shift_value);
                     }
                     else
                     {

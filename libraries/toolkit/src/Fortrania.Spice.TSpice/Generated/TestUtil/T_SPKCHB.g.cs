@@ -30,85 +30,85 @@ public unsafe partial class TestUtil
 
     private static double _T_SPKCHB_passes_T_GETX(object target, double* a1)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETX(a1);
+            return owner.T_GETX(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_SPKCHB_passes_T_GETY(object target, double* a1)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETY(a1);
+            return owner.T_GETY(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_SPKCHB_passes_T_GETZ(object target, double* a1)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETZ(a1);
+            return owner.T_GETZ(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_SPKCHB_passes_T_GETDX(object target, double* a1)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETDX(a1);
+            return owner.T_GETDX(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_SPKCHB_passes_T_GETDY(object target, double* a1)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETDY(a1);
+            return owner.T_GETDY(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_SPKCHB_passes_T_GETDZ(object target, double* a1)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_GETDZ(a1);
+            return owner.T_GETDZ(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

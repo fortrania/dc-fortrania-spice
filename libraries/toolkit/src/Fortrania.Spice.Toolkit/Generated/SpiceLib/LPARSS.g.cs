@@ -383,10 +383,10 @@ public unsafe partial class SpiceLib
         //
         // Blank list contains a blank item.  No need to validate.
         //
-        if (IsEqual(list, list_len, _text + 488 /* " " */, 1))
+        if (IsEqual(list, list_len, _text + 488 /* BLANK = " " */, 1))
         {
             SCARDC(Arg(&_i1, 0), set, set_len);
-            INSRTC(_text + 488 /* " " */, 1, set, set_len);
+            INSRTC(_text + 488 /* BLANK = " " */, 1, set, set_len);
 
             valid = 1;
         }
@@ -522,7 +522,7 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            Assign(set + (n + 5) * set_len, set_len, _text + 488 /* " " */, 1);
+                            Assign(set + (n + 5) * set_len, set_len, _text + 488 /* BLANK = " " */, 1);
                         }
                     }
                     else
@@ -545,7 +545,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        INSRTC(_text + 488 /* " " */, 1, set, set_len);
+                        INSRTC(_text + 488 /* BLANK = " " */, 1, set, set_len);
                     }
 
                     if (FAILED())
@@ -578,7 +578,7 @@ public unsafe partial class SpiceLib
             //
             if (Index(delims, delims_len, list + eol - 1, 1) != 0)
             {
-                INSRTC(_text + 488 /* " " */, 1, set, set_len);
+                INSRTC(_text + 488 /* BLANK = " " */, 1, set, set_len);
 
                 //
                 // If INSRTC failed to insert the blank because the set

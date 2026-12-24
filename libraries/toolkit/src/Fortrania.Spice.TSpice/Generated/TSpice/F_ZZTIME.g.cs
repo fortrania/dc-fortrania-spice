@@ -242,7 +242,6 @@ public unsafe partial class TSpiceMain
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
 
         //
         // Begin every test family with an open call.
@@ -1273,7 +1272,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 621528 /* "Check error detection for ASCII character 127" */, 45);
 
         Assign(@string, 640, _text + 621576 /* "1 JAN 2000" */, 10);
-        *(@string + 1) = *Arg(&_c1, 127);
+        *(@string + 1) = *ToCharacter(127);
 
         Assign(experr, 640, _text + 621592 /* "There is a non-printing, non-tab character (ASCII 127) at position 2 of the time string: 1<>JAN 2000" */, 100);
 
@@ -1286,7 +1285,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 621696 /* "Check error detection for ASCII character 128" */, 45);
 
         Assign(@string, 640, _text + 621576 /* "1 JAN 2000" */, 10);
-        *(@string + 5) = *Arg(&_c1, 128);
+        *(@string + 5) = *ToCharacter(128);
 
         Assign(experr, 640, _text + 621744 /* "There is a non-printing, non-tab character (ASCII 128) at position 6 of the time string: 1 JAN<>2000" */, 100);
 
@@ -1345,7 +1344,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 622272 /* "Check error detection for token count overflow, TABs branch of ZZTOKNS" */, 70);
 
-        Concat(@string + last - 1 - 1, 640 - (last - 1) + 1).Add(_text + 622344 /* "pm" */, 2).Add(Arg(&_c1, 9), 1).Pad();
+        Concat(@string + last - 1 - 1, 640 - (last - 1) + 1).Add(_text + 622344 /* "pm" */, 2).Add(ToCharacter(9), 1).Pad();
         _SpiceLib.REPMC(tknerr, 640, _text + 1000 /* "#" */, 1, @string, 640, experr, 640);
         _SpiceLib.REPMC(experr, 640, _text + 1000 /* "#" */, 1, _text + 622352 /* "<TAB>" */, 5, experr, 640);
 
@@ -1412,7 +1411,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 622912 /* "Check error detection for picture overflow, TABs branch of ZZTOKNS" */, 66);
 
-        Assign(@string + last + 1 - 1, 640 - (last + 1) + 1, Arg(&_c1, 9), 1);
+        Assign(@string + last + 1 - 1, 640 - (last + 1) + 1, ToCharacter(9), 1);
         _SpiceLib.REPMC(picerr, 640, _text + 1000 /* "#" */, 1, @string, 640, experr, 640);
         _SpiceLib.REPMC(experr, 640, _text + 1000 /* "#" */, 1, _text + 622352 /* "<TAB>" */, 5, experr, 640);
 

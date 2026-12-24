@@ -288,8 +288,6 @@ public unsafe partial class TSpiceMain
         byte* myfnem = _locals + 1093;
         byte* _s1 = _locals + 1477;
         int _i1 = 0;
-        byte _c1 = 0;
-        byte _c2 = 0;
 
         //
         // Open the test family.
@@ -329,9 +327,9 @@ public unsafe partial class TSpiceMain
         //
         // Initialize terminators and tags.
         //
-        Concat(termin, 2).Add(Arg(&_c1, 13), 1).Add(_text + 1072 /* " " */, 1).Pad();
-        Concat(termin + 1 * 2, 2).Add(Arg(&_c1, 10), 1).Add(_text + 1072 /* " " */, 1).Pad();
-        Concat(termin + 2 * 2, 2).Add(Arg(&_c1, 13), 1).Add(Arg(&_c2, 10), 1).Pad();
+        Concat(termin, 2).Add(ToCharacter(13), 1).Add(_text + 1072 /* " " */, 1).Pad();
+        Concat(termin + 1 * 2, 2).Add(ToCharacter(10), 1).Add(_text + 1072 /* " " */, 1).Pad();
+        Concat(termin + 2 * 2, 2).Add(ToCharacter(13), 1).Add(ToCharacter(10), 1).Pad();
 
         //
         // Generate test files. The first loop ("I" loop) controls how many

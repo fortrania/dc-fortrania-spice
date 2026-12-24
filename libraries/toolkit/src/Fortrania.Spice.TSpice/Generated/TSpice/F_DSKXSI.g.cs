@@ -380,7 +380,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK file, and load it. Do not delete it.
         //
-        _TestUtil.T_PCK08(_text + 11768 /* "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 11768 /* PCK = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -624,12 +624,12 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 137672 /* "dskxsi_dsk0.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -666,7 +666,7 @@ public unsafe partial class TSpiceMain
         //
         // Load main Mars DSK.
         //
-        _SpiceLib.FURNSH(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -710,9 +710,9 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 137688 /* "dskxsi_dsk1.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 137688 /* "dskxsi_dsk1.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         }
 
         Assign(kvname, 32, _text + 137704 /* "BODY499_RADII" */, 13);
@@ -822,7 +822,7 @@ public unsafe partial class TSpiceMain
         //
         // Create and load the second DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137688 /* "dskxsi_dsk1.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -856,7 +856,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.FURNSH(_text + 137688 /* "dskxsi_dsk1.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -937,15 +937,15 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 137736 /* "dskxsi_dsk2.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 137736 /* "dskxsi_dsk2.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15);
         }
 
         //
         // Create and load the first Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137736 /* "dskxsi_dsk2.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -979,7 +979,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.FURNSH(_text + 137736 /* "dskxsi_dsk2.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1025,9 +1025,9 @@ public unsafe partial class TSpiceMain
         *nlon = 80;
         *nlat = 40;
 
-        if (_SpiceLib.EXISTS(_text + 137752 /* "dskxsi_dsk3.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 137752 /* "dskxsi_dsk3.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15);
         }
 
         Assign(kvname, 32, _text + 137768 /* "BODY401_RADII" */, 13);
@@ -1137,7 +1137,7 @@ public unsafe partial class TSpiceMain
         //
         // Create and load the second Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137752 /* "dskxsi_dsk3.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -1211,7 +1211,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the DSK.
         //
-        _SpiceLib.FURNSH(_text + 137752 /* "dskxsi_dsk3.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3062,7 +3062,7 @@ public unsafe partial class TSpiceMain
         // Unload the high-res DSK; set METHOD to remove
         // surface specification.
         //
-        _SpiceLib.UNLOAD(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3308,7 +3308,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore DSK, unload low-res DSK, and repeat computation.
         //
-        _SpiceLib.FURNSH(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -3342,7 +3342,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.UNLOAD(_text + 137688 /* "dskxsi_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4538,7 +4538,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.LDPOOL(_text + 11768 /* "test_0008.tpc" */, 13);
+        _SpiceLib.LDPOOL(_text + 11768 /* PCK = "test_0008.tpc" */, 13);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4608,7 +4608,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.UNLOAD(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4641,7 +4641,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         segfid_value = *segfid;
         trgidx_value = *trgidx;
-        _SpiceLib.UNLOAD(_text + 137688 /* "dskxsi_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4674,7 +4674,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         segfid_value = *segfid;
         trgidx_value = *trgidx;
-        _SpiceLib.UNLOAD(_text + 137736 /* "dskxsi_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4707,7 +4707,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         segfid_value = *segfid;
         trgidx_value = *trgidx;
-        _SpiceLib.UNLOAD(_text + 137752 /* "dskxsi_dsk3.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4823,7 +4823,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 11768 /* "test_0008.tpc" */, 13);
+        _SpiceLib.DELFIL(_text + 11768 /* PCK = "test_0008.tpc" */, 13);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4857,7 +4857,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.UNLOAD(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4890,74 +4890,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         segfid_value = *segfid;
         trgidx_value = *trgidx;
-        _SpiceLib.DELFIL(_text + 137672 /* "dskxsi_dsk0.bds" */, 15);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *npts = npts_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *segfid = segfid_value;
-        *trgidx = trgidx_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        fixfid_value = *fixfid;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        npts_value = *npts;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        segfid_value = *segfid;
-        trgidx_value = *trgidx;
-
-        _SpiceLib.UNLOAD(_text + 137688 /* "dskxsi_dsk1.bds" */, 15);
-        *dlat = dlat_value;
-        *dlon = dlon_value;
-        *lat = lat_value;
-        *lon = lon_value;
-        *i = i_value;
-        *j = j_value;
-        *k = k_value;
-        *mix = mix_value;
-        *npts = npts_value;
-        *nsflat = nsflat_value;
-        *ptidx = ptidx_value;
-        *refidx = refidx_value;
-        *segfid = segfid_value;
-        *trgidx = trgidx_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dlat_value = *dlat;
-        dlon_value = *dlon;
-        lat_value = *lat;
-        lon_value = *lon;
-        maxrad_value = *maxrad;
-        fixfid_value = *fixfid;
-        i_value = *i;
-        j_value = *j;
-        k_value = *k;
-        mix_value = *mix;
-        npts_value = *npts;
-        nsflat_value = *nsflat;
-        ptidx_value = *ptidx;
-        refidx_value = *refidx;
-        segfid_value = *segfid;
-        trgidx_value = *trgidx;
-        _SpiceLib.DELFIL(_text + 137688 /* "dskxsi_dsk1.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 137672 /* DSK0 = "dskxsi_dsk0.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -4991,7 +4924,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.UNLOAD(_text + 137736 /* "dskxsi_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5024,7 +4957,7 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         segfid_value = *segfid;
         trgidx_value = *trgidx;
-        _SpiceLib.DELFIL(_text + 137736 /* "dskxsi_dsk2.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 137688 /* DSK1 = "dskxsi_dsk1.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5058,7 +4991,7 @@ public unsafe partial class TSpiceMain
         segfid_value = *segfid;
         trgidx_value = *trgidx;
 
-        _SpiceLib.UNLOAD(_text + 137752 /* "dskxsi_dsk3.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;
@@ -5091,7 +5024,74 @@ public unsafe partial class TSpiceMain
         refidx_value = *refidx;
         segfid_value = *segfid;
         trgidx_value = *trgidx;
-        _SpiceLib.DELFIL(_text + 137752 /* "dskxsi_dsk3.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 137736 /* DSK2 = "dskxsi_dsk2.bds" */, 15);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *npts = npts_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *segfid = segfid_value;
+        *trgidx = trgidx_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        fixfid_value = *fixfid;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        npts_value = *npts;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        segfid_value = *segfid;
+        trgidx_value = *trgidx;
+
+        _SpiceLib.UNLOAD(_text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15);
+        *dlat = dlat_value;
+        *dlon = dlon_value;
+        *lat = lat_value;
+        *lon = lon_value;
+        *i = i_value;
+        *j = j_value;
+        *k = k_value;
+        *mix = mix_value;
+        *npts = npts_value;
+        *nsflat = nsflat_value;
+        *ptidx = ptidx_value;
+        *refidx = refidx_value;
+        *segfid = segfid_value;
+        *trgidx = trgidx_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dlat_value = *dlat;
+        dlon_value = *dlon;
+        lat_value = *lat;
+        lon_value = *lon;
+        maxrad_value = *maxrad;
+        fixfid_value = *fixfid;
+        i_value = *i;
+        j_value = *j;
+        k_value = *k;
+        mix_value = *mix;
+        npts_value = *npts;
+        nsflat_value = *nsflat;
+        ptidx_value = *ptidx;
+        refidx_value = *refidx;
+        segfid_value = *segfid;
+        trgidx_value = *trgidx;
+        _SpiceLib.DELFIL(_text + 137752 /* DSK3 = "dskxsi_dsk3.bds" */, 15);
         *dlat = dlat_value;
         *dlon = dlon_value;
         *lat = lat_value;

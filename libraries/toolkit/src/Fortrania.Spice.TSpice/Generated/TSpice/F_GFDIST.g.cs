@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 215464 /* "gfdist.bsp" */, 10, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 215464 /* SPK = "gfdist.bsp" */, 10, Arg(&_i1, 1), handle);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;
@@ -4520,7 +4520,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 215464 /* "gfdist.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 215464 /* SPK = "gfdist.bsp" */, 10);
         *span = span_value;
         *left = left_value;
         *maxdst = maxdst_value;

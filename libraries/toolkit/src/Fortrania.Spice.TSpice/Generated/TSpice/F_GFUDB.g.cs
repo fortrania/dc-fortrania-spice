@@ -40,29 +40,29 @@ public unsafe partial class TSpiceMain
 
     private static void _F_GFUDB_passes_UDF(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.UDF(a1, a2);
+            owner.UDF(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFUDB_passes_GFB(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFB(a1, a1_target, a2, a3);
+            owner.GFB(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

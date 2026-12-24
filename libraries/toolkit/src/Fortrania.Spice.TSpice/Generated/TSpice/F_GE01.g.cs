@@ -217,13 +217,13 @@ public unsafe partial class TSpiceMain
         //
         // Create and load a PCK file. Delete the file afterwards.
         //
-        _TestUtil._TSTPCK_core(_text + 4328 /* "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 4328 /* PCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil._TSTSPK_core(_text + 4312 /* "test.bsp" */, 8, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 4312 /* SPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -233,7 +233,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* "1999 JAN 1" */, 10, &et);
+        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SUBPT(_text + 174584 /* "INTERCEPT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, spoint, &alt);
@@ -262,7 +262,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* "1999 JAN 1" */, 10, &et);
+        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -455,7 +455,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* "1999 JAN 1" */, 10, &et);
+        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SUBSOL(_text + 190696 /* "NEARPOINT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, spoint);
@@ -478,7 +478,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* "1999 JAN 1" */, 10, &et);
+        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SUBSOL(_text + 190696 /* "NEARPOINT" */, 9, _text + 5728 /* "399" */, 3, &et, _text + 5248 /* "NONE" */, 4, _text + 189984 /* "10" */, 2, spoint);
@@ -501,7 +501,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(title, 240);
 
-        _SpiceLib.STR2ET(_text + 189840 /* "1999 JAN 1" */, 10, &et);
+        _SpiceLib.STR2ET(_text + 189840 /* UTC = "1999 JAN 1" */, 10, &et);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SUBSOL(_text + 174584 /* "INTERCEPT" */, 9, _text + 5064 /* "EARTH" */, 5, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, spoint);
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 4312 /* "test.bsp" */, 8);
+        _SpiceLib.DELFIL(_text + 4312 /* SPK = "test.bsp" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         // Close out the test family.

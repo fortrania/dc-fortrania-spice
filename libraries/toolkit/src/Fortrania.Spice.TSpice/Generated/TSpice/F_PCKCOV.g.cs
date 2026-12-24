@@ -148,7 +148,7 @@ public unsafe partial class TSpiceMain
         //
         // Create an PCK file with data for three frames.
         //
-        _SpiceLib.PCKOPN(_text + 269808 /* "pckcov.bpc" */, 10, _text + 269808 /* "pckcov.bpc" */, 10, Arg(&_i1, 0), &handle);
+        _SpiceLib.PCKOPN(_text + 269808 /* PCK = "pckcov.bpc" */, 10, _text + 269808 /* PCK = "pckcov.bpc" */, 10, Arg(&_i1, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SSIZED(Arg(&_i1, maxcov), cover);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PCKCOV(_text + 269808 /* "pckcov.bpc" */, 10, &frame[i - 1], cover);
+            _SpiceLib.PCKCOV(_text + 269808 /* PCK = "pckcov.bpc" */, 10, &frame[i - 1], cover);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             //
@@ -280,7 +280,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.WNINSD(Arg(&_d1, 1000000.0), Arg(&_d2, 10000000.0), cover);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.PCKCOV(_text + 269808 /* "pckcov.bpc" */, 10, &frame[i - 1], cover);
+            _SpiceLib.PCKCOV(_text + 269808 /* PCK = "pckcov.bpc" */, 10, &frame[i - 1], cover);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             //
@@ -305,15 +305,15 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 269912 /* "Try to find coverage for a transfer PCK." */, 40);
 
-        _SpiceLib.TXTOPN(_text + 269960 /* "pckcov.xsp" */, 10, &xunit);
+        _SpiceLib.TXTOPN(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, &xunit);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DAFBT(_text + 269808 /* "pckcov.bpc" */, 10, &xunit);
+        _SpiceLib.DAFBT(_text + 269808 /* PCK = "pckcov.bpc" */, 10, &xunit);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _io.Require(_io.Close(ProgramUnits.F_PCKCOV.Value, xunit));
 
-        _SpiceLib.PCKCOV(_text + 269960 /* "pckcov.xsp" */, 10, &frame[0], cover);
+        _SpiceLib.PCKCOV(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, &frame[0], cover);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
 
         //
@@ -321,10 +321,10 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 269976 /* "Try to find coverage for a CK." */, 30);
 
-        _TestUtil._TSTCK3_core(_text + 270008 /* "pckcov.bc" */, 9, _text + 270024 /* "pckcov.tsc" */, 10, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle);
+        _TestUtil._TSTCK3_core(_text + 270008 /* CK = "pckcov.bc" */, 9, _text + 270024 /* SCLK = "pckcov.tsc" */, 10, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKCOV(_text + 270008 /* "pckcov.bc" */, 9, &frame[0], cover);
+        _SpiceLib.PCKCOV(_text + 270008 /* CK = "pckcov.bc" */, 9, &frame[0], cover);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
@@ -332,10 +332,10 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 97248 /* "Try to find coverage for an SPK." */, 32);
 
-        _TestUtil._TSTSPK_core(_text + 270040 /* "pckcov.bsp" */, 10, Arg(&_i1, 0), &handle);
+        _TestUtil._TSTSPK_core(_text + 270040 /* SPK = "pckcov.bsp" */, 10, Arg(&_i1, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKCOV(_text + 270040 /* "pckcov.bsp" */, 10, &frame[0], cover);
+        _SpiceLib.PCKCOV(_text + 270040 /* SPK = "pckcov.bsp" */, 10, &frame[0], cover);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
@@ -343,10 +343,10 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 97328 /* "Try to find coverage for an EK." */, 31);
 
-        _TestUtil.TSTEK(_text + 270056 /* "pckcov.bes" */, 10, Arg(&_i1, 1), Arg(&_i2, 20), Arg(&_i3, 0), &handle);
+        _TestUtil.TSTEK(_text + 270056 /* EK = "pckcov.bes" */, 10, Arg(&_i1, 1), Arg(&_i2, 20), Arg(&_i3, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKCOV(_text + 270056 /* "pckcov.bes" */, 10, &frame[0], cover);
+        _SpiceLib.PCKCOV(_text + 270056 /* EK = "pckcov.bes" */, 10, &frame[0], cover);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
 
         // ******************************************************
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.INSRTI(&frame[i - 1], xids);
         }
 
-        _SpiceLib.PCKFRM(_text + 269808 /* "pckcov.bpc" */, 10, ids);
+        _SpiceLib.PCKFRM(_text + 269808 /* PCK = "pckcov.bpc" */, 10, ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -406,7 +406,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INSRTI(Arg(&_i1, -1000000), ids);
 
-        _SpiceLib.PCKFRM(_text + 269808 /* "pckcov.bpc" */, 10, ids);
+        _SpiceLib.PCKFRM(_text + 269808 /* PCK = "pckcov.bpc" */, 10, ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SSIZEI(Arg(&_i1, nfrm), ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.PCKFRM(_text + 269960 /* "pckcov.xsp" */, 10, ids);
+        _SpiceLib.PCKFRM(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10, ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20, ok);
 
         //
@@ -442,7 +442,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 270208 /* "Try to find frames for a CK." */, 28);
 
-        _SpiceLib.PCKFRM(_text + 270008 /* "pckcov.bc" */, 9, ids);
+        _SpiceLib.PCKFRM(_text + 270008 /* CK = "pckcov.bc" */, 9, ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
@@ -450,7 +450,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 270240 /* "Try to find frames for an EK." */, 29);
 
-        _SpiceLib.PCKFRM(_text + 270056 /* "pckcov.bes" */, 10, ids);
+        _SpiceLib.PCKFRM(_text + 270056 /* EK = "pckcov.bes" */, 10, ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22, ok);
 
         //
@@ -458,25 +458,25 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 270272 /* "Try to find frames for an SPK." */, 30);
 
-        _SpiceLib.PCKFRM(_text + 270040 /* "pckcov.bsp" */, 10, ids);
+        _SpiceLib.PCKFRM(_text + 270040 /* SPK = "pckcov.bsp" */, 10, ids);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22, ok);
 
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 269808 /* "pckcov.bpc" */, 10);
+        _SpiceLib.DELFIL(_text + 269808 /* PCK = "pckcov.bpc" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 269960 /* "pckcov.xsp" */, 10);
+        _SpiceLib.DELFIL(_text + 269960 /* XFRPCK = "pckcov.xsp" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 270008 /* "pckcov.bc" */, 9);
+        _SpiceLib.DELFIL(_text + 270008 /* CK = "pckcov.bc" */, 9);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 270056 /* "pckcov.bes" */, 10);
+        _SpiceLib.DELFIL(_text + 270056 /* EK = "pckcov.bes" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 270040 /* "pckcov.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 270040 /* SPK = "pckcov.bsp" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

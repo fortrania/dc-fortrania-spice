@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
         //
         // For planetographic coordinates, check the longitude sense.
         //
-        if (IsEqual(corsys, corsys_len, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+        if (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             if ((sense_value != 1) && (sense_value != -1))
             {
@@ -422,7 +422,7 @@ public unsafe partial class SpiceLib
         //
         // The rectangular case is trivial; handle it now.
         //
-        if (IsEqual(corsys, corsys_len, _text + 149944 /* "RECTANGULAR" */, 11))
+        if (IsEqual(corsys, corsys_len, _text + 149944 /* RECSYS = "RECTANGULAR" */, 11))
         {
             //
             // The output system is rectangular. Just indicate the
@@ -542,7 +542,7 @@ public unsafe partial class SpiceLib
             // Planetographic  Longitude, Latitude, Altitude
             //
             //
-            if (IsEqual(corsys, corsys_len, _text + 149976 /* "LATITUDINAL" */, 11))
+            if (IsEqual(corsys, corsys_len, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
             {
                 //
                 // The radial derivative sign was computed; the
@@ -552,7 +552,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = 0;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 149992 /* "SPHERICAL" */, 9))
+            else if (IsEqual(corsys, corsys_len, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
             {
                 //
                 // The radial derivative sign was computed; the
@@ -572,7 +572,7 @@ public unsafe partial class SpiceLib
                 //
                 cdsign[1] = 0;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 173992 /* "RA/DEC" */, 6))
+            else if (IsEqual(corsys, corsys_len, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
             {
                 //
                 // RA/Dec derivatives are assigned in the same manner
@@ -582,7 +582,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = 0;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 150008 /* "GEODETIC" */, 8))
+            else if (IsEqual(corsys, corsys_len, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
             {
                 //
                 // Altitude plays the role of radius for this
@@ -592,7 +592,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = dpsign;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+            else if (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Altitude plays the role of radius for this
@@ -602,7 +602,7 @@ public unsafe partial class SpiceLib
                 cdsign[1] = 0;
                 cdsign[2] = dpsign;
             }
-            else if (IsEqual(corsys, corsys_len, _text + 149960 /* "CYLINDRICAL" */, 11))
+            else if (IsEqual(corsys, corsys_len, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
             {
                 cdsign[0] = 0;
                 cdsign[1] = 0;
@@ -646,7 +646,7 @@ public unsafe partial class SpiceLib
         // Planetodetic and planetographic coordinate systems are a special
         // case.
         //
-        if ((IsEqual(corsys, corsys_len, _text + 150008 /* "GEODETIC" */, 8)) || (IsEqual(corsys, corsys_len, _text + 55000 /* "PLANETOGRAPHIC" */, 14)))
+        if ((IsEqual(corsys, corsys_len, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)))
         {
             //
             // Instead of defining the MRTN frame using the input
@@ -664,7 +664,7 @@ public unsafe partial class SpiceLib
 
             LATREC(Arg(&_d1, 1.0), &lon, &lat, normal);
         }
-        else if (IsEqual(corsys, corsys_len, _text + 149960 /* "CYLINDRICAL" */, 11))
+        else if (IsEqual(corsys, corsys_len, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             //
             // The normal vector is aligned with the local radial
@@ -722,13 +722,13 @@ public unsafe partial class SpiceLib
         //    Planetographic  Longitude, Latitude, Altitude
         //
         //
-        if (IsEqual(corsys, corsys_len, _text + 149976 /* "LATITUDINAL" */, 11))
+        if (IsEqual(corsys, corsys_len, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11))
         {
             cdsign[0] = rtnsgn[0];
             cdsign[1] = rtnsgn[1];
             cdsign[2] = rtnsgn[2];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 149992 /* "SPHERICAL" */, 9))
+        else if (IsEqual(corsys, corsys_len, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
             //
             // For spherical coordinate systems, the sign of the
@@ -739,19 +739,19 @@ public unsafe partial class SpiceLib
             cdsign[1] = -rtnsgn[2];
             cdsign[2] = rtnsgn[1];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 173992 /* "RA/DEC" */, 6))
+        else if (IsEqual(corsys, corsys_len, _text + 173992 /* RADSYS = "RA/DEC" */, 6))
         {
             cdsign[0] = rtnsgn[0];
             cdsign[1] = rtnsgn[1];
             cdsign[2] = rtnsgn[2];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 150008 /* "GEODETIC" */, 8))
+        else if (IsEqual(corsys, corsys_len, _text + 150008 /* GEOSYS = "GEODETIC" */, 8))
         {
             cdsign[0] = rtnsgn[1];
             cdsign[1] = rtnsgn[2];
             cdsign[2] = rtnsgn[0];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(corsys, corsys_len, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
             //
             // For planetographic coordinates, altitude and latitude
@@ -763,7 +763,7 @@ public unsafe partial class SpiceLib
             cdsign[1] = rtnsgn[2];
             cdsign[2] = rtnsgn[0];
         }
-        else if (IsEqual(corsys, corsys_len, _text + 149960 /* "CYLINDRICAL" */, 11))
+        else if (IsEqual(corsys, corsys_len, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
             cdsign[0] = rtnsgn[0];
             cdsign[1] = rtnsgn[1];

@@ -260,7 +260,6 @@ public unsafe partial class SpiceLib
         byte* tststr = _locals + 90;
         int i = 0;
         int iostat = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -286,7 +285,7 @@ public unsafe partial class SpiceLib
             //
             // Store NULL into NULLCH.
             //
-            *nullch = *Arg(&_c1, 0);
+            *nullch = *ToCharacter(0);
 
             //
             // Set all of the characters of PRENUL to nulls.

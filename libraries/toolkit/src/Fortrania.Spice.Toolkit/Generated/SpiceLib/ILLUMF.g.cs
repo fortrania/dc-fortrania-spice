@@ -1403,7 +1403,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 72664 /* "ILLUMF" */, 6);
+        _CHKIN_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
 
         //
         // Counter initialization is done separately.
@@ -1431,7 +1431,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                 *incdnc = incdnc_value;
                 *emissn = emissn_value;
                 *visibl = visibl_value;
@@ -1479,7 +1479,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1521,7 +1521,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                 *incdnc = incdnc_value;
                 *emissn = emissn_value;
                 *visibl = visibl_value;
@@ -1545,7 +1545,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 72672 /* "Returned shape value from method string was <#>." */, 48);
                 _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
                 SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                 *incdnc = incdnc_value;
                 *emissn = emissn_value;
                 *visibl = visibl_value;
@@ -1563,7 +1563,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
                 _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                 SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                 *incdnc = incdnc_value;
                 *emissn = emissn_value;
                 *visibl = visibl_value;
@@ -1591,7 +1591,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1608,7 +1608,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 73152 /* "In computing illumination angles, the observing body and target body are the same. Both are #." */, 94);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1625,7 +1625,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1638,7 +1638,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
             SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1656,7 +1656,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             _ERRINT_core(_text + 992 /* "#" */, 1, center);
             SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1696,7 +1696,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1723,7 +1723,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1754,7 +1754,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                 *incdnc = incdnc_value;
                 *emissn = emissn_value;
                 *visibl = visibl_value;
@@ -1781,7 +1781,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                 *incdnc = incdnc_value;
                 *emissn = emissn_value;
                 *visibl = visibl_value;
@@ -1801,7 +1801,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1336 /* "The computation method # was not recognized. " */, 45);
             _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
             SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+            _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
             *incdnc = incdnc_value;
             *emissn = emissn_value;
             *visibl = visibl_value;
@@ -1856,7 +1856,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+                    _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
                     *incdnc = incdnc_value;
                     *emissn = emissn_value;
                     *visibl = visibl_value;
@@ -1901,7 +1901,7 @@ public unsafe partial class SpiceLib
         // TRGEPC and SRVFEC were already set before the illumination
         // angle computation.
         //
-        _CHKOUT_core(_text + 72664 /* "ILLUMF" */, 6);
+        _CHKOUT_core(_text + 72664 /* RNAME = "ILLUMF" */, 6);
         *incdnc = incdnc_value;
         *emissn = emissn_value;
         *visibl = visibl_value;

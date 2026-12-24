@@ -448,7 +448,7 @@ public unsafe partial class FrmDiffMain
         Assign(hlpmsg + 26 * 80, 80, _text + 1984 /* "   statistical analysis of the rotation differences." */, 52);
         Assign(hlpmsg + 27 * 80, 80, _text + 216 /* " " */, 1);
 
-        _SpiceLib.REPMC(hlpmsg, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* "frmdiff" */, 7, hlpmsg, 80);
+        _SpiceLib.REPMC(hlpmsg, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* PGMNAM = "frmdiff" */, 7, hlpmsg, 80);
 
         //
         // Initialize usage display.
@@ -487,64 +487,64 @@ public unsafe partial class FrmDiffMain
         Assign(usgmsg + 31 * 80, 80, _text + 3536 /* "      #  <number of significant digits: # to # (default: #)>" */, 60);
         Assign(usgmsg + 32 * 80, 80, _text + 216 /* " " */, 1);
 
-        _SpiceLib.REPMC(usgmsg, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* "frmdiff" */, 7, usgmsg, 80);
-        _SpiceLib.REPMC(usgmsg + 4 * 80, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* "frmdiff" */, 7, usgmsg + 4 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 5 * 80, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* "frmdiff" */, 7, usgmsg + 5 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 6 * 80, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* "frmdiff" */, 7, usgmsg + 6 * 80, 80);
+        _SpiceLib.REPMC(usgmsg, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* PGMNAM = "frmdiff" */, 7, usgmsg, 80);
+        _SpiceLib.REPMC(usgmsg + 4 * 80, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* PGMNAM = "frmdiff" */, 7, usgmsg + 4 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 5 * 80, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* PGMNAM = "frmdiff" */, 7, usgmsg + 5 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 6 * 80, 80, _text + 2040 /* "#" */, 1, _text + 2048 /* PGMNAM = "frmdiff" */, 7, usgmsg + 6 * 80, 80);
 
-        _SpiceLib.REPMC(usgmsg + 12 * 80, 80, _text + 2040 /* "#" */, 1, _text /* "-k" */, 2, usgmsg + 12 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 13 * 80, 80, _text + 2040 /* "#" */, 1, _text + 16 /* "-f1" */, 3, usgmsg + 13 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 14 * 80, 80, _text + 2040 /* "#" */, 1, _text + 8 /* "-t1" */, 3, usgmsg + 14 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 15 * 80, 80, _text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3, usgmsg + 15 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 16 * 80, 80, _text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3, usgmsg + 16 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 17 * 80, 80, _text + 2040 /* "#" */, 1, _text + 48 /* "-f2" */, 3, usgmsg + 17 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 18 * 80, 80, _text + 2040 /* "#" */, 1, _text + 40 /* "-t2" */, 3, usgmsg + 18 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 19 * 80, 80, _text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3, usgmsg + 19 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 20 * 80, 80, _text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3, usgmsg + 20 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 72 /* "-a" */, 2, usgmsg + 21 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 80 /* "-m" */, 2, usgmsg + 22 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 23 * 80, 80, _text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2, usgmsg + 23 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 24 * 80, 80, _text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2, usgmsg + 24 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 25 * 80, 80, _text + 2040 /* "#" */, 1, _text + 104 /* "-n" */, 2, usgmsg + 25 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 12 * 80, 80, _text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2, usgmsg + 12 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 13 * 80, 80, _text + 2040 /* "#" */, 1, _text + 16 /* FF1KEY = "-f1" */, 3, usgmsg + 13 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 14 * 80, 80, _text + 2040 /* "#" */, 1, _text + 8 /* TF1KEY = "-t1" */, 3, usgmsg + 14 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 15 * 80, 80, _text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3, usgmsg + 15 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 16 * 80, 80, _text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3, usgmsg + 16 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 17 * 80, 80, _text + 2040 /* "#" */, 1, _text + 48 /* FF2KEY = "-f2" */, 3, usgmsg + 17 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 18 * 80, 80, _text + 2040 /* "#" */, 1, _text + 40 /* TF2KEY = "-t2" */, 3, usgmsg + 18 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 19 * 80, 80, _text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3, usgmsg + 19 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 20 * 80, 80, _text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3, usgmsg + 20 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 72 /* AVKEY = "-a" */, 2, usgmsg + 21 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 80 /* AVFKEY = "-m" */, 2, usgmsg + 22 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 23 * 80, 80, _text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2, usgmsg + 23 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 24 * 80, 80, _text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2, usgmsg + 24 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 25 * 80, 80, _text + 2040 /* "#" */, 1, _text + 104 /* NSTKEY = "-n" */, 2, usgmsg + 25 * 80, 80);
         _SpiceLib.REPMI(usgmsg + 25 * 80, 80, _text + 2040 /* "#" */, 1, Arg(&_i1, minitr), usgmsg + 25 * 80, 80);
         _SpiceLib.REPMI(usgmsg + 25 * 80, 80, _text + 2040 /* "#" */, 1, Arg(&_i1, maxitr), usgmsg + 25 * 80, 80);
         _SpiceLib.REPMI(usgmsg + 25 * 80, 80, _text + 2040 /* "#" */, 1, Arg(&_i1, defitr), usgmsg + 25 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 26 * 80, 80, _text + 2040 /* "#" */, 1, _text + 112 /* "-s" */, 2, usgmsg + 26 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 120 /* "-f" */, 2, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 128 /* "-t" */, 2, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 136 /* "-o" */, 2, usgmsg + 29 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 144 /* "-x" */, 2, usgmsg + 30 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 26 * 80, 80, _text + 2040 /* "#" */, 1, _text + 112 /* STPKEY = "-s" */, 2, usgmsg + 26 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 120 /* FMTKEY = "-f" */, 2, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 128 /* TYPKEY = "-t" */, 2, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 136 /* ANOKEY = "-o" */, 2, usgmsg + 29 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 144 /* ANUKEY = "-x" */, 2, usgmsg + 30 * 80, 80);
 
-        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3600 /* "yes" */, 3, usgmsg + 21 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3608 /* "no" */, 2, usgmsg + 21 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3608 /* "no" */, 2, usgmsg + 21 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3616 /* "from" */, 4, usgmsg + 22 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3624 /* "to" */, 2, usgmsg + 22 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3616 /* "from" */, 4, usgmsg + 22 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3632 /* "et" */, 2, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3640 /* "sclk" */, 4, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3648 /* "sclkd" */, 5, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3656 /* "ticks" */, 5, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3632 /* "et" */, 2, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3632 /* "et" */, 2, usgmsg + 27 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3664 /* "basic" */, 5, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3672 /* "stats" */, 5, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3680 /* "dumpaa" */, 6, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3688 /* "dumpm" */, 5, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3696 /* "dumpqs" */, 6, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3704 /* "dumpqo" */, 6, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3712 /* "dumpea" */, 6, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3720 /* "dumpc" */, 5, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3728 /* "dumpg" */, 5, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3664 /* "basic" */, 5, usgmsg + 28 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3736 /* "z" */, 1, usgmsg + 29 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3744 /* "y" */, 1, usgmsg + 29 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3752 /* "x" */, 1, usgmsg + 29 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 128 /* "-t" */, 2, usgmsg + 30 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3680 /* "dumpaa" */, 6, usgmsg + 30 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 128 /* "-t" */, 2, usgmsg + 30 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3712 /* "dumpea" */, 6, usgmsg + 30 * 80, 80);
-        _SpiceLib.REPMC(usgmsg + 31 * 80, 80, _text + 2040 /* "#" */, 1, _text + 152 /* "-d" */, 2, usgmsg + 31 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3600 /* YESVAL = "yes" */, 3, usgmsg + 21 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3608 /* NOVAL = "no" */, 2, usgmsg + 21 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 21 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3608 /* NOVAL = "no" */, 2, usgmsg + 21 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3616 /* FRMVAL = "from" */, 4, usgmsg + 22 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3624 /* TOVAL = "to" */, 2, usgmsg + 22 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 22 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3616 /* FRMVAL = "from" */, 4, usgmsg + 22 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3632 /* ETVAL = "et" */, 2, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3640 /* SCSVAL = "sclk" */, 4, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3648 /* SCDVAL = "sclkd" */, 5, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3656 /* SCTVAL = "ticks" */, 5, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3632 /* ETVAL = "et" */, 2, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 27 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3632 /* ETVAL = "et" */, 2, usgmsg + 27 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3664 /* BASVAL = "basic" */, 5, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3672 /* STSVAL = "stats" */, 5, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3680 /* DAAVAL = "dumpaa" */, 6, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3688 /* DMVAL = "dumpm" */, 5, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3696 /* DQSVAL = "dumpqs" */, 6, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3704 /* DQOVAL = "dumpqo" */, 6, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3712 /* DEAVAL = "dumpea" */, 6, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3720 /* DCVAL = "dumpc" */, 5, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3728 /* DGVAL = "dumpg" */, 5, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 28 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3664 /* BASVAL = "basic" */, 5, usgmsg + 28 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3736 /* ZVAL = "z" */, 1, usgmsg + 29 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3744 /* YVAL = "y" */, 1, usgmsg + 29 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 29 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3752 /* XVAL = "x" */, 1, usgmsg + 29 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 128 /* TYPKEY = "-t" */, 2, usgmsg + 30 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3680 /* DAAVAL = "dumpaa" */, 6, usgmsg + 30 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 128 /* TYPKEY = "-t" */, 2, usgmsg + 30 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 30 * 80, 80, _text + 2040 /* "#" */, 1, _text + 3712 /* DEAVAL = "dumpea" */, 6, usgmsg + 30 * 80, 80);
+        _SpiceLib.REPMC(usgmsg + 31 * 80, 80, _text + 2040 /* "#" */, 1, _text + 152 /* DIGKEY = "-d" */, 2, usgmsg + 31 * 80, 80);
         _SpiceLib.REPMI(usgmsg + 31 * 80, 80, _text + 2040 /* "#" */, 1, Arg(&_i1, minsdg), usgmsg + 31 * 80, 80);
         _SpiceLib.REPMI(usgmsg + 31 * 80, 80, _text + 2040 /* "#" */, 1, Arg(&_i1, maxsdg), usgmsg + 31 * 80, 80);
         _SpiceLib.REPMI(usgmsg + 31 * 80, 80, _text + 2040 /* "#" */, 1, Arg(&_i1, defsdg), usgmsg + 31 * 80, 80);
@@ -564,7 +564,7 @@ public unsafe partial class FrmDiffMain
         // keys present? Display usage, help, or version and stop.
         //
         nargs_value = _SpiceLib.WDCNT(line, line_len);
-        if (nargs_value == 0 || clflag[_SpiceLib.ISRCHC(_text + 192 /* "-v" */, 2, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 176 /* "-help" */, 5, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 184 /* "-h" */, 2, Arg(&_i3, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 160 /* "-usage" */, 6, Arg(&_i4, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 168 /* "-u" */, 2, Arg(&_i5, maxkey), clkeys, 32) - 1] != 0)
+        if (nargs_value == 0 || clflag[_SpiceLib.ISRCHC(_text + 192 /* VKEY = "-v" */, 2, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 176 /* HLPKEY = "-help" */, 5, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 184 /* HKEY = "-h" */, 2, Arg(&_i3, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 160 /* USGKEY = "-usage" */, 6, Arg(&_i4, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 168 /* UKEY = "-u" */, 2, Arg(&_i5, maxkey), clkeys, 32) - 1] != 0)
         {
             //
             // Display version in all cases.
@@ -578,14 +578,14 @@ public unsafe partial class FrmDiffMain
             // Depending on what other information was requested, display
             // usage, help, or nothing and stop.
             //
-            if (nargs_value == 0 || clflag[_SpiceLib.ISRCHC(_text + 160 /* "-usage" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 168 /* "-u" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
+            if (nargs_value == 0 || clflag[_SpiceLib.ISRCHC(_text + 160 /* USGKEY = "-usage" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 168 /* UKEY = "-u" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
             {
                 for (i_value = 1; i_value <= usgcnt; i_value += 1)
                 {
                     _SpiceLib.TOSTDO(usgmsg + (i_value - 1) * 80, 80);
                 }
             }
-            else if (clflag[_SpiceLib.ISRCHC(_text + 176 /* "-help" */, 5, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 184 /* "-h" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
+            else if (clflag[_SpiceLib.ISRCHC(_text + 176 /* HLPKEY = "-help" */, 5, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 184 /* HKEY = "-h" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
             {
                 for (i_value = 1; i_value <= hlpcnt; i_value += 1)
                 {
@@ -754,7 +754,7 @@ public unsafe partial class FrmDiffMain
         // are needed to process the rest of command line arguments. Start
         // with looking for kernels applicable to the first attitude set.
         //
-        i_value = _SpiceLib.ISRCHC(_text + 32 /* "-k1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 32 /* KE1KEY = "-k1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -772,7 +772,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 4544 /* "File '#' listed after '#' key does not exist." */, 45);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hline2, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                         _SpiceLib.SIGERR(_text + 4592 /* "SPICE(FILEDOESNTEXIST1)" */, 23);
                     }
                 }
@@ -780,7 +780,7 @@ public unsafe partial class FrmDiffMain
             else
             {
                 _SpiceLib.SETMSG(_text + 4616 /* "Although '#' key was provided on the command line no kernel file names were following it." */, 89);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                 _SpiceLib.SIGERR(_text + 4712 /* "SPICE(MISSINGFILENAMES1)" */, 24);
             }
         }
@@ -792,7 +792,7 @@ public unsafe partial class FrmDiffMain
         //
         // Second, look for kernels applicable to the second attitude set.
         //
-        i_value = _SpiceLib.ISRCHC(_text + 64 /* "-k2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 64 /* KE2KEY = "-k2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -810,7 +810,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 4544 /* "File '#' listed after '#' key does not exist." */, 45);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hline2, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                         _SpiceLib.SIGERR(_text + 4744 /* "SPICE(FILEDOESNTEXIST2)" */, 23);
                     }
                 }
@@ -818,7 +818,7 @@ public unsafe partial class FrmDiffMain
             else
             {
                 _SpiceLib.SETMSG(_text + 4616 /* "Although '#' key was provided on the command line no kernel file names were following it." */, 89);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                 _SpiceLib.SIGERR(_text + 4768 /* "SPICE(MISSINGFILENAMES2)" */, 24);
             }
         }
@@ -830,7 +830,7 @@ public unsafe partial class FrmDiffMain
         //
         // Last, look for kernels applicable to both attitude sets.
         //
-        i_value = _SpiceLib.ISRCHC(_text /* "-k" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text /* KERKEY = "-k" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -848,7 +848,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 4544 /* "File '#' listed after '#' key does not exist." */, 45);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hline2, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
                         _SpiceLib.SIGERR(_text + 4800 /* "SPICE(FILEDOESNTEXIST3)" */, 23);
                     }
                 }
@@ -856,7 +856,7 @@ public unsafe partial class FrmDiffMain
             else
             {
                 _SpiceLib.SETMSG(_text + 4616 /* "Although '#' key was provided on the command line no kernel file names were following it." */, 89);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
                 _SpiceLib.SIGERR(_text + 4824 /* "SPICE(MISSINGFILENAMES3)" */, 24);
             }
         }
@@ -919,7 +919,7 @@ public unsafe partial class FrmDiffMain
         Assign(ffrnam, ffrnam_len, _text + 216 /* " " */, 1);
         ffrid[0] = 0;
 
-        i_value = _SpiceLib.ISRCHC(_text + 16 /* "-f1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 16 /* FF1KEY = "-f1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -944,7 +944,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 16 /* "-f1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 16 /* FF1KEY = "-f1" */, 3);
                     _SpiceLib.SIGERR(_text + 4992 /* "SPICE(BADFROMFRAME1SP1)" */, 23);
                 }
             }
@@ -960,7 +960,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 16 /* "-f1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 16 /* FF1KEY = "-f1" */, 3);
                     _SpiceLib.SIGERR(_text + 5016 /* "SPICE(BADFROMFRAME1SP2)" */, 23);
                 }
             }
@@ -974,7 +974,7 @@ public unsafe partial class FrmDiffMain
         tfrcid[0] = 0;
         tfrcls[0] = 0;
 
-        i_value = _SpiceLib.ISRCHC(_text + 8 /* "-t1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 8 /* TF1KEY = "-t1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -999,7 +999,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 8 /* "-t1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 8 /* TF1KEY = "-t1" */, 3);
                     _SpiceLib.SIGERR(_text + 5040 /* "SPICE(BADTOFRAME1SPEC1)" */, 23);
                 }
             }
@@ -1069,7 +1069,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 8 /* "-t1" */, 3);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 8 /* TF1KEY = "-t1" */, 3);
                         _SpiceLib.SIGERR(_text + 5064 /* "SPICE(BADTOFRAME1SPEC2)" */, 23);
                     }
                 }
@@ -1093,7 +1093,7 @@ public unsafe partial class FrmDiffMain
         cfrcls[0] = 0;
         cfrfnd[0] = 0;
 
-        i_value = _SpiceLib.ISRCHC(_text + 24 /* "-c1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 24 /* CF1KEY = "-c1" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0 && ((!IsEqual(kernam, kernam_len, _text + 216 /* " " */, 1) && iscpck[0] != 0) || (IsEqual(kernam, kernam_len, _text + 216 /* " " */, 1) && iscpck[1] != 0)))
         {
@@ -1134,7 +1134,7 @@ public unsafe partial class FrmDiffMain
                 if (!(IsEqual(hartyp, 7, _text + 4528 /* "DAF/CK" */, 6) || IsEqual(hartyp, 7, _text + 4536 /* "DAF/PCK" */, 7)))
                 {
                     _SpiceLib.SETMSG(_text + 5088 /* "'#' option cannot be used in this run because the file '#' is not a CK or binary PCK." */, 85);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                     _SpiceLib.SIGERR(_text + 5176 /* "SPICE(BADCOVFRAME1SPEC1)" */, 24);
                 }
@@ -1142,7 +1142,7 @@ public unsafe partial class FrmDiffMain
             else
             {
                 _SpiceLib.SETMSG(_text + 5208 /* "'#' option cannot be used in this run because no files were specified on the command line." */, 90);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                 _SpiceLib.SIGERR(_text + 5304 /* "SPICE(BADCOVFRAME1SPEC2)" */, 24);
             }
 
@@ -1167,7 +1167,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                     _SpiceLib.SIGERR(_text + 5336 /* "SPICE(BADCOVFRAME1SPEC4)" */, 24);
                 }
 
@@ -1208,7 +1208,7 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, clssid);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                         _SpiceLib.SIGERR(_text + 5472 /* "SPICE(COVFRAME1NODATA1)" */, 23);
                     }
                 }
@@ -1216,7 +1216,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 5496 /* "The class of the frame '#' provided after '#' key does not match the kernel type of the file '#', to which the frame applies. The class was '#'; the kernel architecture/type were '#'." */, 183);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                     _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, &cfrcls[0]);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hartyp, 7);
@@ -1248,7 +1248,7 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 5712 /* "The file '#' does not contain any data for the ID '#'  specified after '#' key." */, 79);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                     _SpiceLib.SIGERR(_text + 5792 /* "SPICE(COVFRAME1NODATA2)" */, 23);
                 }
 
@@ -1293,7 +1293,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                     _SpiceLib.SIGERR(_text + 5816 /* "SPICE(BADCOVFRAME1SPEC5)" */, 24);
                 }
             }
@@ -1309,7 +1309,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                     _SpiceLib.SIGERR(_text + 5848 /* "SPICE(BADCOVFRAME1SPEC6)" */, 24);
                 }
             }
@@ -1326,7 +1326,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.SETMSG(_text + 5880 /* "Frame '#' (frame ID #) specified after '#' key is neither a PCK (class 2) or a CK (class 3) frame. Its class is #." */, 114);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, cfrnam, 32);
                 _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, &cfrid[0]);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
                 _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, &cfrcls[0]);
                 _SpiceLib.SIGERR(_text + 5816 /* "SPICE(BADCOVFRAME1SPEC5)" */, 24);
             }
@@ -1363,7 +1363,7 @@ public unsafe partial class FrmDiffMain
         Assign(ffrnam + 1 * ffrnam_len, ffrnam_len, _text + 216 /* " " */, 1);
         ffrid[1] = 0;
 
-        i_value = _SpiceLib.ISRCHC(_text + 48 /* "-f2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 48 /* FF2KEY = "-f2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -1388,7 +1388,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 48 /* "-f2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 48 /* FF2KEY = "-f2" */, 3);
                     _SpiceLib.SIGERR(_text + 6000 /* "SPICE(BADFROMFRAME2SP1)" */, 23);
                 }
             }
@@ -1404,7 +1404,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 48 /* "-f2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 48 /* FF2KEY = "-f2" */, 3);
                     _SpiceLib.SIGERR(_text + 6024 /* "SPICE(BADFROMFRAME2SP2)" */, 23);
                 }
             }
@@ -1418,7 +1418,7 @@ public unsafe partial class FrmDiffMain
         tfrcid[1] = 0;
         tfrcls[1] = 0;
 
-        i_value = _SpiceLib.ISRCHC(_text + 40 /* "-t2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 40 /* TF2KEY = "-t2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -1443,7 +1443,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 40 /* "-t2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 40 /* TF2KEY = "-t2" */, 3);
                     _SpiceLib.SIGERR(_text + 6048 /* "SPICE(BADTOFRAME2SPEC1)" */, 23);
                 }
             }
@@ -1508,7 +1508,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 40 /* "-t2" */, 3);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 40 /* TF2KEY = "-t2" */, 3);
                         _SpiceLib.SIGERR(_text + 6072 /* "SPICE(BADTOFRAME2SPEC2)" */, 23);
                     }
                 }
@@ -1532,7 +1532,7 @@ public unsafe partial class FrmDiffMain
         cfrcls[1] = 0;
         cfrfnd[1] = 0;
 
-        i_value = _SpiceLib.ISRCHC(_text + 56 /* "-c2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 56 /* CF2KEY = "-c2" */, 3, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0 && (!IsEqual(kernam + 1 * kernam_len, kernam_len, _text + 216 /* " " */, 1) && iscpck[1] != 0))
         {
@@ -1564,7 +1564,7 @@ public unsafe partial class FrmDiffMain
                 if (!(IsEqual(hartyp, 7, _text + 4528 /* "DAF/CK" */, 6) || IsEqual(hartyp, 7, _text + 4536 /* "DAF/PCK" */, 7)))
                 {
                     _SpiceLib.SETMSG(_text + 5088 /* "'#' option cannot be used in this run because the file '#' is not a CK or binary PCK." */, 85);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                     _SpiceLib.SIGERR(_text + 6096 /* "SPICE(BADCOVFRAME2SPEC1)" */, 24);
                 }
@@ -1572,7 +1572,7 @@ public unsafe partial class FrmDiffMain
             else
             {
                 _SpiceLib.SETMSG(_text + 5208 /* "'#' option cannot be used in this run because no files were specified on the command line." */, 90);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                 _SpiceLib.SIGERR(_text + 6128 /* "SPICE(BADCOVFRAME2SPEC2)" */, 24);
             }
 
@@ -1597,7 +1597,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                     _SpiceLib.SIGERR(_text + 6160 /* "SPICE(BADCOVFRAME2SPEC4)" */, 24);
                 }
 
@@ -1627,7 +1627,7 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, clssid);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                         _SpiceLib.SIGERR(_text + 6192 /* "SPICE(COVFRAME2NODATA1)" */, 23);
                     }
                 }
@@ -1635,7 +1635,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 5496 /* "The class of the frame '#' provided after '#' key does not match the kernel type of the file '#', to which the frame applies. The class was '#'; the kernel architecture/type were '#'." */, 183);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                     _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, &cfrcls[1]);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hartyp, 7);
@@ -1658,7 +1658,7 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 5712 /* "The file '#' does not contain any data for the ID '#'  specified after '#' key." */, 79);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hkrnam, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                     _SpiceLib.SIGERR(_text + 6248 /* "SPICE(COVFRAME2NODATA2)" */, 23);
                 }
 
@@ -1703,7 +1703,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                     _SpiceLib.SIGERR(_text + 6272 /* "SPICE(BADCOVFRAME2SPEC5)" */, 24);
                 }
             }
@@ -1719,7 +1719,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 4856 /* "'#' specified after '#' key is neither an integer number representing a legitimate frame ID nor a frame name recognized in SPICE." */, 129);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                     _SpiceLib.SIGERR(_text + 6304 /* "SPICE(BADCOVFRAME2SPEC6)" */, 24);
                 }
             }
@@ -1736,7 +1736,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.SETMSG(_text + 5880 /* "Frame '#' (frame ID #) specified after '#' key is neither a PCK (class 2) or a CK (class 3) frame. Its class is #." */, 114);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, cfrnam + 1 * 32, 32);
                 _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, &cfrid[1]);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
                 _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, &cfrcls[1]);
                 _SpiceLib.SIGERR(_text + 6272 /* "SPICE(BADCOVFRAME2SPEC5)" */, 24);
             }
@@ -1752,17 +1752,17 @@ public unsafe partial class FrmDiffMain
         // Process angular velocity comparison command line key and set
         // the output angular velocity flag (AVFLG) based on its value.
         //
-        i_value = _SpiceLib.ISRCHC(_text + 72 /* "-a" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 72 /* AVKEY = "-a" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         *avflg = 0;
 
         if (clflag[i_value - 1] != 0)
         {
-            if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3600 /* "yes" */, 3))
+            if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3600 /* YESVAL = "yes" */, 3))
             {
                 *avflg = 1;
             }
-            else if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3608 /* "no" */, 2))
+            else if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3608 /* NOVAL = "no" */, 2))
             {
                 *avflg = 0;
             }
@@ -1770,9 +1770,9 @@ public unsafe partial class FrmDiffMain
             {
                 _SpiceLib.SETMSG(_text + 6336 /* "Angular velocity comparison flag '#' specified after '#' key is not recognized. Recognized values are '#' and '#'." */, 114);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 72 /* "-a" */, 2);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3600 /* "yes" */, 3);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3608 /* "no" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 72 /* AVKEY = "-a" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3600 /* YESVAL = "yes" */, 3);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3608 /* NOVAL = "no" */, 2);
                 _SpiceLib.SIGERR(_text + 6456 /* "SPICE(BADAVFLAG)" */, 16);
             }
         }
@@ -1781,15 +1781,15 @@ public unsafe partial class FrmDiffMain
         // Process angular velocity frame command line key and set the
         // output angular velocity frame flag (AVFFLG) based on its value.
         //
-        i_value = _SpiceLib.ISRCHC(_text + 80 /* "-m" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 80 /* AVFKEY = "-m" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
-            if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3616 /* "from" */, 4))
+            if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3616 /* FRMVAL = "from" */, 4))
             {
                 *avfflg = 0;
             }
-            else if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3624 /* "to" */, 2))
+            else if (_SpiceLib.EQSTR(clvals + (i_value - 1) * 1024, 1024, _text + 3624 /* TOVAL = "to" */, 2))
             {
                 *avfflg = 1;
             }
@@ -1797,9 +1797,9 @@ public unsafe partial class FrmDiffMain
             {
                 _SpiceLib.SETMSG(_text + 6480 /* "Angular velocity frame flag '#' specified after '#' key is not recognized. Recognized values are '#' and '#'." */, 109);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 80 /* "-m" */, 2);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3616 /* "from" */, 4);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3624 /* "to" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 80 /* AVFKEY = "-m" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3616 /* FRMVAL = "from" */, 4);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3624 /* TOVAL = "to" */, 2);
                 _SpiceLib.SIGERR(_text + 6592 /* "SPICE(BADAVFRAMEFLAG)" */, 21);
             }
         }
@@ -1824,7 +1824,7 @@ public unsafe partial class FrmDiffMain
         Assign(time, 1024, _text + 216 /* " " */, 1);
         et[0] = _SpiceLib.DPMIN();
 
-        i_value = _SpiceLib.ISRCHC(_text + 88 /* "-b" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 88 /* BEGKEY = "-b" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -1835,7 +1835,7 @@ public unsafe partial class FrmDiffMain
         Assign(time + 1 * 1024, 1024, _text + 216 /* " " */, 1);
         et[1] = _SpiceLib.DPMAX();
 
-        i_value = _SpiceLib.ISRCHC(_text + 96 /* "-e" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 96 /* ENDKEY = "-e" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -2147,8 +2147,8 @@ public unsafe partial class FrmDiffMain
         if (IsEqual(cfrnam, 32, _text + 216 /* " " */, 1) && IsEqual(cfrnam + 1 * 32, 32, _text + 216 /* " " */, 1) && (IsEqual(time, 1024, _text + 216 /* " " */, 1) || IsEqual(time + 1 * 1024, 1024, _text + 216 /* " " */, 1)))
         {
             _SpiceLib.SETMSG(_text + 7672 /* "Cannot determine time range for comparison. Both start time and stop time must be provided using '#' and '#' keys when no coverage look up frames and kernels from which coverage can be obtained automatically are given on the command line." */, 238);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2);
+            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2);
+            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2);
             _SpiceLib.SIGERR(_text + 7912 /* "SPICE(NOTIMEBOUNDS1)" */, 20);
         }
 
@@ -2458,8 +2458,8 @@ public unsafe partial class FrmDiffMain
             _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text + 9184 /* "the CK frame '#' (class ID '#')" */, 31, covdsc, 1024);
             _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, cfrnam, 32, covdsc, 1024);
             _SpiceLib.REPMI(covdsc, 1024, _text + 2040 /* "#" */, 1, &cfrcid[0], covdsc, 1024);
-            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text /* "-k" */, 2, covdsc, 1024);
-            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3, covdsc, 1024);
+            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2, covdsc, 1024);
+            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3, covdsc, 1024);
         }
         else if ((!IsEqual(kernam, kernam_len, _text + 216 /* " " */, 1) && !(iscpck[0] != 0) && cfrcls[0] == 2) || (IsEqual(kernam, kernam_len, _text + 216 /* " " */, 1) && !IsEqual(kernam + 1 * kernam_len, kernam_len, _text + 216 /* " " */, 1) && !(iscpck[1] != 0) && cfrcls[0] == 2) || (IsEqual(kernam, kernam_len, _text + 216 /* " " */, 1) && IsEqual(kernam + 1 * kernam_len, kernam_len, _text + 216 /* " " */, 1) && cfrcls[0] == 2))
         {
@@ -2572,8 +2572,8 @@ public unsafe partial class FrmDiffMain
             _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text + 9656 /* "the PCK frame '#' (class ID '#')" */, 32, covdsc, 1024);
             _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, cfrnam, 32, covdsc, 1024);
             _SpiceLib.REPMI(covdsc, 1024, _text + 2040 /* "#" */, 1, &cfrcid[0], covdsc, 1024);
-            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text /* "-k" */, 2, covdsc, 1024);
-            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3, covdsc, 1024);
+            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2, covdsc, 1024);
+            _SpiceLib.REPMC(covdsc, 1024, _text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3, covdsc, 1024);
         }
 
         //
@@ -2815,8 +2815,8 @@ public unsafe partial class FrmDiffMain
             _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text + 9184 /* "the CK frame '#' (class ID '#')" */, 31, covdsc + 1 * 1024, 1024);
             _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, cfrnam + 1 * 32, 32, covdsc + 1 * 1024, 1024);
             _SpiceLib.REPMI(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, &cfrcid[1], covdsc + 1 * 1024, 1024);
-            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text /* "-k" */, 2, covdsc + 1 * 1024, 1024);
-            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3, covdsc + 1 * 1024, 1024);
+            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2, covdsc + 1 * 1024, 1024);
+            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3, covdsc + 1 * 1024, 1024);
         }
         else if ((!IsEqual(kernam + 1 * kernam_len, kernam_len, _text + 216 /* " " */, 1) && !(iscpck[1] != 0) && cfrcls[1] == 2) || (IsEqual(kernam + 1 * kernam_len, kernam_len, _text + 216 /* " " */, 1) && cfrcls[1] == 2))
         {
@@ -2913,8 +2913,8 @@ public unsafe partial class FrmDiffMain
             _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text + 9656 /* "the PCK frame '#' (class ID '#')" */, 32, covdsc + 1 * 1024, 1024);
             _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, cfrnam + 1 * 32, 32, covdsc + 1 * 1024, 1024);
             _SpiceLib.REPMI(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, &cfrcid[1], covdsc + 1 * 1024, 1024);
-            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text /* "-k" */, 2, covdsc + 1 * 1024, 1024);
-            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3, covdsc + 1 * 1024, 1024);
+            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2, covdsc + 1 * 1024, 1024);
+            _SpiceLib.REPMC(covdsc + 1 * 1024, 1024, _text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3, covdsc + 1 * 1024, 1024);
         }
 
         //
@@ -2929,10 +2929,10 @@ public unsafe partial class FrmDiffMain
         if (_SpiceLib.WNCARD(cover1) == 0 && _SpiceLib.WNCARD(cover2) == 0 && (IsEqual(time, 1024, _text + 216 /* " " */, 1) || IsEqual(time + 1 * 1024, 1024, _text + 216 /* " " */, 1)))
         {
             _SpiceLib.SETMSG(_text + 11008 /* "Insufficient information was provided on the command line to determine time range for comparison. If the program is run with kernel sets that include CKs and/or binary PCKs, the '#' and/or '#' keys can be used to direct the program to determine default coverage using data from the files. Otherwise, both of the '#' and '#' keys must be used to specify the start and stop times of the comparison window." */, 403);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* "-c1" */, 3);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* "-c2" */, 3);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2);
-            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2);
+            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 24 /* CF1KEY = "-c1" */, 3);
+            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 56 /* CF2KEY = "-c2" */, 3);
+            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2);
+            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2);
             _SpiceLib.SIGERR(_text + 11416 /* "SPICE(NOTIMEBOUNDS8)" */, 20);
         }
 
@@ -2991,8 +2991,8 @@ public unsafe partial class FrmDiffMain
             if (_SpiceLib.WNCARD(cover1) == 0)
             {
                 _SpiceLib.SETMSG(_text + 11616 /* "Cannot determine time range for comparison because the intersection of the coverage windows obtained by examining kernels provided on the command line does not overlap the time range specified in the command line using '#' and/or '#' keys. # # # " */, 246);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, covdsc, 1024);
                 if (!IsEqual(covdsc, 1024, covdsc + 1 * 1024, 1024))
                 {
@@ -3022,8 +3022,8 @@ public unsafe partial class FrmDiffMain
             if (_SpiceLib.WNCARD(cmpwin) == 0)
             {
                 _SpiceLib.SETMSG(_text + 11888 /* "Cannot determine time range for comparison because the coverage window obtained by examining the kernels provided on the command line does not overlap the time range specified in the command line using '#' and/or '#' keys. # # #" */, 228);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, covdsc, 1024);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, covdsc + 1 * 1024, 1024);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, timdsc, 1024);
@@ -3042,8 +3042,8 @@ public unsafe partial class FrmDiffMain
             if (_SpiceLib.WNCARD(cmpwin) == 0)
             {
                 _SpiceLib.SETMSG(_text + 11888 /* "Cannot determine time range for comparison because the coverage window obtained by examining the kernels provided on the command line does not overlap the time range specified in the command line using '#' and/or '#' keys. # # #" */, 228);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, covdsc, 1024);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, covdsc + 1 * 1024, 1024);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, timdsc, 1024);
@@ -3076,28 +3076,28 @@ public unsafe partial class FrmDiffMain
         //
         // Start with the type of output. Default type is basic.
         //
-        Assign(diftyp, diftyp_len, _text + 3664 /* "basic" */, 5);
+        Assign(diftyp, diftyp_len, _text + 3664 /* BASVAL = "basic" */, 5);
 
-        i_value = _SpiceLib.ISRCHC(_text + 128 /* "-t" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 128 /* TYPKEY = "-t" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
             Assign(diftyp, diftyp_len, clvals + (i_value - 1) * 1024, 1024);
 
-            if (!(_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* "basic" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* "stats" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* "dumpg" */, 5)))
+            if (!(_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* STSVAL = "stats" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* DGVAL = "dumpg" */, 5)))
             {
                 _SpiceLib.SETMSG(_text + 12192 /* "Output type '#' specified after '#' key is not recognized. Recognized output types are '#', '#', '#', '#', '#', '#', '#', '#', and '#'." */, 135);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 128 /* "-t" */, 2);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3664 /* "basic" */, 5);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3672 /* "stats" */, 5);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3680 /* "dumpaa" */, 6);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3688 /* "dumpm" */, 5);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3696 /* "dumpqs" */, 6);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3704 /* "dumpqo" */, 6);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3712 /* "dumpea" */, 6);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3720 /* "dumpc" */, 5);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3728 /* "dumpg" */, 5);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 128 /* TYPKEY = "-t" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3664 /* BASVAL = "basic" */, 5);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3672 /* STSVAL = "stats" */, 5);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3680 /* DAAVAL = "dumpaa" */, 6);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3688 /* DMVAL = "dumpm" */, 5);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3696 /* DQSVAL = "dumpqs" */, 6);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3704 /* DQOVAL = "dumpqo" */, 6);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3712 /* DEAVAL = "dumpea" */, 6);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3720 /* DCVAL = "dumpc" */, 5);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3728 /* DGVAL = "dumpg" */, 5);
                 _SpiceLib.SIGERR(_text + 12328 /* "SPICE(BADOUTPUTTYPE)" */, 20);
             }
         }
@@ -3112,7 +3112,7 @@ public unsafe partial class FrmDiffMain
         step_value = 0.0;
         nitr_value = defitr;
 
-        i_value = _SpiceLib.ISRCHC(_text + 112 /* "-s" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+        i_value = _SpiceLib.ISRCHC(_text + 112 /* STPKEY = "-s" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
         if (clflag[i_value - 1] != 0)
         {
@@ -3134,7 +3134,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 12352 /* "Time step '#' specified after '#' key is smaller than # seconds." */, 64);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 112 /* "-s" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 112 /* STPKEY = "-s" */, 2);
                     _SpiceLib.ERRDP(_text + 2040 /* "#" */, 1, Arg(&_d1, stptol));
                     _SpiceLib.SIGERR(_text + 12424 /* "SPICE(STEPTOOSMALL1)" */, 20);
                 }
@@ -3201,10 +3201,10 @@ public unsafe partial class FrmDiffMain
                     *step = step_value;
                     _SpiceLib.ERRDP(_text + 2040 /* "#" */, 1, step);
                     step_value = *step;
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 112 /* "-s" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 112 /* STPKEY = "-s" */, 2);
                     _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, Arg(&_i1, maxitr));
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* "-b" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* "-e" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 88 /* BEGKEY = "-b" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 96 /* ENDKEY = "-e" */, 2);
                     if (!IsEqual(timdsc, 1024, _text + 216 /* " " */, 1))
                     {
                         if (!IsEqual(covdsc, 1024, _text + 216 /* " " */, 1) && !IsEqual(covdsc + 1 * 1024, 1024, _text + 216 /* " " */, 1))
@@ -3256,7 +3256,7 @@ public unsafe partial class FrmDiffMain
             {
                 _SpiceLib.SETMSG(_text + 13264 /* "Time step '#' specified after '#' key is not a DP number." */, 57);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 112 /* "-s" */, 2);
+                _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 112 /* STPKEY = "-s" */, 2);
                 _SpiceLib.SIGERR(_text + 13328 /* "SPICE(NOTANDPNUMBER)" */, 20);
             }
         }
@@ -3266,7 +3266,7 @@ public unsafe partial class FrmDiffMain
             // Step was not provided on the command line. What about the
             // number of steps?
             //
-            i_value = _SpiceLib.ISRCHC(_text + 104 /* "-n" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+            i_value = _SpiceLib.ISRCHC(_text + 104 /* NSTKEY = "-n" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
             if (clflag[i_value - 1] != 0)
             {
@@ -3285,7 +3285,7 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.SETMSG(_text + 13352 /* "Number of points must be an integer number between # and #. The number of points specified after the '#'  key was #." */, 116);
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, Arg(&_i1, minitr));
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, Arg(&_i1, maxitr));
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 104 /* "-n" */, 2);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 104 /* NSTKEY = "-n" */, 2);
                         *nitr = nitr_value;
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, nitr);
                         nitr_value = *nitr;
@@ -3296,7 +3296,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 13504 /* "Number of points '#' specified after '#'  key is not an integer number." */, 71);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 104 /* "-n" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 104 /* NSTKEY = "-n" */, 2);
                     _SpiceLib.SIGERR(_text + 13576 /* "SPICE(NOTANINTEGERNUMBER)" */, 25);
                 }
             }
@@ -3307,13 +3307,13 @@ public unsafe partial class FrmDiffMain
         // output time format was provided on the command line. Default
         // format is ET seconds. Default SCLK ID is zero (means "not set").
         //
-        Assign(timfmt, timfmt_len, _text + 3632 /* "et" */, 2);
+        Assign(timfmt, timfmt_len, _text + 3632 /* ETVAL = "et" */, 2);
         sclkid[0] = 0;
         sclkid[1] = 0;
 
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* "dumpg" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* DGVAL = "dumpg" */, 5))
         {
-            i_value = _SpiceLib.ISRCHC(_text + 120 /* "-f" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+            i_value = _SpiceLib.ISRCHC(_text + 120 /* FMTKEY = "-f" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
             if (clflag[i_value - 1] != 0)
             {
@@ -3323,10 +3323,10 @@ public unsafe partial class FrmDiffMain
                 // Time format should be either one of the recognized values
                 // or a valid picture for TIMOUT.
                 //
-                if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3632 /* "et" */, 2))
+                if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3632 /* ETVAL = "et" */, 2))
                 {
                 }
-                else if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3640 /* "sclk" */, 4) || _SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3648 /* "sclkd" */, 5) || _SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3656 /* "ticks" */, 5))
+                else if (_SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3640 /* SCSVAL = "sclk" */, 4) || _SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3648 /* SCDVAL = "sclkd" */, 5) || _SpiceLib.EQSTR(timfmt, timfmt_len, _text + 3656 /* SCTVAL = "ticks" */, 5))
                 {
                     //
                     // It's ET seconds. No checks are needed.
@@ -3395,7 +3395,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 13616 /* "The '#' time format specified after the '#' key cannot be used when neither of the 'to' frames ('#' and '#') # is a CK-based (class 3) frame." */, 141);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 120 /* "-f" */, 2);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 120 /* FMTKEY = "-f" */, 2);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, tfrnam, tfrnam_len);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, tfrnam + 1 * tfrnam_len, tfrnam_len);
                         if (!IsEqual(cfrnam, 32, _text + 216 /* " " */, 1) && !IsEqual(cfrnam + 1 * 32, 32, _text + 216 /* " " */, 1))
@@ -3444,7 +3444,7 @@ public unsafe partial class FrmDiffMain
                     if (IsEqual(timfmt, timfmt_len, _text + 216 /* " " */, 1))
                     {
                         _SpiceLib.SETMSG(_text + 13936 /* "The time format specified after the '#' key was blank." */, 54);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 120 /* "-f" */, 2);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 120 /* FMTKEY = "-f" */, 2);
                         _SpiceLib.SIGERR(_text + 13992 /* "SPICE(BLANKTIMEFORMAT)" */, 22);
                     }
 
@@ -3522,12 +3522,12 @@ public unsafe partial class FrmDiffMain
         axes[2] = 1;
         Assign(aunits, aunits_len, _text + 14016 /* "radians" */, 7);
 
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
         {
             //
             // Check if rotation order was provided.
             //
-            i_value = _SpiceLib.ISRCHC(_text + 136 /* "-o" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+            i_value = _SpiceLib.ISRCHC(_text + 136 /* ANOKEY = "-o" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
             if (clflag[i_value - 1] != 0)
             {
@@ -3550,15 +3550,15 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.NTHWD(hline, 1024, i, hword, 32, hint);
                         i_value = *i;
 
-                        if (_SpiceLib.EQSTR(hword, 32, _text + 3752 /* "x" */, 1))
+                        if (_SpiceLib.EQSTR(hword, 32, _text + 3752 /* XVAL = "x" */, 1))
                         {
                             axes[i_value - 1] = 1;
                         }
-                        else if (_SpiceLib.EQSTR(hword, 32, _text + 3744 /* "y" */, 1))
+                        else if (_SpiceLib.EQSTR(hword, 32, _text + 3744 /* YVAL = "y" */, 1))
                         {
                             axes[i_value - 1] = 2;
                         }
-                        else if (_SpiceLib.EQSTR(hword, 32, _text + 3736 /* "z" */, 1))
+                        else if (_SpiceLib.EQSTR(hword, 32, _text + 3736 /* ZVAL = "z" */, 1))
                         {
                             axes[i_value - 1] = 3;
                         }
@@ -3567,10 +3567,10 @@ public unsafe partial class FrmDiffMain
                             _SpiceLib.SETMSG(_text + 14024 /* "Token '#' in the rotation order  '#' specified after after the '#' key is not one of the recognized axis identifiers (#, #, #)." */, 127);
                             _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hword, 32);
                             _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hline, 1024);
-                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 136 /* "-o" */, 2);
-                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3752 /* "x" */, 1);
-                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3744 /* "y" */, 1);
-                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3736 /* "z" */, 1);
+                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 136 /* ANOKEY = "-o" */, 2);
+                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3752 /* XVAL = "x" */, 1);
+                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3744 /* YVAL = "y" */, 1);
+                            _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3736 /* ZVAL = "z" */, 1);
                             _SpiceLib.SIGERR(_text + 14152 /* "SPICE(BADROTATIONORDER1)" */, 24);
                         }
                     }
@@ -3583,7 +3583,7 @@ public unsafe partial class FrmDiffMain
                     {
                         _SpiceLib.SETMSG(_text + 14184 /* "Middle axis in the rotation order '#' specified after the '#' key matches one of the neighbors." */, 95);
                         _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hline, 1024);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 136 /* "-o" */, 2);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 136 /* ANOKEY = "-o" */, 2);
                         _SpiceLib.SIGERR(_text + 14280 /* "SPICE(BADROTATIONORDER2)" */, 24);
                     }
                 }
@@ -3591,10 +3591,10 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 14312 /* "The rotation order '#' specified after the '#' key is not a set of three space-delimited axes identifiers (#, #, #)." */, 116);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hline, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 136 /* "-o" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3752 /* "x" */, 1);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3744 /* "y" */, 1);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3736 /* "z" */, 1);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 136 /* ANOKEY = "-o" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3752 /* XVAL = "x" */, 1);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3744 /* YVAL = "y" */, 1);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 3736 /* ZVAL = "z" */, 1);
                     _SpiceLib.SIGERR(_text + 14432 /* "SPICE(BADROTATIONORDER3)" */, 24);
                 }
             }
@@ -3602,7 +3602,7 @@ public unsafe partial class FrmDiffMain
             //
             // Check if angle units were provided.
             //
-            i_value = _SpiceLib.ISRCHC(_text + 144 /* "-x" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+            i_value = _SpiceLib.ISRCHC(_text + 144 /* ANUKEY = "-x" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
             if (clflag[i_value - 1] != 0)
             {
@@ -3617,7 +3617,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 14560 /* "The angle units '#' specified after the '#' key are not recognized. Refer to the program's User's Guide for the list of supported units." */, 136);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, aunits, aunits_len);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 144 /* "-x" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 144 /* ANUKEY = "-x" */, 2);
                     _SpiceLib.SIGERR(_text + 14704 /* "SPICE(BADANGLEUNITS)" */, 20);
                 }
             }
@@ -3630,9 +3630,9 @@ public unsafe partial class FrmDiffMain
         //
         *sigdig = defsdg;
 
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* "dumpg" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* DGVAL = "dumpg" */, 5))
         {
-            i_value = _SpiceLib.ISRCHC(_text + 152 /* "-d" */, 2, Arg(&_i1, maxkey), clkeys, 32);
+            i_value = _SpiceLib.ISRCHC(_text + 152 /* DIGKEY = "-d" */, 2, Arg(&_i1, maxkey), clkeys, 32);
 
             if (clflag[i_value - 1] != 0)
             {
@@ -3647,7 +3647,7 @@ public unsafe partial class FrmDiffMain
                     if (*sigdig < minsdg || *sigdig > maxsdg)
                     {
                         _SpiceLib.SETMSG(_text + 14728 /* "The number of significant digits specified using the '#' key must be an integer number between # and #. It was #." */, 113);
-                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 152 /* "-d" */, 2);
+                        _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 152 /* DIGKEY = "-d" */, 2);
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, Arg(&_i1, minsdg));
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, Arg(&_i1, maxsdg));
                         _SpiceLib.ERRINT(_text + 2040 /* "#" */, 1, sigdig);
@@ -3658,7 +3658,7 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 14872 /* "The number of significant digits '#' specified after '#'  key is not an integer number." */, 87);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, clvals + (i_value - 1) * 1024, 1024);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 152 /* "-d" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 152 /* DIGKEY = "-d" */, 2);
                     _SpiceLib.SIGERR(_text + 14960 /* "SPICE(NOTINTEGERNUMBER2)" */, 24);
                 }
             }

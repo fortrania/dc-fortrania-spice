@@ -374,9 +374,9 @@ public unsafe partial class SpiceLib
         //
         // Fetch attributes of the surface mapping kernel variables.
         //
-        DTPOOL(_text + 245144 /* "NAIF_SURFACE_NAME" */, 17, &fndnam, &nname, ndtype, 1);
-        DTPOOL(_text + 245120 /* "NAIF_SURFACE_CODE" */, 17, &fndcde, &ncode, cdtype, 1);
-        DTPOOL(_text + 245096 /* "NAIF_SURFACE_BODY" */, 17, &fndbod, &nbody, bdtype, 1);
+        DTPOOL(_text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17, &fndnam, &nname, ndtype, 1);
+        DTPOOL(_text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17, &fndcde, &ncode, cdtype, 1);
+        DTPOOL(_text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17, &fndbod, &nbody, bdtype, 1);
 
         if (FAILED())
         {
@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
         {
             SETMSG(_text + 245200 /* "Surface mapping kernel variables are in an inconsistent state. # was #; # was #; # was #." */, 89);
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* "NAIF_SURFACE_NAME" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
 
             if (fndnam != 0)
             {
@@ -405,7 +405,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245304 /* "not found" */, 9);
             }
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* "NAIF_SURFACE_CODE" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
 
             if (fndcde != 0)
             {
@@ -416,7 +416,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245304 /* "not found" */, 9);
             }
 
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* "NAIF_SURFACE_BODY" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
 
             if (fndbod != 0)
             {
@@ -458,11 +458,11 @@ public unsafe partial class SpiceLib
         if ((*ndtype != 'C') || (*cdtype != 'N') || (*bdtype != 'N'))
         {
             SETMSG(_text + 245344 /* "Surface mapping kernel variable types are: # = #; # = #; # = #. These types must be, respectively, 'C', 'N', 'N'." */, 113);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* "NAIF_SURFACE_NAME" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
             _ERRCH_core(_text + 992 /* "#" */, 1, ndtype, 1);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* "NAIF_SURFACE_CODE" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
             _ERRCH_core(_text + 992 /* "#" */, 1, cdtype, 1);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* "NAIF_SURFACE_BODY" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
             _ERRCH_core(_text + 992 /* "#" */, 1, bdtype, 1);
             SIGERR(_text + 2392 /* "SPICE(BADVARIABLETYPE)" */, 22);
             _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
@@ -478,11 +478,11 @@ public unsafe partial class SpiceLib
         if ((nname > mxnsrf) || (ncode > mxnsrf) || (nbody > mxnsrf))
         {
             SETMSG(_text + 245464 /* "Surface mapping kernel variable sizes are: # = #; # = #; # = #. Maximum allowed size is #." */, 90);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* "NAIF_SURFACE_NAME" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
             _ERRINT_core(_text + 992 /* "#" */, 1, &nname);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* "NAIF_SURFACE_CODE" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
             _ERRINT_core(_text + 992 /* "#" */, 1, &ncode);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* "NAIF_SURFACE_BODY" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
             _ERRINT_core(_text + 992 /* "#" */, 1, &nbody);
             _ERRINT_core(_text + 992 /* "#" */, 1, Arg(&_i1, mxnsrf));
             SIGERR(_text + 233744 /* "SPICE(TOOMANYSURFACES)" */, 22);
@@ -496,11 +496,11 @@ public unsafe partial class SpiceLib
         if ((ncode != nname) || (nbody != nname))
         {
             SETMSG(_text + 245560 /* "Surface variable sizes do not match. Size of # is #; size of # is #; size of # is #." */, 84);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* "NAIF_SURFACE_NAME" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17);
             _ERRINT_core(_text + 992 /* "#" */, 1, &nname);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* "NAIF_SURFACE_CODE" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17);
             _ERRINT_core(_text + 992 /* "#" */, 1, &ncode);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* "NAIF_SURFACE_BODY" */, 17);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17);
             _ERRINT_core(_text + 992 /* "#" */, 1, &nbody);
             SIGERR(_text + 245648 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24);
             _CHKOUT_core(_text + 245168 /* "ZZSRFKER" */, 8);
@@ -515,9 +515,9 @@ public unsafe partial class SpiceLib
         //
         // Note that we'll check the variable sizes below.
         //
-        GCPOOL(_text + 245144 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &nname, kernam, 36, &fndnam);
-        GIPOOL(_text + 245120 /* "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &ncode, kersid, &fndcde);
-        GIPOOL(_text + 245096 /* "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &nbody, kerbid, &fndbod);
+        GCPOOL(_text + 245144 /* KVSFNM = "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &nname, kernam, 36, &fndnam);
+        GIPOOL(_text + 245120 /* KVSFCD = "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &ncode, kersid, &fndcde);
+        GIPOOL(_text + 245096 /* KVSFBD = "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, 1), Arg(&_i2, mxnsrf), &nbody, kerbid, &fndbod);
 
         if (FAILED())
         {

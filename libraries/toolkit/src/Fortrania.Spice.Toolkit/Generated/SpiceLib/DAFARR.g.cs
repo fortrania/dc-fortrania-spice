@@ -352,7 +352,6 @@ public unsafe partial class SpiceLib
         int found = 0;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int resv_value = *resv;
 
@@ -541,7 +540,7 @@ public unsafe partial class SpiceLib
         //
         for (i = 1; i <= maxc; i += 1)
         {
-            *(crec + i - 1) = *Arg(&_c1, 0);
+            *(crec + i - 1) = *ToCharacter(0);
         }
 
         i = fward - resv_value;

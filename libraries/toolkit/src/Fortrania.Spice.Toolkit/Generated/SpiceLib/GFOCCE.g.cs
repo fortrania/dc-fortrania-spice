@@ -30,15 +30,15 @@ public unsafe partial class SpiceLib
 
     private static void _GFOCCE_passes_ZZGFOCST(object target, double* a1, int* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFOCST(a1, a2);
+            owner.ZZGFOCST(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1336,7 +1336,7 @@ public unsafe partial class SpiceLib
         // require modification to handle DSK-based shapes.
         //
 
-        if ((IsEqual(lfshap, 500, _text + 70240 /* "POINT" */, 5)) && (IsEqual(lbshap, 500, _text + 70240 /* "POINT" */, 5)))
+        if ((IsEqual(lfshap, 500, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(lbshap, 500, _text + 70240 /* PTSHAP = "POINT" */, 5)))
         {
             SETMSG(_text + 70248 /* "The front and back target shape specifications are both PTSHAP; at least one of these targets must be an extended object." */, 121);
             SIGERR(_text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);

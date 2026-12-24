@@ -265,7 +265,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 9504 /* "NSPSET" */, 6);
+        _SpiceLib.CHKIN(_text + 9504 /* RNAME = "NSPSET" */, 6);
 
         //
         // On the first pass establish the syntax that this routine
@@ -372,8 +372,8 @@ public unsafe partial class InspektMain
 
         if (_Support.HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 11096 /* "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-            _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+            _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
+            _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
             *atype = atype_value;
             *i = i_value;
             *id = id_value;
@@ -412,8 +412,8 @@ public unsafe partial class InspektMain
 
             if (_Support.HAVE(error, error_len))
             {
-                _SpiceLib.PREFIX(_text + 11096 /* "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+                _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
+                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -534,8 +534,8 @@ public unsafe partial class InspektMain
 
             if (_Support.HAVE(error, error_len))
             {
-                _SpiceLib.PREFIX(_text + 11096 /* "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+                _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
+                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -764,7 +764,7 @@ public unsafe partial class InspektMain
             {
                 Assign(error, error_len, _text + 11400 /* "There is currently no column having the name '#'.  To obtain a list of the columns that are available you can use the either ofthe commands: SHOW SUMMARY or SHOW KERNELS" */, 169);
                 _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, litnam, 80, error, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -780,7 +780,7 @@ public unsafe partial class InspektMain
                 Assign(error, error_len, _text + 11576 /* "The column requested, '#', appears in more than one table. To specify the table and column of interest supply both the table and column names separated by a period as in 'TABLE.COLUMN'. " */, 186);
 
                 _SpiceLib.REPMC(error, error_len, _text + 704 /* "#" */, 1, litnam, 80, error, error_len);
-                _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+                _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
                 *atype = atype_value;
                 *i = i_value;
                 *id = id_value;
@@ -839,8 +839,8 @@ public unsafe partial class InspektMain
         //
         if (_Support.HAVE(error, error_len))
         {
-            _SpiceLib.PREFIX(_text + 11096 /* "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
-            _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+            _SpiceLib.PREFIX(_text + 11096 /* RNAMEC = "NSPSET:" */, 7, Arg(&_i1, 1), error + 1 * error_len, error_len);
+            _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
             *atype = atype_value;
             *i = i_value;
             *id = id_value;
@@ -852,7 +852,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 9504 /* "NSPSET" */, 6);
+        _SpiceLib.CHKOUT(_text + 9504 /* RNAME = "NSPSET" */, 6);
         *atype = atype_value;
         *i = i_value;
         *id = id_value;

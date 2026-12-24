@@ -889,7 +889,7 @@ public unsafe partial class SpiceLib
         // Note for maintenance programmer: these checks will
         // require modification to handle DSK-based shapes.
         //
-        if ((!IsEqual(svtshp, 9, _text + 70240 /* "POINT" */, 5)) && (!IsEqual(svtshp, 9, _text + 1320 /* "ELLIPSOID" */, 9)) && (!IsEqual(svtshp, 9, _text + 60320 /* "RAY" */, 3)))
+        if ((!IsEqual(svtshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (!IsEqual(svtshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (!IsEqual(svtshp, 9, _text + 60320 /* RYSHAP = "RAY" */, 3)))
         {
             SETMSG(_text + 206232 /* "The target shape specification, '#', is not recognized." */, 55);
             _ERRCH_core(_text + 992 /* "#" */, 1, tshape, tshape_len);
@@ -905,13 +905,13 @@ public unsafe partial class SpiceLib
         // We'll use the logical variable USERAY to indicate that the
         // target is modeled as ray.
         //
-        svuray_value = IsEqual(svtshp, 9, _text + 60320 /* "RAY" */, 3) ? 1 : 0;
+        svuray_value = IsEqual(svtshp, 9, _text + 60320 /* RYSHAP = "RAY" */, 3) ? 1 : 0;
 
         //
         // Indicate whether we have an ellipsoidal target. SVETRG is .TRUE.
         // if and only we have one.
         //
-        svetrg_value = IsEqual(svtshp, 9, _text + 1320 /* "ELLIPSOID" */, 9) ? 1 : 0;
+        svetrg_value = IsEqual(svtshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9) ? 1 : 0;
 
         //
         // If the target is an ephemeris object, obtain its ID code.
@@ -1227,9 +1227,9 @@ public unsafe partial class SpiceLib
         // If the instrument's shape is 'RECTANGLE', map it to
         // 'POLYGON'
         //
-        if (IsEqual(svishp, 9, _text + 62464 /* "RECTANGLE" */, 9))
+        if (IsEqual(svishp, 9, _text + 62464 /* RECFOV = "RECTANGLE" */, 9))
         {
-            Assign(svishp, 9, _text + 62456 /* "POLYGON" */, 7);
+            Assign(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7);
         }
 
         //
@@ -1237,7 +1237,7 @@ public unsafe partial class SpiceLib
         // FOVs, the boresight serves as this axis. For polygonal FOVs
         // (rectangular FOVs are included), we'll generate an axis vector.
         //
-        if (IsEqual(svishp, 9, _text + 62456 /* "POLYGON" */, 7))
+        if (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7))
         {
             _ZZFOVAXI_core(inst, inst_len, svnvrt, svbnds, svfaxi);
 
@@ -1320,14 +1320,14 @@ public unsafe partial class SpiceLib
         // these computations are not needed for the combination of a
         // circular FOV and a point or ray target.
         //
-        if ((IsEqual(svishp, 9, _text + 62448 /* "ELLIPSE" */, 7)) || ((IsEqual(svishp, 9, _text + 62440 /* "CIRCLE" */, 6)) && svetrg_value != 0))
+        if ((IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7)) || ((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) && svetrg_value != 0))
         {
             //
             // Also compute the center, semi-axis vectors, and semi-axis
             // lengths of the FOV. If the FOV is circular, we create an
             // artificial, second semi-axis vector.
             //
-            if (IsEqual(svishp, 9, _text + 62440 /* "CIRCLE" */, 6))
+            if (IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6))
             {
                 //
                 // We have a circular FOV. We'll create an artificial, second
@@ -1385,7 +1385,7 @@ public unsafe partial class SpiceLib
         // the FOV. This allows use to later use ZZOCCED to determine the
         // target's visibility.
         //
-        if (((IsEqual(svishp, 9, _text + 62440 /* "CIRCLE" */, 6)) || (IsEqual(svishp, 9, _text + 62448 /* "ELLIPSE" */, 7))) && svetrg_value != 0)
+        if (((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) || (IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7))) && svetrg_value != 0)
         {
             //
             //
@@ -1482,7 +1482,7 @@ public unsafe partial class SpiceLib
             VSCLIP(&escale, svedct);
         }
 
-        if ((IsEqual(svishp, 9, _text + 62440 /* "CIRCLE" */, 6)) && (!(svetrg_value != 0)))
+        if ((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) && (!(svetrg_value != 0)))
         {
             //
             // We have a circular FOV and a point or ray target model.
@@ -1493,7 +1493,7 @@ public unsafe partial class SpiceLib
             //
             svarad_value = _VSEP_core(svfaxi, &svbnds[0]);
         }
-        else if (((IsEqual(svishp, 9, _text + 62464 /* "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, _text + 62456 /* "POLYGON" */, 7))) && (!(svetrg_value != 0)))
+        else if (((IsEqual(svishp, 9, _text + 62464 /* RECFOV = "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7))) && (!(svetrg_value != 0)))
         {
             //
             // We have a rectangular or polygonal FOV and a ray or point
@@ -1845,7 +1845,7 @@ public unsafe partial class SpiceLib
 
             _MXM_core(m2, m1, insmat);
 
-            if ((IsEqual(svishp, 9, _text + 62464 /* "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, _text + 62456 /* "POLYGON" */, 7)))
+            if ((IsEqual(svishp, 9, _text + 62464 /* RECFOV = "RECTANGLE" */, 9)) || (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7)))
             {
                 //
                 // The FOV is a rectangle or other polygon; we treat both
@@ -1897,7 +1897,7 @@ public unsafe partial class SpiceLib
                 //
                 _ZZELVUPY_core(fvlimb, svorig, svfaxi, svnvrt, svbnds, vistat);
             }
-            else if ((IsEqual(svishp, 9, _text + 62440 /* "CIRCLE" */, 6)) || (IsEqual(svishp, 9, _text + 62448 /* "ELLIPSE" */, 7)))
+            else if ((IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6)) || (IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7)))
             {
                 //
                 // The FOV is a circle or ellipse. For both FOV shapes,
@@ -2079,7 +2079,7 @@ public unsafe partial class SpiceLib
             //
             sep = _VSEP_core(dir, svfaxi);
 
-            if (IsEqual(svishp, 9, _text + 62440 /* "CIRCLE" */, 6))
+            if (IsEqual(svishp, 9, _text + 62440 /* CIRFOV = "CIRCLE" */, 6))
             {
                 //
                 // Just compare the angular separation of POS with the
@@ -2140,7 +2140,7 @@ public unsafe partial class SpiceLib
                     //
                     VSUB(xpt, svfvct, fovpt);
 
-                    if (IsEqual(svishp, 9, _text + 62448 /* "ELLIPSE" */, 7))
+                    if (IsEqual(svishp, 9, _text + 62448 /* ELLFOV = "ELLIPSE" */, 7))
                     {
                         //
                         // The FOV shape is elliptical. To decide whether FOVPT
@@ -2169,7 +2169,7 @@ public unsafe partial class SpiceLib
                         //
                         *vistat = l <= 1.0 ? 1 : 0;
                     }
-                    else if (IsEqual(svishp, 9, _text + 62456 /* "POLYGON" */, 7))
+                    else if (IsEqual(svishp, 9, _text + 62456 /* POLFOV = "POLYGON" */, 7))
                     {
                         //
                         // The FOV is a polygon. Convert FOVPT to the FOV frame,

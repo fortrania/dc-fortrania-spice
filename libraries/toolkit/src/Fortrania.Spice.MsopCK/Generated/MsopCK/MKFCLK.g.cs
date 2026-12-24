@@ -195,7 +195,6 @@ public unsafe partial class MsopCKMain
         int* i = (int*)(_state + 2848);
         int* unit = (int*)(_state + 2852);
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int scid_value = *scid;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -235,7 +234,7 @@ public unsafe partial class MsopCKMain
         Assign(text + 15 * 80, 80, _text + 664 /* "Kernel data" */, 11);
         Assign(text + 16 * 80, 80, _text + 176 /* "--------------------------------------------------------" */, 56);
         Assign(text + 17 * 80, 80, _text + 120 /* " " */, 1);
-        Concat(text + 18 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 688 /* "begindata" */, 9).Pad();
+        Concat(text + 18 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 688 /* "begindata" */, 9).Pad();
         Assign(text + 19 * 80, 80, _text + 120 /* " " */, 1);
         Assign(text + 20 * 80, 80, _text + 704 /* "      SCLK_KERNEL_ID = ( @$ )" */, 29);
         Assign(text + 21 * 80, 80, _text + 736 /* "      SCLK_DATA_TYPE_#       = ( 1 )" */, 36);
@@ -248,7 +247,7 @@ public unsafe partial class MsopCKMain
         Assign(text + 28 * 80, 80, _text + 1040 /* "      SCLK_PARTITION_END_#   = ( 3.15576E+12 )" */, 46);
         Assign(text + 29 * 80, 80, _text + 1088 /* "      SCLK01_COEFFICIENTS_#  = ( 0.0 @! 1.0 )" */, 45);
         Assign(text + 30 * 80, 80, _text + 120 /* " " */, 1);
-        Concat(text + 31 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 1136 /* "begintext" */, 9).Pad();
+        Concat(text + 31 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 1136 /* "begintext" */, 9).Pad();
         Assign(text + 32 * 80, 80, _text + 120 /* " " */, 1);
 
         //

@@ -359,13 +359,13 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 329008 /* "Bad coefficient set count." */, 26);
 
-        if (_SpiceLib.EXISTS(_text + 330032 /* "test3err.bsp" */, 12))
+        if (_SpiceLib.EXISTS(_text + 330032 /* SPK3E = "test3err.bsp" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 330032 /* "test3err.bsp" */, 12);
+            _SpiceLib.DELFIL(_text + 330032 /* SPK3E = "test3err.bsp" */, 12);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _SpiceLib.SPKOPN(_text + 330032 /* "test3err.bsp" */, 12, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 4), &handle);
+        _SpiceLib.SPKOPN(_text + 330032 /* SPK3E = "test3err.bsp" */, 12, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 4), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         xbody = 301;
@@ -511,12 +511,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 330248 /* "test3.bsp" */, 9))
+        if (_SpiceLib.EXISTS(_text + 330248 /* SPK3 = "test3.bsp" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 330248 /* "test3.bsp" */, 9);
+            _SpiceLib.DELFIL(_text + 330248 /* SPK3 = "test3.bsp" */, 9);
         }
 
-        _SpiceLib.SPKOPN(_text + 330248 /* "test3.bsp" */, 9, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 4), &handle);
+        _SpiceLib.SPKOPN(_text + 330248 /* SPK3 = "test3.bsp" */, 9, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 4), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         intlen = dscepc[1] - dscepc[0];
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 330248 /* "test3.bsp" */, 9, &handle);
+        _SpiceLib.SPKLEF(_text + 330248 /* SPK3 = "test3.bsp" */, 9, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -605,18 +605,18 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 330472 /* "test3sub.bsp" */, 12))
+        if (_SpiceLib.EXISTS(_text + 330472 /* SPK3S = "test3sub.bsp" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 330472 /* "test3sub.bsp" */, 12);
+            _SpiceLib.DELFIL(_text + 330472 /* SPK3S = "test3sub.bsp" */, 12);
         }
 
-        _SpiceLib.SPKOPN(_text + 330472 /* "test3sub.bsp" */, 12, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 0), &newh);
+        _SpiceLib.SPKOPN(_text + 330472 /* SPK3S = "test3sub.bsp" */, 12, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 0), &newh);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Open SPK3 and extract segment descriptor and ID of first segment.
         //
-        _SpiceLib.DAFOPR(_text + 330248 /* "test3.bsp" */, 9, &handle);
+        _SpiceLib.DAFOPR(_text + 330248 /* SPK3 = "test3.bsp" */, 9, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle);
@@ -661,7 +661,7 @@ public unsafe partial class TSpiceMain
         // Open SPK3S and extract segment descriptor and ID of first
         // segment.
         //
-        _SpiceLib.DAFOPR(_text + 330472 /* "test3sub.bsp" */, 12, &handle);
+        _SpiceLib.DAFOPR(_text + 330472 /* SPK3S = "test3sub.bsp" */, 12, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DAFBFS(&handle);
@@ -695,7 +695,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 330472 /* "test3sub.bsp" */, 12, &handle);
+        _SpiceLib.SPKLEF(_text + 330472 /* SPK3S = "test3sub.bsp" */, 12, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         xbody = 3;
@@ -794,12 +794,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 330696 /* "test3big.bsp" */, 12))
+        if (_SpiceLib.EXISTS(_text + 330696 /* SPK3B = "test3big.bsp" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 330696 /* "test3big.bsp" */, 12);
+            _SpiceLib.DELFIL(_text + 330696 /* SPK3B = "test3big.bsp" */, 12);
         }
 
-        _SpiceLib.SPKOPN(_text + 330696 /* "test3big.bsp" */, 12, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 0), &handle);
+        _SpiceLib.SPKOPN(_text + 330696 /* SPK3B = "test3big.bsp" */, 12, _text + 330048 /* "Type 3 SPK internal file name" */, 29, Arg(&_i1, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         intlen = dscepc[1] - dscepc[0];
@@ -825,7 +825,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 330696 /* "test3big.bsp" */, 12, &handle);
+        _SpiceLib.SPKLEF(_text + 330696 /* SPK3B = "test3big.bsp" */, 12, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         xbody = 3;
@@ -884,16 +884,16 @@ public unsafe partial class TSpiceMain
         //
         // Clean up the SPK files.
         //
-        _SpiceLib.DELFIL(_text + 330248 /* "test3.bsp" */, 9);
+        _SpiceLib.DELFIL(_text + 330248 /* SPK3 = "test3.bsp" */, 9);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 330032 /* "test3err.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 330032 /* SPK3E = "test3err.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 330472 /* "test3sub.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 330472 /* SPK3S = "test3sub.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 330696 /* "test3big.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 330696 /* SPK3B = "test3big.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

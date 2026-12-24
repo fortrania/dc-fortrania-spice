@@ -273,7 +273,6 @@ public unsafe partial class SpiceLib
         const int bslash = 92;
         int dummy = 0;
         int i = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int first_value = *first;
         if (first_value != 0)
@@ -294,8 +293,8 @@ public unsafe partial class SpiceLib
             dummy = ZZSHSH(maxvar);
             dummy = TOUCHI(&dummy);
 
-            Concat(begdat, begdat_len).Add(Arg(&_c1, bslash), 1).Add(_text + 96584 /* "begindata" */, 9).Pad();
-            Concat(begtxt, begtxt_len).Add(Arg(&_c1, bslash), 1).Add(_text + 96600 /* "begintext" */, 9).Pad();
+            Concat(begdat, begdat_len).Add(ToCharacter(bslash), 1).Add(_text + 96584 /* "begindata" */, 9).Pad();
+            Concat(begtxt, begtxt_len).Add(ToCharacter(bslash), 1).Add(_text + 96600 /* "begintext" */, 9).Pad();
 
             LNKINI(maxvar, nmpool);
             LNKINI(maxval, dppool);

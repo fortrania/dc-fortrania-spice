@@ -278,9 +278,9 @@ public unsafe partial class Support
             // If the file is a NAIF SPK, CK, or PCK binary file, it may have
             // a comment area. So set the COMNTS flag appropriately.
             //
-            comnts = IsEqual(ftype, 4, _text + 3120 /* "SPK" */, 3) ? 1 : 0;
-            comnts = comnts != 0 || (IsEqual(ftype, 4, _text + 3128 /* "CK" */, 2)) ? 1 : 0;
-            comnts = comnts != 0 || (IsEqual(ftype, 4, _text + 3136 /* "PCK" */, 3)) ? 1 : 0;
+            comnts = IsEqual(ftype, 4, _text + 3120 /* SPKTYP = "SPK" */, 3) ? 1 : 0;
+            comnts = comnts != 0 || (IsEqual(ftype, 4, _text + 3128 /* CKTYP = "CK" */, 2)) ? 1 : 0;
+            comnts = comnts != 0 || (IsEqual(ftype, 4, _text + 3136 /* PCKTYP = "PCK" */, 3)) ? 1 : 0;
 
             //
             // First, convert the data portion of the binary file to text.
@@ -332,7 +332,7 @@ public unsafe partial class Support
                 // Write the begin comments marker to the text file.
                 //
                 _io.WriteList(ProgramUnits.CONVBT.Value, txtlun);
-                _io.Write(_text + 3144 /* "~NAIF/SPC BEGIN COMMENTS~" */, 25);
+                _io.Write(_text + 3144 /* BCMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25);
                 iostat = _io.EndWrite();
 
                 if (iostat != 0)
@@ -375,7 +375,7 @@ public unsafe partial class Support
                 // Write the end comments marker.
                 //
                 _io.WriteList(ProgramUnits.CONVBT.Value, txtlun);
-                _io.Write(_text + 3280 /* "~NAIF/SPC END COMMENTS~" */, 23);
+                _io.Write(_text + 3280 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23);
                 iostat = _io.EndWrite();
 
                 if (iostat != 0)

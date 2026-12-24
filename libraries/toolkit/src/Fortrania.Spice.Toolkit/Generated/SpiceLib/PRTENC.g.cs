@@ -198,7 +198,6 @@ public unsafe partial class SpiceLib
         int num = 0;
         int remain = 0;
         int i = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int number_value = *number;
 
@@ -229,7 +228,7 @@ public unsafe partial class SpiceLib
         for (i = minlen; i >= 1; i -= 1)
         {
             remain = num % @base;
-            *(@string + i - 1) = *Arg(&_c1, remain);
+            *(@string + i - 1) = *ToCharacter(remain);
             num = num / @base;
         }
 

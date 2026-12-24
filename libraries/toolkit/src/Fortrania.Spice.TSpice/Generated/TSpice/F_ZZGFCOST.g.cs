@@ -315,12 +315,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 512536 /* "zzgfssob.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 512536 /* PCK = "zzgfssob.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 512552 /* "zzgfssob.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 512552 /* SPK = "zzgfssob.bsp" */, 12, Arg(&_i1, 1), handle);
         *delta = delta_value;
         *nc = nc_value;
         *nd = nd_value;
@@ -424,7 +424,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         ns_value = *ns;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
 
         //
         // --- Case: ------------------------------------------------------
@@ -545,7 +545,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         ns_value = *ns;
 
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
         Assign(target, 36, _text + 136856 /* "Mars" */, 4);
         *trgid = 499;
@@ -689,7 +689,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         ns_value = *ns;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         *trgid = 399;
@@ -767,11 +767,11 @@ public unsafe partial class TSpiceMain
         {
             Assign(vecdef, 32, vcdefs + (nd_value - 1) * 32, 32);
 
-            if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+            if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
             {
                 Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
             }
-            else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+            else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
             {
                 Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
             }
@@ -825,7 +825,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    if (IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8))
+                    if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                     {
                         Assign(title, 200, _text + 513160 /* "#-# position; #; #" */, 18);
 
@@ -833,7 +833,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
                         _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
                     }
-                    else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+                    else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                     {
                         Assign(title, 200, _text + 513184 /* "# sub # point on #; #; #" */, 24);
 
@@ -842,7 +842,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
                         _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
                     }
-                    else if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                    else if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                     {
                         nf_value = ns_value % 4 + 1;
                         Assign(dref, 32, eframe + (nf_value - 1) * 32, 32);
@@ -873,7 +873,7 @@ public unsafe partial class TSpiceMain
                     nf_value = *nf;
                     ns_value = *ns;
 
-                    if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                    if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                     {
                         //
                         // Look up the direction vector.
@@ -936,7 +936,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Look up the expected state vector.
                     //
-                    if (IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8))
+                    if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                     {
                         _SpiceLib.SPKEZR(target, 36, et, @ref, 32, abcorr, 200, obsrvr, 36, xstate, lt);
                         *delta = delta_value;
@@ -952,7 +952,7 @@ public unsafe partial class TSpiceMain
                         nf_value = *nf;
                         ns_value = *ns;
                     }
-                    else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+                    else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                     {
                         _SpiceLib.ZZGFSSOB(method, 80, trgid, et, @ref, 32, abcorr, 200, obsid, radii, xstate);
                         *delta = delta_value;
@@ -1065,7 +1065,7 @@ public unsafe partial class TSpiceMain
                     nf_value = *nf;
                     ns_value = *ns;
 
-                    if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                    if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                     {
                         //
                         // --- Case: ------------------------------------------------------
@@ -1168,7 +1168,7 @@ public unsafe partial class TSpiceMain
         nf_value = *nf;
         ns_value = *ns;
 
-        _SpiceLib.DELFIL(_text + 512552 /* "zzgfssob.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 512552 /* SPK = "zzgfssob.bsp" */, 12);
         *delta = delta_value;
         *nc = nc_value;
         *nd = nd_value;

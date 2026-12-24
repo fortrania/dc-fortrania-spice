@@ -205,17 +205,17 @@ public unsafe partial class BriefMain
         else if (IsEqual(timtyp, timtyp_len, _text + 3552 /* "UTCCAL" */, 6))
         {
             Assign(timlbl, timlbl_len, _text + 5712 /* "UTC" */, 3);
-            _SpiceLib.TIMOUT(et, _text + 5720 /* "YYYY-MON-DD HR:MN:SC.###" */, 24, timstr, timstr_len);
+            _SpiceLib.TIMOUT(et, _text + 5720 /* UCLPIC = "YYYY-MON-DD HR:MN:SC.###" */, 24, timstr, timstr_len);
         }
         else if (IsEqual(timtyp, timtyp_len, _text + 3560 /* "UTCDOY" */, 6))
         {
             Assign(timlbl, timlbl_len, _text + 5712 /* "UTC" */, 3);
-            _SpiceLib.TIMOUT(et, _text + 5752 /* "YYYY-DOY // HR:MN:SC.###" */, 24, timstr, timstr_len);
+            _SpiceLib.TIMOUT(et, _text + 5752 /* UDYPIC = "YYYY-DOY // HR:MN:SC.###" */, 24, timstr, timstr_len);
         }
         else if (IsEqual(timtyp, timtyp_len, _text + 3568 /* "ETSEC" */, 5))
         {
             Assign(timlbl, timlbl_len, _text + 5704 /* "ET" */, 2);
-            _SpiceLib.DPFMT(et, _text + 5784 /* "xxxxxxxxxxxxxxxxx.xxxxxx" */, 24, timstr, timstr_len);
+            _SpiceLib.DPFMT(et, _text + 5784 /* ESCPIC = "xxxxxxxxxxxxxxxxx.xxxxxx" */, 24, timstr, timstr_len);
         }
         else
         {

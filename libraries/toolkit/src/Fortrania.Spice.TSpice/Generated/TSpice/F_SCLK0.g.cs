@@ -261,19 +261,19 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        if (_SpiceLib.EXISTS(_text + 312056 /* "test.tsc" */, 8))
+        if (_SpiceLib.EXISTS(_text + 312056 /* SCLK = "test.tsc" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 312056 /* "test.tsc" */, 8);
+            _SpiceLib.DELFIL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         }
 
-        if (_SpiceLib.EXISTS(_text + 312072 /* "test2.tsc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 312072 /* SCLK2 = "test2.tsc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 312072 /* "test2.tsc" */, 9);
+            _SpiceLib.DELFIL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         }
 
-        if (_SpiceLib.EXISTS(_text + 312088 /* "test3.tsc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 312088 /* SCLK3 = "test3.tsc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 312088 /* "test3.tsc" */, 9);
+            _SpiceLib.DELFIL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         }
 
         //
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         // re-loading it later. We'll delete it at the end of
         // the routine. W
         //
-        _TestUtil.TSTCK3(_text + 312104 /* "test.bc" */, 7, _text + 312056 /* "test.tsc" */, 8, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 1), handle);
+        _TestUtil.TSTCK3(_text + 312104 /* CK = "test.bc" */, 7, _text + 312056 /* SCLK = "test.tsc" */, 8, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 1), handle);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -436,7 +436,7 @@ public unsafe partial class TSpiceMain
             coeffs[i_value * 3 - 1] = 2.0 + i_value * delta_value;
         }
 
-        _TestUtil.T_WCLK01(_text + 312072 /* "test2.tsc" */, 9, coms, 80, clkid, _text + 312160 /* "@01-JAN-2000/12:00:00" */, 21, _text + 96480 /* "TDB" */, 3, nfield, moduli, offset, _text + 227656 /* ":" */, 1, nparts, xstart, xstop, ncoeff, coeffs);
+        _TestUtil.T_WCLK01(_text + 312072 /* SCLK2 = "test2.tsc" */, 9, coms, 80, clkid, _text + 312160 /* "@01-JAN-2000/12:00:00" */, 21, _text + 96480 /* "TDB" */, 3, nfield, moduli, offset, _text + 227656 /* DELIM = ":" */, 1, nparts, xstart, xstop, ncoeff, coeffs);
 
         *delta = delta_value;
         *major = major_value;
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
         major_value = *major;
         i_value = *i;
 
-        _SpiceLib.LDPOOL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -559,7 +559,7 @@ public unsafe partial class TSpiceMain
             coeffs[i_value * 3 - 1] = 2.0 + i_value * delta_value;
         }
 
-        _TestUtil.T_WCLK01(_text + 312088 /* "test3.tsc" */, 9, coms, 80, clkid, _text + 312248 /* "@01-JAN-2001/12:00:00" */, 21, _text + 312272 /* "TDT" */, 3, nfield, moduli, offset, _text + 227656 /* ":" */, 1, nparts, xstart, xstop, ncoeff, coeffs);
+        _TestUtil.T_WCLK01(_text + 312088 /* SCLK3 = "test3.tsc" */, 9, coms, 80, clkid, _text + 312248 /* "@01-JAN-2001/12:00:00" */, 21, _text + 312272 /* "TDT" */, 3, nfield, moduli, offset, _text + 227656 /* DELIM = ":" */, 1, nparts, xstart, xstop, ncoeff, coeffs);
 
         *delta = delta_value;
         *major = major_value;
@@ -569,7 +569,7 @@ public unsafe partial class TSpiceMain
         major_value = *major;
         i_value = *i;
 
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -728,7 +728,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -776,7 +776,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -1147,7 +1147,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -1862,7 +1862,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -1907,7 +1907,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -1952,7 +1952,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -1997,7 +1997,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -2659,7 +2659,7 @@ public unsafe partial class TSpiceMain
         //
         // Check recovery.
         //
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -2829,7 +2829,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for clock.
         //
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -2975,7 +2975,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -3087,7 +3087,7 @@ public unsafe partial class TSpiceMain
         //
         // Check recovery.
         //
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -3281,7 +3281,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -3397,7 +3397,7 @@ public unsafe partial class TSpiceMain
         //
         // Check recovery.
         //
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -3519,7 +3519,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data for clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -3672,7 +3672,7 @@ public unsafe partial class TSpiceMain
         //
         // Check recovery.
         //
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -3860,7 +3860,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore data.
         //
-        _SpiceLib.LDPOOL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.LDPOOL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4308,7 +4308,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4361,7 +4361,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4414,7 +4414,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4467,7 +4467,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4526,7 +4526,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4585,7 +4585,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4644,7 +4644,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -4703,7 +4703,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5028,7 +5028,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5083,7 +5083,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5142,7 +5142,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5197,7 +5197,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore kernel variables for this clock.
         //
-        _SpiceLib.LDPOOL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.LDPOOL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5393,7 +5393,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 312104 /* "test.bc" */, 7);
+        _SpiceLib.DELFIL(_text + 312104 /* CK = "test.bc" */, 7);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5404,7 +5404,7 @@ public unsafe partial class TSpiceMain
 
         // CALL BYEBYE (' ' )
 
-        _SpiceLib.DELFIL(_text + 312056 /* "test.tsc" */, 8);
+        _SpiceLib.DELFIL(_text + 312056 /* SCLK = "test.tsc" */, 8);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5413,7 +5413,7 @@ public unsafe partial class TSpiceMain
         major_value = *major;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 312072 /* "test2.tsc" */, 9);
+        _SpiceLib.DELFIL(_text + 312072 /* SCLK2 = "test2.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;
@@ -5422,7 +5422,7 @@ public unsafe partial class TSpiceMain
         major_value = *major;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 312088 /* "test3.tsc" */, 9);
+        _SpiceLib.DELFIL(_text + 312088 /* SCLK3 = "test3.tsc" */, 9);
         *delta = delta_value;
         *major = major_value;
         *i = i_value;

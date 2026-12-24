@@ -40,85 +40,85 @@ public unsafe partial class SpiceLib
 
     private static void _GFTFOV_passes_GFSTEP(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFSTEP(a1, a2);
+            owner.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFTFOV_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREFN(a1, a2, a3, a4, a5);
+            owner.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFTFOV_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPI(a1, a2, a2_len, a3, a3_len);
+            owner.GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFTFOV_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPU(a1, a2, a3);
+            owner.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFTFOV_passes_GFREPF(object target)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPF();
+            owner.GFREPF();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _GFTFOV_passes_GFBAIL(object target)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.GFBAIL();
+            return owner.GFBAIL();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1058,7 +1058,7 @@ public unsafe partial class SpiceLib
         //
         // Reject the target shape 'RAY'.
         //
-        if (EQSTR(tshape, tshape_len, _text + 60320 /* "RAY" */, 3))
+        if (EQSTR(tshape, tshape_len, _text + 60320 /* RYSHAP = "RAY" */, 3))
         {
             SETMSG(_text + 71432 /* "The target shape RAY is not supported by this routine. Use the routine GFRFOV instead." */, 86);
             SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);

@@ -338,9 +338,9 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         k_value = *k;
 
-        if (_SpiceLib.EXISTS(_text + 126856 /* "dsk02_test0.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 126856 /* DSK0 = "dsk02_test0.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 126856 /* "dsk02_test0.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 126856 /* DSK0 = "dsk02_test0.bds" */, 15);
             *i = i_value;
             *k = k_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -348,9 +348,9 @@ public unsafe partial class TSpiceMain
             k_value = *k;
         }
 
-        if (_SpiceLib.EXISTS(_text + 126872 /* "dsk02_test1.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 126872 /* DSK1 = "dsk02_test1.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 126872 /* "dsk02_test1.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 126872 /* DSK1 = "dsk02_test1.bds" */, 15);
             *i = i_value;
             *k = k_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -452,7 +452,7 @@ public unsafe partial class TSpiceMain
         //
         // Write the file.
         //
-        _SpiceLib.DSKOPN(_text + 126856 /* "dsk02_test0.bds" */, 15, _text + 126856 /* "dsk02_test0.bds" */, 15, Arg(&_i1, 0), handle);
+        _SpiceLib.DSKOPN(_text + 126856 /* DSK0 = "dsk02_test0.bds" */, 15, _text + 126856 /* DSK0 = "dsk02_test0.bds" */, 15, Arg(&_i1, 0), handle);
         *i = i_value;
         *k = k_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -616,7 +616,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
         }
 
-        _SpiceLib.DSKOPN(_text + 126872 /* "dsk02_test1.bds" */, 15, _text + 126872 /* "dsk02_test1.bds" */, 15, Arg(&_i1, 0), han1);
+        _SpiceLib.DSKOPN(_text + 126872 /* DSK1 = "dsk02_test1.bds" */, 15, _text + 126872 /* DSK1 = "dsk02_test1.bds" */, 15, Arg(&_i1, 0), han1);
         *i = i_value;
         *k = k_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -658,7 +658,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         k_value = *k;
 
-        _SpiceLib.DASOPR(_text + 126856 /* "dsk02_test0.bds" */, 15, handle);
+        _SpiceLib.DASOPR(_text + 126856 /* DSK0 = "dsk02_test0.bds" */, 15, handle);
         *i = i_value;
         *k = k_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1094,7 +1094,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         k_value = *k;
 
-        _SpiceLib.DASOPR(_text + 126872 /* "dsk02_test1.bds" */, 15, han1);
+        _SpiceLib.DASOPR(_text + 126872 /* DSK1 = "dsk02_test1.bds" */, 15, han1);
         *i = i_value;
         *k = k_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2124,7 +2124,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 126856 /* "dsk02_test0.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 126856 /* DSK0 = "dsk02_test0.bds" */, 15);
         *i = i_value;
         *k = k_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2138,7 +2138,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 126872 /* "dsk02_test1.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 126872 /* DSK1 = "dsk02_test1.bds" */, 15);
         *i = i_value;
         *k = k_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

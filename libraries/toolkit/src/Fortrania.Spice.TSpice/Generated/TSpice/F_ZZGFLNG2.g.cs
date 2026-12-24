@@ -69,85 +69,85 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZGFLNG2_passes_GFSTEP(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFSTEP(a1, a2);
+            owner.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFLNG2_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREFN(a1, a2, a3, a4, a5);
+            owner.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFLNG2_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPI(a1, a2, a2_len, a3, a3_len);
+            owner.GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFLNG2_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPU(a1, a2, a3);
+            owner.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFLNG2_passes_GFREPF(object target)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPF();
+            owner.GFREPF();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_ZZGFLNG2_passes_GFBAIL(object target)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.GFBAIL();
+            return owner.GFBAIL();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -486,12 +486,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 521344 /* "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 521344 /* PCK = "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 521360 /* "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 521360 /* SPK = "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -522,8 +522,8 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK and PCK/FK
         // kernels.
         //
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
 
         //
         // Actual DE-based ephemerides yield better comparisons,
@@ -676,7 +676,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(method, 80, _text + 1072 /* " " */, 1);
         Assign(target, 36, _text + 179448 /* "BETA" */, 4);
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
@@ -688,7 +688,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -1134,7 +1134,7 @@ public unsafe partial class TSpiceMain
             // End of aberration correction loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -1318,7 +1318,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -1399,7 +1399,7 @@ public unsafe partial class TSpiceMain
                 // Set the definition method and ray's
                 // direction.
                 //
-                if (IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8))
+                if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                 {
                     //
                     // Note that for positions, the vector
@@ -1416,7 +1416,7 @@ public unsafe partial class TSpiceMain
                     Assign(dref, 32, _text + 1072 /* " " */, 1);
                     _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
                 }
-                else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+                else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                 {
                     Assign(dscstr, 200, _text + 521808 /* "Sub-Gamma point" */, 15);
                     Assign(target, 36, _text + 219176 /* "ALPHA" */, 5);
@@ -1438,7 +1438,7 @@ public unsafe partial class TSpiceMain
                     Assign(dref, 32, _text + 1072 /* " " */, 1);
                     _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
                 }
-                else if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                else if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                 {
                     Assign(dscstr, 200, _text + 521848 /* "Gamma-Alpha ray intercept" */, 25);
                     Assign(target, 36, _text + 219176 /* "ALPHA" */, 5);
@@ -1806,7 +1806,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    if ((IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23)))
+                    if ((IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18)) || (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23)))
                     {
                         _SpiceLib.VMINUS(state, pos);
                     }
@@ -1854,7 +1854,7 @@ public unsafe partial class TSpiceMain
             // End of vector definition loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -1969,7 +1969,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
         Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
         Assign(dscstr, 200, _text + 521784 /* "Alpha-Gamma position" */, 20);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -1981,7 +1981,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -2063,7 +2063,7 @@ public unsafe partial class TSpiceMain
                 // value to indicate the same position on the unit
                 // circle as that used for the other systems.
                 //
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     *refval = _SpiceLib.TWOPI() - *refval;
                 }
@@ -2425,7 +2425,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), lon, lat, alt);
                     }
@@ -2484,7 +2484,7 @@ public unsafe partial class TSpiceMain
             // End of vector definition loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -2601,7 +2601,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
         Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
         Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -2613,7 +2613,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -2695,7 +2695,7 @@ public unsafe partial class TSpiceMain
                 // value to indicate the same position on the unit
                 // circle as that used for the other systems.
                 //
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     *refval = _SpiceLib.TWOPI() - *refval;
                 }
@@ -2930,7 +2930,7 @@ public unsafe partial class TSpiceMain
 
                 // WRITE (*,'(A,I15,E25.16)') 'N, REFVAL = ', N, REFVAL
 
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
                     if (Math.Cos(*refval) == 1.0)
                     {
@@ -3399,7 +3399,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), xlon, lat, alt);
                     }
@@ -3437,7 +3437,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), lon, lat, alt);
                     }
@@ -3500,7 +3500,7 @@ public unsafe partial class TSpiceMain
             // End of vector definition loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -3609,7 +3609,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
         Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
         Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -3621,7 +3621,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -3703,7 +3703,7 @@ public unsafe partial class TSpiceMain
                 // value to indicate the same position on the unit
                 // circle as that used for the other systems.
                 //
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     *refval = _SpiceLib.TWOPI() - *refval;
                 }
@@ -3913,7 +3913,7 @@ public unsafe partial class TSpiceMain
 
                 // WRITE (*,'(A,I15,E25.16)') 'N, REFVAL = ', N, REFVAL
 
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     if (Math.Cos(*refval) == 1.0)
                     {
@@ -3982,7 +3982,7 @@ public unsafe partial class TSpiceMain
                         xmit_value = *xmit;
                     }
                 }
-                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
                     if (Math.Cos(*refval) == 1.0)
                     {
@@ -4051,7 +4051,7 @@ public unsafe partial class TSpiceMain
                         xmit_value = *xmit;
                     }
                 }
-                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
                     //
                     // Make sure we found 1 interval.
@@ -4082,7 +4082,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
                 }
-                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 221232 /* "SPHERICAL" */, 9))
+                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                 {
                     //
                     // The number of expected intervals depends on the
@@ -4641,7 +4641,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), xlon, lat, alt);
                     }
@@ -4679,7 +4679,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), lon, lat, alt);
                     }
@@ -4742,7 +4742,7 @@ public unsafe partial class TSpiceMain
             // End of vector definition loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -4859,7 +4859,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
         Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
         Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -4871,7 +4871,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -4953,7 +4953,7 @@ public unsafe partial class TSpiceMain
                 // value to indicate the same position on the unit
                 // circle as that used for the other systems.
                 //
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     *refval = _SpiceLib.TWOPI() - *refval;
                 }
@@ -5163,7 +5163,7 @@ public unsafe partial class TSpiceMain
 
                 // WRITE (*,'(A,I15,E25.16)') 'N, REFVAL = ', N, REFVAL
 
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
                     //
                     // Make sure we found 1 interval.
@@ -5637,7 +5637,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), xlon, lat, alt);
                     }
@@ -5675,7 +5675,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), lon, lat, alt);
                     }
@@ -5738,7 +5738,7 @@ public unsafe partial class TSpiceMain
             // End of vector definition loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -5848,7 +5848,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
         Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
         Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -5860,7 +5860,7 @@ public unsafe partial class TSpiceMain
             Assign(crdsys, 32, csys + (*cc - 1) * 32, 32);
             Assign(crdnam, 32, cnam + (*cc - 1) * 32, 32);
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Set the longer equatorial radius of Alpha equal to
@@ -5942,7 +5942,7 @@ public unsafe partial class TSpiceMain
                 // value to indicate the same position on the unit
                 // circle as that used for the other systems.
                 //
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     *refval = _SpiceLib.TWOPI() - *refval;
                 }
@@ -6147,7 +6147,7 @@ public unsafe partial class TSpiceMain
 
                 // WRITE (*,'(A,I15,E25.16)') 'N, REFVAL = ', N, REFVAL
 
-                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
                     //
                     // Make sure we found 1 interval.
@@ -6178,7 +6178,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
                 }
-                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
                     //
                     // Make sure we found 1 interval.
@@ -6209,7 +6209,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
                 }
-                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 221232 /* "SPHERICAL" */, 9))
+                else if (_SpiceLib.EQSTR(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                 {
                     //
                     // The number of expected intervals depends on the
@@ -7100,7 +7100,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), xlon, lat, alt);
                     }
@@ -7138,7 +7138,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.VEQU(state, pos);
 
-                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         _SpiceLib.RECPGR(obsrvr, 36, pos, Arg(&_d1, 1.0), Arg(&_d2, 0.0), lon, lat, alt);
                     }
@@ -7201,7 +7201,7 @@ public unsafe partial class TSpiceMain
             // End of vector definition loop.
             //
 
-            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            if (_SpiceLib.EQSTR(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8) || _SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 //
                 // Restore Alpha's radii.
@@ -7295,7 +7295,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 521360 /* "zzgflong.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 521360 /* SPK = "zzgflong.bsp" */, 12);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -7349,7 +7349,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;

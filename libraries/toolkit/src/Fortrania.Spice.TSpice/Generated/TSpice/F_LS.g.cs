@@ -160,10 +160,10 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and delete a PCK, an SPK and an LSK.
         //
-        _TestUtil._TSTPCK_core(_text + 255680 /* "f_ls.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 255680 /* PCK = "f_ls.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 255696 /* "f_ls.bsp" */, 8, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 255696 /* SPK = "f_ls.bsp" */, 8, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
@@ -220,7 +220,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 255696 /* "f_ls.bsp" */, 8);
+        _SpiceLib.DELFIL(_text + 255696 /* SPK = "f_ls.bsp" */, 8);
 
         _TestUtil.T_SUCCESS(ok);
         return;

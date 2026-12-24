@@ -242,7 +242,6 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         int _i3 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -342,9 +341,9 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -371,7 +370,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         //
         // Initialize the data buffer with values that are recognizable but
@@ -416,7 +415,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize segment identifier.
         //
-        Assign(segid, 80, _text + 263640 /* "pckw20 test segment" */, 19);
+        Assign(segid, 80, _text + 263640 /* DEFSID = "pckw20 test segment" */, 19);
 
         //
         // *****************************************************************
@@ -706,9 +705,9 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 263640 /* "pckw20 test segment" */, 19);
+        Assign(segid, 80, _text + 263640 /* DEFSID = "pckw20 test segment" */, 19);
 
-        *(segid + 4) = *Arg(&_c1, 7);
+        *(segid + 4) = *ToCharacter(7);
 
         *ascale = ascale_value;
         *intlen = intlen_value;
@@ -770,7 +769,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        Assign(segid, 80, _text + 263640 /* "pckw20 test segment" */, 19);
+        Assign(segid, 80, _text + 263640 /* DEFSID = "pckw20 test segment" */, 19);
         *n = 0;
 
         *ascale = ascale_value;
@@ -1382,9 +1381,9 @@ public unsafe partial class TSpiceMain
         ascale_value = 1.0;
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -1411,7 +1410,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         *ascale = ascale_value;
         *intlen = intlen_value;
@@ -1471,7 +1470,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -1555,9 +1554,9 @@ public unsafe partial class TSpiceMain
         ascale_value = 1.0;
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -1584,7 +1583,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         *ascale = ascale_value;
         *intlen = intlen_value;
@@ -1644,7 +1643,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -1809,9 +1808,9 @@ public unsafe partial class TSpiceMain
         ascale_value = _SpiceLib.DPR();
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -1838,7 +1837,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         *ascale = ascale_value;
         *intlen = intlen_value;
@@ -1898,7 +1897,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -1982,9 +1981,9 @@ public unsafe partial class TSpiceMain
         ascale_value = _SpiceLib.RPD();
         tscale_value = _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -2011,7 +2010,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         *ascale = ascale_value;
         *intlen = intlen_value;
@@ -2071,7 +2070,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -2144,7 +2143,7 @@ public unsafe partial class TSpiceMain
         // Create and load a test PCK to provide orientation data.
         // Keep the file after loading.
         //
-        _TestUtil.TSTPCK(_text + 264536 /* "test.bpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 264536 /* PCK0 = "test.bpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 1));
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -2257,9 +2256,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a type 9 SPK from the state data.
         //
-        if (_SpiceLib.EXISTS(_text + 264552 /* "source_data.bsp" */, 15))
+        if (_SpiceLib.EXISTS(_text + 264552 /* SPK0 = "source_data.bsp" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 264552 /* "source_data.bsp" */, 15);
+            _SpiceLib.DELFIL(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -2286,7 +2285,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 264552 /* "source_data.bsp" */, 15, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 264552 /* SPK0 = "source_data.bsp" */, 15, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -2373,7 +2372,7 @@ public unsafe partial class TSpiceMain
         //
         // Load test SPK to provide data.
         //
-        _SpiceLib.FURNSH(_text + 264552 /* "source_data.bsp" */, 15);
+        _SpiceLib.FURNSH(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -2699,9 +2698,9 @@ public unsafe partial class TSpiceMain
         *initjd = Math.Truncate(*day0);
         *initfr = *day0 - *initjd;
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -2728,7 +2727,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -2812,7 +2811,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 264552 /* "source_data.bsp" */, 15);
+        _SpiceLib.UNLOAD(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -2865,7 +2864,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.FURNSH(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3110,7 +3109,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.UNLOAD(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3199,7 +3198,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 264536 /* "test.bpc" */, 8);
+        _SpiceLib.FURNSH(_text + 264536 /* PCK0 = "test.bpc" */, 8);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3322,9 +3321,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a type 9 SPK from the state data.
         //
-        if (_SpiceLib.EXISTS(_text + 264552 /* "source_data.bsp" */, 15))
+        if (_SpiceLib.EXISTS(_text + 264552 /* SPK0 = "source_data.bsp" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 264552 /* "source_data.bsp" */, 15);
+            _SpiceLib.DELFIL(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -3351,7 +3350,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 264552 /* "source_data.bsp" */, 15, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 264552 /* SPK0 = "source_data.bsp" */, 15, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3437,7 +3436,7 @@ public unsafe partial class TSpiceMain
         //
         // Load test SPK to provide data.
         //
-        _SpiceLib.FURNSH(_text + 264552 /* "source_data.bsp" */, 15);
+        _SpiceLib.FURNSH(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3762,9 +3761,9 @@ public unsafe partial class TSpiceMain
         *initjd = Math.Truncate(*day0);
         *initfr = *day0 - *initjd;
 
-        if (_SpiceLib.EXISTS(_text + 263616 /* "pck_test_20_v1.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -3791,7 +3790,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 263616 /* "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.PCKOPN(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3875,7 +3874,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 264552 /* "source_data.bsp" */, 15);
+        _SpiceLib.UNLOAD(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -3928,7 +3927,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.FURNSH(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -4231,7 +4230,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.UNLOAD(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -4447,9 +4446,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a type 9 SPK from the state data.
         //
-        if (_SpiceLib.EXISTS(_text + 264904 /* "source_data1.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 264904 /* "source_data1.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -4476,7 +4475,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.SPKOPN(_text + 264904 /* "source_data1.bsp" */, 16, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -4565,7 +4564,7 @@ public unsafe partial class TSpiceMain
         //
         // Load test SPK to provide data.
         //
-        _SpiceLib.FURNSH(_text + 264904 /* "source_data1.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -4747,9 +4746,9 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        if (_SpiceLib.EXISTS(_text + 264928 /* "pck_test_20_v2.bpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 264928 /* PCK2 = "pck_test_20_v2.bpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 264928 /* "pck_test_20_v2.bpc" */, 18);
+            _SpiceLib.DELFIL(_text + 264928 /* PCK2 = "pck_test_20_v2.bpc" */, 18);
             *delta = delta_value;
             *ascale = ascale_value;
             *et = et_value;
@@ -4776,7 +4775,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.PCKOPN(_text + 264928 /* "pck_test_20_v2.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), han2);
+        _SpiceLib.PCKOPN(_text + 264928 /* PCK2 = "pck_test_20_v2.bpc" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), han2);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -4860,7 +4859,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 264904 /* "source_data1.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -4913,7 +4912,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.FURNSH(_text + 264928 /* "pck_test_20_v2.bpc" */, 18);
+        _SpiceLib.FURNSH(_text + 264928 /* PCK2 = "pck_test_20_v2.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5158,7 +5157,7 @@ public unsafe partial class TSpiceMain
             recno_value = *recno;
         }
 
-        _SpiceLib.UNLOAD(_text + 264928 /* "pck_test_20_v2.bpc" */, 18);
+        _SpiceLib.UNLOAD(_text + 264928 /* PCK2 = "pck_test_20_v2.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5214,7 +5213,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 263616 /* "pck_test_20_v1.bpc" */, 18);
+        _SpiceLib.DELFIL(_text + 263616 /* PCK1 = "pck_test_20_v1.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5240,7 +5239,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 264928 /* "pck_test_20_v2.bpc" */, 18);
+        _SpiceLib.DELFIL(_text + 264928 /* PCK2 = "pck_test_20_v2.bpc" */, 18);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5266,7 +5265,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 264552 /* "source_data.bsp" */, 15);
+        _SpiceLib.UNLOAD(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5292,7 +5291,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 264552 /* "source_data.bsp" */, 15);
+        _SpiceLib.DELFIL(_text + 264552 /* SPK0 = "source_data.bsp" */, 15);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5318,7 +5317,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.UNLOAD(_text + 264904 /* "source_data1.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;
@@ -5344,7 +5343,7 @@ public unsafe partial class TSpiceMain
         nterms_value = *nterms;
         recno_value = *recno;
 
-        _SpiceLib.DELFIL(_text + 264904 /* "source_data1.bsp" */, 16);
+        _SpiceLib.DELFIL(_text + 264904 /* SPK1 = "source_data1.bsp" */, 16);
         *delta = delta_value;
         *ascale = ascale_value;
         *et = et_value;

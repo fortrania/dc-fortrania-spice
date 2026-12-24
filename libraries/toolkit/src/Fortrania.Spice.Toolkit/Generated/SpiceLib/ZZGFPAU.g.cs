@@ -743,7 +743,7 @@ public unsafe partial class SpiceLib
         //
         // Get the state of the TARG object relative to OBS at ET.
         //
-        SPKEZ(svtarg, et, _text + 2944 /* "J2000" */, 5, svabco, 5, svobs, s1, &lt);
+        SPKEZ(svtarg, et, _text + 2944 /* REF = "J2000" */, 5, svabco, 5, svobs, s1, &lt);
 
         if (FAILED())
         {
@@ -760,11 +760,11 @@ public unsafe partial class SpiceLib
             //
             // No correction, geometric.
             //
-            SPKEZ(svillm, et, _text + 2944 /* "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
+            SPKEZ(svillm, et, _text + 2944 /* REF = "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
         }
         else
         {
-            SPKEZ(svillm, Arg(&_d1, *et - lt), _text + 2944 /* "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
+            SPKEZ(svillm, Arg(&_d1, *et - lt), _text + 2944 /* REF = "J2000" */, 5, svabco, 5, svtarg, s2, &lt);
 
             if (FAILED())
             {

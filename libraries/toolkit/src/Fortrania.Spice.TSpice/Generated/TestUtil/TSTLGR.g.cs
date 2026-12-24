@@ -51,15 +51,15 @@ public unsafe partial class TestUtil
 
     private static void _TSTLGR_passes_TSTWLN(object target, byte* a1, int a1_len)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.TSTWLN(a1, a1_len);
+            owner.TSTWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

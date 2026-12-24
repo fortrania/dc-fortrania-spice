@@ -313,15 +313,15 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 4280 /* "Create generic test kernels." */, 28);
 
-        _TestUtil.KILFIL(_text + 4312 /* "test.bsp" */, 8);
+        _TestUtil.KILFIL(_text + 4312 /* GENSPK = "test.bsp" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._TSTSPK_core(_text + 4312 /* "test.bsp" */, 8, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 4312 /* GENSPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._TSTPCK_core(_text + 4328 /* "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 4328 /* GENPCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -362,11 +362,11 @@ public unsafe partial class TSpiceMain
         state0[4] = 1.5 * state0[3];
         state0[5] = 1.5 * state0[4];
 
-        _TestUtil.KILFIL(_text + 355072 /* "zzcvstat.bsp" */, 12);
+        _TestUtil.KILFIL(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.SPKOPN(_text + 355072 /* "zzcvstat.bsp" */, 12, _text + 355072 /* "zzcvstat.bsp" */, 12, Arg(&_i1, 0), &srfhan);
+        _SpiceLib.SPKOPN(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12, _text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12, Arg(&_i1, 0), &srfhan);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -431,7 +431,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 355128 /* "Exercise ZZCVSSTA, ZZCVXSTA. REF = IAU_EARTH" */, 44);
 
-        _SpiceLib.FURNSH(_text + 355072 /* "zzcvstat.bsp" */, 12);
+        _SpiceLib.FURNSH(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -508,7 +508,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKAD_core(_text + 5144 /* "Velocity" */, 8, &state[3], _text + 3584 /* "~~/" */, 3, &xstate[3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
         ok_value = *ok;
 
-        _SpiceLib.UNLOAD(_text + 355072 /* "zzcvstat.bsp" */, 12);
+        _SpiceLib.UNLOAD(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -525,7 +525,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 355224 /* "SPKCVT error case: bad observer ID." */, 35);
 
-        _SpiceLib.FURNSH(_text + 355072 /* "zzcvstat.bsp" */, 12);
+        _SpiceLib.FURNSH(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -2609,11 +2609,11 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), &state0[3]);
 
-        _TestUtil.KILFIL(_text + 356400 /* "zzcvstat2.bsp" */, 13);
+        _TestUtil.KILFIL(_text + 356400 /* FIXSPK = "zzcvstat2.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.SPKOPN(_text + 356400 /* "zzcvstat2.bsp" */, 13, _text + 356400 /* "zzcvstat2.bsp" */, 13, Arg(&_i1, 0), &fixhan);
+        _SpiceLib.SPKOPN(_text + 356400 /* FIXSPK = "zzcvstat2.bsp" */, 13, _text + 356400 /* FIXSPK = "zzcvstat2.bsp" */, 13, Arg(&_i1, 0), &fixhan);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -2661,7 +2661,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 356416 /* "SPKCPO error case: bad target name" */, 34);
 
-        _SpiceLib.FURNSH(_text + 356400 /* "zzcvstat2.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 356400 /* FIXSPK = "zzcvstat2.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -4622,19 +4622,19 @@ public unsafe partial class TSpiceMain
         //  CALL DELFIL ( GENSPK )
         //  CALL CHCKXC ( .FALSE., ' ', OK )
 
-        _SpiceLib.UNLOAD(_text + 355072 /* "zzcvstat.bsp" */, 12);
+        _SpiceLib.UNLOAD(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.DELFIL(_text + 355072 /* "zzcvstat.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 355072 /* SRFSPK = "zzcvstat.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.UNLOAD(_text + 356400 /* "zzcvstat2.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 356400 /* FIXSPK = "zzcvstat2.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _SpiceLib.DELFIL(_text + 356400 /* "zzcvstat2.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 356400 /* FIXSPK = "zzcvstat2.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 

@@ -106,7 +106,6 @@ public unsafe partial class Support
         byte* letter = _locals + 517;
         byte* style = _locals + 518;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nitems_value = *nitems;
         if (_SpiceLib.RETURN())
@@ -165,7 +164,7 @@ public unsafe partial class Support
                 j = j + 1;
             }
 
-            *hard = *Arg(&_c1, j);
+            *hard = *ToCharacter(j);
 
             //
             // Set up the style we are going to use for this

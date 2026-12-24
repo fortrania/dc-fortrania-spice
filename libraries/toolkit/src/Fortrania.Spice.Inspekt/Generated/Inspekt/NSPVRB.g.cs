@@ -124,7 +124,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 14544 /* "NSPVRB" */, 6);
+        _SpiceLib.CHKIN(_text + 14544 /* RNAME = "NSPVRB" */, 6);
 
         //
         // First  set up the page parameters.
@@ -177,7 +177,7 @@ public unsafe partial class InspektMain
             _Support.PAGPUT(_text + 16 /* " " */, 1);
             _Support.PAGPUT(_text + 16 /* " " */, 1);
             _Support.PAGPUT(title, 132);
-            _Support.PAGPUT(_text + 13160 /* "========================================================================================================================================================================" */, 168);
+            _Support.PAGPUT(_text + 13160 /* LINE = "========================================================================================================================================================================" */, 168);
             _Support.PAGPUT(_text + 16 /* " " */, 1);
         }
 
@@ -259,7 +259,7 @@ public unsafe partial class InspektMain
 
             if (found != 0)
             {
-                Assign(myline, 132, _text + 14568 /* "------------------------------------------------------------------------------------------------------------------------------------------------------------------------" */, 168);
+                Assign(myline, 132, _text + 14568 /* DASH = "------------------------------------------------------------------------------------------------------------------------------------------------------------------------" */, 168);
                 _Support.PAGPUT(myline, 132);
             }
         }
@@ -273,7 +273,7 @@ public unsafe partial class InspektMain
         _Support.PAGPUT(_text + 16 /* " " */, 1);
         _Support.PAGPUT(_text + 16 /* " " */, 1);
 
-        _SpiceLib.CHKOUT(_text + 14544 /* "NSPVRB" */, 6);
+        _SpiceLib.CHKOUT(_text + 14544 /* RNAME = "NSPVRB" */, 6);
         return;
     }
 

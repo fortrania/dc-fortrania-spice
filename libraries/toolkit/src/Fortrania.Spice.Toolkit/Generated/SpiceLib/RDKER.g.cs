@@ -431,7 +431,6 @@ public unsafe partial class SpiceLib
         int* linnum = (int*)(_state + 380);
         int* end = (int*)(_state + 384);
         int* frstim = (int*)(_state + 388);
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int r_value = *r;
@@ -647,8 +646,8 @@ public unsafe partial class SpiceLib
         //
         if (frstim_value != 0)
         {
-            Concat(begdat, 10).Add(Arg(&_c1, bslash), 1).Add(_text + 96584 /* "begindata" */, 9).Pad();
-            Concat(begtxt, 10).Add(Arg(&_c1, bslash), 1).Add(_text + 96600 /* "begintext" */, 9).Pad();
+            Concat(begdat, 10).Add(ToCharacter(bslash), 1).Add(_text + 96584 /* "begindata" */, 9).Pad();
+            Concat(begtxt, 10).Add(ToCharacter(bslash), 1).Add(_text + 96600 /* "begintext" */, 9).Pad();
 
             frstim_value = 0;
         }
@@ -1004,9 +1003,9 @@ public unsafe partial class SpiceLib
         // the line number of the last line read and can return this
         // information from RDKLIN.
         //
-        Assign(line, line_len, _text + 488 /* " " */, 1);
+        Assign(line, line_len, _text + 488 /* BLANK = " " */, 1);
 
-        while ((!FAILED()) && (status_value == intext || IsEqual(line, line_len, _text + 488 /* " " */, 1)))
+        while ((!FAILED()) && (status_value == intext || IsEqual(line, line_len, _text + 488 /* BLANK = " " */, 1)))
         {
             *eof = eof_value;
             RDTEXT(file, 255, line, line_len, eof);
@@ -1048,7 +1047,7 @@ public unsafe partial class SpiceLib
             else if (IsEqual(line, line_len, begdat, 10))
             {
                 status_value = indata;
-                Assign(line, line_len, _text + 488 /* " " */, 1);
+                Assign(line, line_len, _text + 488 /* BLANK = " " */, 1);
             }
         }
 

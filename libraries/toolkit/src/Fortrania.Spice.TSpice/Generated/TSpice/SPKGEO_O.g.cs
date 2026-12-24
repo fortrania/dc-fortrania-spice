@@ -441,7 +441,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 626320 /* "SPKGEO_O" */, 8);
+            _SpiceLib.CHKIN(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
         }
 
         //
@@ -453,7 +453,7 @@ public unsafe partial class TSpiceMain
             *lt = 0.0;
 
             _SpiceLib.CLEARD(Arg(&_i1, 6), state);
-            _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+            _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
             return;
         }
 
@@ -537,7 +537,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                 return;
             }
         }
@@ -593,7 +593,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
             }
@@ -655,7 +655,7 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                            _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                             return;
                         }
 
@@ -672,7 +672,7 @@ public unsafe partial class TSpiceMain
                     //
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                        _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                         return;
                     }
                 }
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                        _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                         return;
                     }
 
@@ -818,7 +818,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
 
@@ -875,7 +875,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ERRCH(_text + 627056 /* "OBS" */, 3, oname, 40);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, tstring, 80);
             _SpiceLib.SIGERR(_text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20);
-            _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+            _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
             return;
         }
 
@@ -943,7 +943,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
 
@@ -983,7 +983,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                    _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                     return;
                 }
 
@@ -1017,7 +1017,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                 return;
             }
 
@@ -1052,7 +1052,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+                _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
                 return;
             }
 
@@ -1062,7 +1062,7 @@ public unsafe partial class TSpiceMain
 
         *lt = _SpiceLib.VNORM(state) / _SpiceLib.CLIGHT();
 
-        _SpiceLib.CHKOUT(_text + 626320 /* "SPKGEO_O" */, 8);
+        _SpiceLib.CHKOUT(_text + 626320 /* RNAME = "SPKGEO_O" */, 8);
         return;
     }
 

@@ -466,7 +466,7 @@ public unsafe partial class MkDskMain
             // Extract the input file name from the kernel pool.
             // Set the INPUT argument to the specified file name.
             //
-            _SpiceLib.GCPOOL(_text + 9872 /* "INPUT_SHAPE_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, input, input_len, &found);
+            _SpiceLib.GCPOOL(_text + 9872 /* KWINP = "INPUT_SHAPE_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, input, input_len, &found);
 
             if (!(found != 0))
             {
@@ -497,7 +497,7 @@ public unsafe partial class MkDskMain
             // Extract the output file name from the kernel pool.
             // Set the INPUT argument to the specified file name.
             //
-            _SpiceLib.GCPOOL(_text + 10024 /* "OUTPUT_DSK_FILE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, output, output_len, &found);
+            _SpiceLib.GCPOOL(_text + 10024 /* KWOUT = "OUTPUT_DSK_FILE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), &n, output, output_len, &found);
 
             if (!(found != 0))
             {
@@ -520,7 +520,7 @@ public unsafe partial class MkDskMain
         //
         // Obtain the name of the leapseconds kernel and load the kernel.
         //
-        _SpiceLib.GCPOOL(_text + 10168 /* "LEAPSECONDS_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, lsk, 255, &found);
+        _SpiceLib.GCPOOL(_text + 10168 /* KWLSK = "LEAPSECONDS_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, lsk, 255, &found);
 
         if (found != 0)
         {
@@ -537,7 +537,7 @@ public unsafe partial class MkDskMain
         // See whether a comment file specification was given.
         // Capture the file name if so.
         //
-        _SpiceLib.DTPOOL(_text + 10192 /* "COMMENT_FILE" */, 12, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(_text + 10192 /* KWCMNT = "COMMENT_FILE" */, 12, &found, &n, vtype, 1);
 
         if (found != 0)
         {
@@ -549,7 +549,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 10192 /* "COMMENT_FILE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, cmtfil, cmtfil_len, &found);
+            _SpiceLib.GCPOOL(_text + 10192 /* KWCMNT = "COMMENT_FILE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, cmtfil, cmtfil_len, &found);
         }
 
         if (!(found != 0))
@@ -594,7 +594,7 @@ public unsafe partial class MkDskMain
 
         _SpiceLib.CHKIN(_text + 10312 /* "GETTYP" */, 6);
 
-        _SpiceLib.GIPOOL(_text + 10320 /* "DATA_TYPE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dtype, &found);
+        _SpiceLib.GIPOOL(_text + 10320 /* KWDTYP = "DATA_TYPE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dtype, &found);
 
         if (!(found != 0))
         {
@@ -676,7 +676,7 @@ public unsafe partial class MkDskMain
 
         _SpiceLib.CHKIN(_text + 10416 /* "GETGEN" */, 6);
 
-        _SpiceLib.GCPOOL(_text + 10424 /* "SURFACE_NAME" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, surfnm, 36, &found);
+        _SpiceLib.GCPOOL(_text + 10424 /* KWSURF = "SURFACE_NAME" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, surfnm, 36, &found);
 
         if (!(found != 0))
         {
@@ -690,7 +690,7 @@ public unsafe partial class MkDskMain
         //
         // Fetch the central body name; convert the name to an ID code.
         //
-        _SpiceLib.GCPOOL(_text + 10568 /* "CENTER_NAME" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, centnm, 36, &found);
+        _SpiceLib.GCPOOL(_text + 10568 /* KWCENT = "CENTER_NAME" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), &n, centnm, 36, &found);
 
         if (!(found != 0))
         {
@@ -735,7 +735,7 @@ public unsafe partial class MkDskMain
         // See whether an output DSK start time was given.
         // Capture the value if so.
         //
-        _SpiceLib.DTPOOL(_text + 10872 /* "START_TIME" */, 10, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(_text + 10872 /* KWSTRT = "START_TIME" */, 10, &found, &n, vtype, 1);
 
         if (found != 0)
         {
@@ -748,7 +748,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 10872 /* "START_TIME" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, timstr, 50, &found);
+            _SpiceLib.GCPOOL(_text + 10872 /* KWSTRT = "START_TIME" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, timstr, 50, &found);
 
             if (found != 0)
             {
@@ -783,7 +783,7 @@ public unsafe partial class MkDskMain
         // See whether an output DSK stop time was given.
         // Capture the value if so.
         //
-        _SpiceLib.DTPOOL(_text + 11144 /* "STOP_TIME" */, 9, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(_text + 11144 /* KWSTOP = "STOP_TIME" */, 9, &found, &n, vtype, 1);
 
         if (found != 0)
         {
@@ -796,7 +796,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 11144 /* "STOP_TIME" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, timstr, 50, &found);
+            _SpiceLib.GCPOOL(_text + 11144 /* KWSTOP = "STOP_TIME" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, timstr, 50, &found);
 
             if (found != 0)
             {
@@ -830,7 +830,7 @@ public unsafe partial class MkDskMain
         //
         // Get segment data class.
         //
-        _SpiceLib.GIPOOL(_text + 11392 /* "DATA_CLASS" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, dclass, &found);
+        _SpiceLib.GIPOOL(_text + 11392 /* KWCLSS = "DATA_CLASS" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, dclass, &found);
 
         if (!(found != 0))
         {
@@ -844,7 +844,7 @@ public unsafe partial class MkDskMain
         //
         // Get segment data type.
         //
-        _SpiceLib.GIPOOL(_text + 10320 /* "DATA_TYPE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dtype, &found);
+        _SpiceLib.GIPOOL(_text + 10320 /* KWDTYP = "DATA_TYPE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, dtype, &found);
 
         if (!(found != 0))
         {
@@ -858,7 +858,7 @@ public unsafe partial class MkDskMain
         //
         // See whether a units string was provided.
         //
-        _SpiceLib.DTPOOL(_text + 11488 /* "INPUT_DATA_UNITS" */, 16, &found, &n, vtype, 1);
+        _SpiceLib.DTPOOL(_text + 11488 /* KWUNIT = "INPUT_DATA_UNITS" */, 16, &found, &n, vtype, 1);
 
         if (found != 0)
         {
@@ -871,7 +871,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GCPOOL(_text + 11488 /* "INPUT_DATA_UNITS" */, 16, Arg(&_i1, 1), Arg(&_i2, 2), &n, unistr, 255, &found);
+            _SpiceLib.GCPOOL(_text + 11488 /* KWUNIT = "INPUT_DATA_UNITS" */, 16, Arg(&_i1, 1), Arg(&_i2, 2), &n, unistr, 255, &found);
 
             if (found != 0)
             {
@@ -979,7 +979,7 @@ public unsafe partial class MkDskMain
         //
         // Get the reference frame name.
         //
-        _SpiceLib.GCPOOL(_text + 12264 /* "REF_FRAME_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frame, frame_len, &found);
+        _SpiceLib.GCPOOL(_text + 12264 /* KWFRAM = "REF_FRAME_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, frame, frame_len, &found);
 
         if (!(found != 0))
         {
@@ -1008,7 +1008,7 @@ public unsafe partial class MkDskMain
         //
         // Get the coordinate system name.
         //
-        _SpiceLib.GCPOOL(_text + 12424 /* "COORDINATE_SYSTEM" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, sysnam, 255, &found);
+        _SpiceLib.GCPOOL(_text + 12424 /* KWCSYS = "COORDINATE_SYSTEM" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, sysnam, 255, &found);
 
         if (!(found != 0))
         {
@@ -1047,7 +1047,7 @@ public unsafe partial class MkDskMain
         //
         if ((corsys_value == latsys) || (corsys_value == pdtsys))
         {
-            _SpiceLib.GDPOOL(_text + 12648 /* "MINIMUM_LONGITUDE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor1, &found);
+            _SpiceLib.GDPOOL(_text + 12648 /* KWMNLO = "MINIMUM_LONGITUDE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor1, &found);
 
             if (!(found != 0))
             {
@@ -1058,7 +1058,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 12760 /* "MAXIMUM_LONGITUDE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor1, &found);
+            _SpiceLib.GDPOOL(_text + 12760 /* KWMXLO = "MAXIMUM_LONGITUDE" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor1, &found);
 
             if (!(found != 0))
             {
@@ -1069,7 +1069,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 12840 /* "MINIMUM_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor2, &found);
+            _SpiceLib.GDPOOL(_text + 12840 /* KWMNLA = "MINIMUM_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor2, &found);
 
             if (!(found != 0))
             {
@@ -1080,7 +1080,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 12920 /* "MAXIMUM_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor2, &found);
+            _SpiceLib.GDPOOL(_text + 12920 /* KWMXLA = "MAXIMUM_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor2, &found);
 
             if (!(found != 0))
             {
@@ -1094,7 +1094,7 @@ public unsafe partial class MkDskMain
 
         if (corsys_value == recsys)
         {
-            _SpiceLib.GDPOOL(_text + 13000 /* "MINIMUM_X" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor1, &found);
+            _SpiceLib.GDPOOL(_text + 13000 /* KWMNX = "MINIMUM_X" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor1, &found);
 
             if (!(found != 0))
             {
@@ -1105,7 +1105,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13072 /* "MAXIMUM_X" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor1, &found);
+            _SpiceLib.GDPOOL(_text + 13072 /* KWMXX = "MAXIMUM_X" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor1, &found);
 
             if (!(found != 0))
             {
@@ -1116,7 +1116,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13144 /* "MINIMUM_Y" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor2, &found);
+            _SpiceLib.GDPOOL(_text + 13144 /* KWMNY = "MINIMUM_Y" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mncor2, &found);
 
             if (!(found != 0))
             {
@@ -1127,7 +1127,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13216 /* "MAXIMUM_Y" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor2, &found);
+            _SpiceLib.GDPOOL(_text + 13216 /* KWMXY = "MAXIMUM_Y" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, mxcor2, &found);
 
             if (!(found != 0))
             {
@@ -1146,7 +1146,7 @@ public unsafe partial class MkDskMain
 
         if (corsys_value == pdtsys)
         {
-            _SpiceLib.GDPOOL(_text + 13288 /* "EQUATORIAL_RADIUS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, &re, &found);
+            _SpiceLib.GDPOOL(_text + 13288 /* KWRE = "EQUATORIAL_RADIUS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, &re, &found);
 
             if (!(found != 0))
             {
@@ -1157,7 +1157,7 @@ public unsafe partial class MkDskMain
                 return;
             }
 
-            _SpiceLib.GDPOOL(_text + 13432 /* "POLAR_RADIUS" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, &rp, &found);
+            _SpiceLib.GDPOOL(_text + 13432 /* KWRP = "POLAR_RADIUS" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, &rp, &found);
 
             if (!(found != 0))
             {
@@ -1190,7 +1190,7 @@ public unsafe partial class MkDskMain
         //
         // Fetch the "make vertex-plate mapping" flag, if it's present.
         //
-        _SpiceLib.GCPOOL(_text + 13688 /* "MAKE_VERTEX_PLATE_MAP" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(_text + 13688 /* KWVTXM = "MAKE_VERTEX_PLATE_MAP" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
@@ -1263,7 +1263,7 @@ public unsafe partial class MkDskMain
         //
         // Get the plate model type.
         //
-        _SpiceLib.GIPOOL(_text + 13824 /* "PLATE_TYPE" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, pltype, &found);
+        _SpiceLib.GIPOOL(_text + 13824 /* KWPTYP = "PLATE_TYPE" */, 10, Arg(&_i1, 1), Arg(&_i2, 1), &n, pltype, &found);
 
         if (!(found != 0))
         {
@@ -1276,12 +1276,12 @@ public unsafe partial class MkDskMain
         //
         // Get the voxel scale.
         //
-        _SpiceLib.GDPOOL(_text + 13920 /* "FINE_VOXEL_SCALE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, voxscl, &fsfnd);
+        _SpiceLib.GDPOOL(_text + 13920 /* KWVSCL = "FINE_VOXEL_SCALE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, voxscl, &fsfnd);
 
         //
         // Get the coarse voxel scale.
         //
-        _SpiceLib.GIPOOL(_text + 13944 /* "COARSE_VOXEL_SCALE" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), &n, cgrscl, &csfnd);
+        _SpiceLib.GIPOOL(_text + 13944 /* KWCSCL = "COARSE_VOXEL_SCALE" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), &n, cgrscl, &csfnd);
 
         //
         // It's ok if no scales were provided; otherwise both
@@ -1401,7 +1401,7 @@ public unsafe partial class MkDskMain
 
         if (corsys_value == recsys)
         {
-            _SpiceLib.GCPOOL(_text + 14760 /* "WRAP_LONGITUDE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(_text + 14760 /* KWWRAP = "WRAP_LONGITUDE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
             if (found != 0)
             {
@@ -1414,7 +1414,7 @@ public unsafe partial class MkDskMain
                 }
             }
 
-            _SpiceLib.GCPOOL(_text + 14936 /* "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(_text + 14936 /* KWNCAP = "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
             if (found != 0)
             {
@@ -1427,7 +1427,7 @@ public unsafe partial class MkDskMain
                 }
             }
 
-            _SpiceLib.GCPOOL(_text + 15128 /* "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(_text + 15128 /* KWSCAP = "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
             if (found != 0)
             {
@@ -1443,7 +1443,7 @@ public unsafe partial class MkDskMain
             //
             // Get the coordinate of the top row.
             //
-            _SpiceLib.GDPOOL(_text + 15320 /* "TOP_ROW_Y_COORDINATE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, topcor, &found);
+            _SpiceLib.GDPOOL(_text + 15320 /* KWTY = "TOP_ROW_Y_COORDINATE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, topcor, &found);
 
             if (!(found != 0))
             {
@@ -1456,7 +1456,7 @@ public unsafe partial class MkDskMain
             //
             // Get the coordinate of the left column.
             //
-            _SpiceLib.GDPOOL(_text + 15432 /* "LEFT_COLUMN_X_COORDINATE" */, 24, Arg(&_i1, 1), Arg(&_i2, 1), &n, lftcor, &found);
+            _SpiceLib.GDPOOL(_text + 15432 /* KWLX = "LEFT_COLUMN_X_COORDINATE" */, 24, Arg(&_i1, 1), Arg(&_i2, 1), &n, lftcor, &found);
 
             if (!(found != 0))
             {
@@ -1473,7 +1473,7 @@ public unsafe partial class MkDskMain
             //
             // Get the longitude wrap flag.
             //
-            _SpiceLib.GCPOOL(_text + 14760 /* "WRAP_LONGITUDE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(_text + 14760 /* KWWRAP = "WRAP_LONGITUDE" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
             if (!(found != 0))
             {
@@ -1503,7 +1503,7 @@ public unsafe partial class MkDskMain
             //
             // Get the north polar cap flag.
             //
-            _SpiceLib.GCPOOL(_text + 14936 /* "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(_text + 14936 /* KWNCAP = "MAKE_NORTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
             if (!(found != 0))
             {
@@ -1533,7 +1533,7 @@ public unsafe partial class MkDskMain
             //
             // Get the south polar cap flag.
             //
-            _SpiceLib.GCPOOL(_text + 15128 /* "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+            _SpiceLib.GCPOOL(_text + 15128 /* KWSCAP = "MAKE_SOUTH_POLAR_CAP" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
             if (!(found != 0))
             {
@@ -1563,7 +1563,7 @@ public unsafe partial class MkDskMain
             //
             // Get the coordinate of the top row.
             //
-            _SpiceLib.GDPOOL(_text + 15968 /* "TOP_ROW_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, topcor, &found);
+            _SpiceLib.GDPOOL(_text + 15968 /* KWTLAT = "TOP_ROW_LATITUDE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, topcor, &found);
 
             if (!(found != 0))
             {
@@ -1576,7 +1576,7 @@ public unsafe partial class MkDskMain
             //
             // Get the coordinate of the left column.
             //
-            _SpiceLib.GDPOOL(_text + 16056 /* "LEFT_COLUMN_LONGITUDE" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), &n, lftcor, &found);
+            _SpiceLib.GDPOOL(_text + 16056 /* KWLLON = "LEFT_COLUMN_LONGITUDE" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), &n, lftcor, &found);
 
             if (!(found != 0))
             {
@@ -1590,7 +1590,7 @@ public unsafe partial class MkDskMain
         //
         // Get the row major grid order flag.
         //
-        _SpiceLib.GCPOOL(_text + 16152 /* "INPUT_GRID_ORDER_ROW_MAJOR" */, 26, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(_text + 16152 /* KWRMAJ = "INPUT_GRID_ORDER_ROW_MAJOR" */, 26, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
@@ -1620,7 +1620,7 @@ public unsafe partial class MkDskMain
         //
         // Get the top-down grid order flag.
         //
-        _SpiceLib.GCPOOL(_text + 16320 /* "COLUMN_VALUE_ORDER_TOP_DOWN" */, 27, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(_text + 16320 /* KWTOPD = "COLUMN_VALUE_ORDER_TOP_DOWN" */, 27, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
@@ -1650,7 +1650,7 @@ public unsafe partial class MkDskMain
         //
         // Get the left-right grid order flag.
         //
-        _SpiceLib.GCPOOL(_text + 16488 /* "ROW_VALUE_ORDER_LEFT_RIGHT" */, 26, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
+        _SpiceLib.GCPOOL(_text + 16488 /* KWLFTR = "ROW_VALUE_ORDER_LEFT_RIGHT" */, 26, Arg(&_i1, 1), Arg(&_i2, 1), &n, cval, 255, &found);
 
         if (!(found != 0))
         {
@@ -1682,7 +1682,7 @@ public unsafe partial class MkDskMain
             //
             // Get the height reference value.
             //
-            _SpiceLib.GDPOOL(_text + 16656 /* "HEIGHT_REFERENCE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, refval, &found);
+            _SpiceLib.GDPOOL(_text + 16656 /* KWHREF = "HEIGHT_REFERENCE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, refval, &found);
 
             if (!(found != 0))
             {
@@ -1696,7 +1696,7 @@ public unsafe partial class MkDskMain
         //
         // Get the height scale value.
         //
-        _SpiceLib.GDPOOL(_text + 16760 /* "HEIGHT_SCALE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, hscale, &found);
+        _SpiceLib.GDPOOL(_text + 16760 /* KWHSCL = "HEIGHT_SCALE" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, hscale, &found);
 
         if (!(found != 0))
         {
@@ -1709,7 +1709,7 @@ public unsafe partial class MkDskMain
         //
         // Get the column count.
         //
-        _SpiceLib.GIPOOL(_text + 16856 /* "NUMBER_OF_COLUMNS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, ncols, &found);
+        _SpiceLib.GIPOOL(_text + 16856 /* KWNCOL = "NUMBER_OF_COLUMNS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, ncols, &found);
 
         if (!(found != 0))
         {
@@ -1722,7 +1722,7 @@ public unsafe partial class MkDskMain
         //
         // Get the row count.
         //
-        _SpiceLib.GIPOOL(_text + 16952 /* "NUMBER_OF_ROWS" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, nrows, &found);
+        _SpiceLib.GIPOOL(_text + 16952 /* KWNROW = "NUMBER_OF_ROWS" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), &n, nrows, &found);
 
         if (!(found != 0))
         {
@@ -1735,7 +1735,7 @@ public unsafe partial class MkDskMain
         //
         // Get the column step size.
         //
-        _SpiceLib.GDPOOL(_text + 17040 /* "COLUMN_STEP_SIZE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, colstp, &found);
+        _SpiceLib.GDPOOL(_text + 17040 /* KWCSTP = "COLUMN_STEP_SIZE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, colstp, &found);
 
         if (!(found != 0))
         {
@@ -1748,7 +1748,7 @@ public unsafe partial class MkDskMain
         //
         // Get the row step size.
         //
-        _SpiceLib.GDPOOL(_text + 17144 /* "ROW_STEP_SIZE" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), &n, rowstp, &found);
+        _SpiceLib.GDPOOL(_text + 17144 /* KWRSTP = "ROW_STEP_SIZE" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), &n, rowstp, &found);
 
         if (!(found != 0))
         {

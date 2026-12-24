@@ -387,7 +387,7 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, dump sampled states or differences and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2824 /* "dump" */, 4))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2824 /* DMPVAL = "dump" */, 4))
         {
             if (sample_value != 0)
             {
@@ -465,7 +465,7 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, dump interval table and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2840 /* "dumpc" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2840 /* DCVAL = "dumpc" */, 5))
         {
             //
             // Do coverage interval dump.
@@ -506,7 +506,7 @@ public unsafe partial class SpkDiffMain
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 13008 /* "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 13008 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
@@ -547,7 +547,7 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, dump gap table and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2848 /* "dumpg" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2848 /* DGVAL = "dumpg" */, 5))
         {
             //
             // Do coverage gap dump.
@@ -594,7 +594,7 @@ public unsafe partial class SpkDiffMain
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 13008 /* "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 13008 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
@@ -656,7 +656,7 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, dump differences in view frame and return.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2832 /* "dumpvf" */, 6))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2832 /* DVFVAL = "dumpvf" */, 6))
         {
             //
             // Before doing this dump we need to verify that we can construct
@@ -1046,7 +1046,7 @@ public unsafe partial class SpkDiffMain
         //
         // If requested, write basic report.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2808 /* "basic" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2808 /* BSCVAL = "basic" */, 5))
         {
             //
             // Construct and print maximum and average relative differences
@@ -1113,7 +1113,7 @@ public unsafe partial class SpkDiffMain
         //
         // If requested and if states are different, write stats report.
         //
-        if (nonzer_value != 0 && _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2816 /* "stats" */, 5))
+        if (nonzer_value != 0 && _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2816 /* STSVAL = "stats" */, 5))
         {
             //
             // Print the average of difference values stats block.
@@ -1244,7 +1244,7 @@ public unsafe partial class SpkDiffMain
             _SpiceLib.TOSTDO(Concat(_s1, 127).Add(_text + 15456 /* "   5f) Epoch (TDB, calendar format):           " */, 47).Add(hlpstr, 80).End(&_i1), _i1);
             _SpiceLib.TOSTDO(_text + 184 /* " " */, 1);
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2816 /* "stats" */, 5))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 2816 /* STSVAL = "stats" */, 5))
         {
             //
             // View frame could not be constructed for one or more states

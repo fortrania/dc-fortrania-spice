@@ -921,11 +921,11 @@ public unsafe partial class SpiceLib
         //
         if (EQSTR(fshape, fshape_len, _text + 70240 /* "POINT" */, 5))
         {
-            Assign(svfshp, 9, _text + 70240 /* "POINT" */, 5);
+            Assign(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5);
         }
         else if (EQSTR(fshape, fshape_len, _text + 1320 /* "ELLIPSOID" */, 9))
         {
-            Assign(svfshp, 9, _text + 1320 /* "ELLIPSOID" */, 9);
+            Assign(svfshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9);
         }
         else
         {
@@ -939,7 +939,7 @@ public unsafe partial class SpiceLib
 
             if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
             {
-                Assign(svfshp, 9, _text + 41848 /* "DSK" */, 3);
+                Assign(svfshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3);
             }
             else
             {
@@ -956,11 +956,11 @@ public unsafe partial class SpiceLib
         //
         if (EQSTR(bshape, bshape_len, _text + 70240 /* "POINT" */, 5))
         {
-            Assign(svbshp, 9, _text + 70240 /* "POINT" */, 5);
+            Assign(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5);
         }
         else if (EQSTR(bshape, bshape_len, _text + 1320 /* "ELLIPSOID" */, 9))
         {
-            Assign(svbshp, 9, _text + 1320 /* "ELLIPSOID" */, 9);
+            Assign(svbshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9);
         }
         else
         {
@@ -974,7 +974,7 @@ public unsafe partial class SpiceLib
 
             if (EQSTR(shpstr, 9, _text + 41848 /* "DSK" */, 3))
             {
-                Assign(svbshp, 9, _text + 41848 /* "DSK" */, 3);
+                Assign(svbshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3);
             }
             else
             {
@@ -989,14 +989,14 @@ public unsafe partial class SpiceLib
         //
         // Check for invalid shape combinations.
         //
-        if ((IsEqual(svfshp, 9, _text + 70240 /* "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 70240 /* "POINT" */, 5)))
+        if ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)))
         {
             SETMSG(_text + 209592 /* "Both front and back objects have POINT shape specifications; only one point shape is allowed. The other shape must be ELLIPSOID or DSK." */, 135);
             SIGERR(_text + 70376 /* "SPICE(INVALIDSHAPECOMBO)" */, 24);
             _CHKOUT_core(_text + 208936 /* "ZZGFOCIN" */, 8);
             return;
         }
-        else if (((IsEqual(svfshp, 9, _text + 41848 /* "DSK" */, 3)) && (!IsEqual(svbshp, 9, _text + 70240 /* "POINT" */, 5))) || ((IsEqual(svbshp, 9, _text + 41848 /* "DSK" */, 3)) && (!IsEqual(svfshp, 9, _text + 70240 /* "POINT" */, 5))))
+        else if (((IsEqual(svfshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)) && (!IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svbshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)) && (!IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))))
         {
             SETMSG(_text + 209728 /* "Front target shape from FSHAPE string was <#>; back target shape from BSHAPE was <#>. When one shape is DSK, the other must be POINT." */, 133);
             _ERRCH_core(_text + 992 /* "#" */, 1, svfshp, 9);
@@ -1037,9 +1037,9 @@ public unsafe partial class SpiceLib
         // If we have a point target, the occultation type must
         // be 'ANY'.
         //
-        if ((IsEqual(svfshp, 9, _text + 70240 /* "POINT" */, 5)) || (IsEqual(svbshp, 9, _text + 70240 /* "POINT" */, 5)))
+        if ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) || (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)))
         {
-            if (!IsEqual(svtype, 7, _text + 86504 /* "ANY" */, 3))
+            if (!IsEqual(svtype, 7, _text + 86504 /* ANY = "ANY" */, 3))
             {
                 SETMSG(_text + 209968 /* "Occultation type # is not allowed when either target body is modeled as a point. Set OCCTYP to ANY for use with point targets." */, 126);
                 _ERRCH_core(_text + 992 /* "#" */, 1, occtyp, occtyp_len);
@@ -1115,7 +1115,7 @@ public unsafe partial class SpiceLib
                 Assign(shape, 9, svbshp, 9);
             }
 
-            if (IsEqual(shape, 9, _text + 1320 /* "ELLIPSOID" */, 9))
+            if (IsEqual(shape, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9))
             {
                 //
                 // Fetch and check the radii.
@@ -1165,7 +1165,7 @@ public unsafe partial class SpiceLib
             //
             // Check body-fixed frame for extended targets.
             //
-            if ((IsEqual(shape, 9, _text + 1320 /* "ELLIPSOID" */, 9)) || (IsEqual(shape, 9, _text + 41848 /* "DSK" */, 3)))
+            if ((IsEqual(shape, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) || (IsEqual(shape, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)))
             {
                 //
                 // The target is ellipsoidal or is modeled using DSK data;
@@ -1255,7 +1255,7 @@ public unsafe partial class SpiceLib
             // Obtain radii of inner and outer bounding spheres for
             // DSK targets.
             //
-            if (IsEqual(shape, 9, _text + 41848 /* "DSK" */, 3))
+            if (IsEqual(shape, 9, _text + 41848 /* DSSHAP = "DSK" */, 3))
             {
                 //
                 // Note that TRGID and FFRMID refer to the current
@@ -1285,7 +1285,7 @@ public unsafe partial class SpiceLib
             // Initialize bounding radii and body-fixed frame
             // names for point targets.
             //
-            if (IsEqual(shape, 9, _text + 70240 /* "POINT" */, 5))
+            if (IsEqual(shape, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))
             {
                 //
                 // Zero out radius values for this target; set the
@@ -1609,7 +1609,7 @@ public unsafe partial class SpiceLib
         // Handle the cases of one and two extended targets
         // separately.
         //
-        if ((IsEqual(svbshp, 9, _text + 1320 /* "ELLIPSOID" */, 9)) && (IsEqual(svfshp, 9, _text + 1320 /* "ELLIPSOID" */, 9)))
+        if ((IsEqual(svbshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(svfshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)))
         {
             //
             // The caller has selected a test for a partial, annular or full
@@ -1674,7 +1674,7 @@ public unsafe partial class SpiceLib
                 //
                 *ocstat = 0;
             }
-            else if ((IsEqual(svtype, 7, _text + 86504 /* "ANY" */, 3)) && (occode < 0))
+            else if ((IsEqual(svtype, 7, _text + 86504 /* ANY = "ANY" */, 3)) && (occode < 0))
             {
                 //
                 // The "of" body (target 1) is at least partially occulted by
@@ -1682,7 +1682,7 @@ public unsafe partial class SpiceLib
                 //
                 *ocstat = 1;
             }
-            else if ((IsEqual(svtype, 7, _text + 86376 /* "FULL" */, 4)) && (occode == total1))
+            else if ((IsEqual(svtype, 7, _text + 86376 /* FULL = "FULL" */, 4)) && (occode == total1))
             {
                 //
                 // The BACK body is in total occultation.
@@ -1690,14 +1690,14 @@ public unsafe partial class SpiceLib
 
                 *ocstat = 1;
             }
-            else if ((IsEqual(svtype, 7, _text + 86368 /* "ANNULAR" */, 7)) && (occode == annlr1))
+            else if ((IsEqual(svtype, 7, _text + 86368 /* ANNULR = "ANNULAR" */, 7)) && (occode == annlr1))
             {
                 //
                 // The  BACK body is in annular occultation.
                 //
                 *ocstat = 1;
             }
-            else if ((IsEqual(svtype, 7, _text + 86360 /* "PARTIAL" */, 7)) && (occode == partl1))
+            else if ((IsEqual(svtype, 7, _text + 86360 /* PARTL = "PARTIAL" */, 7)) && (occode == partl1))
             {
                 //
                 // The BACK body is partially occulted.
@@ -1715,7 +1715,7 @@ public unsafe partial class SpiceLib
             _CHKOUT_core(_text + 210488 /* "ZZGFOCST" */, 8);
             return;
         }
-        else if (((IsEqual(svfshp, 9, _text + 1320 /* "ELLIPSOID" */, 9)) && (IsEqual(svbshp, 9, _text + 70240 /* "POINT" */, 5))) || ((IsEqual(svfshp, 9, _text + 41848 /* "DSK" */, 3)) && (IsEqual(svbshp, 9, _text + 70240 /* "POINT" */, 5))) || ((IsEqual(svfshp, 9, _text + 70240 /* "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 1320 /* "ELLIPSOID" */, 9))) || ((IsEqual(svfshp, 9, _text + 70240 /* "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 41848 /* "DSK" */, 3))))
+        else if (((IsEqual(svfshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9)) && (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svfshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3)) && (IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5))) || ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 1320 /* EDSHAP = "ELLIPSOID" */, 9))) || ((IsEqual(svfshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5)) && (IsEqual(svbshp, 9, _text + 41848 /* DSSHAP = "DSK" */, 3))))
         {
             //
             // One of the targets is modeled as a point; the other is
@@ -1727,7 +1727,7 @@ public unsafe partial class SpiceLib
             // We'll set the logical flag PNTOCC to .TRUE. to indicate a
             // point occultation.
             //
-            pntocc = IsEqual(svbshp, 9, _text + 70240 /* "POINT" */, 5) ? 1 : 0;
+            pntocc = IsEqual(svbshp, 9, _text + 70240 /* PTSHAP = "POINT" */, 5) ? 1 : 0;
 
             //
             // We're going to start out by doing some error checking.

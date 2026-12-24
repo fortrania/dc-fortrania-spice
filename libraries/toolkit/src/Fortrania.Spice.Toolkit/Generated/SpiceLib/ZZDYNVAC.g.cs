@@ -327,7 +327,7 @@ public unsafe partial class SpiceLib
             //
             //     'FRAME_#_#'
             //
-            _REPMI_core(_text + 166520 /* "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frcode, kvname, 32);
+            _REPMI_core(_text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frcode, kvname, 32);
             REPMC(kvname, 32, _text + 992 /* "#" */, 1, item, item_len, kvname, 32);
             DTPOOL(kvname, 32, &found, n, dtype, 1);
         }
@@ -392,7 +392,7 @@ public unsafe partial class SpiceLib
             // Now try looking for a kernel variable including the frame
             // name.
             //
-            REPMC(_text + 166520 /* "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frname, frname_len, kvname, 32);
+            REPMC(_text + 166520 /* TEMPLT = "FRAME_#_#" */, 9, _text + 992 /* "#" */, 1, frname, frname_len, kvname, 32);
             REPMC(kvname, 32, _text + 992 /* "#" */, 1, item, item_len, kvname, 32);
             DTPOOL(kvname, 32, &found, n, dtype, 1);
 

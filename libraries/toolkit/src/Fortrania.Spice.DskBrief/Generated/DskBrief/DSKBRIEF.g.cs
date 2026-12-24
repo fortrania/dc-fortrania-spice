@@ -52,15 +52,15 @@ public unsafe partial class DskBriefMain
 
     private static void _DSKBRIEF_passes_ATTCMP(object target, int* a1, int* a2, int* a3, int* a4, double* a5, int* a6, int* a7)
     {
-        DskBriefMain library = Unsafe.As<DskBriefMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        DskBriefMain owner = Unsafe.As<DskBriefMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ATTCMP(a1, a2, a3, a4, a5, a6, a7);
+            owner.ATTCMP(a1, a2, a3, a4, a5, a6, a7);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

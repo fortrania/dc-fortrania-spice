@@ -241,12 +241,12 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 228792 /* "gfrr.bsp" */, 8, Arg(&_i1, 0), handl1);
+        _TestUtil.TSTSPK(_text + 228792 /* SPK = "gfrr.bsp" */, 8, Arg(&_i1, 0), handl1);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 228792 /* "gfrr.bsp" */, 8);
+        _SpiceLib.FURNSH(_text + 228792 /* SPK = "gfrr.bsp" */, 8);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -254,12 +254,12 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil.NATPCK(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -267,12 +267,12 @@ public unsafe partial class TSpiceMain
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 0), handl2);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 0), handl2);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -791,17 +791,17 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 228792 /* "gfrr.bsp" */, 8);
+        _SpiceLib.DELFIL(_text + 228792 /* SPK = "gfrr.bsp" */, 8);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;

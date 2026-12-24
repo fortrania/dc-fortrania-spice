@@ -226,9 +226,9 @@ public unsafe partial class TSpiceMain
         // then append to it, we don't want to create an ever-growing
         // monster file.
         //
-        if (_SpiceLib.EXISTS(_text + 131600 /* "dskobj_test0.bds" */, 16))
+        if (_SpiceLib.EXISTS(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 131600 /* "dskobj_test0.bds" */, 16);
+            _SpiceLib.DELFIL(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
@@ -283,7 +283,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
 
             *i = i_value;
-            _TestUtil.T_SMLDSK(bodyid, i, frname, 32, _text + 131600 /* "dskobj_test0.bds" */, 16);
+            _TestUtil.T_SMLDSK(bodyid, i, frname, 32, _text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
             i_value = *i;
             *i = i_value;
             *j = j_value;
@@ -298,9 +298,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a DSK file containing NDSK1 segments.
         //
-        if (_SpiceLib.EXISTS(_text + 131624 /* "dskobj_test1.bds" */, 16))
+        if (_SpiceLib.EXISTS(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 131624 /* "dskobj_test1.bds" */, 16);
+            _SpiceLib.DELFIL(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             k_value = *k;
 
-            _TestUtil.T_SMLDSK(bodyid, Arg(&_i1, -i_value), frname, 32, _text + 131624 /* "dskobj_test1.bds" */, 16);
+            _TestUtil.T_SMLDSK(bodyid, Arg(&_i1, -i_value), frname, 32, _text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
@@ -402,7 +402,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131600 /* "dskobj_test0.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -492,7 +492,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131624 /* "dskobj_test1.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -565,7 +565,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SCARDI(Arg(&_i1, 0), bodset);
 
-        _SpiceLib.DSKOBJ(_text + 131600 /* "dskobj_test0.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -625,7 +625,7 @@ public unsafe partial class TSpiceMain
 
             *xn = _SpiceLib.CARDI(xsfset);
 
-            _SpiceLib.DSKSRF(_text + 131600 /* "dskobj_test0.bds" */, 16, &bodset[i_value + 5], srfset);
+            _SpiceLib.DSKSRF(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, &bodset[i_value + 5], srfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
@@ -698,7 +698,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SCARDI(Arg(&_i1, 0), bodset);
 
-        _SpiceLib.DSKOBJ(_text + 131624 /* "dskobj_test1.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
 
             *xn = _SpiceLib.CARDI(xsfset);
 
-            _SpiceLib.DSKSRF(_text + 131624 /* "dskobj_test1.bds" */, 16, &bodset[i_value + 5], srfset);
+            _SpiceLib.DSKSRF(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, &bodset[i_value + 5], srfset);
             *i = i_value;
             *j = j_value;
             *k = k_value;
@@ -825,7 +825,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131600 /* "dskobj_test0.bds" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -881,7 +881,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _TestUtil.TSTEK(_text + 131992 /* "dskobj_test0.bes" */, 16, Arg(&_i1, 1), Arg(&_i2, 10), Arg(&_i3, 0), handle);
+        _TestUtil.TSTEK(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, Arg(&_i1, 1), Arg(&_i2, 10), Arg(&_i3, 0), handle);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -901,7 +901,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 131992 /* "dskobj_test0.bes" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -922,7 +922,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _TestUtil.TSTSPK(_text + 132040 /* "dskobj_test0.bsp" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTSPK(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -932,7 +932,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKOBJ(_text + 132040 /* "dskobj_test0.bsp" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -953,9 +953,9 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        if (_SpiceLib.EXISTS(_text + 132096 /* "dskobj_test0.xfr" */, 16))
+        if (_SpiceLib.EXISTS(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 132096 /* "dskobj_test0.xfr" */, 16);
+            _SpiceLib.DELFIL(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16);
             *i = i_value;
             *j = j_value;
             *k = k_value;
@@ -966,7 +966,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
         }
 
-        _SpiceLib.TXTOPN(_text + 132096 /* "dskobj_test0.xfr" */, 16, unit);
+        _SpiceLib.TXTOPN(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, unit);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -976,7 +976,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DASBT(_text + 131600 /* "dskobj_test0.bds" */, 16, unit);
+        _SpiceLib.DASBT(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16, unit);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -988,7 +988,7 @@ public unsafe partial class TSpiceMain
 
         _io.Require(_io.Close(ProgramUnits.F_DSKOBJ.Value, *unit));
 
-        _SpiceLib.DSKOBJ(_text + 132096 /* "dskobj_test0.xfr" */, 16, bodset);
+        _SpiceLib.DSKOBJ(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1048,7 +1048,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 131992 /* "dskobj_test0.bes" */, 16, Arg(&_i1, 1), srfset);
+        _SpiceLib.DSKSRF(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16, Arg(&_i1, 1), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1069,7 +1069,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 132040 /* "dskobj_test0.bsp" */, 16, Arg(&_i1, 1), srfset);
+        _SpiceLib.DSKSRF(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16, Arg(&_i1, 1), srfset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 132096 /* "dskobj_test0.xfr" */, 16, Arg(&_i1, 1), bodset);
+        _SpiceLib.DSKSRF(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16, Arg(&_i1, 1), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1121,7 +1121,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DSKSRF(_text + 131624 /* "dskobj_test1.bds" */, 16, Arg(&_i1, 199), bodset);
+        _SpiceLib.DSKSRF(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16, Arg(&_i1, 199), bodset);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1146,7 +1146,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 132040 /* "dskobj_test0.bsp" */, 16);
+        _SpiceLib.DELFIL(_text + 132040 /* SPK0 = "dskobj_test0.bsp" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1156,7 +1156,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 131600 /* "dskobj_test0.bds" */, 16);
+        _SpiceLib.DELFIL(_text + 131600 /* DSK0 = "dskobj_test0.bds" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1166,7 +1166,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 131624 /* "dskobj_test1.bds" */, 16);
+        _SpiceLib.DELFIL(_text + 131624 /* DSK1 = "dskobj_test1.bds" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1176,7 +1176,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 132096 /* "dskobj_test0.xfr" */, 16);
+        _SpiceLib.DELFIL(_text + 132096 /* XFR0 = "dskobj_test0.xfr" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;
@@ -1186,7 +1186,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 131992 /* "dskobj_test0.bes" */, 16);
+        _SpiceLib.DELFIL(_text + 131992 /* EK0 = "dskobj_test0.bes" */, 16);
         *i = i_value;
         *j = j_value;
         *k = k_value;

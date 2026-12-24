@@ -30,29 +30,29 @@ public unsafe partial class Support
 
     private static void _SHOSYM_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
-        Support library = Unsafe.As<Support>(target);
-        library.Context.StaticLayoutArena.Push();
+        Support owner = Unsafe.As<Support>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPWLN(a1, a1_len);
+            owner.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _SHOSYM_passes_RETSYM(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
-        Support library = Unsafe.As<Support>(target);
-        library.Context.StaticLayoutArena.Push();
+        Support owner = Unsafe.As<Support>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.RETSYM(a1, a2, a3, a3_len, a4);
+            owner.RETSYM(a1, a2, a3, a3_len, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

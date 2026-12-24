@@ -397,9 +397,9 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        if (_SpiceLib.EXISTS(_text + 341992 /* "test14err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 341992 /* BSP14E = "test14err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 341992 /* "test14err.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 341992 /* BSP14E = "test14err.bsp" */, 13);
             *et = et_value;
             *intlen = intlen_value;
             *midpt = midpt_value;
@@ -415,7 +415,7 @@ public unsafe partial class TSpiceMain
             k_value = *k;
         }
 
-        _SpiceLib.SPKOPN(_text + 341992 /* "test14err.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
+        _SpiceLib.SPKOPN(_text + 341992 /* BSP14E = "test14err.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -565,12 +565,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 342184 /* "test14.bsp" */, 10))
+        if (_SpiceLib.EXISTS(_text + 342184 /* BSP14 = "test14.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 342184 /* "test14.bsp" */, 10);
+            _SpiceLib.DELFIL(_text + 342184 /* BSP14 = "test14.bsp" */, 10);
         }
 
-        _SpiceLib.SPKOPN(_text + 342184 /* "test14.bsp" */, 10, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
+        _SpiceLib.SPKOPN(_text + 342184 /* BSP14 = "test14.bsp" */, 10, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 4), handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -681,7 +681,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 342184 /* "test14.bsp" */, 10, handle);
+        _SpiceLib.SPKLEF(_text + 342184 /* BSP14 = "test14.bsp" */, 10, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -827,12 +827,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 342424 /* "test14sub.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 342424 /* "test14sub.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13);
         }
 
-        _SpiceLib.SPKOPN(_text + 342424 /* "test14sub.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 0), newh);
+        _SpiceLib.SPKOPN(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 0), newh);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -850,7 +850,7 @@ public unsafe partial class TSpiceMain
         //
         // Open SPK14 and extract segment descriptor and ID of first segment.
         //
-        _SpiceLib.DAFOPR(_text + 342184 /* "test14.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(_text + 342184 /* BSP14 = "test14.bsp" */, 10, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1003,7 +1003,7 @@ public unsafe partial class TSpiceMain
         // Open SPK14S and extract segment descriptor and ID of first
         // segment.
         //
-        _SpiceLib.DAFOPR(_text + 342424 /* "test14sub.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1145,7 +1145,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 342424 /* "test14sub.bsp" */, 13, handle);
+        _SpiceLib.SPKLEF(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1323,12 +1323,12 @@ public unsafe partial class TSpiceMain
         //
         // Open a new SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 342648 /* "test14big.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 342648 /* BSP14B = "test14big.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 342648 /* "test14big.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 342648 /* BSP14B = "test14big.bsp" */, 13);
         }
 
-        _SpiceLib.SPKOPN(_text + 342648 /* "test14big.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 342648 /* BSP14B = "test14big.bsp" */, 13, _text + 342008 /* "Type 14 SPK internal file name" */, 30, Arg(&_i1, 0), handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1448,7 +1448,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 342648 /* "test14big.bsp" */, 13, handle);
+        _SpiceLib.SPKLEF(_text + 342648 /* BSP14B = "test14big.bsp" */, 13, handle);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up the SPK files.
         //
-        _SpiceLib.DELFIL(_text + 342184 /* "test14.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 342184 /* BSP14 = "test14.bsp" */, 10);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 341992 /* "test14err.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 341992 /* BSP14E = "test14err.bsp" */, 13);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1618,7 +1618,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 342424 /* "test14sub.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 342424 /* BSP14S = "test14sub.bsp" */, 13);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;
@@ -1633,7 +1633,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 342648 /* "test14big.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 342648 /* BSP14B = "test14big.bsp" */, 13);
         *et = et_value;
         *intlen = intlen_value;
         *midpt = midpt_value;

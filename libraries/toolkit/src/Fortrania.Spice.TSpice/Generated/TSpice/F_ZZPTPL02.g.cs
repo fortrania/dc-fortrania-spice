@@ -258,7 +258,7 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and discard generic test PCK.
         //
-        _TestUtil.TSTPCK(_text + 560408 /* "zzptpl02.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 560408 /* PCK0 = "zzptpl02.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -280,9 +280,9 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 560424 /* "zzptpl02_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 560424 /* "zzptpl02_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560424 /* "zzptpl02_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -318,7 +318,7 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560424 /* "zzptpl02_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
         //
         // Get DLA descriptor.
         //
-        _SpiceLib.DASOPR(_text + 560424 /* "zzptpl02_0.bds" */, 14, handle);
+        _SpiceLib.DASOPR(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14, handle);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -1796,7 +1796,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 560424 /* "zzptpl02_0.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;

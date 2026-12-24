@@ -51,29 +51,29 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZGFDIU_passes_UDF(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.UDF(a1, a2);
+            owner.UDF(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFDIU_passes_ZZGFDIGQ(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFDIGQ(a1, a2);
+            owner.ZZGFDIGQ(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -293,7 +293,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 516920 /* "zzgfdiu.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 516920 /* SPK = "zzgfdiu.bsp" */, 11, Arg(&_i1, 1), handle);
         *refval = refval_value;
         *stepsz = stepsz_value;
         *xdist = xdist_value;
@@ -1072,7 +1072,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         xlsthn_value = *xlsthn;
 
-        _SpiceLib.DELFIL(_text + 516920 /* "zzgfdiu.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 516920 /* SPK = "zzgfdiu.bsp" */, 11);
         *refval = refval_value;
         *stepsz = stepsz_value;
         *xdist = xdist_value;

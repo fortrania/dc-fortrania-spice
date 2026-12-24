@@ -359,7 +359,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         usestl_value = *usestl;
 
-        _TestUtil.TSTSPK(_text + 218232 /* "generic.bsp" */, 11, Arg(&_i1, 1), han2);
+        _TestUtil.TSTSPK(_text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&_i1, 1), han2);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -393,7 +393,7 @@ public unsafe partial class TSpiceMain
         // CALL FURNSH ( 'de421.bsp' )
         // CALL CHCKXC ( .FALSE., ' ',   OK )
 
-        _TestUtil.TSTPCK(_text + 218248 /* "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -1289,7 +1289,7 @@ public unsafe partial class TSpiceMain
         //
         // Now create an SPK file containing a type 8 segment for OCTL.
         //
-        _SpiceLib.SPKOPN(_text + 220904 /* "octl_test.bsp" */, 13, _text + 220904 /* "octl_test.bsp" */, 13, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, _text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, Arg(&_i1, 0), handle);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -1348,7 +1348,7 @@ public unsafe partial class TSpiceMain
         // Get the OCTL ID code from the kernel we just
         // loaded.
         //
-        _SpiceLib.BODN2C(_text + 220920 /* "OCTL" */, 4, octid, found);
+        _SpiceLib.BODN2C(_text + 220920 /* OCTL = "OCTL" */, 4, octid, found);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -1458,7 +1458,7 @@ public unsafe partial class TSpiceMain
         //
         // Now load the OCTL SPK file.
         //
-        _SpiceLib.FURNSH(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -2292,7 +2292,7 @@ public unsafe partial class TSpiceMain
 
                 *dlt = dlt_value;
                 *et = et_value;
-                _SpiceLib.SPKACS(octid, et, _text /* "J2000" */, 5, abcorr, 5, obsid, tmpsta, lt2, dlt);
+                _SpiceLib.SPKACS(octid, et, _text /* IREF = "J2000" */, 5, abcorr, 5, obsid, tmpsta, lt2, dlt);
                 dlt_value = *dlt;
                 et_value = *et;
 
@@ -2908,7 +2908,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         usestl_value = *usestl;
 
-        _SpiceLib.DELFIL(_text + 218232 /* "generic.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 218232 /* SPK2 = "generic.bsp" */, 11);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -2934,7 +2934,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         usestl_value = *usestl;
 
-        _SpiceLib.UNLOAD(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;
@@ -2960,7 +2960,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         usestl_value = *usestl;
 
-        _SpiceLib.DELFIL(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         *dlt = dlt_value;
         *et = et_value;
         *step = step_value;

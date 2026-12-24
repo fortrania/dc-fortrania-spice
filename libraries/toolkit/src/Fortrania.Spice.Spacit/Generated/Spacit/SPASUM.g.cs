@@ -313,10 +313,10 @@ public unsafe partial class SpacitMain
 
         if (IsEqual(type, 4, _text + 2960 /* "PRE" */, 3))
         {
-            Assign(type, 4, _text + 2968 /* "EK" */, 2);
+            Assign(type, 4, _text + 2968 /* EKTYP = "EK" */, 2);
         }
 
-        if (lpsldd_value != 0 || (IsEqual(type, 4, _text + 2968 /* "EK" */, 2)))
+        if (lpsldd_value != 0 || (IsEqual(type, 4, _text + 2968 /* EKTYP = "EK" */, 2)))
         {
             ndlps = 0;
         }
@@ -327,7 +327,7 @@ public unsafe partial class SpacitMain
 
         ndsclk = 0;
 
-        if ((!(sclldd_value != 0)) && (IsEqual(type, 4, _text + 3000 /* "CK" */, 2)))
+        if ((!(sclldd_value != 0)) && (IsEqual(type, 4, _text + 3000 /* CKTYP = "CK" */, 2)))
         {
             ndsclk = 1;
         }
@@ -405,7 +405,7 @@ public unsafe partial class SpacitMain
             _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
         }
 
-        if (IsEqual(type, 4, _text + 3000 /* "CK" */, 2))
+        if (IsEqual(type, 4, _text + 3000 /* CKTYP = "CK" */, 2))
         {
             //
             // Summarize a binary CK file.
@@ -422,7 +422,7 @@ public unsafe partial class SpacitMain
             SUMCK(&handle, binfnm, 128, lpsfnm, 128, sclfnm, 128, logfil, loglun);
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 664 /* "SPK" */, 3))
+        else if (IsEqual(type, 4, _text + 664 /* SPKTYP = "SPK" */, 3))
         {
             //
             // Summarize a binary SPK file.
@@ -440,7 +440,7 @@ public unsafe partial class SpacitMain
             SUMSPK(&handle, binfnm, 128, lpsfnm, 128, logfil, loglun);
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 3008 /* "PCK" */, 3))
+        else if (IsEqual(type, 4, _text + 3008 /* PCKTYP = "PCK" */, 3))
         {
             //
             // Summarize a binary PCK file.
@@ -458,7 +458,7 @@ public unsafe partial class SpacitMain
             SUMPCK(&handle, binfnm, 128, lpsfnm, 128, logfil, loglun);
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 2968 /* "EK" */, 2))
+        else if (IsEqual(type, 4, _text + 2968 /* EKTYP = "EK" */, 2))
         {
             //
             // Summarize a binary EK file.

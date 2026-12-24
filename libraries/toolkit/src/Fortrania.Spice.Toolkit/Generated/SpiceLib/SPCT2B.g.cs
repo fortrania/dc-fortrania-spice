@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        if ((!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108440 /* "~NAIF/SPC BEGIN COMMENTS~" */, 25)) || (iostat < 0))
+        if ((!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25)) || (iostat < 0))
         {
             _CHKOUT_core(_text + 109480 /* "SPCT2B" */, 6);
             return;
@@ -400,7 +400,7 @@ public unsafe partial class SpiceLib
         // Continue reading lines from the text file and storing them
         // in the scratch file until we get to the end marker.
         //
-        while (!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108568 /* "~NAIF/SPC END COMMENTS~" */, 23))
+        while (!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23))
         {
             _io.ReadFormatted(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
             _io.Read(line, 1000);
@@ -438,7 +438,7 @@ public unsafe partial class SpiceLib
         //
         DAFOPW(binary, binary_len, &handle);
 
-        _SPCAC_core(&handle, &scrtch, _text + 108440 /* "~NAIF/SPC BEGIN COMMENTS~" */, 25, _text + 108568 /* "~NAIF/SPC END COMMENTS~" */, 23);
+        _SPCAC_core(&handle, &scrtch, _text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
 
         //
         // Close the files.  The scratch file is automatically deleted.

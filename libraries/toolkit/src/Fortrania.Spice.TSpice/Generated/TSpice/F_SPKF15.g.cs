@@ -198,7 +198,6 @@ public unsafe partial class TSpiceMain
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         _TestUtil.TOPEN(_text + 359336 /* "F_SPKF15" */, 8);
 
         //
@@ -386,7 +385,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 359464 /* "Non-Printing Characters Exception" */, 33);
 
-        Concat(segid, 80).Add(_text + 359504 /* "This is a " */, 10).Add(Arg(&_c1, 9), 1).Add(_text + 359520 /* "test segment" */, 12).Pad();
+        Concat(segid, 80).Add(_text + 359504 /* "This is a " */, 10).Add(ToCharacter(9), 1).Add(_text + 359520 /* "test segment" */, 12).Pad();
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);

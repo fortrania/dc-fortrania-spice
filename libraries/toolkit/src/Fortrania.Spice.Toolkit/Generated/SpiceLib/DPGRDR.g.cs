@@ -705,7 +705,7 @@ public unsafe partial class SpiceLib
         // Look up the longitude sense override variable from the
         // kernel pool.
         //
-        _REPMI_core(_text + 38824 /* "BODY#_PGR_POSITIVE_LON" */, 22, _text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
+        _REPMI_core(_text + 38824 /* OVRTMP = "BODY#_PGR_POSITIVE_LON" */, 22, _text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
         GCPOOL(pmkvar, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, kvalue, 80, &found);
 
         if (found != 0)
@@ -748,7 +748,7 @@ public unsafe partial class SpiceLib
             //
             if (sense == 0)
             {
-                _REPMI_core(_text + 38944 /* "BODY#_PM" */, 8, _text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
+                _REPMI_core(_text + 38944 /* PMTMP = "BODY#_PM" */, 8, _text + 992 /* "#" */, 1, &bodyid, pmkvar, 32);
 
                 SETMSG(_text + 38960 /* "Prime meridian rate coefficient defined by kernel variable # is required but not available for body #. " */, 103);
                 _ERRCH_core(_text + 992 /* "#" */, 1, pmkvar, 32);

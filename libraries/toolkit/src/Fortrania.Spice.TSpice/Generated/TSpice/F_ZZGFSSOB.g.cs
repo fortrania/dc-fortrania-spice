@@ -303,12 +303,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 512536 /* "zzgfssob.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 512536 /* PCK = "zzgfssob.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 512552 /* "zzgfssob.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 512552 /* SPK = "zzgfssob.bsp" */, 12, Arg(&_i1, 1), handle);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;
@@ -1284,7 +1284,7 @@ public unsafe partial class TSpiceMain
         ns_value = *ns;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 512552 /* "zzgfssob.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 512552 /* SPK = "zzgfssob.bsp" */, 12);
         *delta = delta_value;
         *et = et_value;
         *nc = nc_value;

@@ -351,7 +351,6 @@ public unsafe partial class Support
         int i = 0;
         int length = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -378,12 +377,12 @@ public unsafe partial class Support
 
             for (i = 0; i <= 32; i += 1)
             {
-                *(badchr + i + 1 - 1) = *Arg(&_c1, i);
+                *(badchr + i + 1 - 1) = *ToCharacter(i);
             }
 
             for (i = 1; i <= 129; i += 1)
             {
-                *(badchr + 33 + i - 1) = *Arg(&_c1, 126 + i);
+                *(badchr + 33 + i - 1) = *ToCharacter(126 + i);
             }
         }
 
@@ -403,7 +402,7 @@ public unsafe partial class Support
         //
         // Check to see if we have a valid status for the filename.
         //
-        if ((!IsEqual(status, 3, _text + 36560 /* "OLD" */, 3)) && (!IsEqual(status, 3, _text + 36568 /* "NEW" */, 3)))
+        if ((!IsEqual(status, 3, _text + 36560 /* OSTAT = "OLD" */, 3)) && (!IsEqual(status, 3, _text + 36568 /* NSTAT = "NEW" */, 3)))
         {
             *valid = 0;
             Concat(messg, messg_len).Add(_text + 36576 /* "The status '" */, 12).Add(status, 3).Add(_text + 36592 /* "' was not recognized." */, 21).Pad();
@@ -417,7 +416,7 @@ public unsafe partial class Support
         //
         if (IsEqual(prmpt, prmpt_len, _text + 48 /* " " */, 1))
         {
-            _SpiceLib.PROMPT(_text + 36616 /* "Filename? " */, 10, fname, fname_len);
+            _SpiceLib.PROMPT(_text + 36616 /* DPRMPT = "Filename? " */, 10, fname, fname_len);
         }
         else
         {
@@ -473,7 +472,7 @@ public unsafe partial class Support
         // We know that the filename that was entered was nonblank and had
         // no bad characters. So, now we take care of the status question.
         //
-        if (IsEqual(status, 3, _text + 36560 /* "OLD" */, 3))
+        if (IsEqual(status, 3, _text + 36560 /* OSTAT = "OLD" */, 3))
         {
             if (!_SpiceLib.EXISTS(fname, _SpiceLib.RTRIM(fname, fname_len)))
             {
@@ -484,7 +483,7 @@ public unsafe partial class Support
                 return;
             }
         }
-        else if (IsEqual(status, 3, _text + 36568 /* "NEW" */, 3))
+        else if (IsEqual(status, 3, _text + 36568 /* NSTAT = "NEW" */, 3))
         {
             if (_SpiceLib.EXISTS(fname, _SpiceLib.RTRIM(fname, fname_len)))
             {

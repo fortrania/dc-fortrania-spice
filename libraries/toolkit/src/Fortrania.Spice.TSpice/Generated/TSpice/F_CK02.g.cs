@@ -224,16 +224,15 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         double _d1 = 0;
         double _d2 = 0;
-        byte _c1 = 0;
 
         //
         // Begin every test family with an open call.
         //
         _TestUtil.TOPEN(_text + 78608 /* "F_CK02" */, 6);
 
-        _TestUtil.KILFIL(_text + 78616 /* "ckw02.bc" */, 8);
+        _TestUtil.KILFIL(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8);
 
-        _SpiceLib.CKOPN(_text + 78616 /* "ckw02.bc" */, 8, _text + 78632 /* "TestCK02" */, 8, Arg(&_i1, 1000), &handle);
+        _SpiceLib.CKOPN(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8, _text + 78632 /* "TestCK02" */, 8, Arg(&_i1, 1000), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         begtim = 2F;
@@ -371,7 +370,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 79072 /* "CKW02 error case: Case with non-printing characters in SEGID." */, 61);
 
-        *(segid + 4) = *Arg(&_c1, 7);
+        *(segid + 4) = *ToCharacter(7);
 
         _SpiceLib.CKW02(&handle, &begtim, &endtim, &inst, @ref, 32, segid, 42, &nrec, start, stopt, quats, avvs, rates);
 
@@ -530,7 +529,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.CKCLS(&handle);
-        _SpiceLib.CKLPF(_text + 78616 /* "ckw02.bc" */, 8, &handle);
+        _SpiceLib.CKLPF(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8, &handle);
 
         _SpiceLib.CKGPAV(&inst, Arg(&_d1, 4.0), Arg(&_d2, 1.0), _text /* "J2000" */, 5, cmat, av, &clkout, &found);
 
@@ -542,7 +541,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKAD_core(_text + 79992 /* "AV" */, 2, av, _text + 3432 /* "~" */, 1, &avvs[3], Arg(&_i1, 3), Arg(&_d1, vtight), ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
 
-        _SpiceLib.UNLOAD(_text + 78616 /* "ckw02.bc" */, 8);
+        _SpiceLib.UNLOAD(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -559,7 +558,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the a CK file and get the handle.
         //
-        _SpiceLib.DAFOPR(_text + 78616 /* "ckw02.bc" */, 8, &handle);
+        _SpiceLib.DAFOPR(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -642,7 +641,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the a CK file and get the handle.
         //
-        _SpiceLib.DAFOPR(_text + 78616 /* "ckw02.bc" */, 8, &handle);
+        _SpiceLib.DAFOPR(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -705,7 +704,7 @@ public unsafe partial class TSpiceMain
         // *****************************************************************
         //
         _SpiceLib.CKUPF(&handle);
-        _TestUtil.KILFIL(_text + 78616 /* "ckw02.bc" */, 8);
+        _TestUtil.KILFIL(_text + 78616 /* CK02T1 = "ckw02.bc" */, 8);
 
         //
         // Close out the test family.

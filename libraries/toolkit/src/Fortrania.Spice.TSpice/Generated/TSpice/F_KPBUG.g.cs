@@ -237,13 +237,13 @@ public unsafe partial class TSpiceMain
         //
         // Load test SPK to provide data.
         //
-        if (_SpiceLib.EXISTS(_text + 4312 /* "test.bsp" */, 8))
+        if (_SpiceLib.EXISTS(_text + 4312 /* SPK0 = "test.bsp" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 4312 /* "test.bsp" */, 8);
+            _SpiceLib.DELFIL(_text + 4312 /* SPK0 = "test.bsp" */, 8);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.TSTSPK(_text + 4312 /* "test.bsp" */, 8, Arg(&_i1, 1), han0);
+        _TestUtil.TSTSPK(_text + 4312 /* SPK0 = "test.bsp" */, 8, Arg(&_i1, 1), han0);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKUEF(han0);
@@ -253,27 +253,27 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 249488 /* "Demonstrate multiple load bug." */, 30);
 
-        _SpiceLib.FURNSH(_text + 4312 /* "test.bsp" */, 8);
-        _SpiceLib.KINFO(_text + 4312 /* "test.bsp" */, 8, ktype, 255, ksrc, 4, han0, found0);
+        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.KINFO(_text + 4312 /* SPK0 = "test.bsp" */, 8, ktype, 255, ksrc, 4, han0, found0);
         _TestUtil.CHCKSL(_text + 249520 /* "KEEPBUG 0" */, 9, found0, Arg(&_i1, 1), ok);
 
-        _SpiceLib.FURNSH(_text + 4312 /* "test.bsp" */, 8);
-        _SpiceLib.KINFO(_text + 4312 /* "test.bsp" */, 8, ktype, 255, ksrc, 4, han1, found1);
+        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.KINFO(_text + 4312 /* SPK0 = "test.bsp" */, 8, ktype, 255, ksrc, 4, han1, found1);
         _TestUtil.CHCKSL(_text + 249536 /* "KEEPBUG 1" */, 9, found1, Arg(&_i1, 1), ok);
         _TestUtil.CHCKSI(_text + 249552 /* "KEEPBUG 2" */, 9, han0, _text + 1192 /* "=" */, 1, han1, Arg(&_i1, 0), ok);
 
-        _SpiceLib.UNLOAD(_text + 4312 /* "test.bsp" */, 8);
-        _SpiceLib.KINFO(_text + 4312 /* "test.bsp" */, 8, ktype, 255, ksrc, 4, han2, found2);
+        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.KINFO(_text + 4312 /* SPK0 = "test.bsp" */, 8, ktype, 255, ksrc, 4, han2, found2);
         _TestUtil.CHCKSL(_text + 249568 /* "KEEPBUG 3" */, 9, found2, Arg(&_i1, 1), ok);
         _TestUtil.CHCKSI(_text + 249584 /* "KEEPBUG 4" */, 9, han0, _text + 1192 /* "=" */, 1, han2, Arg(&_i1, 0), ok);
 
-        _SpiceLib.UNLOAD(_text + 4312 /* "test.bsp" */, 8);
-        _SpiceLib.KINFO(_text + 4312 /* "test.bsp" */, 8, ktype, 255, ksrc, 4, han3, found3);
+        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
+        _SpiceLib.KINFO(_text + 4312 /* SPK0 = "test.bsp" */, 8, ktype, 255, ksrc, 4, han3, found3);
         _TestUtil.CHCKSL(_text + 249600 /* "KEEPBUG 5" */, 9, found3, Arg(&_i1, 0), ok);
 
-        if (_SpiceLib.EXISTS(_text + 4312 /* "test.bsp" */, 8))
+        if (_SpiceLib.EXISTS(_text + 4312 /* SPK0 = "test.bsp" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 4312 /* "test.bsp" */, 8);
+            _SpiceLib.DELFIL(_text + 4312 /* SPK0 = "test.bsp" */, 8);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 

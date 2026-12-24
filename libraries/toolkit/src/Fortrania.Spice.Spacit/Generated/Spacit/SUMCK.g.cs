@@ -561,9 +561,9 @@ public unsafe partial class SpacitMain
                 // Perform all of the setup necessary to perform the summary.
                 // This include prompting for input values required, etc.
                 //
-                _SpiceLib.REPMC(_text + 5536 /* "Summary for CK file: #" */, 22, _text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
-                _SpiceLib.REPMC(_text + 5560 /* "Leapseconds File   : #" */, 22, _text + 656 /* "#" */, 1, lpsfnm, lpsfnm_len, lpsout, 255);
-                _SpiceLib.REPMC(_text + 5584 /* "SCLK File          : #" */, 22, _text + 656 /* "#" */, 1, sclfnm, sclfnm_len, sclout, 255);
+                _SpiceLib.REPMC(_text + 5536 /* FNMLBL = "Summary for CK file: #" */, 22, _text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
+                _SpiceLib.REPMC(_text + 5560 /* LPSLBL = "Leapseconds File   : #" */, 22, _text + 656 /* "#" */, 1, lpsfnm, lpsfnm_len, lpsout, 255);
+                _SpiceLib.REPMC(_text + 5584 /* SCLLBL = "SCLK File          : #" */, 22, _text + 656 /* "#" */, 1, sclfnm, sclfnm_len, sclout, 255);
 
                 Assign(option, 20, menuvl + (menuop_value - 1) * 20, 20);
 
@@ -577,7 +577,7 @@ public unsafe partial class SpacitMain
                     //
                     // Summarize the entire file.
                     //
-                    _SpiceLib.REPMC(_text + 5608 /* "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, _text + 5632 /* "Entire File" */, 11, typout, 255);
+                    _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, _text + 5632 /* "Entire File" */, 11, typout, 255);
                 }
                 else if (IsEqual(option, 20, _text + 5208 /* "BY_INSTRUMENT_ID" */, 16))
                 {
@@ -603,7 +603,7 @@ public unsafe partial class SpacitMain
                         *instid = instid_value;
                         *error = error_value;
                         *haveit = haveit_value;
-                        GETINT(_text + 5688 /* "Instrument ID code? " */, 20, instid, haveit, error, errmsg, 320);
+                        GETINT(_text + 5688 /* IDPRM = "Instrument ID code? " */, 20, instid, haveit, error, errmsg, 320);
                         instid_value = *instid;
                         error_value = *error;
                         haveit_value = *haveit;
@@ -650,7 +650,7 @@ public unsafe partial class SpacitMain
                     if (contnu_value != 0)
                     {
                         Assign(tmpstr, 80, _text + 5800 /* "By Instrument ID #" */, 18);
-                        _SpiceLib.REPMC(_text + 5608 /* "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
+                        _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
                         *instid = instid_value;
                         _SpiceLib.REPMI(typout, 255, _text + 656 /* "#" */, 1, instid, typout, 255);
                         instid_value = *instid;
@@ -680,7 +680,7 @@ public unsafe partial class SpacitMain
                         _io.Require(_io.EndWrite());
                         *error = error_value;
                         *haveit = haveit_value;
-                        GETCHR(_text + 5864 /* "UTC time? " */, 10, begutc, 32, haveit, error, errmsg, 320);
+                        GETCHR(_text + 5864 /* UTCPRM = "UTC time? " */, 10, begutc, 32, haveit, error, errmsg, 320);
                         error_value = *error;
                         haveit_value = *haveit;
                         if ((!(haveit_value != 0)) || error_value != 0)
@@ -770,7 +770,7 @@ public unsafe partial class SpacitMain
                             _io.Require(_io.EndWrite());
                             *error = error_value;
                             *haveit = haveit_value;
-                            GETCHR(_text + 5864 /* "UTC time? " */, 10, endutc, 32, haveit, error, errmsg, 320);
+                            GETCHR(_text + 5864 /* UTCPRM = "UTC time? " */, 10, endutc, 32, haveit, error, errmsg, 320);
                             error_value = *error;
                             haveit_value = *haveit;
                             if ((!(haveit_value != 0)) || error_value != 0)
@@ -864,7 +864,7 @@ public unsafe partial class SpacitMain
                     if (contnu_value != 0)
                     {
                         Assign(tmpstr, 80, _text + 6048 /* "By # Time Interval #" */, 20);
-                        _SpiceLib.REPMC(_text + 5608 /* "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
+                        _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
                         _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 6072 /* "UTC" */, 3, typout, 255);
                         _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 6080 /* "(#, #)" */, 6, typout, 255);
                         _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, begutc, 32, typout, 255);
@@ -895,7 +895,7 @@ public unsafe partial class SpacitMain
                         *missin = missin_value;
                         *error = error_value;
                         *haveit = haveit_value;
-                        GETINT(_text + 6136 /* "Spacecraft ID code? " */, 20, missin, haveit, error, errmsg, 320);
+                        GETINT(_text + 6136 /* SCPRM = "Spacecraft ID code? " */, 20, missin, haveit, error, errmsg, 320);
                         missin_value = *missin;
                         error_value = *error;
                         haveit_value = *haveit;
@@ -958,7 +958,7 @@ public unsafe partial class SpacitMain
                             _io.Require(_io.EndWrite());
                             *error = error_value;
                             *haveit = haveit_value;
-                            GETCHR(_text + 6264 /* "SCLK time? " */, 11, bsclk, 32, haveit, error, errmsg, 320);
+                            GETCHR(_text + 6264 /* SCLPRM = "SCLK time? " */, 11, bsclk, 32, haveit, error, errmsg, 320);
                             error_value = *error;
                             haveit_value = *haveit;
                             if ((!(haveit_value != 0)) || error_value != 0)
@@ -1057,7 +1057,7 @@ public unsafe partial class SpacitMain
                             _io.Require(_io.EndWrite());
                             *error = error_value;
                             *haveit = haveit_value;
-                            GETCHR(_text + 6264 /* "SCLK time? " */, 11, esclk, 32, haveit, error, errmsg, 320);
+                            GETCHR(_text + 6264 /* SCLPRM = "SCLK time? " */, 11, esclk, 32, haveit, error, errmsg, 320);
                             error_value = *error;
                             haveit_value = *haveit;
                             if ((!(haveit_value != 0)) || error_value != 0)
@@ -1159,7 +1159,7 @@ public unsafe partial class SpacitMain
                     if (contnu_value != 0)
                     {
                         Assign(tmpstr, 80, _text + 6048 /* "By # Time Interval #" */, 20);
-                        _SpiceLib.REPMC(_text + 5608 /* "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
+                        _SpiceLib.REPMC(_text + 5608 /* TYPLBL = "Summary Type       : #" */, 22, _text + 656 /* "#" */, 1, tmpstr, 80, typout, 255);
                         _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 672 /* "SCLK" */, 4, typout, 255);
                         _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, _text + 6080 /* "(#, #)" */, 6, typout, 255);
                         _SpiceLib.REPMC(typout, 255, _text + 656 /* "#" */, 1, bsclk, 32, typout, 255);

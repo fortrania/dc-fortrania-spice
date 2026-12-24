@@ -251,12 +251,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 178680 /* "fovray.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 178680 /* PCK = "fovray.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 178696 /* "fovray.bsp" */, 10, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 178696 /* SPK = "fovray.bsp" */, 10, Arg(&_i1, 1), handle);
         *ins = ins_value;
         *nc = nc_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -267,21 +267,21 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
         *ins = ins_value;
         *nc = nc_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
         *ins = ins_value;
         *nc = nc_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ins_value = *ins;
         nc_value = *nc;
 
-        _TestUtil.NATIK(_text + 178728 /* "nat.ti" */, 6, _text + 178720 /* "nat.bsp" */, 7, _text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         *ins = ins_value;
         *nc = nc_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
         ins_value = *ins;
         nc_value = *nc;
 
-        _SpiceLib.DELFIL(_text + 178696 /* "fovray.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 178696 /* SPK = "fovray.bsp" */, 10);
         *ins = ins_value;
         *nc = nc_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -848,7 +848,7 @@ public unsafe partial class TSpiceMain
         ins_value = *ins;
         nc_value = *nc;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
         *ins = ins_value;
         *nc = nc_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

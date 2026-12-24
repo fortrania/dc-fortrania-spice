@@ -129,7 +129,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 633368 /* "T_MKPBOX" */, 8);
+        _SpiceLib.CHKIN(_text + 633368 /* RNAME = "T_MKPBOX" */, 8);
 
         re = corpar[0];
         f = corpar[1];
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
 
         *radius = _SpiceLib.VNORM(diag);
 
-        _SpiceLib.CHKOUT(_text + 633368 /* "T_MKPBOX" */, 8);
+        _SpiceLib.CHKOUT(_text + 633368 /* RNAME = "T_MKPBOX" */, 8);
         *lr = lr_value;
         *lt = lt_value;
         *lz = lz_value;

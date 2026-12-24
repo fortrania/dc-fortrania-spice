@@ -535,7 +535,7 @@ public unsafe partial class Support
             // command to reposition the file pointer to be ready to read the
             // line we just read.
             //
-            if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 3144 /* "~NAIF/SPC BEGIN COMMENTS~" */, 25))
+            if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 3144 /* BCMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25))
             {
                 _io.Require(_io.Backspace(ProgramUnits.CONVTB.Value, txtlun));
                 _SpiceLib._CHKOUT_core(_text + 4080 /* "CONVTB" */, 6);
@@ -606,7 +606,7 @@ public unsafe partial class Support
                 // line ot the scratch file. Otherwise set the end of comments
                 // flag to .TRUE..
                 //
-                if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 3280 /* "~NAIF/SPC END COMMENTS~" */, 23))
+                if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 3280 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
                 {
                     _io.WriteFormatted(ProgramUnits.CONVTB.Value, scrlun, "(A)"u8);
                     _io.Write(line, _SpiceLib.RTRIM(line, 255));

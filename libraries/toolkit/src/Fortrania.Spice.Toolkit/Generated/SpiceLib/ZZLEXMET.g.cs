@@ -276,7 +276,7 @@ public unsafe partial class SpiceLib
             // Look ahead in the input string for the start of a
             // quoted string.
             //
-            qpos = CPOS(method + i - 1, method_len - i + 1, _text + 496 /* "\"" */, 1, Arg(&_i1, 1));
+            qpos = CPOS(method + i - 1, method_len - i + 1, _text + 496 /* DQUOTE = "\"" */, 1, Arg(&_i1, 1));
             b = i;
 
             if (qpos == 0)
@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
                     // Find the next delimiter in the substring
                     // from indices I : E.
                     //
-                    loc = CPOS(method + i - 1, e - i + 1, _text + 227752 /* " /,=:" */, 5, Arg(&_i1, 1));
+                    loc = CPOS(method + i - 1, e - i + 1, _text + 227752 /* DELIM = " /,=:" */, 5, Arg(&_i1, 1));
 
                     if (loc == 1)
                     {
@@ -388,7 +388,7 @@ public unsafe partial class SpiceLib
                 //
                 i = e + 1;
 
-                LXQSTR(method + i - 1, method_len - i + 1, _text + 496 /* "\"" */, 1, Arg(&_i1, 1), &eq, &nchar);
+                LXQSTR(method + i - 1, method_len - i + 1, _text + 496 /* DQUOTE = "\"" */, 1, Arg(&_i1, 1), &eq, &nchar);
 
                 if (nchar > 0)
                 {

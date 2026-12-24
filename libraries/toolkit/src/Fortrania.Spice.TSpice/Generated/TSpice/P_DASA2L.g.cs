@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
         //
         // Make sure the data type is valid.
         //
-        T_PTHAPP(_text + 111024 /* "DATA TYPE CHECK" */, 15);
+        T_PTHAPP(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15);
 
         if ((type_value < @char) || (type_value > @int))
         {
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                T_PTHAPP(_text + 111040 /* "NOT SAME FILE" */, 13);
+                T_PTHAPP(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13);
 
                 *nfiles = nfiles_value;
                 fidx_value = _SpiceLib.ISRCHI(handle, nfiles, tbhan);
@@ -842,13 +842,13 @@ public unsafe partial class TSpiceMain
 
             if (known_value != 0)
             {
-                T_PTHAPP(_text + 111112 /* "SET TBFAST" */, 10);
+                T_PTHAPP(_text + 111112 /* SETTBF = "SET TBFAST" */, 10);
 
                 fast_value = tbfast[fidx_value - 1] != 0 ? 1 : 0;
             }
             else
             {
-                T_PTHAPP(_text + 111056 /* "UNKNOWN FILE" */, 12);
+                T_PTHAPP(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12);
 
                 //
                 // This file is not in our list. We'll buffer information
@@ -860,7 +860,7 @@ public unsafe partial class TSpiceMain
                 // Note that unused entries (those for which the DAS handle is
                 // 0) will drop out of the list automatically.
                 //
-                T_PTHAPP(_text + 111072 /* "BUFFER SHIFT" */, 12);
+                T_PTHAPP(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12);
 
                 ub_value = Math.Min(nfiles_value, maxfil - 1);
 
@@ -882,7 +882,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Insert the new table entry at index 1.
                 //
-                T_PTHAPP(_text + 111088 /* "BUFFER INSERTION" */, 16);
+                T_PTHAPP(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16);
 
                 nfiles_value = Math.Min(nfiles_value + 1, maxfil);
                 fidx_value = 1;
@@ -892,7 +892,7 @@ public unsafe partial class TSpiceMain
                 // Set FAST to .FALSE. until we find out whether the file
                 // is read-only and segregated.
                 //
-                T_PTHAPP(_text + 111112 /* "SET TBFAST" */, 10);
+                T_PTHAPP(_text + 111112 /* SETTBF = "SET TBFAST" */, 10);
 
                 fast_value = 0;
                 tbfast[fidx_value - 1] = fast_value != 0 ? 1 : 0;
@@ -907,7 +907,7 @@ public unsafe partial class TSpiceMain
                 // otherwise. The contents of the arrays TBBASE, TBSIZE, and
                 // TBMXAD are left undefined for slow files.
                 //
-                T_PTHAPP(_text + 111128 /* "LOOK UP ACCESS METHOD" */, 21);
+                T_PTHAPP(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21);
 
                 _SpiceLib.DASHAM(handle, access, 10);
 
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
                 // maximum addresses are unknown. Get the current address
                 // range for the file.
                 //
-                T_PTHAPP(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20);
+                T_PTHAPP(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20);
 
                 _SpiceLib.DASHFS(handle, nresvr, nresvc, ncomr, ncomc, free, &tbmxad[fidx_value * 3 - 3], lstrec, lstwrd);
 
@@ -1009,7 +1009,7 @@ public unsafe partial class TSpiceMain
             //
             if ((!(known_value != 0)) && tbrdon[fidx_value - 1] != 0)
             {
-                T_PTHAPP(_text + 111176 /* "SEGREGATION CHECK" */, 17);
+                T_PTHAPP(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17);
 
                 //
                 // The file is read-only; we need to know whether it is
@@ -1089,7 +1089,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Update FAST and TBFAST based on the segregation check.
                     //
-                    T_PTHAPP(_text + 111112 /* "SET TBFAST" */, 10);
+                    T_PTHAPP(_text + 111112 /* SETTBF = "SET TBFAST" */, 10);
 
                     fast_value = segok_value != 0 ? 1 : 0;
                     tbfast[fidx_value - 1] = fast_value != 0 ? 1 : 0;
@@ -1116,7 +1116,7 @@ public unsafe partial class TSpiceMain
         // At this point we have the logical address ranges for the
         // file. Check the input address against them.
         //
-        T_PTHAPP(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19);
+        T_PTHAPP(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19);
 
         *mxaddr = tbmxad[type_value + fidx_value * 3 - 4];
 
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
             //
             // The current file is "fast": read-only and segregated.
             //
-            T_PTHAPP(_text + 111224 /* "FAST FILE SET CLUSTER PARAMS" */, 28);
+            T_PTHAPP(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28);
 
             clbase_value = tbbase[type_value + fidx_value * 3 - 4];
             clsize_value = tbsize[type_value + fidx_value * 3 - 4];
@@ -1182,7 +1182,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            T_PTHAPP(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24);
+            T_PTHAPP(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24);
 
             //
             // If we're not looking at a "fast" file, find the cluster
@@ -1305,7 +1305,7 @@ public unsafe partial class TSpiceMain
             // this value with the number of the first data record of the
             // next cluster.
             //
-            T_PTHAPP(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28);
+            T_PTHAPP(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28);
 
             clbase_value = *nrec + 1;
 
@@ -1436,7 +1436,7 @@ public unsafe partial class TSpiceMain
             //
         }
 
-        T_PTHAPP(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25);
+        T_PTHAPP(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25);
 
         //
         // At this point,

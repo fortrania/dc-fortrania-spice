@@ -272,7 +272,7 @@ public unsafe partial class FrmDiffMain
         //
         // Generate reports based on requested report type.
         //
-        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* "dumpc" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3720 /* DCVAL = "dumpc" */, 5))
         {
             //
             // Do coverage interval dump.
@@ -302,7 +302,7 @@ public unsafe partial class FrmDiffMain
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 19304 /* "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 19304 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
@@ -312,7 +312,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.TOSTDO(dmpstr, 1024);
             }
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* "dumpg" */, 5))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3728 /* DGVAL = "dumpg" */, 5))
         {
             //
             // End of coverage interval dump.
@@ -353,7 +353,7 @@ public unsafe partial class FrmDiffMain
                 //
                 // Append interval duration as seconds and D:H:M:S string.
                 //
-                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 19304 /* "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
+                _SpiceLib.DPFMT(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), _text + 19304 /* DURPIC = "mmmmmmmmmmmm.mmmmmm" */, 19, dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
                 DR2STR(Arg(&_d1, cmpwin[i_value + 1 + 5] - cmpwin[i_value + 5]), dmpstr + _SpiceLib.RTRIM(dmpstr, 1024) + 1 - 1, 1024 - (_SpiceLib.RTRIM(dmpstr, 1024) + 1) + 1);
 
@@ -373,7 +373,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.TOSTDO(_text + 216 /* " " */, 1);
             }
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6))
         {
             //
             // End of coverage gap dump.
@@ -387,22 +387,22 @@ public unsafe partial class FrmDiffMain
             // Set header and data line strings depending on requested dump
             // type.
             //
-            if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* "dumpm" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5))
             {
                 Assign(hdrstr, 1024, _text + 19424 /* "# time, m11, m12, m13, m21, m22, m23, m31, m32, m33" */, 51);
                 Assign(datstr, 1024, _text + 19480 /* "# # # # # # # # # #" */, 19);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* "dumpqs" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6))
             {
                 Assign(hdrstr, 1024, _text + 19504 /* "# time, q_cos, q_sin1, q_sin2, q_sin3" */, 37);
                 Assign(datstr, 1024, _text + 19544 /* "# # # # #" */, 9);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* "dumpqo" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6))
             {
                 Assign(hdrstr, 1024, _text + 19560 /* "# time, q_sin1, q_sin2, q_sin3, q_cos" */, 37);
                 Assign(datstr, 1024, _text + 19544 /* "# # # # #" */, 9);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6))
             {
                 Assign(hdrstr, 1024, _text + 19600 /* "# angles are shown in $." */, 24);
                 _SpiceLib.REPMC(hdrstr, 1024, _text + 18088 /* "$" */, 1, aunits, aunits_len, hdrstr, 1024);
@@ -418,7 +418,7 @@ public unsafe partial class FrmDiffMain
                 }
                 Assign(datstr, 1024, _text + 19688 /* "# # # #" */, 7);
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
             {
                 Assign(hdrstr, 1024, _text + 19696 /* "# angle is shown in $." */, 22);
                 _SpiceLib.REPMC(hdrstr, 1024, _text + 18088 /* "$" */, 1, aunits, aunits_len, hdrstr, 1024);
@@ -439,7 +439,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.SUFFIX(_text + 19760 /* ", av_x, av_y, av_z" */, 18, Arg(&_i1, 0), hdrstr, 1024);
                 _SpiceLib.SUFFIX(_text + 19784 /* " # # #" */, 6, Arg(&_i1, 0), datstr, 1024);
 
-                if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6))
+                if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
                 {
                     _SpiceLib.SUFFIX(_text + 19792 /* ", av_magnitude" */, 14, Arg(&_i1, 0), hdrstr, 1024);
                     _SpiceLib.SUFFIX(_text + 19808 /* " #" */, 2, Arg(&_i1, 0), datstr, 1024);
@@ -479,7 +479,7 @@ public unsafe partial class FrmDiffMain
                 // Put rotation difference in the output string in requested
                 // format.
                 //
-                if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* "dumpm" */, 5))
+                if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3688 /* DMVAL = "dumpm" */, 5))
                 {
                     //
                     // Package matrix.
@@ -493,7 +493,7 @@ public unsafe partial class FrmDiffMain
                         }
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* "dumpqs" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3696 /* DQSVAL = "dumpqs" */, 6))
                 {
                     //
                     // Compute and package SPICE quaternion.
@@ -506,7 +506,7 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* "dumpqo" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3704 /* DQOVAL = "dumpqo" */, 6))
                 {
                     //
                     // Compute and package ``other'' quaternion.
@@ -524,7 +524,7 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* "dumpea" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3712 /* DEAVAL = "dumpea" */, 6))
                 {
                     //
                     // Compute and package Euler angles.
@@ -538,7 +538,7 @@ public unsafe partial class FrmDiffMain
                         _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
                     }
                 }
-                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6))
+                else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
                 {
                     //
                     // Compute and package angle/axis.
@@ -591,7 +591,7 @@ public unsafe partial class FrmDiffMain
                     // If we dump angle/axis, add AV difference magnitude to
                     // output.
                     //
-                    if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* "dumpaa" */, 6))
+                    if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3680 /* DAAVAL = "dumpaa" */, 6))
                     {
                         DPSTRP(Arg(&_d1, _SpiceLib.VNORM(avdiff)), sigdig, hlpstr, 80);
                         _SpiceLib.REPMC(dmpstr, 1024, _text + 2040 /* "#" */, 1, hlpstr, 80, dmpstr, 1024);
@@ -604,7 +604,7 @@ public unsafe partial class FrmDiffMain
                 _SpiceLib.TOSTDO(dmpstr, 1024);
             }
         }
-        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* "basic" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* "stats" */, 5))
+        else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* STSVAL = "stats" */, 5))
         {
             //
             // End of difference dumps.
@@ -697,7 +697,7 @@ public unsafe partial class FrmDiffMain
             //
             // Populate report text based report type.
             //
-            if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* "basic" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3664 /* BASVAL = "basic" */, 5))
             {
                 //
                 // Set template for basic report.
@@ -757,7 +757,7 @@ public unsafe partial class FrmDiffMain
                     infprt[6] = 0;
                 }
             }
-            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* "stats" */, 5))
+            else if (_SpiceLib.EQSTR(diftyp, diftyp_len, _text + 3672 /* STSVAL = "stats" */, 5))
             {
                 //
                 // Set template for stats report.

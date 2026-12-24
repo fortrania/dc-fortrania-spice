@@ -699,15 +699,15 @@ public unsafe partial class TSpiceMain
         Assign(txtbuf + 185 * 80, 80, _TestUtil.BEGTXT(_s1, 10), 10);
         Assign(txtbuf + 186 * 80, 80, _text + 1072 /* " " */, 1);
 
-        if (_SpiceLib.EXISTS(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17))
+        if (_SpiceLib.EXISTS(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17))
         {
-            _TestUtil.KILFIL(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+            _TestUtil.KILFIL(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         }
 
         _SpiceLib.KCLEAR();
 
         *nlines = 187;
-        _TestUtil.TSTTXT(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTTXT(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -721,7 +721,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -735,12 +735,12 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        if (_SpiceLib.EXISTS(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18))
         {
-            _TestUtil.KILFIL(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18);
+            _TestUtil.KILFIL(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         }
 
-        _TestUtil._TSTPCK_core(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._TSTPCK_core(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -754,7 +754,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -768,7 +768,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _TestUtil._TSTSPK_core(_text + 601832 /* "ZZSWFXFM_test0.bsp" */, 18, Arg(&_i1, 0), handle);
+        _TestUtil._TSTSPK_core(_text + 601832 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18, Arg(&_i1, 0), handle);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -781,7 +781,7 @@ public unsafe partial class TSpiceMain
         nbases_value = *nbases;
         ni_value = *ni;
         reps_value = *reps;
-        _SpiceLib.FURNSH(_text + 601832 /* "ZZSWFXFM_test0.bsp" */, 18);
+        _SpiceLib.FURNSH(_text + 601832 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -799,17 +799,17 @@ public unsafe partial class TSpiceMain
         // Create and load CK and SCLK kernel. The SCLK kernel includes
         // CK frame specifications.
         //
-        if (_SpiceLib.EXISTS(_text + 601856 /* "ZZSWFXFM_test0.bc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17))
         {
-            _TestUtil.KILFIL(_text + 601856 /* "ZZSWFXFM_test0.bc" */, 17);
+            _TestUtil.KILFIL(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
         }
 
-        if (_SpiceLib.EXISTS(_text + 601880 /* "ZZSWFXFM_test0.tsc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18))
         {
-            _TestUtil.KILFIL(_text + 601880 /* "ZZSWFXFM_test0.tsc" */, 18);
+            _TestUtil.KILFIL(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
         }
 
-        _TestUtil._TSTCK3_core(_text + 601856 /* "ZZSWFXFM_test0.bc" */, 17, _text + 601880 /* "ZZSWFXFM_test0.tsc" */, 18, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), ckhan);
+        _TestUtil._TSTCK3_core(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17, _text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), ckhan);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -823,7 +823,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601856 /* "ZZSWFXFM_test0.bc" */, 17);
+        _SpiceLib.FURNSH(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -837,7 +837,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601880 /* "ZZSWFXFM_test0.tsc" */, 18);
+        _SpiceLib.FURNSH(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -872,12 +872,12 @@ public unsafe partial class TSpiceMain
         // Create and load CK with gaps. This CK uses the same SCLK
         // as CK0.
         //
-        if (_SpiceLib.EXISTS(_text + 601904 /* "ZZSWFXFM_test1.bc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17))
         {
-            _TestUtil.KILFIL(_text + 601904 /* "ZZSWFXFM_test1.bc" */, 17);
+            _TestUtil.KILFIL(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17);
         }
 
-        _SpiceLib.CKOPN(_text + 601904 /* "ZZSWFXFM_test1.bc" */, 17, _text + 601904 /* "ZZSWFXFM_test1.bc" */, 17, Arg(&_i1, 0), ckhan1);
+        _SpiceLib.CKOPN(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17, _text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17, Arg(&_i1, 0), ckhan1);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3453,7 +3453,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3556,7 +3556,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3699,7 +3699,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3824,7 +3824,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -4030,7 +4030,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -4209,7 +4209,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -5017,7 +5017,7 @@ public unsafe partial class TSpiceMain
         // these frames, so our new specification doesn't start at node 1.
         // Use of the frames must follow kernel pool updates.
         //
-        _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5434,7 +5434,7 @@ public unsafe partial class TSpiceMain
         // these frames, so our new specification doesn't start at node 1.
         // Use of the frames must follow kernel pool updates.
         //
-        _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6737,7 +6737,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the PCK data.
         //
-        _SpiceLib.FURNSH(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6817,7 +6817,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the PCK data.
         //
-        _SpiceLib.FURNSH(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6899,7 +6899,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the frame data.
         //
-        _SpiceLib.FURNSH(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -7616,12 +7616,12 @@ public unsafe partial class TSpiceMain
         reps_value = *reps;
 
         _SpiceLib.KCLEAR();
-        _TestUtil.KILFIL(_text + 601784 /* "ZZSWFXFM_test0.tf" */, 17);
-        _TestUtil.KILFIL(_text + 601856 /* "ZZSWFXFM_test0.bc" */, 17);
-        _TestUtil.KILFIL(_text + 601904 /* "ZZSWFXFM_test1.bc" */, 17);
-        _TestUtil.KILFIL(_text + 601808 /* "ZZSWFXFM_test0.tpc" */, 18);
-        _TestUtil.KILFIL(_text + 601880 /* "ZZSWFXFM_test0.tsc" */, 18);
-        _TestUtil.KILFIL(_text + 601832 /* "ZZSWFXFM_test0.bsp" */, 18);
+        _TestUtil.KILFIL(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+        _TestUtil.KILFIL(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
+        _TestUtil.KILFIL(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17);
+        _TestUtil.KILFIL(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
+        _TestUtil.KILFIL(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
+        _TestUtil.KILFIL(_text + 601832 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;

@@ -51,99 +51,99 @@ public unsafe partial class SpiceLib
 
     private static void _ZZGFLONG_passes_ZZGFCOSD(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOSD(a1, a1_target, a2, a3);
+            owner.ZZGFCOSD(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFUDLT(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFUDLT(a1, a1_target, a2, a3);
+            owner.ZZGFUDLT(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOSG(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOSG(a1, a2);
+            owner.ZZGFCOSG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOCD(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOCD(a1, a1_target, a2, a3);
+            owner.ZZGFCOCD(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOCG(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOCG(a1, a2);
+            owner.ZZGFCOCG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCODC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCODC(a1, a1_target, a2, a3);
+            owner.ZZGFCODC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOG(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOG(a1, a2);
+            owner.ZZGFCOG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1505,7 +1505,7 @@ public unsafe partial class SpiceLib
         // To eliminate special cases, we'll check for inequality
         // constraints that are always met or can't be met.
         //
-        if ((IsEqual(nrmsys, 32, _text + 149960 /* "CYLINDRICAL" */, 11)) || (IsEqual(nrmsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14)) || (IsEqual(nrmsys, 32, _text + 173992 /* "RA/DEC" */, 6)))
+        if ((IsEqual(nrmsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11)) || (IsEqual(nrmsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)) || (IsEqual(nrmsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6)))
         {
             if (Math.Cos(refval_value) == 1.0)
             {
@@ -1538,7 +1538,7 @@ public unsafe partial class SpiceLib
                 }
             }
         }
-        else if ((IsEqual(nrmsys, 32, _text + 150008 /* "GEODETIC" */, 8)) || (IsEqual(nrmsys, 32, _text + 149976 /* "LATITUDINAL" */, 11)) || (IsEqual(nrmsys, 32, _text + 149992 /* "SPHERICAL" */, 9)))
+        else if ((IsEqual(nrmsys, 32, _text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(nrmsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11)) || (IsEqual(nrmsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9)))
         {
             if (Math.Cos(refval_value) == -1.0)
             {
@@ -1605,21 +1605,21 @@ public unsafe partial class SpiceLib
         //
         xrfval = refval_value;
 
-        if (IsEqual(nrmsys, 32, _text + 149992 /* "SPHERICAL" */, 9))
+        if (IsEqual(nrmsys, 32, _text + 149992 /* SPHSYS = "SPHERICAL" */, 9))
         {
-            Assign(nrmsys, 32, _text + 149976 /* "LATITUDINAL" */, 11);
+            Assign(nrmsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
             xrfval = refval_value;
         }
-        else if (IsEqual(nrmsys, 32, _text + 149960 /* "CYLINDRICAL" */, 11))
+        else if (IsEqual(nrmsys, 32, _text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11))
         {
-            Assign(nrmsys, 32, _text + 173992 /* "RA/DEC" */, 6);
-            Assign(nrmcrd, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+            Assign(nrmsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
+            Assign(nrmcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
             xrfval = refval_value;
         }
-        else if (IsEqual(nrmsys, 32, _text + 55000 /* "PLANETOGRAPHIC" */, 14))
+        else if (IsEqual(nrmsys, 32, _text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
         {
-            Assign(nrmsys, 32, _text + 173992 /* "RA/DEC" */, 6);
-            Assign(nrmcrd, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+            Assign(nrmsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
+            Assign(nrmcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
 
             //
             // If the planetographic coordinates are positive West, we'll
@@ -2014,8 +2014,8 @@ public unsafe partial class SpiceLib
                     // singularity on the left half circle.
                     //
                     s = left;
-                    Assign(prxsys, 32, _text + 173992 /* "RA/DEC" */, 6);
-                    Assign(prxcrd, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                    Assign(prxsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
+                    Assign(prxcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
 
                     LNKAN(wwpool, &node);
                     res1 = wix[node - 1];
@@ -2027,8 +2027,8 @@ public unsafe partial class SpiceLib
                 else
                 {
                     s = right;
-                    Assign(prxsys, 32, _text + 149976 /* "LATITUDINAL" */, 11);
-                    Assign(prxcrd, 32, _text + 169600 /* "LONGITUDE" */, 9);
+                    Assign(prxsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
+                    Assign(prxcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
 
                     LNKAN(wwpool, &node);
                     res2 = wix[node - 1];
@@ -2250,7 +2250,7 @@ public unsafe partial class SpiceLib
             // on search pass; otherwise these calls execute two
             // search passes.
             //
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 //
                 // We need windows when the coordinate is in quadrants 2 and
@@ -2287,7 +2287,7 @@ public unsafe partial class SpiceLib
                     region[2] = q2;
                 }
             }
-            else if (IsEqual(nrmcrd, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15))
+            else if (IsEqual(nrmcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15))
             {
                 //
                 // We need windows when the coordinate is in quadrants 1 and
@@ -2372,13 +2372,13 @@ public unsafe partial class SpiceLib
                 //
                 if ((region[i - 1] == q1) || (region[i - 1] == q4) || (region[i - 1] == right))
                 {
-                    Assign(prxsys, 32, _text + 149976 /* "LATITUDINAL" */, 11);
-                    Assign(prxcrd, 32, _text + 169600 /* "LONGITUDE" */, 9);
+                    Assign(prxsys, 32, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11);
+                    Assign(prxcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
                 else
                 {
-                    Assign(prxsys, 32, _text + 173992 /* "RA/DEC" */, 6);
-                    Assign(prxcrd, 32, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                    Assign(prxsys, 32, _text + 173992 /* RADSYS = "RA/DEC" */, 6);
+                    Assign(prxcrd, 32, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
 
                 _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, prxsys, 32, prxcrd, 32);
@@ -2447,7 +2447,7 @@ public unsafe partial class SpiceLib
             //
             if (IsEqual(uop, 6, _text + 68792 /* "ABSMAX" */, 6))
             {
-                if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+                if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
                 {
                     xrfval = Math.Max(extval - adjust_value, -PI());
                 }
@@ -2460,7 +2460,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+                if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
                 {
                     xrfval = Math.Min(extval + adjust_value, PI());
                 }
@@ -2531,7 +2531,7 @@ public unsafe partial class SpiceLib
             // of list items is significant: the regions will
             // be computed in the order in which they're listed.
             //
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 nl = 2;
                 Assign(rlist, 32, _text + 208888 /* "Q2" */, 2);
@@ -2615,27 +2615,27 @@ public unsafe partial class SpiceLib
             // Now decide the sector and proxy function we'll use to
             // search for the time when the reference value is hit.
             //
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 if (quad == 1)
                 {
                     s = right;
-                    Assign(prxfun, 50, _text + 169600 /* "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
                 else if (quad == 2)
                 {
                     s = q2;
-                    Assign(prxfun, 50, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else if (quad == 3)
                 {
                     s = q3;
-                    Assign(prxfun, 50, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else
                 {
                     s = right;
-                    Assign(prxfun, 50, _text + 169600 /* "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
             }
             else
@@ -2643,22 +2643,22 @@ public unsafe partial class SpiceLib
                 if (quad == 1)
                 {
                     s = q1;
-                    Assign(prxfun, 50, _text + 169600 /* "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
                 else if (quad == 2)
                 {
                     s = left;
-                    Assign(prxfun, 50, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else if (quad == 3)
                 {
                     s = left;
-                    Assign(prxfun, 50, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                    Assign(prxfun, 50, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
                 }
                 else
                 {
                     s = q4;
-                    Assign(prxfun, 50, _text + 169600 /* "LONGITUDE" */, 9);
+                    Assign(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
                 }
             }
 
@@ -2666,7 +2666,7 @@ public unsafe partial class SpiceLib
             // Set the proxy reference value based on the input
             // reference value and the choice of proxy function.
             //
-            if (IsEqual(prxfun, 50, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 prxval = Math.Atan2(sv, cv);
             }
@@ -2689,7 +2689,7 @@ public unsafe partial class SpiceLib
             //
             SSIZEI(Arg(&_i1, nwlong), needwn);
 
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 INSRTI(&q2, needwn);
                 INSRTI(&q3, needwn);
@@ -2733,7 +2733,7 @@ public unsafe partial class SpiceLib
                 node = next;
             }
 
-            if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 //
                 // This is a longitude search.
@@ -2825,13 +2825,13 @@ public unsafe partial class SpiceLib
 
             SCARDD(Arg(&_i1, 0), &work[(f2 - 1) * (*mw - -5 + 1)]);
 
-            if (IsEqual(prxfun, 50, _text + 169600 /* "LONGITUDE" */, 9))
+            if (IsEqual(prxfun, 50, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
             {
                 //
                 // Initialize the proxy search in sector S, then perform the
                 // search.
                 //
-                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, _text + 149976 /* "LATITUDINAL" */, 11, _text + 169600 /* "LONGITUDE" */, 9);
+                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, _text + 149976 /* LATSYS = "LATITUDINAL" */, 11, _text + 169600 /* LONCRD = "LONGITUDE" */, 9);
 
                 _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, _text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f2 - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
@@ -2842,7 +2842,7 @@ public unsafe partial class SpiceLib
                 // Initialize the proxy search in sector S, then perform the
                 // search.
                 //
-                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, _text + 173992 /* "RA/DEC" */, 6, _text + 203688 /* "RIGHT ASCENSION" */, 15);
+                _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, _text + 173992 /* RADSYS = "RA/DEC" */, 6, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15);
 
                 _ZZGFRELX_core(udstep, udstep_target, udrefn, udrefn_target, (void*)(delegate*<object, void*, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFCODC, this, (void*)(delegate*<object, delegate*<object, double*, double*, void>, object, double*, int*, void>)&_ZZGFLONG_passes_ZZGFUDLT, this, &_ZZGFLONG_passes_ZZGFCOG, this, _text + 1712 /* "<" */, 1, &prxval, &loctol, Arg(&_d1, 0.0), &work[(s - 1) * (*mw - -5 + 1)], mw, nw, work, rpt, (delegate*<object, double*, byte*, int, byte*, int, void>)udrepi, udrepi_target, udrepu, udrepu_target, (delegate*<object, void>)udrepf, udrepf_target, rptpre, 80, rptsuf, 80, bail, udbail, udbail_target, &work[(f2 - 1) * (*mw - -5 + 1)]);
                 bail_value = *bail;
@@ -2887,7 +2887,7 @@ public unsafe partial class SpiceLib
                 LNKAN(wwpool, &node);
                 wh = wix[node - 1];
 
-                if (IsEqual(nrmcrd, 32, _text + 169600 /* "LONGITUDE" */, 9))
+                if (IsEqual(nrmcrd, 32, _text + 169600 /* LONCRD = "LONGITUDE" */, 9))
                 {
                     _WNUNID_core(&work[(q2 - 1) * (*mw - -5 + 1)], &work[(right - 1) * (*mw - -5 + 1)], &work[(f2 - 1) * (*mw - -5 + 1)]);
                     _WNUNID_core(&work[(q3 - 1) * (*mw - -5 + 1)], &work[(f2 - 1) * (*mw - -5 + 1)], &work[(wh - 1) * (*mw - -5 + 1)]);

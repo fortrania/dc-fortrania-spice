@@ -381,13 +381,13 @@ public unsafe partial class TSpiceMain
         Assign(txtbuf + 69 * 80, 80, _TestUtil.BEGTXT(_s1, 10), 10);
         Assign(txtbuf + 70 * 80, 80, _text + 1072 /* " " */, 1);
 
-        if (_SpiceLib.EXISTS(_text + 293488 /* "PRDFRM_test0.tf" */, 15))
+        if (_SpiceLib.EXISTS(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15))
         {
-            _TestUtil.KILFIL(_text + 293488 /* "PRDFRM_test0.tf" */, 15);
+            _TestUtil.KILFIL(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
         }
 
         *nlines = 71;
-        _TestUtil.TSTTXT(_text + 293488 /* "PRDFRM_test0.tf" */, 15, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTTXT(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -395,7 +395,7 @@ public unsafe partial class TSpiceMain
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 293488 /* "PRDFRM_test0.tf" */, 15);
+        _SpiceLib.FURNSH(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -403,12 +403,12 @@ public unsafe partial class TSpiceMain
         step_value = *step;
         i_value = *i;
 
-        if (_SpiceLib.EXISTS(_text + 293504 /* "PRDFRM_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16))
         {
-            _TestUtil.KILFIL(_text + 293504 /* "PRDFRM_test0.tpc" */, 16);
+            _TestUtil.KILFIL(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
         }
 
-        _TestUtil._TSTPCK_core(_text + 293504 /* "PRDFRM_test0.tpc" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._TSTPCK_core(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -416,7 +416,7 @@ public unsafe partial class TSpiceMain
         step_value = *step;
         i_value = *i;
 
-        _SpiceLib.FURNSH(_text + 293504 /* "PRDFRM_test0.tpc" */, 16);
+        _SpiceLib.FURNSH(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -424,14 +424,14 @@ public unsafe partial class TSpiceMain
         step_value = *step;
         i_value = *i;
 
-        _TestUtil._TSTSPK_core(_text + 293528 /* "PRDFRM_test0.bsp" */, 16, Arg(&_i1, 0), handle);
+        _TestUtil._TSTSPK_core(_text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16, Arg(&_i1, 0), handle);
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         et0_value = *et0;
         step_value = *step;
         i_value = *i;
-        _SpiceLib.FURNSH(_text + 293528 /* "PRDFRM_test0.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16);
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -767,9 +767,9 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         _SpiceLib.KCLEAR();
-        _TestUtil.KILFIL(_text + 293488 /* "PRDFRM_test0.tf" */, 15);
-        _TestUtil.KILFIL(_text + 293504 /* "PRDFRM_test0.tpc" */, 16);
-        _TestUtil.KILFIL(_text + 293528 /* "PRDFRM_test0.bsp" */, 16);
+        _TestUtil.KILFIL(_text + 293488 /* FK0 = "PRDFRM_test0.tf" */, 15);
+        _TestUtil.KILFIL(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
+        _TestUtil.KILFIL(_text + 293528 /* SPK0 = "PRDFRM_test0.bsp" */, 16);
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

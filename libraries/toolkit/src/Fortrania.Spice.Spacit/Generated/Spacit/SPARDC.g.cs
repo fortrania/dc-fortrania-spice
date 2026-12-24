@@ -277,7 +277,7 @@ public unsafe partial class SpacitMain
 
         if (IsEqual(type, 4, _text + 2960 /* "PRE" */, 3))
         {
-            Assign(type, 4, _text + 2968 /* "EK" */, 2);
+            Assign(type, 4, _text + 2968 /* EKTYP = "EK" */, 2);
         }
 
         _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
@@ -301,7 +301,7 @@ public unsafe partial class SpacitMain
             _SpiceLib.WRITLN(_text + 696 /* " " */, 1, loglun);
         }
 
-        if ((IsEqual(type, 4, _text + 3000 /* "CK" */, 2)) || (IsEqual(type, 4, _text + 664 /* "SPK" */, 3)) || (IsEqual(type, 4, _text + 3008 /* "PCK" */, 3)))
+        if ((IsEqual(type, 4, _text + 3000 /* CKTYP = "CK" */, 2)) || (IsEqual(type, 4, _text + 664 /* SPKTYP = "SPK" */, 3)) || (IsEqual(type, 4, _text + 3008 /* PCKTYP = "PCK" */, 3)))
         {
             //
             // Open the binary file, read the comments, and close
@@ -368,7 +368,7 @@ public unsafe partial class SpacitMain
 
             _SpiceLib.DAFCLS(&handle);
         }
-        else if (IsEqual(type, 4, _text + 2968 /* "EK" */, 2))
+        else if (IsEqual(type, 4, _text + 2968 /* EKTYP = "EK" */, 2))
         {
             //
             // Open the binary file, read the comments, and close

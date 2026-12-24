@@ -132,8 +132,6 @@ public unsafe partial class InspektMain
         const int del = 127;
         int card = 0;
         int i = 0;
-        byte _c1 = 0;
-        byte _c2 = 0;
 
         //
         // Standard SPICE error handling
@@ -156,9 +154,9 @@ public unsafe partial class InspektMain
         int _last1 = card;
         for (i = 1; i <= _last1; i += 1)
         {
-            _SpiceLib.REPLCH(buffer + (i + 5) * buffer_len, buffer_len, Arg(&_c1, tab), 1, _text + 16 /* " " */, 1, buffer + (i + 5) * buffer_len, buffer_len);
-            _SpiceLib.ASTRIP(buffer + (i + 5) * buffer_len, buffer_len, Arg(&_c1, nul), 1, Arg(&_c2, us), 1, buffer + (i + 5) * buffer_len, buffer_len);
-            _SpiceLib.ASTRIP(buffer + (i + 5) * buffer_len, buffer_len, Arg(&_c1, del), 1, Arg(&_c2, del), 1, buffer + (i + 5) * buffer_len, buffer_len);
+            _SpiceLib.REPLCH(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(tab), 1, _text + 16 /* " " */, 1, buffer + (i + 5) * buffer_len, buffer_len);
+            _SpiceLib.ASTRIP(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(nul), 1, ToCharacter(us), 1, buffer + (i + 5) * buffer_len, buffer_len);
+            _SpiceLib.ASTRIP(buffer + (i + 5) * buffer_len, buffer_len, ToCharacter(del), 1, ToCharacter(del), 1, buffer + (i + 5) * buffer_len, buffer_len);
 
             if (_SpiceLib.MATCHW(buffer + (i + 5) * buffer_len, buffer_len, _text + 15048 /* "@Index*" */, 7, _text + 880 /* "*" */, 1, _text + 6488 /* "%" */, 1))
             {
