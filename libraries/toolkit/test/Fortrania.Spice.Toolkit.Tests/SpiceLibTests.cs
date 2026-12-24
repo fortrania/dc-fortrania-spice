@@ -17,7 +17,7 @@ public sealed unsafe class SpiceLibTests : IDisposable
     private readonly FortranIO _io = new(new FortranIOOptions(), FortranHeap.Native, []);
     private readonly FortranContext _context;
 
-    public SpiceLibTests() => _context = new FortranContext(new FortranContextOptions(), FortranHeap.Native, _io);
+    public SpiceLibTests() => _context = new FortranContext(new FortranContextOptions(), FortranClock.System, FortranHeap.Native, _io);
 
     public void Dispose()
     {

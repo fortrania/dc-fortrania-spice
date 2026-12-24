@@ -6,7 +6,7 @@ using Fortrania.Spice.Parity;
 // was: with the console for what it prints, in the current folder for the
 // kernels it makes.
 using var io = new FortranIO(new FortranIOOptions { DefaultProvider = nameof(DiskFileProvider) }, FortranHeap.Native, [new DiskFileProvider()]);
-using var context = new FortranContext(FortranContextOptions.Standalone, FortranHeap.Native, io);
+using var context = new FortranContext(FortranContextOptions.Standalone, FortranClock.System, FortranHeap.Native, io);
 try
 {
     context.GetOrCreate<ParityMain>().PARITY();

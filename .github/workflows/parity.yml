@@ -18,6 +18,10 @@ name: Parity
 
 on:
   workflow_call:
+    # TEMPORARY, with the steps that read the registries below.
+    secrets:
+      PACKAGES_READ_TOKEN:
+        required: false
     inputs:
       # Whether the reference build's outputs are made again and kept as
       # an artifact; otherwise the translation is compared with those the
@@ -41,10 +45,9 @@ on:
         default: ubuntu-latest
 
 # No permissions are named here for a call: a called workflow has what
-# the job that calls it was given. Started by hand it has the same two.
+# the job that calls it was given. Started by hand it has the same one.
 permissions:
   contents: read
-  packages: read
 
 env:
   DOTNET_NOLOGO: true
@@ -74,24 +77,17 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
-      # TEMPORARY, as in build.yml, 2 of 3 there: to read the Fortrania
-      # packages, ci versions that another repository publishes to the
-      # host's registry. It goes with Fortrania's first release; TODO.md
-      # has the entry.
-      - name: Point the restore at the host's registry
-        env:
-          PACKAGES: 'Fortrania*'
-        run: |
-          sed -e 's|</packageSources>|  <add key="github" value="https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" />\n  </packageSources>|' \
-              -e 's|</packageSourceMapping>|  <packageSource key="github">\n      <package pattern="'"$PACKAGES"'" />\n    </packageSource>\n  </packageSourceMapping>\n  <packageSourceCredentials>\n    <github>\n      <add key="Username" value="token" />\n      <add key="ClearTextPassword" value="%GITHUB_PACKAGES_TOKEN%" />\n    </github>\n  </packageSourceCredentials>|' \
-              nuget.config > nuget.local.config
-          grep -q 'key="github"' nuget.local.config && grep -q '<packageSourceCredentials>' nuget.local.config || { echo "nuget.config has changed shape; the registry was not added whole."; exit 1; }
-          printf '%s\n' '<Project>' '  <PropertyGroup>' '    <RestoreConfigFile>$(MSBuildThisFileDirectory)nuget.local.config</RestoreConfigFile>' '  </PropertyGroup>' '</Project>' > Build.local.props
+      # TEMPORARY: the packages this repository builds against are ci
+      # versions on two registries, which the action writes the two files
+      # for; TODO.md has the entry.
+      - uses: ./.github/actions/read-registry
       - name: Restore
-        # TEMPORARY, as in build.yml, 3 of 3 there: the run's own token,
-        # under the name the file reads. No secret is stored.
+        # TEMPORARY, with the step above: a token that only reads packages,
+        # the organization's secret, under the name the file reads. The
+        # run's own token reads this organization's packages and not the
+        # other owner's.
         env:
-          GITHUB_PACKAGES_TOKEN: ${{ github.token }}
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
         run: dotnet restore "$PROGRAM" --locked-mode
       # Only where the outputs are made again. The reference compiler
       # comes from the machine: the runner's image has it, and a runner

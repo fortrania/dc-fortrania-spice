@@ -29,7 +29,7 @@ internal static unsafe class Session
     {
         using var output = new StringWriter(CultureInfo.InvariantCulture);
         using var io = new FortranIO(new FortranIOOptions { DefaultProvider = provider.Name }, FortranHeap.Native, [provider]);
-        using var context = new FortranContext(new FortranContextOptions { LocalBufferPlacement = localBuffers }, FortranHeap.Native, io);
+        using var context = new FortranContext(new FortranContextOptions { LocalBufferPlacement = localBuffers }, FortranClock.System, FortranHeap.Native, io);
         context.IO.Output = output;
         context.IO.Error = output;
 
