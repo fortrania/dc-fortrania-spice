@@ -42,15 +42,15 @@ public unsafe partial class TestUtil
 
     private static void _T_WRDSK2_passes_T_TORCRV(object target, double* a1, double* a2, double* a3, double* a4)
     {
-        TestUtil library = Unsafe.As<TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        TestUtil owner = Unsafe.As<TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.T_TORCRV(a1, a2, a3, a4);
+            owner.T_TORCRV(a1, a2, a3, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

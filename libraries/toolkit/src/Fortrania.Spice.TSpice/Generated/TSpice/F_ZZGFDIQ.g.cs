@@ -231,7 +231,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 516824 /* "zzgfdiq.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 516824 /* SPK = "zzgfdiq.bsp" */, 11, Arg(&_i1, 1), handle);
         *stepsz = stepsz_value;
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -441,7 +441,7 @@ public unsafe partial class TSpiceMain
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 516824 /* "zzgfdiq.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 516824 /* SPK = "zzgfdiq.bsp" */, 11);
         *stepsz = stepsz_value;
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

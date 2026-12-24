@@ -472,9 +472,9 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        if (_SpiceLib.EXISTS(_text + 251696 /* "limbpt_spk.bsp" */, 14))
+        if (_SpiceLib.EXISTS(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 251696 /* "limbpt_spk.bsp" */, 14);
+            _SpiceLib.DELFIL(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14);
             *dist = dist_value;
             *et0 = et0_value;
             *htol = htol_value;
@@ -524,7 +524,7 @@ public unsafe partial class TSpiceMain
             uselt_value = *uselt;
         }
 
-        _TestUtil.TSTSPK(_text + 251696 /* "limbpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
+        _TestUtil.TSTSPK(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14, Arg(&_i1, 1), &handle[0]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -576,9 +576,9 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK file, and load it. Do not delete it.
         //
-        if (_SpiceLib.EXISTS(_text + 11768 /* "test_0008.tpc" */, 13))
+        if (_SpiceLib.EXISTS(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 11768 /* "test_0008.tpc" */, 13);
+            _SpiceLib.DELFIL(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
             *dist = dist_value;
             *et0 = et0_value;
             *htol = htol_value;
@@ -628,7 +628,7 @@ public unsafe partial class TSpiceMain
             uselt_value = *uselt;
         }
 
-        _TestUtil.T_PCK08(_text + 11768 /* "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -895,9 +895,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a Mars orbiter SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 235992 /* "orbiter.bsp" */, 11))
+        if (_SpiceLib.EXISTS(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 235992 /* "orbiter.bsp" */, 11);
+            _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
             *dist = dist_value;
             *et0 = et0_value;
             *htol = htol_value;
@@ -947,7 +947,7 @@ public unsafe partial class TSpiceMain
             uselt_value = *uselt;
         }
 
-        _SpiceLib.SPKOPN(_text + 235992 /* "orbiter.bsp" */, 11, _text + 235992 /* "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
+        _SpiceLib.SPKOPN(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, _text + 235992 /* SPK2 = "orbiter.bsp" */, 11, Arg(&_i1, 0), &handle[1]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1168,7 +1168,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the new SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 235992 /* "orbiter.bsp" */, 11, &handle[1]);
+        _SpiceLib.SPKLEF(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1385,12 +1385,12 @@ public unsafe partial class TSpiceMain
         *nlon = 220;
         *nlat = 110;
 
-        if (_SpiceLib.EXISTS(_text + 251736 /* "limbpt_dsk0.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251736 /* "limbpt_dsk0.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1442,7 +1442,7 @@ public unsafe partial class TSpiceMain
         //
         // Load main Mars DSK.
         //
-        _SpiceLib.FURNSH(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1499,15 +1499,15 @@ public unsafe partial class TSpiceMain
         *nlon = 190;
         *nlat = 95;
 
-        if (_SpiceLib.EXISTS(_text + 251752 /* "limbpt_dsk1.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251752 /* "limbpt_dsk1.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         }
 
         //
         // Create and load the second DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251752 /* "limbpt_dsk1.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1556,7 +1556,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 251752 /* "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1615,15 +1615,15 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 251768 /* "limbpt_dsk2.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251768 /* "limbpt_dsk2.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         }
 
         //
         // Create and load the first Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251768 /* "limbpt_dsk2.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1672,7 +1672,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 251768 /* "limbpt_dsk2.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1731,15 +1731,15 @@ public unsafe partial class TSpiceMain
         *nlon = 80;
         *nlat = 40;
 
-        if (_SpiceLib.EXISTS(_text + 251784 /* "limbpt_dsk3.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 251784 /* "limbpt_dsk3.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         }
 
         //
         // Create and load the second Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251784 /* "limbpt_dsk3.bds" */, 15);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -1788,7 +1788,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 251784 /* "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -4443,7 +4443,7 @@ public unsafe partial class TSpiceMain
         //
         // Create and load Nat's SPK and PCK.
         //
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), &handle[2]);
+        _TestUtil.NATSPK(_text + 178720 /* SPK3 = "nat.bsp" */, 7, Arg(&_i1, 1), &handle[2]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -4492,14 +4492,14 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 178712 /* PCK1 = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
 
         //
         // Create DSK containing two nested tori.
         //
-        if (_SpiceLib.EXISTS(_text + 252240 /* "limbpt_dsk4.bds" */, 15))
+        if (_SpiceLib.EXISTS(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15))
         {
-            _SpiceLib.DELFIL(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+            _SpiceLib.DELFIL(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         }
 
         *surfid = 3;
@@ -4533,7 +4533,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, trgfrm, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, trgfrm, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -4632,7 +4632,7 @@ public unsafe partial class TSpiceMain
         *istan = istan_value;
         *usecn = usecn_value;
         *uselt = uselt_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, trgfrm, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, trgfrm, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         dist_value = *dist;
         et0_value = *et0;
         htol_value = *htol;
@@ -4657,7 +4657,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -5811,7 +5811,7 @@ public unsafe partial class TSpiceMain
         // Unload the torus DSK. Leaving it loaded would interfere
         // with some of the following tests.
         //
-        _SpiceLib.UNLOAD(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -6929,7 +6929,7 @@ public unsafe partial class TSpiceMain
         // Unload the high-res DSK; set METHOD to remove
         // surface specification.
         //
-        _SpiceLib.UNLOAD(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -7139,7 +7139,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore DSK, unload low-res DSK, and repeat computation.
         //
-        _SpiceLib.FURNSH(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -7188,7 +7188,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251752 /* "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -9966,7 +9966,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 251696 /* "limbpt_spk.bsp" */, 14, &handle[0]);
+        _SpiceLib.SPKLEF(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14, &handle[0]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10015,7 +10015,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 235992 /* "orbiter.bsp" */, 11, &handle[1]);
+        _SpiceLib.SPKLEF(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11, &handle[1]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10064,7 +10064,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 178720 /* "nat.bsp" */, 7, &handle[2]);
+        _SpiceLib.SPKLEF(_text + 178720 /* SPK3 = "nat.bsp" */, 7, &handle[2]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10268,7 +10268,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10421,7 +10421,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10781,7 +10781,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 11768 /* "test_0008.tpc" */, 13);
+        _SpiceLib.FURNSH(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -10989,7 +10989,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 11768 /* "test_0008.tpc" */, 13);
+        _SpiceLib.FURNSH(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11630,7 +11630,7 @@ public unsafe partial class TSpiceMain
         ncuts_value = 2;
         *maxn = 2;
 
-        _SpiceLib.FURNSH(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.FURNSH(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11679,7 +11679,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.FURNSH(_text + 178712 /* "nat.tpc" */, 7);
+        _SpiceLib.FURNSH(_text + 178712 /* PCK1 = "nat.tpc" */, 7);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11728,7 +11728,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.SPKLEF(_text + 178720 /* "nat.bsp" */, 7, &handle[2]);
+        _SpiceLib.SPKLEF(_text + 178720 /* SPK3 = "nat.bsp" */, 7, &handle[2]);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -11832,7 +11832,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12094,7 +12094,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12142,7 +12142,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.UNLOAD(_text + 251752 /* "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12190,7 +12190,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.UNLOAD(_text + 251768 /* "limbpt_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12238,7 +12238,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.UNLOAD(_text + 251784 /* "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12360,7 +12360,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 11768 /* "test_0008.tpc" */, 13);
+        _SpiceLib.DELFIL(_text + 11768 /* PCK0 = "test_0008.tpc" */, 13);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12409,7 +12409,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.DELFIL(_text + 178712 /* "nat.tpc" */, 7);
+        _SpiceLib.DELFIL(_text + 178712 /* PCK1 = "nat.tpc" */, 7);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12506,7 +12506,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251696 /* "limbpt_spk.bsp" */, 14);
+        _SpiceLib.DELFIL(_text + 251696 /* SPK1 = "limbpt_spk.bsp" */, 14);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12603,7 +12603,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 235992 /* "orbiter.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 235992 /* SPK2 = "orbiter.bsp" */, 11);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12700,7 +12700,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK3 = "nat.bsp" */, 7);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12749,7 +12749,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12797,104 +12797,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251736 /* "limbpt_dsk0.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        _SpiceLib.UNLOAD(_text + 251752 /* "limbpt_dsk1.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251752 /* "limbpt_dsk1.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 251736 /* DSK0 = "limbpt_dsk0.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12943,7 +12846,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 251768 /* "limbpt_dsk2.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -12991,104 +12894,7 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251768 /* "limbpt_dsk2.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-
-        _SpiceLib.UNLOAD(_text + 251784 /* "limbpt_dsk3.bds" */, 15);
-        *dist = dist_value;
-        *et0 = et0_value;
-        *htol = htol_value;
-        *rolstp = rolstp_value;
-        *soltol = soltol_value;
-        *tdelta = tdelta_value;
-        *abcidx = abcidx_value;
-        *k = k_value;
-        *locidx = locidx_value;
-        *mix = mix_value;
-        *ncuts = ncuts_value;
-        *obsidx = obsidx_value;
-        *refidx = refidx_value;
-        *timidx = timidx_value;
-        *trgidx = trgidx_value;
-        *ub = ub_value;
-        *isdsk = isdsk_value;
-        *isell = isell_value;
-        *ishi = ishi_value;
-        *istan = istan_value;
-        *usecn = usecn_value;
-        *uselt = uselt_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        ok_value = *ok;
-        dist_value = *dist;
-        et0_value = *et0;
-        htol_value = *htol;
-        rolstp_value = *rolstp;
-        soltol_value = *soltol;
-        tdelta_value = *tdelta;
-        trglt_value = *trglt;
-        abcidx_value = *abcidx;
-        k_value = *k;
-        locidx_value = *locidx;
-        mix_value = *mix;
-        ncuts_value = *ncuts;
-        obsidx_value = *obsidx;
-        refidx_value = *refidx;
-        timidx_value = *timidx;
-        trgidx_value = *trgidx;
-        ub_value = *ub;
-        isdsk_value = *isdsk;
-        isell_value = *isell;
-        ishi_value = *ishi;
-        istan_value = *istan;
-        usecn_value = *usecn;
-        uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 251784 /* "limbpt_dsk3.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 251752 /* DSK1 = "limbpt_dsk1.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -13137,7 +12943,7 @@ public unsafe partial class TSpiceMain
         usecn_value = *usecn;
         uselt_value = *uselt;
 
-        _SpiceLib.UNLOAD(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.UNLOAD(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;
@@ -13185,7 +12991,201 @@ public unsafe partial class TSpiceMain
         istan_value = *istan;
         usecn_value = *usecn;
         uselt_value = *uselt;
-        _SpiceLib.DELFIL(_text + 252240 /* "limbpt_dsk4.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 251768 /* DSK2 = "limbpt_dsk2.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        _SpiceLib.UNLOAD(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+        _SpiceLib.DELFIL(_text + 251784 /* DSK3 = "limbpt_dsk3.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+
+        _SpiceLib.UNLOAD(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
+        *dist = dist_value;
+        *et0 = et0_value;
+        *htol = htol_value;
+        *rolstp = rolstp_value;
+        *soltol = soltol_value;
+        *tdelta = tdelta_value;
+        *abcidx = abcidx_value;
+        *k = k_value;
+        *locidx = locidx_value;
+        *mix = mix_value;
+        *ncuts = ncuts_value;
+        *obsidx = obsidx_value;
+        *refidx = refidx_value;
+        *timidx = timidx_value;
+        *trgidx = trgidx_value;
+        *ub = ub_value;
+        *isdsk = isdsk_value;
+        *isell = isell_value;
+        *ishi = ishi_value;
+        *istan = istan_value;
+        *usecn = usecn_value;
+        *uselt = uselt_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        ok_value = *ok;
+        dist_value = *dist;
+        et0_value = *et0;
+        htol_value = *htol;
+        rolstp_value = *rolstp;
+        soltol_value = *soltol;
+        tdelta_value = *tdelta;
+        trglt_value = *trglt;
+        abcidx_value = *abcidx;
+        k_value = *k;
+        locidx_value = *locidx;
+        mix_value = *mix;
+        ncuts_value = *ncuts;
+        obsidx_value = *obsidx;
+        refidx_value = *refidx;
+        timidx_value = *timidx;
+        trgidx_value = *trgidx;
+        ub_value = *ub;
+        isdsk_value = *isdsk;
+        isell_value = *isell;
+        ishi_value = *ishi;
+        istan_value = *istan;
+        usecn_value = *usecn;
+        uselt_value = *uselt;
+        _SpiceLib.DELFIL(_text + 252240 /* DSK4 = "limbpt_dsk4.bds" */, 15);
         *dist = dist_value;
         *et0 = et0_value;
         *htol = htol_value;

@@ -177,14 +177,14 @@ public unsafe partial class CKBriefMain
         // and UTC/DOY are not possible. The output time set to NOTIME
         // flag.
         //
-        if (IsEqual(tout, tout_len, _text + 3464 /* "TICKS" */, 5))
+        if (IsEqual(tout, tout_len, _text + 3464 /* DPSCLK = "TICKS" */, 5))
         {
             //
             // DP SLCKs should be simply converted to string.
             //
-            _SpiceLib.DPFMT(tconv, _text + 6856 /* "xxxxxxxxxxxxxx.xxxxxx" */, 21, linet, linet_len);
+            _SpiceLib.DPFMT(tconv, _text + 6856 /* PICTDP = "xxxxxxxxxxxxxx.xxxxxx" */, 21, linet, linet_len);
         }
-        else if (IsEqual(tout, tout_len, _text + 3448 /* "SCLK" */, 4))
+        else if (IsEqual(tout, tout_len, _text + 3448 /* SCLK = "SCLK" */, 4))
         {
             //
             // SCLK string is computed from DP SCLK if it's possible.
@@ -192,10 +192,10 @@ public unsafe partial class CKBriefMain
             _SpiceLib.SCDECD(&sc, tconv, linet, linet_len);
             if (_SpiceLib.FAILED())
             {
-                Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
             }
         }
-        else if (IsEqual(tout, tout_len, _text + 3360 /* "ET" */, 2))
+        else if (IsEqual(tout, tout_len, _text + 3360 /* ET = "ET" */, 2))
         {
             //
             // Calendar ET is computed by converting DP SCLK to ET seconds
@@ -204,18 +204,18 @@ public unsafe partial class CKBriefMain
             _SpiceLib.SCT2E(&sc, tconv, &ettime);
             if (!_SpiceLib.FAILED())
             {
-                _SpiceLib.TIMOUT(&ettime, _text + 6880 /* "YYYY-MON-DD HR:MN:SC.### ::TDB" */, 30, linet, linet_len);
+                _SpiceLib.TIMOUT(&ettime, _text + 6880 /* PICTET = "YYYY-MON-DD HR:MN:SC.### ::TDB" */, 30, linet, linet_len);
                 if (_SpiceLib.FAILED())
                 {
-                    Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                    Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
                 }
             }
             else
             {
-                Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
             }
         }
-        else if (IsEqual(tout, tout_len, _text + 3432 /* "UTC" */, 3))
+        else if (IsEqual(tout, tout_len, _text + 3432 /* UTC = "UTC" */, 3))
         {
             //
             // UTC time is computed by converting DP SCLK to ET seconds,
@@ -224,18 +224,18 @@ public unsafe partial class CKBriefMain
             _SpiceLib.SCT2E(&sc, tconv, &ettime);
             if (!_SpiceLib.FAILED())
             {
-                _SpiceLib.TIMOUT(&ettime, _text + 6912 /* "YYYY-MON-DD HR:MN:SC.###" */, 24, linet, linet_len);
+                _SpiceLib.TIMOUT(&ettime, _text + 6912 /* PICTUT = "YYYY-MON-DD HR:MN:SC.###" */, 24, linet, linet_len);
                 if (_SpiceLib.FAILED())
                 {
-                    Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                    Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
                 }
             }
             else
             {
-                Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
             }
         }
-        else if (IsEqual(tout, tout_len, _text + 3480 /* "UTC/DOY" */, 7))
+        else if (IsEqual(tout, tout_len, _text + 3480 /* DOY = "UTC/DOY" */, 7))
         {
             //
             // UTCDOY time is computed by converting DP SCLK to ET seconds,
@@ -244,15 +244,15 @@ public unsafe partial class CKBriefMain
             _SpiceLib.SCT2E(&sc, tconv, &ettime);
             if (!_SpiceLib.FAILED())
             {
-                _SpiceLib.TIMOUT(&ettime, _text + 6944 /* "YYYY-DOY // HR:MN:SC.###" */, 24, linet, linet_len);
+                _SpiceLib.TIMOUT(&ettime, _text + 6944 /* PICTDY = "YYYY-DOY // HR:MN:SC.###" */, 24, linet, linet_len);
                 if (_SpiceLib.FAILED())
                 {
-                    Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                    Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
                 }
             }
             else
             {
-                Assign(linet, linet_len, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23);
+                Assign(linet, linet_len, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23);
             }
         }
 

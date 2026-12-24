@@ -137,7 +137,6 @@ public unsafe partial class TSpiceMain
         int _i1 = 0;
         int _i2 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int j_value = *j;
 
@@ -155,7 +154,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 328264 /* "Setup:  open a new SPK file for writing." */, 40);
         j_value = *j;
 
-        _SpiceLib.SPKOPN(_text + 368728 /* "spk_test_01.bsp" */, 15, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 368728 /* SPK = "spk_test_01.bsp" */, 15, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         //
         // Initialize the time and data buffers with values that are
@@ -192,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize segment identifier.
         //
-        Assign(segid, 80, _text + 328336 /* "spkw01 test segment" */, 19);
+        Assign(segid, 80, _text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
 
         //
         // Error test cases follow.
@@ -223,9 +222,9 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 263840 /* "SEGID contains non-printable characters." */, 40);
         j_value = *j;
 
-        Assign(segid, 80, _text + 328336 /* "spkw01 test segment" */, 19);
+        Assign(segid, 80, _text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
 
-        *(segid + 4) = *Arg(&_c1, 7);
+        *(segid + 4) = *ToCharacter(7);
 
         _SpiceLib.SPKW01(handle, body, center, frame, 32, first, last, segid, 80, n, dlbuff, tbuff);
 
@@ -237,7 +236,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 328360 /* "Invalid difference line count" */, 29);
         j_value = *j;
 
-        Assign(segid, 80, _text + 328336 /* "spkw01 test segment" */, 19);
+        Assign(segid, 80, _text + 328336 /* DEFSID = "spkw01 test segment" */, 19);
         *n = 0;
 
         _SpiceLib.SPKW01(handle, body, center, frame, 32, first, last, segid, 80, n, dlbuff, tbuff);
@@ -320,7 +319,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         j_value = *j;
 
-        _SpiceLib.DAFOPR(_text + 368728 /* "spk_test_01.bsp" */, 15, handle);
+        _SpiceLib.DAFOPR(_text + 368728 /* SPK = "spk_test_01.bsp" */, 15, handle);
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         j_value = *j;
@@ -390,7 +389,7 @@ public unsafe partial class TSpiceMain
         // Repeat the test with DLMAX records.  The new segment will mask
         // the previous one.
         //
-        _SpiceLib.SPKOPA(_text + 368728 /* "spk_test_01.bsp" */, 15, handle);
+        _SpiceLib.SPKOPA(_text + 368728 /* SPK = "spk_test_01.bsp" */, 15, handle);
 
         *n = dlmax;
         *last = tbuff[*n - 1];
@@ -408,7 +407,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for read access; find the 2nd descriptor.
         //
-        _SpiceLib.DAFOPR(_text + 368728 /* "spk_test_01.bsp" */, 15, handle);
+        _SpiceLib.DAFOPR(_text + 368728 /* SPK = "spk_test_01.bsp" */, 15, handle);
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         j_value = *j;
@@ -494,7 +493,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 368728 /* "spk_test_01.bsp" */, 15);
+        _SpiceLib.DELFIL(_text + 368728 /* SPK = "spk_test_01.bsp" */, 15);
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         j_value = *j;

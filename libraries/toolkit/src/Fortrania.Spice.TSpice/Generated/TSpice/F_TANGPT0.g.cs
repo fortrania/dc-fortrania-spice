@@ -226,15 +226,15 @@ public unsafe partial class TSpiceMain
         //
         // Create default test PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        _TestUtil.TSTPCK(_text + 396168 /* "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -242,15 +242,15 @@ public unsafe partial class TSpiceMain
         //
         // Create test SPK.
         //
-        if (_SpiceLib.EXISTS(_text + 396192 /* "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396192 /* "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *i = i_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        _TestUtil.TSTSPK(_text + 396192 /* "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), handle);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -546,7 +546,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore Moon radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -587,7 +587,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore Moon radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -628,7 +628,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore Moon radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -718,16 +718,16 @@ public unsafe partial class TSpiceMain
         // Create test PCK containing data from pck00010.tpc. Clear out
         // existing PCK data first.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
         _SpiceLib.CLPOOL();
-        _TestUtil.T_PCK10(_text + 396168 /* "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK10(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -752,7 +752,7 @@ public unsafe partial class TSpiceMain
         // Restore default text kernels.
         //
         _TestUtil.TSTLSK();
-        _SpiceLib.LDPOOL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -793,7 +793,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore target radii.
         //
-        _SpiceLib.LDPOOL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+        _SpiceLib.LDPOOL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
@@ -882,26 +882,26 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
             *i = i_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             i_value = *i;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396192 /* "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(handle);
-            _SpiceLib.DELFIL(_text + 396192 /* "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *i = i_value;
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
             i_value = *i;

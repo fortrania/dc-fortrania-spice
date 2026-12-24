@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
         // observer. We'll represent the state in an inertial
         // reference frame.
         //
-        _SPKCPT_core(spoint, target, target_len, fixref, fixref_len, et, _text + 2944 /* "J2000" */, 5, _text + 68680 /* "TARGET" */, 6, abcorr, abcorr_len, obsrvr, obsrvr_len, starg, &lt);
+        _SPKCPT_core(spoint, target, target_len, fixref, fixref_len, et, _text + 2944 /* IREF = "J2000" */, 5, _text + 68680 /* "TARGET" */, 6, abcorr, abcorr_len, obsrvr, obsrvr_len, starg, &lt);
 
         //
         // Compute the epoch associated with the surface point.
@@ -317,7 +317,7 @@ public unsafe partial class SpiceLib
         // epoch be ETSURF, and find the apparent state of the illumination
         // source as seen from the surface point.
         //
-        _SPKCPO_core(illum, illum_len, &etsurf, _text + 2944 /* "J2000" */, 5, _text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, spoint, target, target_len, fixref, fixref_len, srcsta, &ltsrc);
+        _SPKCPO_core(illum, illum_len, &etsurf, _text + 2944 /* IREF = "J2000" */, 5, _text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, spoint, target, target_len, fixref, fixref_len, srcsta, &ltsrc);
 
         if (FAILED())
         {
@@ -330,7 +330,7 @@ public unsafe partial class SpiceLib
         // the inertial frame. The epoch at which the transformation must be
         // evaluated is that associated with the surface point.
 
-        SXFORM(fixref, fixref_len, _text + 2944 /* "J2000" */, 5, &etsurf, xform);
+        SXFORM(fixref, fixref_len, _text + 2944 /* IREF = "J2000" */, 5, &etsurf, xform);
 
         //
         // Correct the body-fixed to inertial frame transformation for the

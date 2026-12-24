@@ -218,7 +218,6 @@ public unsafe partial class InspektMain
         int send = 0;
         int some = 0;
         int _i1 = 0;
-        byte _c1 = 0;
 
         //
 
@@ -257,7 +256,7 @@ public unsafe partial class InspektMain
         //
         _Support.NSPMRG(style, 132);
         _SpiceLib.SUFFIX(_text + 11768 /* "HARDSPACE" */, 9, Arg(&_i1, 1), style, 132);
-        _SpiceLib.SUFFIX(Arg(&_c1, @null), 1, Arg(&_i1, 1), style, 132);
+        _SpiceLib.SUFFIX(ToCharacter(@null), 1, Arg(&_i1, 1), style, 132);
 
         //
         // Finally, all comments go to the body section of the
@@ -293,7 +292,7 @@ public unsafe partial class InspektMain
                     int _last3 = _SpiceLib.LTRIM(line, 255) - 1;
                     for (j = 1; j <= _last3; j += 1)
                     {
-                        *(line + j - 1) = *Arg(&_c1, @null);
+                        *(line + j - 1) = *ToCharacter(@null);
                     }
 
                     _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
@@ -313,7 +312,7 @@ public unsafe partial class InspektMain
                     int _last4 = _SpiceLib.LTRIM(line, 255) - 1;
                     for (j = 1; j <= _last4; j += 1)
                     {
-                        *(line + j - 1) = *Arg(&_c1, @null);
+                        *(line + j - 1) = *ToCharacter(@null);
                     }
 
                     _SpiceLib.SSIZEC(Arg(&_i1, bsize), buffer, 132);
@@ -380,7 +379,7 @@ public unsafe partial class InspektMain
             int _last6 = _SpiceLib.LTRIM(line, 255) - 1;
             for (j = 1; j <= _last6; j += 1)
             {
-                *(line + j - 1) = *Arg(&_c1, @null);
+                *(line + j - 1) = *ToCharacter(@null);
             }
 
             //

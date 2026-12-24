@@ -14,27 +14,32 @@ undecided adds it here rather than mentioning it once in a conversation.
       registry and not from nuget.org, so the repository builds only where
       that can be read, or where the packages are built from Fortrania's
       sources, as the README's *Building against Fortrania's sources* has
-      it. To read the registry a machine needs a token that reads packages, in the
-      environment variable `GITHUB_PACKAGES_TOKEN`, and two files at the
-      root that git ignores, `nuget.local.config` and `Build.local.props`,
-      which `agentics/rules/delivery/github.md` describes. The registry
-      keeps only the newest `ci` versions, so the one
-      named here is raised before it is removed there. Close by:
+      it. The runtime among them refers to the kernel's library,
+      `Dracocephalum.Numerics`, which has no release either and is a
+      `-ci.` version on another owner's registry. To read the two a machine
+      needs a token that reads packages of both, in the environment
+      variable `GITHUB_PACKAGES_TOKEN`, and two files at the root that git
+      ignores, `nuget.local.config` and `Build.local.props`, which
+      `agentics/rules/delivery/github.md` describes: the first names both
+      registries, with the patterns `Fortrania*` and
+      `Dracocephalum.Numerics*`. Each registry keeps only its newest `ci`
+      versions, so the one named here is raised before it, or the
+      kernel's it refers to, is removed there. Close by:
       Fortrania's first release, named in `Directory.Packages.props`, with
       the lock files written again and the import of `Build.local.props`
       taken out of `Directory.Build.props` if nothing else needs it.
-- [ ] **The pipelines read the host's registry.** What is marked
-      `TEMPORARY`: the `packages: read` permission of each job in
-      `dev.yml` and `ci.yml` that builds, and, in `build.yml` and again
-      in `parity.yml`, the
-      step that writes the two ignored files and the token's variable on
-      the restore. Each Fortrania package was given this repository under
-      its own *Manage Actions access*, and a package Fortrania adds later
-      needs the same before a solution here restores it. The build
-      package, `Fortrania.Build`, has it too: the pipeline
-      restores it for the solution of `libraries/toolkit`. Close by: Fortrania's first
-      release, with the entry on the `-ci.` reference above; all of it
-      then goes.
+- [ ] **The pipelines read two registries, with a stored token.** What is
+      marked `TEMPORARY`: the action `.github/actions/read-registry`,
+      which writes the two ignored files; the step that uses it in
+      `build.yml` and in `parity.yml`, with the token's variable on the
+      restore; and the secret each job of `dev.yml` and `ci.yml` hands
+      those two. The token is the organization's secret
+      `PACKAGES_READ_TOKEN`, which reads packages and nothing else: the
+      run's own token reads this organization's packages and not the
+      kernel's library, which is another owner's. A pull request from a
+      fork is given no secret, so its build cannot restore. Close by:
+      Fortrania's first release and the kernel's library's, with the
+      entry on the `-ci.` reference above; all of it then goes.
 - [ ] **The toolkit refers to its plugin by project, across components.**
       Each project of `libraries/toolkit` has a `ProjectReference` to
       `tools/translation`'s plugin, marked `TEMPORARY` as

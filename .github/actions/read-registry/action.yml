@@ -1,0 +1,25 @@
+# TEMPORARY: to read the packages this repository builds against that have
+# no release yet. The Fortrania packages are ci versions on this
+# organization's registry, and the kernel's library, which the runtime
+# among them refers to, a ci version on another owner's. It goes, with
+# every step that uses it and the token those steps are given, when both
+# have a release; TODO.md has the entry.
+#
+# These are the two files a developer's machine has and git ignores. The
+# first is nuget.config with the two registries added, made from it so
+# that the two cannot come to differ; the second points the restore at
+# it. The file holds the variable's name and never a token: the step that
+# restores is given the token under that name.
+name: Point the restore at the registries
+description: Writes the two files a restore reads the registries through.
+runs:
+  using: composite
+  steps:
+    - name: Point the restore at the host's registries
+      shell: bash
+      run: |
+        sed -e 's|</packageSources>|  <add key="github" value="https://nuget.pkg.github.com/fortrania/index.json" />\n    <add key="numerics" value="https://nuget.pkg.github.com/dracocephalum/index.json" />\n  </packageSources>|' \
+            -e 's|</packageSourceMapping>|  <packageSource key="github">\n      <package pattern="Fortrania*" />\n    </packageSource>\n    <packageSource key="numerics">\n      <package pattern="Dracocephalum.Numerics*" />\n    </packageSource>\n  </packageSourceMapping>\n  <packageSourceCredentials>\n    <github>\n      <add key="Username" value="token" />\n      <add key="ClearTextPassword" value="%GITHUB_PACKAGES_TOKEN%" />\n    </github>\n    <numerics>\n      <add key="Username" value="token" />\n      <add key="ClearTextPassword" value="%GITHUB_PACKAGES_TOKEN%" />\n    </numerics>\n  </packageSourceCredentials>|' \
+            nuget.config > nuget.local.config
+        grep -q 'key="numerics"' nuget.local.config && grep -q '<packageSourceCredentials>' nuget.local.config || { echo "nuget.config has changed shape; the registries were not added whole."; exit 1; }
+        printf '%s\n' '<Project>' '  <PropertyGroup>' '    <RestoreConfigFile>$(MSBuildThisFileDirectory)nuget.local.config</RestoreConfigFile>' '  </PropertyGroup>' '</Project>' > Build.local.props

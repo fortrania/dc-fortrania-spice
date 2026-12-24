@@ -245,7 +245,6 @@ public unsafe partial class TSpiceMain
         int space = 0;
         int value = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int numdp_value = *numdp;
         int outbff_value = *outbff;
@@ -414,33 +413,33 @@ public unsafe partial class TSpiceMain
 
                     value = Ishft(iequiv[1], 24);
                     value = Ishft(value, -24);
-                    *(output + j - 1) = *Arg(&_c1, value);
+                    *(output + j - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[1], 16);
                     value = Ishft(value, -24);
-                    *(output + (j + 1) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 1) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[1], 8);
                     value = Ishft(value, -24);
-                    *(output + (j + 2) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 2) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[1], -24);
-                    *(output + (j + 3) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 3) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], 24);
                     value = Ishft(value, -24);
-                    *(output + (j + 4) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 4) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], 16);
                     value = Ishft(value, -24);
-                    *(output + (j + 5) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 5) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], 8);
                     value = Ishft(value, -24);
-                    *(output + (j + 6) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 6) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], -24);
-                    *(output + (j + 7) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 7) - 1) = *ToCharacter(value);
                 }
             }
             else
@@ -538,34 +537,34 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.MOVED(&input[i - 1], Arg(&_i1, 1), dequiv);
 
                     value = Ishft(iequiv[1], -24);
-                    *(output + j - 1) = *Arg(&_c1, value);
+                    *(output + j - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[1], 8);
                     value = Ishft(value, -24);
-                    *(output + (j + 1) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 1) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[1], 16);
                     value = Ishft(value, -24);
-                    *(output + (j + 2) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 2) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[1], 24);
                     value = Ishft(value, -24);
-                    *(output + (j + 3) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 3) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], -24);
-                    *(output + (j + 4) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 4) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], 8);
                     value = Ishft(value, -24);
-                    *(output + (j + 5) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 5) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], 16);
                     value = Ishft(value, -24);
-                    *(output + (j + 6) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 6) - 1) = *ToCharacter(value);
 
                     value = Ishft(iequiv[0], 24);
                     value = Ishft(value, -24);
-                    *(output + (j + 7) - 1) = *Arg(&_c1, value);
+                    *(output + (j + 7) - 1) = *ToCharacter(value);
                 }
             }
             else

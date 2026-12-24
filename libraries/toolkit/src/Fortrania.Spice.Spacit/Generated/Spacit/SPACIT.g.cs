@@ -683,7 +683,7 @@ public unsafe partial class SpacitMain
                 else if (IsEqual(option, 20, _text + 2424 /* "START_LOG_FILE" */, 14))
                 {
                     _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
-                    SPALOG(_text + 2440 /* "7.1.1" */, 5, logfil, loglun);
+                    SPALOG(_text + 2440 /* VER = "7.1.1" */, 5, logfil, loglun);
                 }
                 else
                 {
@@ -695,7 +695,7 @@ public unsafe partial class SpacitMain
                     //
                     contnu_value = 0;
                     Assign(line, 255, _text + 2448 /* "'#' is not a recognized option." */, 31);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, mainvl + (iopt_value - 1) * 20, 20, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* REPMRK = "#" */, 1, mainvl + (iopt_value - 1) * 20, 20, line, 255);
 
                     _SpiceLib.TOSTDO(_text + 696 /* " " */, 1);
                     _SpiceLib.TOSTDO(line, _SpiceLib.RTRIM(line, 255));

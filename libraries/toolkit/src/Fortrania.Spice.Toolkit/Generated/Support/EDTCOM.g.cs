@@ -446,7 +446,6 @@ public unsafe partial class Support
         int* svstat = (int*)(_state + 14220);
         int* gotone = (int*)(_state + 14232);
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int source_value = *source;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -481,7 +480,7 @@ public unsafe partial class Support
         {
             first_value = 0;
 
-            *tab = *Arg(&_c1, 9);
+            *tab = *ToCharacter(9);
             *space = (byte)' ';
         }
 

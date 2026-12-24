@@ -402,10 +402,10 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTLSK_core();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 142160 /* "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 142160 /* SPK = "test_dyn.bsp" */, 12, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._T_PCK08_core(_text + 142176 /* "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(_text + 142176 /* PCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -413,7 +413,7 @@ public unsafe partial class TSpiceMain
         // First remove the '@' and '/' characters from the string.
         // Add TDB token.
         //
-        _SpiceLib.CMPRSS(_text + 2120 /* "@" */, 1, Arg(&_i1, 0), _text + 146016 /* "@2010-JAN-1/00:00:00" */, 20, frzepc, 50);
+        _SpiceLib.CMPRSS(_text + 2120 /* "@" */, 1, Arg(&_i1, 0), _text + 146016 /* FRZTOK = "@2010-JAN-1/00:00:00" */, 20, frzepc, 50);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.REPLCH(frzepc, 50, _text + 146040 /* "/" */, 1, _text + 1072 /* " " */, 1, frzepc, 50);
@@ -699,7 +699,7 @@ public unsafe partial class TSpiceMain
                 // If the frame is considered to be rotating, compare the
                 // discrete derivative to the lower left block.
                 //
-                if (_SpiceLib.EQSTR(rststr, 80, _text + 144344 /* "ROTATING" */, 8))
+                if (_SpiceLib.EQSTR(rststr, 80, _text + 144344 /* KVROTG = "ROTATING" */, 8))
                 {
                     //
                     // Check the derivative absolute error.
@@ -713,7 +713,7 @@ public unsafe partial class TSpiceMain
                     tol = dm5;
                     _TestUtil._CHCKSD_core(_text + 144232 /* "DRLERR" */, 6, &drlerr, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), &tol, ok);
                 }
-                else if (_SpiceLib.EQSTR(rststr, 80, _text + 144360 /* "INERTIAL" */, 8))
+                else if (_SpiceLib.EQSTR(rststr, 80, _text + 144360 /* KVINRT = "INERTIAL" */, 8))
                 {
                     //
                     // The frame is supposed to be inertial, so the
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 142160 /* "test_dyn.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 142160 /* SPK = "test_dyn.bsp" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

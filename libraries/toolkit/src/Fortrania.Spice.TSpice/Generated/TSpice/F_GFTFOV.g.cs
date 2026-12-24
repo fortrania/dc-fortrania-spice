@@ -326,12 +326,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 217992 /* "zzgffvu.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 217992 /* PCK = "zzgffvu.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 179400 /* "zzgffvu.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11, Arg(&_i1, 1), handle);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -386,7 +386,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _TestUtil.NATIK(_text + 178728 /* "nat.ti" */, 6, _text + 178720 /* "nat.bsp" */, 7, _text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3508,7 +3508,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 179400 /* "zzgffvu.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 179400 /* SPK = "zzgffvu.bsp" */, 11);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;
@@ -3542,7 +3542,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
         *delta = delta_value;
         *i = i_value;
         *ins = ins_value;

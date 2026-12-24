@@ -3165,7 +3165,7 @@ public unsafe partial class SpiceLib
         //
         // Next prepare for writing out the data.
         //
-        *iquote = (int)(_text + 480 /* "'" */)[0];
+        *iquote = (int)(_text + 480 /* QUOTE = "'" */)[0];
         margin_value = maxlen + 6;
 
         for (k_value = 1; k_value <= maxvar; k_value += 1)
@@ -3245,7 +3245,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        Assign(cvalue, 132, _text + 480 /* "'" */, 1);
+                        Assign(cvalue, 132, _text + 480 /* QUOTE = "'" */, 1);
                         j_value = 1;
 
                         //
@@ -3269,7 +3269,7 @@ public unsafe partial class SpiceLib
                         }
 
                         j_value = j_value + 1;
-                        *(cvalue + j_value - 1) = *(_text + 480 /* "'" */);
+                        *(cvalue + j_value - 1) = *(_text + 480 /* QUOTE = "'" */);
                         dnode_value = chpool[dnode_value * 2 + 10];
                     }
 

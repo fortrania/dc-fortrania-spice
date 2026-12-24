@@ -43,85 +43,85 @@ public unsafe partial class SpiceLib
 
     private static void _GFSUBC_passes_GFSTEP(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFSTEP(a1, a2);
+            owner.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSUBC_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREFN(a1, a2, a3, a4, a5);
+            owner.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSUBC_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPI(a1, a2, a2_len, a3, a3_len);
+            owner.GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSUBC_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPU(a1, a2, a3);
+            owner.GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _GFSUBC_passes_GFREPF(object target)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREPF();
+            owner.GFREPF();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _GFSUBC_passes_GFBAIL(object target)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.GFBAIL();
+            return owner.GFBAIL();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1429,7 +1429,7 @@ public unsafe partial class SpiceLib
         Assign(qcpars + 5 * 80, 80, fixref, fixref_len);
 
         Assign(qpnams + 6 * 80, 80, _text + 68912 /* "VECTOR DEFINITION" */, 17);
-        Assign(qcpars + 6 * 80, 80, _text + 71400 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(qcpars + 6 * 80, 80, _text + 71400 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
 
         Assign(qpnams + 7 * 80, 80, _text + 68936 /* "METHOD" */, 6);
         Assign(qcpars + 7 * 80, 80, method, method_len);

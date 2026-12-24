@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 514496 /* "zzgfcprx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 514496 /* PCK = "zzgfcprx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         *deltla = deltla_value;
         *deltlo = deltlo_value;
         *dlat = dlat_value;
@@ -1114,7 +1114,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(title, 200, _text + 514744 /* "velocity orthogonal to Z; system is #" */, 37);
 
-        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, _text + 466592 /* "CYLINDRICAL" */, 11, title, 200);
+        _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11, title, 200);
 
         *deltla = deltla_value;
         *deltlo = deltlo_value;
@@ -1151,7 +1151,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), state);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state[3]);
 
-        _SpiceLib.ZZGFCPRX(state, _text + 466592 /* "CYLINDRICAL" */, 11, Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_i1, 1), cdsign);
+        _SpiceLib.ZZGFCPRX(state, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11, Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_i1, 1), cdsign);
         *deltla = deltla_value;
         *deltlo = deltlo_value;
         *dlat = dlat_value;
@@ -1279,7 +1279,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), state);
             _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &state[3]);
 
-            _SpiceLib.ZZGFCPRX(state, _text + 466592 /* "CYLINDRICAL" */, 11, Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_i1, 1), cdsign);
+            _SpiceLib.ZZGFCPRX(state, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11, Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_i1, 1), cdsign);
             *deltla = deltla_value;
             *deltlo = deltlo_value;
             *dlat = dlat_value;
@@ -1316,27 +1316,27 @@ public unsafe partial class TSpiceMain
             // Set CI to the index of the radius or altitude coordinate
             // of the current system.
             //
-            if (IsEqual(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11))
+            if (IsEqual(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
             {
                 *ci = 1;
             }
-            else if (IsEqual(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8))
+            else if (IsEqual(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8))
             {
                 *ci = 3;
             }
-            else if (IsEqual(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+            else if (IsEqual(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
             {
                 *ci = 1;
             }
-            else if (IsEqual(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+            else if (IsEqual(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
                 *ci = 3;
             }
-            else if (IsEqual(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11))
+            else if (IsEqual(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
             {
                 *ci = 1;
             }
-            else if (IsEqual(crdsys, 32, _text + 221232 /* "SPHERICAL" */, 9))
+            else if (IsEqual(crdsys, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
             {
                 *ci = 1;
             }
@@ -1503,44 +1503,44 @@ public unsafe partial class TSpiceMain
                     nlon_value = *nlon;
                     si_value = *si;
 
-                    if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 217800 /* "RECTANGULAR" */, 11))
+                    if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 217800 /* RECSYS = "RECTANGULAR" */, 11))
                     {
                         for (i_value = 1; i_value <= 3; i_value += 1)
                         {
                             xvel[i_value - 1] = state[3 + i_value - 1];
                         }
                     }
-                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221776 /* "LATITUDINAL" */, 11))
+                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
                     {
                         xvel[0] = dp_value;
                         xvel[1] = 0.0;
                         xvel[2] = 0.0;
                     }
-                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 222512 /* "RA/DEC" */, 6))
+                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                     {
                         xvel[0] = dp_value;
                         xvel[1] = 0.0;
                         xvel[2] = 0.0;
                     }
-                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221232 /* "SPHERICAL" */, 9))
+                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                     {
                         xvel[0] = dp_value;
                         xvel[1] = 0.0;
                         xvel[2] = 0.0;
                     }
-                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 466592 /* "CYLINDRICAL" */, 11))
+                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
                     {
                         xvel[0] = 0.0;
                         xvel[1] = 0.0;
                         xvel[2] = state[5];
                     }
-                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 226920 /* "GEODETIC" */, 8))
+                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8))
                     {
                         xvel[0] = 0.0;
                         xvel[1] = 0.0;
                         xvel[2] = dp_value;
                     }
-                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                    else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                     {
                         xvel[0] = 0.0;
                         xvel[1] = 0.0;
@@ -1801,7 +1801,7 @@ public unsafe partial class TSpiceMain
                     *f = 0.0;
                     *sense = 1;
 
-                    _SpiceLib.ZZGFCPRX(state, _text + 217800 /* "RECTANGULAR" */, 11, re, f, sense, cdsign);
+                    _SpiceLib.ZZGFCPRX(state, _text + 217800 /* RECSYS = "RECTANGULAR" */, 11, re, f, sense, cdsign);
                     *deltla = deltla_value;
                     *deltlo = deltlo_value;
                     *dlat = dlat_value;
@@ -1996,11 +1996,11 @@ public unsafe partial class TSpiceMain
                             // Look up the Jacobian matrix for the current system
                             // and state. Find the expected coordinate rates.
                             //
-                            if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 217800 /* "RECTANGULAR" */, 11))
+                            if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 217800 /* RECSYS = "RECTANGULAR" */, 11))
                             {
                                 _SpiceLib.IDENT(jacobi);
                             }
-                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221776 /* "LATITUDINAL" */, 11))
+                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
                             {
                                 _SpiceLib.DLATDR(&state[0], &state[1], &state[2], jacobi);
                                 *deltla = deltla_value;
@@ -2035,7 +2035,7 @@ public unsafe partial class TSpiceMain
                                 nlon_value = *nlon;
                                 si_value = *si;
                             }
-                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 222512 /* "RA/DEC" */, 6))
+                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                             {
                                 _SpiceLib.DLATDR(&state[0], &state[1], &state[2], jacobi);
                                 *deltla = deltla_value;
@@ -2070,7 +2070,7 @@ public unsafe partial class TSpiceMain
                                 nlon_value = *nlon;
                                 si_value = *si;
                             }
-                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221232 /* "SPHERICAL" */, 9))
+                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                             {
                                 _SpiceLib.DSPHDR(&state[0], &state[1], &state[2], jacobi);
                                 *deltla = deltla_value;
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
                                 nlon_value = *nlon;
                                 si_value = *si;
                             }
-                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 466592 /* "CYLINDRICAL" */, 11))
+                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
                             {
                                 _SpiceLib.DCYLDR(&state[0], &state[1], &state[2], jacobi);
                                 *deltla = deltla_value;
@@ -2140,7 +2140,7 @@ public unsafe partial class TSpiceMain
                                 nlon_value = *nlon;
                                 si_value = *si;
                             }
-                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 226920 /* "GEODETIC" */, 8))
+                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8))
                             {
                                 _SpiceLib.DGEODR(&state[0], &state[1], &state[2], re, f, jacobi);
                                 *deltla = deltla_value;
@@ -2175,7 +2175,7 @@ public unsafe partial class TSpiceMain
                                 nlon_value = *nlon;
                                 si_value = *si;
                             }
-                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                            else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                             {
                                 _SpiceLib.DPGRDR(_text + 136856 /* "Mars" */, 4, &state[0], &state[1], &state[2], re, f, jacobi);
                                 *deltla = deltla_value;

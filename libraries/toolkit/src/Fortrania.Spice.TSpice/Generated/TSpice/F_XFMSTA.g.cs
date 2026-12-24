@@ -243,10 +243,10 @@ public unsafe partial class TSpiceMain
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil._T_PCK08_core(_text + 466656 /* "xfmsta.pck" */, 10, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._T_PCK08_core(_text + 466656 /* PCK = "xfmsta.pck" */, 10, Arg(&_i1, 0), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 466656 /* "xfmsta.pck" */, 10);
+        _SpiceLib.FURNSH(_text + 466656 /* PCK = "xfmsta.pck" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -686,7 +686,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 466656 /* "xfmsta.pck" */, 10);
+        _SpiceLib.DELFIL(_text + 466656 /* PCK = "xfmsta.pck" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

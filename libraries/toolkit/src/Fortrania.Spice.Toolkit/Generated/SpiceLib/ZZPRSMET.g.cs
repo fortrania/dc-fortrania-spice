@@ -823,7 +823,7 @@ public unsafe partial class SpiceLib
 
                         Assign(trmtyp, trmtyp_len, locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1);
                     }
-                    else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 72056 /* "/" */, 1))
+                    else if (IsEqual(locmth + begs[i - 1] - 1, ends[i - 1] - begs[i - 1] + 1, _text + 72056 /* SLASH = "/" */, 1))
                     {
                         //
                         // Adjust the token index in the message to account

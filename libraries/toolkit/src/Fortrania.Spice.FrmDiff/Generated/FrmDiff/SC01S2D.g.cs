@@ -566,7 +566,7 @@ public unsafe partial class FrmDiffMain
             // at the beginning of the SCLK without partition, and
             // multiple delimiters in a row any place in the string.
             //
-            if (_SpiceLib.CPOS(_text + 21792 /* ".:-, " */, 5, sclkch + start_value - 1, 1, Arg(&_i1, 1)) != 0)
+            if (_SpiceLib.CPOS(_text + 21792 /* DELIMS = ".:-, " */, 5, sclkch + start_value - 1, 1, Arg(&_i1, 1)) != 0)
             {
                 _SpiceLib.SETMSG(_text + 21800 /* "Delimiter '#' at position # in SCLK string '#' is out of place." */, 63);
                 _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, sclkch + start_value - 1, 1);
@@ -591,7 +591,7 @@ public unsafe partial class FrmDiffMain
             // Locate next delimiter.
             //
             *start = start_value;
-            next_value = _SpiceLib.CPOS(sclkch, sclkch_len, _text + 21792 /* ".:-, " */, 5, start);
+            next_value = _SpiceLib.CPOS(sclkch, sclkch_len, _text + 21792 /* DELIMS = ".:-, " */, 5, start);
             start_value = *start;
             if (next_value == 0 || next_value > last_value)
             {

@@ -378,7 +378,7 @@ public unsafe partial class TSpiceMain
         //
         *fileno = 1;
 
-        _TestUtil.TSTEK(_text + 167960 /* "test1.ek" */, 8, fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), ek1han);
+        _TestUtil.TSTEK(_text + 167960 /* EK1NAT = "test1.ek" */, 8, fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -397,7 +397,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        T_BINGO(_text + 167960 /* "test1.ek" */, 8, _text + 259880 /* "test1nn.ek" */, 10, nnbff);
+        T_BINGO(_text + 167960 /* EK1NAT = "test1.ek" */, 8, _text + 259880 /* EK1 = "test1nn.ek" */, 10, nnbff);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -416,7 +416,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.DELFIL(_text + 167960 /* "test1.ek" */, 8);
+        _SpiceLib.DELFIL(_text + 167960 /* EK1NAT = "test1.ek" */, 8);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -440,7 +440,7 @@ public unsafe partial class TSpiceMain
         // removed when the current test family is done with its
         // task.
         //
-        _TestUtil.TFILES(_text + 259880 /* "test1nn.ek" */, 10);
+        _TestUtil.TFILES(_text + 259880 /* EK1 = "test1nn.ek" */, 10);
 
         //
         // --- Case 2
@@ -467,7 +467,7 @@ public unsafe partial class TSpiceMain
         // Find out how many segments are in the EK.  By the specification
         // of TSTEK, there's one segment per table.
         //
-        _SpiceLib.EKOPR(_text + 259880 /* "test1nn.ek" */, 10, ek1han);
+        _SpiceLib.EKOPR(_text + 259880 /* EK1 = "test1nn.ek" */, 10, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -865,7 +865,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.EKLEF(_text + 259880 /* "test1nn.ek" */, 10, ek1han);
+        _SpiceLib.EKLEF(_text + 259880 /* EK1 = "test1nn.ek" */, 10, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -2644,14 +2644,14 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 169592 /* "About to open EK file #." */, 24);
-        _TestUtil.TSTMSC(_text + 169624 /* "test2.ek" */, 8);
+        _TestUtil.TSTMSC(_text + 169624 /* EK2 = "test2.ek" */, 8);
 
-        if (_SpiceLib.EXISTS(_text + 169624 /* "test2.ek" */, 8))
+        if (_SpiceLib.EXISTS(_text + 169624 /* EK2 = "test2.ek" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 169624 /* "test2.ek" */, 8);
+            _SpiceLib.DELFIL(_text + 169624 /* EK2 = "test2.ek" */, 8);
         }
 
-        _SpiceLib.EKOPN(_text + 169624 /* "test2.ek" */, 8, _text + 169624 /* "test2.ek" */, 8, Arg(&_i1, 0), ek2han);
+        _SpiceLib.EKOPN(_text + 169624 /* EK2 = "test2.ek" */, 8, _text + 169624 /* EK2 = "test2.ek" */, 8, Arg(&_i1, 0), ek2han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -2837,9 +2837,9 @@ public unsafe partial class TSpiceMain
         // Now open the file for write access and add more data.
         //
         _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 169640 /* "About to open EK file # for appending." */, 38);
-        _TestUtil.TSTMSC(_text + 169624 /* "test2.ek" */, 8);
+        _TestUtil.TSTMSC(_text + 169624 /* EK2 = "test2.ek" */, 8);
 
-        _SpiceLib.EKOPW(_text + 169624 /* "test2.ek" */, 8, ek2han);
+        _SpiceLib.EKOPW(_text + 169624 /* EK2 = "test2.ek" */, 8, ek2han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -2960,7 +2960,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for read access.
         //
-        _SpiceLib.EKOPR(_text + 169624 /* "test2.ek" */, 8, ek2han);
+        _SpiceLib.EKOPR(_text + 169624 /* EK2 = "test2.ek" */, 8, ek2han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -3090,7 +3090,7 @@ public unsafe partial class TSpiceMain
         //
         // Get segment summary for the SCALAR_2 table.
         //
-        _SpiceLib.EKLEF(_text + 259880 /* "test1nn.ek" */, 10, ek1han);
+        _SpiceLib.EKLEF(_text + 259880 /* EK1 = "test1nn.ek" */, 10, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -3418,7 +3418,7 @@ public unsafe partial class TSpiceMain
         //
         // Use EK1.
         //
-        _SpiceLib.EKLEF(_text + 259880 /* "test1nn.ek" */, 10, ek1han);
+        _SpiceLib.EKLEF(_text + 259880 /* EK1 = "test1nn.ek" */, 10, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -3929,7 +3929,7 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= 2 * nload; *i += 1)
         {
-            _SpiceLib.EKLEF(_text + 259880 /* "test1nn.ek" */, 10, ek1han);
+            _SpiceLib.EKLEF(_text + 259880 /* EK1 = "test1nn.ek" */, 10, ek1han);
             *colno = colno_value;
             *ncols = ncols_value;
             *rowno = rowno_value;
@@ -3968,7 +3968,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.DASFNH(_text + 259880 /* "test1nn.ek" */, 10, ek1han);
+        _SpiceLib.DASFNH(_text + 259880 /* EK1 = "test1nn.ek" */, 10, ek1han);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4037,7 +4037,7 @@ public unsafe partial class TSpiceMain
         // Create an SCLK kernel.  The routine we use for this purpose also
         // creates a C-kernel, which we don't need.
         //
-        _TestUtil.TSTCK3(_text + 170608 /* "SCLKtest.bc" */, 11, _text + 170624 /* "testsclk.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), handle);
+        _TestUtil.TSTCK3(_text + 170608 /* CK = "SCLKtest.bc" */, 11, _text + 170624 /* SCLK = "testsclk.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), handle);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4059,7 +4059,7 @@ public unsafe partial class TSpiceMain
         //
         // Associate the name and ID of the clock.
         //
-        _SpiceLib.BODDEF(_text + 170640 /* "TEST_SCLK_NAME" */, 14, Arg(&_i1, sclkid));
+        _SpiceLib.BODDEF(_text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, Arg(&_i1, sclkid));
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4082,7 +4082,7 @@ public unsafe partial class TSpiceMain
         // Convert an SCLK string to ET; make sure we get the same result
         // returned by SCS2E.
         //
-        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* "1/315662457.1839" */, 16, xet);
+        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4102,8 +4102,8 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* "TEST_SCLK_NAME" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* "1/315662457.1839" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4232,7 +4232,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.BODDEF(_text + 170768 /* "TEST_SCLK_NAME_2" */, 16, Arg(&_i1, sclkid));
+        _SpiceLib.BODDEF(_text + 170768 /* CLKNM2 = "TEST_SCLK_NAME_2" */, 16, Arg(&_i1, sclkid));
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4251,7 +4251,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* "1/315662457.1839" */, 16, xet);
+        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4271,8 +4271,8 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* "TEST_SCLK_NAME" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* "1/315662457.1839" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4403,8 +4403,8 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170832 /* "UNDEFINED_SCLK" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* "1/315662457.1839" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4472,7 +4472,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(xmsg, 1840, _text + 170848 /* "Time conversion failed; SCLK type <#> was not recognized." */, 57);
 
-        _SpiceLib.REPMC(xmsg, 1840, _text + 1000 /* "#" */, 1, _text + 170832 /* "UNDEFINED_SCLK" */, 14, xmsg, 1840);
+        _SpiceLib.REPMC(xmsg, 1840, _text + 1000 /* "#" */, 1, _text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, xmsg, 1840);
 
         *colno = colno_value;
         *ncols = ncols_value;
@@ -4517,7 +4517,7 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         Assign(timstr, 50, _text + 170952 /* " SCLK #" */, 7);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* "1/315662457.1839" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4585,7 +4585,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(xmsg, 1840, _text + 170960 /* "Time conversion failed; SCLK name was not supplied." */, 51);
 
-        _SpiceLib.REPMC(xmsg, 1840, _text + 1000 /* "#" */, 1, _text + 170832 /* "UNDEFINED_SCLK" */, 14, xmsg, 1840);
+        _SpiceLib.REPMC(xmsg, 1840, _text + 1000 /* "#" */, 1, _text + 170832 /* CLKUDF = "UNDEFINED_SCLK" */, 14, xmsg, 1840);
 
         *colno = colno_value;
         *ncols = ncols_value;
@@ -4673,8 +4673,8 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170768 /* "TEST_SCLK_NAME_2" */, 16, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 171112 /* "1/2/315662457.1839" */, 18, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170768 /* CLKNM2 = "TEST_SCLK_NAME_2" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 171112 /* BADCLK = "1/2/315662457.1839" */, 18, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4801,8 +4801,8 @@ public unsafe partial class TSpiceMain
         isnull_value = *isnull;
 
         Assign(timstr, 50, _text + 170680 /* "# SCLK #" */, 8);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* "TEST_SCLK_NAME" */, 14, timstr, 50);
-        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* "1/315662457.1839" */, 16, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, timstr, 50);
+        _SpiceLib.REPMC(timstr, 50, _text + 1000 /* "#" */, 1, _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, timstr, 50);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4869,7 +4869,7 @@ public unsafe partial class TSpiceMain
         // Create an SCLK kernel.  The routine we use for this purpose also
         // creates a C-kernel, which we don't need.
         //
-        _TestUtil.TSTCK3(_text + 170608 /* "SCLKtest.bc" */, 11, _text + 170624 /* "testsclk.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), handle);
+        _TestUtil.TSTCK3(_text + 170608 /* CK = "SCLKtest.bc" */, 11, _text + 170624 /* SCLK = "testsclk.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), handle);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4891,7 +4891,7 @@ public unsafe partial class TSpiceMain
         //
         // Associate the name and ID of the clock.
         //
-        _SpiceLib.BODDEF(_text + 170640 /* "TEST_SCLK_NAME" */, 14, Arg(&_i1, sclkid));
+        _SpiceLib.BODDEF(_text + 170640 /* CLKNAM = "TEST_SCLK_NAME" */, 14, Arg(&_i1, sclkid));
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4910,7 +4910,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* "1/315662457.1839" */, 16, xet);
+        _SpiceLib.SCS2E(Arg(&_i1, sclkid), _text + 170656 /* CLKSTR = "1/315662457.1839" */, 16, xet);
         *colno = colno_value;
         *ncols = ncols_value;
         *rowno = rowno_value;
@@ -4929,7 +4929,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 171240 /* "1990 JAN 01 12:00:00" */, 20);
+        Assign(timstr, 50, _text + 171240 /* UTCSTR = "1990 JAN 01 12:00:00" */, 20);
 
         //
         // Convert the UTC string to ET; make sure we get the same result
@@ -5061,7 +5061,7 @@ public unsafe partial class TSpiceMain
         tabno_value = *tabno;
         isnull_value = *isnull;
 
-        Assign(timstr, 50, _text + 171304 /* "1990 JANN 01 12:00:00" */, 21);
+        Assign(timstr, 50, _text + 171304 /* BADUTC = "1990 JANN 01 12:00:00" */, 21);
 
         //
         // Convert the time string.
@@ -5193,7 +5193,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the EK2 file.
         //
-        _SpiceLib.DELFIL(_text + 169624 /* "test2.ek" */, 8);
+        _SpiceLib.DELFIL(_text + 169624 /* EK2 = "test2.ek" */, 8);
 
         //
         // EK1 wil be deleted by the test system.

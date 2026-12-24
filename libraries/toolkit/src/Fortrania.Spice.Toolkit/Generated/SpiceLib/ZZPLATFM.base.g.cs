@@ -408,7 +408,7 @@ public unsafe partial class SpiceLib
             // Set the default reply to be the zero'th component of ATTCPY.
             // This obviates IF-THEN-ELSE branching all together.
             //
-            Assign(attcpy, 32, _text + 232032 /* "<UNAVAILABLE>                   " */, 32);
+            Assign(attcpy, 32, _text + 232032 /* DEFRPY = "<UNAVAILABLE>                   " */, 32);
 
             //
             // Platform/Environment specific assignments follow.

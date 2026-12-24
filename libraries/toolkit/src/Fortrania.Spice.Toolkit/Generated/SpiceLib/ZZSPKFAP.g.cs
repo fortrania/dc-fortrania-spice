@@ -489,7 +489,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243840 /* "ZZSPKFAP" */, 8);
+        _CHKIN_core(_text + 243840 /* RNAME = "ZZSPKFAP" */, 8);
 
         if (*pass1 != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -501,7 +501,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243840 /* "ZZSPKFAP" */, 8);
+                _CHKOUT_core(_text + 243840 /* RNAME = "ZZSPKFAP" */, 8);
                 return;
             }
 
@@ -542,7 +542,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 109992 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
             _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
             SIGERR(_text + 110056 /* "SPICE(BADFRAME)" */, 15);
-            _CHKOUT_core(_text + 243840 /* "ZZSPKFAP" */, 8);
+            _CHKOUT_core(_text + 243840 /* RNAME = "ZZSPKFAP" */, 8);
             return;
         }
 
@@ -554,7 +554,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 243840 /* "ZZSPKFAP" */, 8);
+            _CHKOUT_core(_text + 243840 /* RNAME = "ZZSPKFAP" */, 8);
             return;
         }
 
@@ -564,7 +564,7 @@ public unsafe partial class SpiceLib
         //
         if (!(*usestl != 0))
         {
-            _CHKOUT_core(_text + 243840 /* "ZZSPKFAP" */, 8);
+            _CHKOUT_core(_text + 243840 /* RNAME = "ZZSPKFAP" */, 8);
             return;
         }
 
@@ -587,7 +587,7 @@ public unsafe partial class SpiceLib
         VADD(dpcorr, &starg[3], corvel);
         VEQU(corvel, &starg[3]);
 
-        _CHKOUT_core(_text + 243840 /* "ZZSPKFAP" */, 8);
+        _CHKOUT_core(_text + 243840 /* RNAME = "ZZSPKFAP" */, 8);
         return;
     }
 

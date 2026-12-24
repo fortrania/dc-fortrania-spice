@@ -981,7 +981,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 125768 /* "SRFNRM" */, 6);
+        _CHKIN_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
 
         if (first_value != 0)
         {
@@ -1005,7 +1005,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1016,7 +1016,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1031,7 +1031,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1042,7 +1042,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
             SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1058,7 +1058,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
             SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -1097,7 +1097,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1119,7 +1119,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
                 _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
                 SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1135,7 +1135,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
                 _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                 SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1169,7 +1169,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1183,7 +1183,7 @@ public unsafe partial class SpiceLib
                 _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[1]);
                 _ERRDP_core(_text + 992 /* "#" */, 1, &svradi[2]);
                 SIGERR(_text + 47216 /* "SPICE(BADAXISLENGTH)" */, 20);
-                _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -1225,7 +1225,7 @@ public unsafe partial class SpiceLib
                     _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                     _ERRDP_core(_text + 992 /* "#" */, 1, &level);
                     SIGERR(_text + 126104 /* "SPICE(POINTNOTONSURFACE)" */, 24);
-                    _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                    _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                     *shape = shape_value;
                     *first = first_value;
                     return;
@@ -1235,7 +1235,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                    _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                     *shape = shape_value;
                     *first = first_value;
                     return;
@@ -1262,7 +1262,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+                    _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
                     *shape = shape_value;
                     *first = first_value;
                     return;
@@ -1279,13 +1279,13 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 79504 /* "Input method <#> does not specify the target shape as either ELLIPSOID or DSK." */, 78);
             _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
             SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+            _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
         }
 
-        _CHKOUT_core(_text + 125768 /* "SRFNRM" */, 6);
+        _CHKOUT_core(_text + 125768 /* RNAME = "SRFNRM" */, 6);
         *shape = shape_value;
         *first = first_value;
         return;

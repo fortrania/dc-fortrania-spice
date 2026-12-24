@@ -349,13 +349,13 @@ public unsafe partial class Support
                     _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
                     _io.Require(_io.EndWrite());
                     _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                    _io.Write(_text + 37784 /* "*****" */, 5);
+                    _io.Write(_text + 37784 /* STARS = "*****" */, 5);
                     _io.Require(_io.EndWrite());
                     _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
                     _io.Write(msg, _SpiceLib.RTRIM(msg, 80));
                     _io.Require(_io.EndWrite());
                     _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                    _io.Write(_text + 37784 /* "*****" */, 5);
+                    _io.Write(_text + 37784 /* STARS = "*****" */, 5);
                     _io.Require(_io.EndWrite());
                 }
                 else

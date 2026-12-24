@@ -190,10 +190,10 @@ public unsafe partial class TSpiceMain
         //
         // Create a PCK, load using FURNSH.
         //
-        _TestUtil._T_PCK08_core(_text + 139728 /* "dvsep.pck" */, 9, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._T_PCK08_core(_text + 139728 /* PCK = "dvsep.pck" */, 9, Arg(&_i1, 0), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 139728 /* "dvsep.pck" */, 9);
+        _SpiceLib.FURNSH(_text + 139728 /* PCK = "dvsep.pck" */, 9);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 139728 /* "dvsep.pck" */, 9);
+        _SpiceLib.DELFIL(_text + 139728 /* PCK = "dvsep.pck" */, 9);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

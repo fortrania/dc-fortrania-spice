@@ -285,28 +285,28 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil._NATPCK_core(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._NATPCK_core(_text + 225912 /* PCK = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK = "nat.pck" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil._NATSPK_core(_text + 271160 /* "nat.spk" */, 7, Arg(&_i1, 1), &han);
+        _TestUtil._NATSPK_core(_text + 271160 /* SPK = "nat.spk" */, 7, Arg(&_i1, 1), &han);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 271160 /* "nat.spk" */, 7);
+        _SpiceLib.FURNSH(_text + 271160 /* SPK = "nat.spk" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Create an LSK, load using FURNSH.
         //
-        _TestUtil._ZZTSTLSK_core(_text + 271168 /* "phaseq.tls" */, 10);
+        _TestUtil._ZZTSTLSK_core(_text + 271168 /* LSK = "phaseq.tls" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 271168 /* "phaseq.tls" */, 10);
+        _SpiceLib.FURNSH(_text + 271168 /* LSK = "phaseq.tls" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -594,13 +594,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK = "nat.pck" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 271168 /* "phaseq.tls" */, 10);
+        _SpiceLib.DELFIL(_text + 271168 /* LSK = "phaseq.tls" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 271160 /* "nat.spk" */, 7);
+        _SpiceLib.DELFIL(_text + 271160 /* SPK = "nat.spk" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

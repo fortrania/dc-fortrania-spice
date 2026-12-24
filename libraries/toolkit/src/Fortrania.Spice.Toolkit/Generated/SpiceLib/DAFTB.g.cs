@@ -623,7 +623,7 @@ public unsafe partial class SpiceLib
             //
             NEXTWD(line, 255, word, 255, rest, 255);
 
-            if (IsEqual(word, 255, _text + 25072 /* "BEGIN_ARRAY" */, 11))
+            if (IsEqual(word, 255, _text + 25072 /* BEGARR = "BEGIN_ARRAY" */, 11))
             {
                 //
                 // Get the array number.
@@ -668,7 +668,7 @@ public unsafe partial class SpiceLib
                 inarr = 1;
                 arrcnt = arrcnt + 1;
             }
-            else if (IsEqual(word, 255, _text + 25280 /* "END_ARRAY" */, 9))
+            else if (IsEqual(word, 255, _text + 25280 /* ENDARR = "END_ARRAY" */, 9))
             {
                 //
                 // Get the array number.
@@ -744,7 +744,7 @@ public unsafe partial class SpiceLib
                 //
                 inarr = 0;
             }
-            else if (IsEqual(word, 255, _text + 25592 /* "TOTAL_ARRAYS" */, 12))
+            else if (IsEqual(word, 255, _text + 25592 /* TOTARR = "TOTAL_ARRAYS" */, 12))
             {
                 //
                 // We have the total arrays keyword to parse, so get

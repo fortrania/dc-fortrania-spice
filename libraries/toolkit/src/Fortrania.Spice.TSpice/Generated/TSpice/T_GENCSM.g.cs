@@ -128,7 +128,7 @@ public unsafe partial class TSpiceMain
         //
         if (*pass1 != 0)
         {
-            _TestUtil._TSTPCK_core(_text + 4328 /* "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+            _TestUtil._TSTPCK_core(_text + 4328 /* PCK0 = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             *pass1 = 0;
@@ -158,7 +158,7 @@ public unsafe partial class TSpiceMain
             // Initial orientation is that of the earth relative
             // to J2000.
             //
-            _SpiceLib.SXFORM(frame, frame_len, _text + 4456 /* "IAU_EARTH" */, 9, &et, xform);
+            _SpiceLib.SXFORM(frame, frame_len, _text + 4456 /* CKFRAM = "IAU_EARTH" */, 9, &et, xform);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             _SpiceLib.XF2RAV(xform, cmat, &avvs[i * 3 - 3]);

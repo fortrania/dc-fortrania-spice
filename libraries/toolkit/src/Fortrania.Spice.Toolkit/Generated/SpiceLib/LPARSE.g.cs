@@ -425,10 +425,10 @@ public unsafe partial class SpiceLib
         //
         // Blank list contains a blank item.
         //
-        if (IsEqual(list, list_len, _text + 488 /* " " */, 1))
+        if (IsEqual(list, list_len, _text + 488 /* BLANK = " " */, 1))
         {
             n_value = 1;
-            Assign(items, items_len, _text + 488 /* " " */, 1);
+            Assign(items, items_len, _text + 488 /* BLANK = " " */, 1);
         }
         else
         {
@@ -518,7 +518,7 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    Assign(items + (n_value - 1) * items_len, items_len, _text + 488 /* " " */, 1);
+                    Assign(items + (n_value - 1) * items_len, items_len, _text + 488 /* BLANK = " " */, 1);
                 }
 
                 //
@@ -543,7 +543,7 @@ public unsafe partial class SpiceLib
             if ((*(list + eol - 1) == *delim) && (n_value < nmax_value))
             {
                 n_value = n_value + 1;
-                Assign(items + (n_value - 1) * items_len, items_len, _text + 488 /* " " */, 1);
+                Assign(items + (n_value - 1) * items_len, items_len, _text + 488 /* BLANK = " " */, 1);
             }
         }
 

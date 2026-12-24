@@ -274,16 +274,16 @@ public unsafe partial class TSpiceMain
         //
         // Open a new CK file.
         //
-        if (_SpiceLib.EXISTS(_text + 81928 /* "ck05_test.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 81928 /* CK05 = "ck05_test.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 81928 /* "ck05_test.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
         }
 
-        _SpiceLib.CKOPN(_text + 81928 /* "ck05_test.bc" */, 12, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &handle);
+        _SpiceLib.CKOPN(_text + 81928 /* CK05 = "ck05_test.bc" */, 12, _text + 1072 /* " " */, 1, Arg(&_i1, 0), &handle);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.CKW05(&handle, Arg(&_i1, c05tp1), &degree, &epochs[0], &epochs[199], &inst, _text /* "J2000" */, 5, &avflag, segid, 40, Arg(&_i2, bign), epochs, t1pack, &rate, Arg(&_i3, 1), epochs);
+        _SpiceLib.CKW05(&handle, Arg(&_i1, c05tp1), &degree, &epochs[0], &epochs[199], &inst, _text /* REF = "J2000" */, 5, &avflag, segid, 40, Arg(&_i2, bign), epochs, t1pack, &rate, Arg(&_i3, 1), epochs);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -294,14 +294,14 @@ public unsafe partial class TSpiceMain
         //
         // Now we'll use the CK user-level readers to look up pointing.
         //
-        _SpiceLib.FURNSH(_text + 81928 /* "ck05_test.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         tol = 0.0;
 
         for (i = 0; i <= bign - 1; i += 1)
         {
-            _SpiceLib.CKGPAV(&inst, &epochs[i], &tol, _text /* "J2000" */, 5, cmat, av, &clkout, &found);
+            _SpiceLib.CKGPAV(&inst, &epochs[i], &tol, _text /* REF = "J2000" */, 5, cmat, av, &clkout, &found);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -318,11 +318,11 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 81928 /* "ck05_test.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
 
-        if (_SpiceLib.EXISTS(_text + 81928 /* "ck05_test.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 81928 /* CK05 = "ck05_test.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 81928 /* "ck05_test.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 81928 /* CK05 = "ck05_test.bc" */, 12);
         }
 
         _TestUtil.T_SUCCESS(ok);

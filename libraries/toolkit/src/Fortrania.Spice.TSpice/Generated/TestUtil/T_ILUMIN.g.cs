@@ -898,7 +898,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 55528 /* "T_ILUMIN" */, 8);
+        _SpiceLib.CHKIN(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
 
         if (*first != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -910,7 +910,7 @@ public unsafe partial class TestUtil
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -956,7 +956,7 @@ public unsafe partial class TestUtil
                 _SpiceLib.SETMSG(_text + 55544 /* "Aberration correction flag # calls for transmission-style corrections." */, 70);
                 _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, abcorr, abcorr_len);
                 _SpiceLib.SIGERR(_text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -974,7 +974,7 @@ public unsafe partial class TestUtil
                 _SpiceLib.SETMSG(_text + 55640 /* "Aberration correction flag # calls for stellar aberration but not light time corrections. This combination is not expected." */, 123);
                 _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, abcorr, abcorr_len);
                 _SpiceLib.SIGERR(_text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -990,7 +990,7 @@ public unsafe partial class TestUtil
                 _SpiceLib.SETMSG(_text + 55768 /* "Aberration correction flag # calls for relativistic light time correction." */, 74);
                 _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, abcorr, abcorr_len);
                 _SpiceLib.SIGERR(_text + 55616 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -1010,7 +1010,7 @@ public unsafe partial class TestUtil
             _SpiceLib.SETMSG(_text + 55848 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
             _SpiceLib.SIGERR(_text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1026,7 +1026,7 @@ public unsafe partial class TestUtil
             _SpiceLib.SETMSG(_text + 56032 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, obsrvr, obsrvr_len);
             _SpiceLib.SIGERR(_text + 56008 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1044,7 +1044,7 @@ public unsafe partial class TestUtil
             _SpiceLib.SETMSG(_text + 56192 /* "In computing the sub-solar point, the observing body and target body are the same. Both are #." */, 94);
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, obsrvr, obsrvr_len);
             _SpiceLib.SIGERR(_text + 56288 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1062,7 +1062,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1076,7 +1076,7 @@ public unsafe partial class TestUtil
             _SpiceLib.SETMSG(_text + 56320 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, fixref, fixref_len);
             _SpiceLib.SIGERR(_text + 56456 /* "SPICE(NOFRAME)" */, 14);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1095,7 +1095,7 @@ public unsafe partial class TestUtil
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
             _SpiceLib.ERRINT(_text + 240 /* "#" */, 1, &center);
             _SpiceLib.SIGERR(_text + 56568 /* "SPICE(INVALIDFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1129,7 +1129,7 @@ public unsafe partial class TestUtil
                 _SpiceLib.SETMSG(_text + 56608 /* "Computation method argument was <#>; this string must specify a supported shape model and computation type. See the header of SUBSLR for details." */, 145);
                 _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, method, method_len);
                 _SpiceLib.SIGERR(_text + 56760 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -1193,7 +1193,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1220,7 +1220,7 @@ public unsafe partial class TestUtil
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, obsrvr, obsrvr_len);
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, target, target_len);
             _SpiceLib.SIGERR(_text + 56848 /* "SPICE(NOSEPARATION)" */, 19);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1270,7 +1270,7 @@ public unsafe partial class TestUtil
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -1301,7 +1301,7 @@ public unsafe partial class TestUtil
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                    _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                     *trgepc = trgepc_value;
                     *elipsd = elipsd_value;
                     *usecn = usecn_value;
@@ -1322,7 +1322,7 @@ public unsafe partial class TestUtil
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                    _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                     *trgepc = trgepc_value;
                     *elipsd = elipsd_value;
                     *usecn = usecn_value;
@@ -1421,7 +1421,7 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1458,7 +1458,7 @@ public unsafe partial class TestUtil
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+                _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
                 *trgepc = trgepc_value;
                 *elipsd = elipsd_value;
                 *usecn = usecn_value;
@@ -1479,7 +1479,7 @@ public unsafe partial class TestUtil
             _SpiceLib.SETMSG(_text + 56872 /* "The computation method # was not recognized. " */, 45);
             _SpiceLib.ERRCH(_text + 240 /* "#" */, 1, method, method_len);
             _SpiceLib.SIGERR(_text + 56760 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+            _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
             *trgepc = trgepc_value;
             *elipsd = elipsd_value;
             *usecn = usecn_value;
@@ -1499,7 +1499,7 @@ public unsafe partial class TestUtil
         //
         // TRGEPC and SRFVEC have already been set.
         //
-        _SpiceLib.CHKOUT(_text + 55528 /* "T_ILUMIN" */, 8);
+        _SpiceLib.CHKOUT(_text + 55528 /* RNAME = "T_ILUMIN" */, 8);
         *trgepc = trgepc_value;
         *elipsd = elipsd_value;
         *usecn = usecn_value;

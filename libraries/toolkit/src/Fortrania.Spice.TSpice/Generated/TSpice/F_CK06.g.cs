@@ -277,7 +277,6 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         double _d1 = 0;
         double _d2 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int ok_value = *ok;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -428,9 +427,9 @@ public unsafe partial class TSpiceMain
         //
         // Open a new CK file.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -479,7 +478,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -994,7 +993,7 @@ public unsafe partial class TSpiceMain
         *last = last_value;
         *nintvl = nintvl_value;
         *sellst = sellst_value;
-        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, last, Arg(&_c1, 7), 1, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+        _SpiceLib.CKW06(handle, xinst, xref, 32, xavflg, first, last, ToCharacter(7), 1, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         last_value = *last;
         nintvl_value = *nintvl;
         sellst_value = *sellst;
@@ -3660,9 +3659,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 83912 /* "ck06t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 83912 /* "ck06t1.bc" */, 9);
+            _SpiceLib.DELFIL(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -3711,7 +3710,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 83912 /* "ck06t1.bc" */, 9, _text + 83912 /* "ck06t1.bc" */, 9, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, _text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -3870,7 +3869,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 83912 /* "ck06t1.bc" */, 9, handle);
+        _SpiceLib.DAFOPR(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -4714,7 +4713,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 83912 /* "ck06t1.bc" */, 9, handle);
+        _SpiceLib.DAFOPW(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -5558,7 +5557,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 83912 /* "ck06t1.bc" */, 9);
+        _SpiceLib.FURNSH(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -6008,7 +6007,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.UNLOAD(_text + 83912 /* "ck06t1.bc" */, 9);
+        _SpiceLib.UNLOAD(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -6666,9 +6665,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 84312 /* "ck06mult.bc" */, 11))
+        if (_SpiceLib.EXISTS(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 84312 /* "ck06mult.bc" */, 11);
+            _SpiceLib.DELFIL(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -6717,7 +6716,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 84312 /* "ck06mult.bc" */, 11, _text + 84312 /* "ck06mult.bc" */, 11, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, _text + 84312 /* CK06MU = "ck06mult.bc" */, 11, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -6882,7 +6881,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 84312 /* "ck06mult.bc" */, 11, handle);
+        _SpiceLib.DAFOPR(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -8685,7 +8684,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 84312 /* "ck06mult.bc" */, 11);
+        _SpiceLib.FURNSH(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11106,7 +11105,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.UNLOAD(_text + 84312 /* "ck06mult.bc" */, 11);
+        _SpiceLib.UNLOAD(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11340,9 +11339,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -11391,7 +11390,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11504,7 +11503,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11654,7 +11653,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -11754,7 +11753,7 @@ public unsafe partial class TSpiceMain
         //
         // Use the CK from the previous test case.
         //
-        _SpiceLib.DAFOPR(_text + 82064 /* "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPR(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12391,9 +12390,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -12442,7 +12441,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12555,7 +12554,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12705,7 +12704,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -12995,9 +12994,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -13046,7 +13045,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13159,7 +13158,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13309,7 +13308,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13590,9 +13589,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -13641,7 +13640,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13754,7 +13753,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -13904,7 +13903,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14003,7 +14002,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 82064 /* "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPW(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14290,7 +14289,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14440,7 +14439,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14539,7 +14538,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 82064 /* "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPW(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14826,7 +14825,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -14976,7 +14975,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15075,7 +15074,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPW(_text + 82064 /* "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPW(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15362,7 +15361,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15512,7 +15511,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -15811,9 +15810,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -15862,7 +15861,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -16252,7 +16251,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -16598,7 +16597,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -16895,9 +16894,9 @@ public unsafe partial class TSpiceMain
         //
         // Open new C-kernel.
         //
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -16946,7 +16945,7 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        _SpiceLib.CKOPN(_text + 82064 /* "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
+        _SpiceLib.CKOPN(_text + 82064 /* CK06E = "test06err.bc" */, 12, _text + 82080 /* "Type 06 CK error file" */, 21, Arg(&_i1, 4), handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -17336,7 +17335,7 @@ public unsafe partial class TSpiceMain
         //
         // Load kernel for read access.
         //
-        _SpiceLib.FURNSH(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.FURNSH(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -17735,7 +17734,7 @@ public unsafe partial class TSpiceMain
         //
         // Unload kernel; open for DAF read access.
         //
-        _SpiceLib.UNLOAD(_text + 82064 /* "test06err.bc" */, 12);
+        _SpiceLib.UNLOAD(_text + 82064 /* CK06E = "test06err.bc" */, 12);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -17783,7 +17782,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 82064 /* "test06err.bc" */, 12, handle);
+        _SpiceLib.DAFOPR(_text + 82064 /* CK06E = "test06err.bc" */, 12, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -18143,7 +18142,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.DAFOPR(_text + 84312 /* "ck06mult.bc" */, 11, handle);
+        _SpiceLib.DAFOPR(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -18535,7 +18534,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 84312 /* "ck06mult.bc" */, 11);
+        _SpiceLib.FURNSH(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -19351,7 +19350,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.UNLOAD(_text + 84312 /* "ck06mult.bc" */, 11);
+        _SpiceLib.UNLOAD(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -19402,7 +19401,7 @@ public unsafe partial class TSpiceMain
         *cktol = 0.5;
         t_value = epochs[0] - *cktol - 1E-06;
 
-        _SpiceLib.DAFOPR(_text + 84312 /* "ck06mult.bc" */, 11, handle);
+        _SpiceLib.DAFOPR(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11, handle);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -19940,7 +19939,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.FURNSH(_text + 84312 /* "ck06mult.bc" */, 11);
+        _SpiceLib.FURNSH(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -23114,7 +23113,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        _SpiceLib.UNLOAD(_text + 84312 /* "ck06mult.bc" */, 11);
+        _SpiceLib.UNLOAD(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
         *delta = delta_value;
         *last = last_value;
         *rate = rate_value;
@@ -23232,7 +23231,7 @@ public unsafe partial class TSpiceMain
         //
         // The selection flag indicates "select last."
         //
-        Assign(ck, 255, _text + 87656 /* "ck06big0.bc" */, 11);
+        Assign(ck, 255, _text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
 
         *xinst = -1000;
         Assign(xref, 32, _text + 328 /* "GALACTIC" */, 8);
@@ -23764,7 +23763,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        Assign(ck, 255, _text + 87656 /* "ck06big0.bc" */, 11);
+        Assign(ck, 255, _text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
 
         _SpiceLib.DAFOPR(ck, 255, handle);
         *delta = delta_value;
@@ -25647,7 +25646,7 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        Assign(ck, 255, _text + 87656 /* "ck06big0.bc" */, 11);
+        Assign(ck, 255, _text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
         _SpiceLib.FURNSH(ck, 255);
         *delta = delta_value;
         *last = last_value;
@@ -27463,7 +27462,7 @@ public unsafe partial class TSpiceMain
         // The selection flag for the first CK is set to indicate
         // "select first."
         //
-        Assign(ck, 255, _text + 88296 /* "ck06big1.bc" */, 11);
+        Assign(ck, 255, _text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
 
         //
         // Create the CK.
@@ -27977,7 +27976,7 @@ public unsafe partial class TSpiceMain
         // "select last." Other than that, the CK is identical to
         // the first.
         //
-        Assign(ck, 255, _text + 88312 /* "ck06big2.bc" */, 11);
+        Assign(ck, 255, _text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
 
         //
         // Create the CK.
@@ -28398,7 +28397,7 @@ public unsafe partial class TSpiceMain
         //
         // Perform tests on CK06B1.
         //
-        Assign(ck, 255, _text + 88296 /* "ck06big1.bc" */, 11);
+        Assign(ck, 255, _text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
         sellst_value = 0;
 
         Assign(title, 800, _text + 88328 /* "Interval/Packet selection logic test:  look up data at time tags within all three segments of CK #." */, 99);
@@ -30746,7 +30745,7 @@ public unsafe partial class TSpiceMain
         //
         // Perform tests on CK06B2.
         //
-        Assign(ck, 255, _text + 88312 /* "ck06big2.bc" */, 11);
+        Assign(ck, 255, _text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
         sellst_value = 1;
 
         Assign(title, 800, _text + 88328 /* "Interval/Packet selection logic test:  look up data at time tags within all three segments of CK #." */, 99);
@@ -33260,9 +33259,9 @@ public unsafe partial class TSpiceMain
         winsiz_value = *winsiz;
         sellst_value = *sellst;
 
-        if (_SpiceLib.EXISTS(_text + 82064 /* "test06err.bc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 82064 /* CK06E = "test06err.bc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 82064 /* "test06err.bc" */, 12);
+            _SpiceLib.DELFIL(_text + 82064 /* CK06E = "test06err.bc" */, 12);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33311,9 +33310,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 84312 /* "ck06mult.bc" */, 11))
+        if (_SpiceLib.EXISTS(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 84312 /* "ck06mult.bc" */, 11);
+            _SpiceLib.DELFIL(_text + 84312 /* CK06MU = "ck06mult.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33362,9 +33361,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 88640 /* "ck06t0.bc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 88640 /* CK06T0 = "ck06t0.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 88640 /* "ck06t0.bc" */, 9);
+            _SpiceLib.DELFIL(_text + 88640 /* CK06T0 = "ck06t0.bc" */, 9);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33413,9 +33412,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 83912 /* "ck06t1.bc" */, 9))
+        if (_SpiceLib.EXISTS(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9))
         {
-            _SpiceLib.DELFIL(_text + 83912 /* "ck06t1.bc" */, 9);
+            _SpiceLib.DELFIL(_text + 83912 /* CK06T1 = "ck06t1.bc" */, 9);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33464,9 +33463,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 87656 /* "ck06big0.bc" */, 11))
+        if (_SpiceLib.EXISTS(_text + 87656 /* CK06B0 = "ck06big0.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 87656 /* "ck06big0.bc" */, 11);
+            _SpiceLib.DELFIL(_text + 87656 /* CK06B0 = "ck06big0.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33515,9 +33514,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 88296 /* "ck06big1.bc" */, 11))
+        if (_SpiceLib.EXISTS(_text + 88296 /* CK06B1 = "ck06big1.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 88296 /* "ck06big1.bc" */, 11);
+            _SpiceLib.DELFIL(_text + 88296 /* CK06B1 = "ck06big1.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;
@@ -33566,9 +33565,9 @@ public unsafe partial class TSpiceMain
             sellst_value = *sellst;
         }
 
-        if (_SpiceLib.EXISTS(_text + 88312 /* "ck06big2.bc" */, 11))
+        if (_SpiceLib.EXISTS(_text + 88312 /* CK06B2 = "ck06big2.bc" */, 11))
         {
-            _SpiceLib.DELFIL(_text + 88312 /* "ck06big2.bc" */, 11);
+            _SpiceLib.DELFIL(_text + 88312 /* CK06B2 = "ck06big2.bc" */, 11);
             *delta = delta_value;
             *last = last_value;
             *rate = rate_value;

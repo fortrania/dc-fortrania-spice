@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         //
         fileno = 1;
 
-        _TestUtil.TSTEK(_text + 167960 /* "test1.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
+        _TestUtil.TSTEK(_text + 167960 /* EK1 = "test1.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -225,7 +225,7 @@ public unsafe partial class TSpiceMain
         // Find out how many segments are in the EK.  By the specification
         // of TSTEK, there's one segment per table.
         //
-        _SpiceLib.EKOPR(_text + 167960 /* "test1.ek" */, 8, &handle);
+        _SpiceLib.EKOPR(_text + 167960 /* EK1 = "test1.ek" */, 8, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         nseg = _SpiceLib.EKNSEG(&handle);
@@ -240,16 +240,16 @@ public unsafe partial class TSpiceMain
         //
         // Load the EK into the query system.
         //
-        _SpiceLib.FURNSH(_text + 167960 /* "test1.ek" */, 8);
+        _SpiceLib.FURNSH(_text + 167960 /* EK1 = "test1.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Make a copy of EK1 and load it as well.
         //
-        _TestUtil.TSTEK(_text + 169624 /* "test2.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
+        _TestUtil.TSTEK(_text + 169624 /* EK2 = "test2.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 169624 /* "test2.ek" */, 8);
+        _SpiceLib.FURNSH(_text + 169624 /* EK2 = "test2.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -366,10 +366,10 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 171328 /* "Unload EKs from query system." */, 29);
 
-        _SpiceLib.UNLOAD(_text + 167960 /* "test1.ek" */, 8);
+        _SpiceLib.UNLOAD(_text + 167960 /* EK1 = "test1.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 169624 /* "test2.ek" */, 8);
+        _SpiceLib.UNLOAD(_text + 169624 /* EK2 = "test2.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

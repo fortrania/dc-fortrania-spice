@@ -258,9 +258,9 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        if (_SpiceLib.EXISTS(_text + 492416 /* "zzdasgrc_test.tpc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492416 /* "zzdasgrc_test.tpc" */, 17);
+            _SpiceLib.DELFIL(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -270,7 +270,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _TestUtil.TSTPCK(_text + 492416 /* "zzdasgrc_test.tpc" */, 17, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17, Arg(&_i1, 1), Arg(&_i2, 0));
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -297,9 +297,9 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 492488 /* "zzdasgrc_test.bds" */, 17))
+        if (_SpiceLib.EXISTS(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492488 /* "zzdasgrc_test.bds" */, 17);
+            _SpiceLib.DELFIL(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -309,7 +309,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 492488 /* "zzdasgrc_test.bds" */, 17);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -321,7 +321,7 @@ public unsafe partial class TSpiceMain
         //
         // Add a few comments to the DSK.
         //
-        _SpiceLib.DASOPW(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPW(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -396,9 +396,9 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        if (_SpiceLib.EXISTS(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20))
+        if (_SpiceLib.EXISTS(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20))
         {
-            _SpiceLib.DELFIL(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20);
+            _SpiceLib.DELFIL(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        T_BINGO(_text + 492488 /* "zzdasgrc_test.bds" */, 17, _text + 492640 /* "nn_zzdasgrc_test.bds" */, 20, obff);
+        T_BINGO(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, _text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, obff);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -440,7 +440,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -459,7 +459,7 @@ public unsafe partial class TSpiceMain
         remain_value = *remain;
 
         Assign(xidw, 8, _text + 492720 /* "DAS/DSK" */, 7);
-        Assign(xifnam, 60, _text + 492488 /* "zzdasgrc_test.bds" */, 17);
+        Assign(xifnam, 60, _text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
         *xnrsvr = 0;
         *xnrsvc = 0;
         *xncomr = 1;
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASOPR(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -686,7 +686,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -924,7 +924,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the native DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1055,7 +1055,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the non-native DSK for read access as well.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20, nnhan);
+        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1345,7 +1345,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1472,7 +1472,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1589,7 +1589,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the native DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the non-native DSK for read access as well.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20, nnhan);
+        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1756,9 +1756,9 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        if (_SpiceLib.EXISTS(_text + 492416 /* "zzdasgrc_test.tpc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492416 /* "zzdasgrc_test.tpc" */, 17);
+            _SpiceLib.DELFIL(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -1768,7 +1768,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _SpiceLib.UNLOAD(_text + 492488 /* "zzdasgrc_test.bds" */, 17);
+        _SpiceLib.UNLOAD(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1777,7 +1777,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DELFIL(_text + 492488 /* "zzdasgrc_test.bds" */, 17);
+        _SpiceLib.DELFIL(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1786,7 +1786,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.UNLOAD(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20);
+        _SpiceLib.UNLOAD(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1795,7 +1795,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DELFIL(_text + 492640 /* "nn_zzdasgrc_test.bds" */, 20);
+        _SpiceLib.DELFIL(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;

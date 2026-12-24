@@ -30,43 +30,43 @@ public unsafe partial class TSpiceMain
 
     private static double _T_DZZILU_passes_T_ILUPHS(object target, double* a1)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_ILUPHS(a1);
+            return owner.T_ILUPHS(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_DZZILU_passes_T_ILUINC(object target, double* a1)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_ILUINC(a1);
+            return owner.T_ILUINC(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static double _T_DZZILU_passes_T_ILUEMI(object target, double* a1)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.T_ILUEMI(a1);
+            return owner.T_ILUEMI(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

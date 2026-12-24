@@ -1052,7 +1052,7 @@ public unsafe partial class SpiceLib
         // same reference frame used for expressing the OBSPOS vector
         // (OBSREF).
         //
-        _SPKCPO_core(target, target_len, et, obsref, obsref_len, _text + 1408 /* "OBSERVER" */, 8, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
+        _SPKCPO_core(target, target_len, et, obsref, obsref_len, _text + 1408 /* REFLOC = "OBSERVER" */, 8, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
 
         if (FAILED())
         {

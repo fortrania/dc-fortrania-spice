@@ -491,7 +491,7 @@ public unsafe partial class SpiceLib
             _CHKIN_core(_text + 156440 /* "ZZCPUTIM" */, 8);
         }
 
-        _context.DateAndTime(rclock, 12, rclock + 1 * 12, 12, rclock + 2 * 12, 12, dtime);
+        DateAndTime(_context, rclock, 12, rclock + 1 * 12, 12, rclock + 2 * 12, 12, dtime);
 
         //
         // Let's pack all this information into our double precision TVEC

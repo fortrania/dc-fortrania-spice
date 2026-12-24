@@ -639,7 +639,7 @@ public unsafe partial class SpiceLib
             return phaseq;
         }
 
-        _CHKIN_core(_text + 91184 /* "PHASEQ" */, 6);
+        _CHKIN_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
 
         //
         // Initialization.
@@ -666,7 +666,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 72104 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -678,7 +678,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 91192 /* "The illuminator, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 160);
             _ERRCH_core(_text + 992 /* "#" */, 1, illmn, illmn_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -690,7 +690,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 72264 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -709,7 +709,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -723,7 +723,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 91360 /* "Invalid aberration correction '#'. Phase angle geometry calculations currently restricted to reception cases." */, 109);
             _ERRCH_core(_text + 992 /* "#" */, 1, abcorr, abcorr_len);
             SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-            _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -738,7 +738,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             _ERRCH_core(_text + 992 /* "#" */, 1, illmn, illmn_len);
             SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+            _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
             *first = first_value;
             return phaseq;
         }
@@ -751,7 +751,7 @@ public unsafe partial class SpiceLib
         //
         // All done.
         //
-        _CHKOUT_core(_text + 91184 /* "PHASEQ" */, 6);
+        _CHKOUT_core(_text + 91184 /* RNAME = "PHASEQ" */, 6);
         *first = first_value;
         return phaseq;
     }

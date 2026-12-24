@@ -577,7 +577,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+        _CHKIN_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
 
         if (first_value != 0)
         {
@@ -701,11 +701,11 @@ public unsafe partial class SpiceLib
         //
         // We need the name of the base frame.
         //
-        _ZZDYNFID_core(inname, 32, infram, _text + 169656 /* "RELATIVE" */, 8, basfrm);
+        _ZZDYNFID_core(inname, 32, infram, _text + 169656 /* KWBFRM = "RELATIVE" */, 8, basfrm);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
             *first = first_value;
             return;
         }
@@ -718,11 +718,11 @@ public unsafe partial class SpiceLib
         // Look up the dynamic frame definition style from the kernel pool.
         // The kernel variable's name might be specified by name or ID.
         //
-        _ZZDYNVAC_core(inname, 32, infram, _text + 169672 /* "DEF_STYLE" */, 9, Arg(&_i1, 1), &n, dynstl, 80);
+        _ZZDYNVAC_core(inname, 32, infram, _text + 169672 /* KWSTYL = "DEF_STYLE" */, 9, Arg(&_i1, 1), &n, dynstl, 80);
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
             *first = first_value;
             return;
         }
@@ -731,17 +731,17 @@ public unsafe partial class SpiceLib
         // At this time, the only supported dynamic frame definition style is
         // PARAMETERIZED.
         //
-        if (EQSTR(dynstl, 80, _text + 169688 /* "PARAMETERIZED" */, 13))
+        if (EQSTR(dynstl, 80, _text + 169688 /* KVPARM = "PARAMETERIZED" */, 13))
         {
             //
             // Parameterized dynamic frames belong to families.  Look up
             // the family for this frame.
             //
-            _ZZDYNVAC_core(inname, 32, infram, _text + 169704 /* "FAMILY" */, 6, Arg(&_i1, 1), &n, dynfam, 80);
+            _ZZDYNVAC_core(inname, 32, infram, _text + 169704 /* KWFFAM = "FAMILY" */, 6, Arg(&_i1, 1), &n, dynfam, 80);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                 *first = first_value;
                 return;
             }
@@ -757,9 +757,9 @@ public unsafe partial class SpiceLib
             //    TRUEEQ   True equator and equinox of date
             //    MEANEC   Mean ecliptic and equinox of date
             //
-            meaneq = IsEqual(dynfam, 80, _text + 169712 /* "MEAN_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
-            trueeq = IsEqual(dynfam, 80, _text + 169752 /* "TRUE_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
-            meanec = IsEqual(dynfam, 80, _text + 169792 /* "MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE" */, 33) ? 1 : 0;
+            meaneq = IsEqual(dynfam, 80, _text + 169712 /* KVMEQT = "MEAN_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
+            trueeq = IsEqual(dynfam, 80, _text + 169752 /* KVTEQT = "TRUE_EQUATOR_AND_EQUINOX_OF_DATE" */, 32) ? 1 : 0;
+            meanec = IsEqual(dynfam, 80, _text + 169792 /* KVMECL = "MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE" */, 33) ? 1 : 0;
 
             ofdate = meaneq != 0 || meanec != 0 || trueeq != 0 ? 1 : 0;
 
@@ -772,11 +772,11 @@ public unsafe partial class SpiceLib
             // specified; let FROZEN receive the FOUND flag value
             // returned by ZZDYNOAD.
             //
-            _ZZDYNOAD_core(inname, 32, infram, _text + 169832 /* "FREEZE_EPOCH" */, 12, Arg(&_i1, 1), &n, &t0, &frozen);
+            _ZZDYNOAD_core(inname, 32, infram, _text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12, Arg(&_i1, 1), &n, &t0, &frozen);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                 *first = first_value;
                 return;
             }
@@ -794,11 +794,11 @@ public unsafe partial class SpiceLib
             // FAILED() after every call, we'll do it after we're
             // done with processing the rotation state.
             //
-            _ZZDYNOAC_core(inname, 32, infram, _text + 169848 /* "ROTATION_STATE" */, 14, Arg(&_i1, 1), &n, rotsta, 80, &fnd);
+            _ZZDYNOAC_core(inname, 32, infram, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14, Arg(&_i1, 1), &n, rotsta, 80, &fnd);
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                 *first = first_value;
                 return;
             }
@@ -811,10 +811,10 @@ public unsafe partial class SpiceLib
             {
                 SETMSG(_text + 169864 /* "Definition of frame # contains both # and # keywords; at most one of these must be present in the frame definition. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 209);
                 _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169832 /* "FREEZE_EPOCH" */, 12);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* "ROTATION_STATE" */, 14);
+                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12);
+                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
                 SIGERR(_text + 170080 /* "SPICE(FRAMEDEFERROR)" */, 20);
-                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                 *first = first_value;
                 return;
             }
@@ -829,10 +829,10 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 170104 /* "Definition of frame #, which belongs to parameterized dynamic frame family #, contains neither # nor # keywords; frames in this family require exactly one of these in their frame definitions. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 285);
                 _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                 _ERRCH_core(_text + 992 /* "#" */, 1, dynfam, 80);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169832 /* "FREEZE_EPOCH" */, 12);
-                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* "ROTATION_STATE" */, 14);
+                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169832 /* KWFREZ = "FREEZE_EPOCH" */, 12);
+                _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
                 SIGERR(_text + 170080 /* "SPICE(FRAMEDEFERROR)" */, 20);
-                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                 *first = first_value;
                 return;
             }
@@ -848,23 +848,23 @@ public unsafe partial class SpiceLib
                 //
                 // We know the state is not frozen if we arrive here.
                 //
-                inert = EQSTR(rotsta, 80, _text + 170392 /* "INERTIAL" */, 8) ? 1 : 0;
+                inert = EQSTR(rotsta, 80, _text + 170392 /* KVINRT = "INERTIAL" */, 8) ? 1 : 0;
 
                 if (!(inert != 0))
                 {
                     //
                     // Catch invalid rotation states here.
                     //
-                    if (!EQSTR(rotsta, 80, _text + 170408 /* "ROTATING" */, 8))
+                    if (!EQSTR(rotsta, 80, _text + 170408 /* KVROTG = "ROTATING" */, 8))
                     {
                         SETMSG(_text + 170424 /* "Definition of frame # contains # specification #. The only valid rotation states are # or #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 186);
                         _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* "ROTATION_STATE" */, 14);
+                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169848 /* KWRSTA = "ROTATION_STATE" */, 14);
                         _ERRCH_core(_text + 992 /* "#" */, 1, rotsta, 80);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170408 /* "ROTATING" */, 8);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170392 /* "INERTIAL" */, 8);
+                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170408 /* KVROTG = "ROTATING" */, 8);
+                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170392 /* KVINRT = "INERTIAL" */, 8);
                         SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -892,11 +892,11 @@ public unsafe partial class SpiceLib
                 // Fetch the name of the true equator and equinox of date
                 // precession model.
                 //
-                _ZZDYNVAC_core(inname, 32, infram, _text + 170616 /* "PREC_MODEL" */, 10, Arg(&_i1, 1), &n, prcmod, 80);
+                _ZZDYNVAC_core(inname, 32, infram, _text + 170616 /* KWPRCM = "PREC_MODEL" */, 10, Arg(&_i1, 1), &n, prcmod, 80);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -904,7 +904,7 @@ public unsafe partial class SpiceLib
                 //
                 // Get the precession transformation.
                 //
-                if (EQSTR(prcmod, 80, _text + 170632 /* "EARTH_IAU_1976" */, 14))
+                if (EQSTR(prcmod, 80, _text + 170632 /* KVM001 = "EARTH_IAU_1976" */, 14))
                 {
                     //
                     // This is the 1976 IAU earth precession model.
@@ -923,10 +923,10 @@ public unsafe partial class SpiceLib
                         SETMSG(_text + 170648 /* "Definition of frame # specifies frame center # and precession model #. This precession model is not applicable to body #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 215);
                         _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                         _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170632 /* "EARTH_IAU_1976" */, 14);
+                        _ERRCH_core(_text + 992 /* "#" */, 1, _text + 170632 /* KVM001 = "EARTH_IAU_1976" */, 14);
                         _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
                         SIGERR(_text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -952,7 +952,7 @@ public unsafe partial class SpiceLib
                     _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                     _ERRCH_core(_text + 992 /* "#" */, 1, prcmod, 80);
                     SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -968,11 +968,11 @@ public unsafe partial class SpiceLib
                     // We need a nutation transformation as well. Get the name
                     // of the nutation model.
                     //
-                    _ZZDYNVAC_core(inname, 32, infram, _text + 171064 /* "NUT_MODEL" */, 9, Arg(&_i1, 1), &n, nutmod, 80);
+                    _ZZDYNVAC_core(inname, 32, infram, _text + 171064 /* KWNUTM = "NUT_MODEL" */, 9, Arg(&_i1, 1), &n, nutmod, 80);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -980,7 +980,7 @@ public unsafe partial class SpiceLib
                     //
                     // Get the nutation transformation.
                     //
-                    if (EQSTR(nutmod, 80, _text + 171080 /* "EARTH_IAU_1980" */, 14))
+                    if (EQSTR(nutmod, 80, _text + 171080 /* KVM002 = "EARTH_IAU_1980" */, 14))
                     {
                         //
                         // This is the 1980 IAU earth nutation model.
@@ -999,10 +999,10 @@ public unsafe partial class SpiceLib
                             SETMSG(_text + 171096 /* "Definition of frame # specifies frame center # and nutation model #. This nutation model is not applicable to body #.  This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 212);
                             _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                             _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 171080 /* "EARTH_IAU_1980" */, 14);
+                            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 171080 /* KVM002 = "EARTH_IAU_1980" */, 14);
                             _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
                             SIGERR(_text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1025,7 +1025,7 @@ public unsafe partial class SpiceLib
                         _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                         _ERRCH_core(_text + 992 /* "#" */, 1, nutmod, 80);
                         SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1036,11 +1036,11 @@ public unsafe partial class SpiceLib
                     // We need a mean obliquity transformation as well.
                     // Get the name of the obliquity model.
                     //
-                    _ZZDYNVAC_core(inname, 32, infram, _text + 171488 /* "OBLIQ_MODEL" */, 11, Arg(&_i1, 1), &n, oblmod, 80);
+                    _ZZDYNVAC_core(inname, 32, infram, _text + 171488 /* KWOBQM = "OBLIQ_MODEL" */, 11, Arg(&_i1, 1), &n, oblmod, 80);
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1048,7 +1048,7 @@ public unsafe partial class SpiceLib
                     //
                     // Get the obliquity transformation.
                     //
-                    if (EQSTR(oblmod, 80, _text + 171080 /* "EARTH_IAU_1980" */, 14))
+                    if (EQSTR(oblmod, 80, _text + 171080 /* KVM003 = "EARTH_IAU_1980" */, 14))
                     {
                         //
                         // This is the 1980 IAU earth mean obliquity of
@@ -1068,10 +1068,10 @@ public unsafe partial class SpiceLib
                             SETMSG(_text + 171504 /* "Definition of frame # specifies frame center # and obliquity model #.  This obliquity model is not applicable to body #. This situation is usually caused by an error in a frame kernel in which the frame is defined." */, 214);
                             _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                             _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
-                            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 171080 /* "EARTH_IAU_1980" */, 14);
+                            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 171080 /* KVM003 = "EARTH_IAU_1980" */, 14);
                             _ERRCH_core(_text + 992 /* "#" */, 1, ctrnam, 36);
                             SIGERR(_text + 170864 /* "SPICE(INVALIDSELECTION)" */, 23);
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1107,7 +1107,7 @@ public unsafe partial class SpiceLib
                         _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                         _ERRCH_core(_text + 992 /* "#" */, 1, oblmod, 80);
                         SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1134,7 +1134,7 @@ public unsafe partial class SpiceLib
                     MOVED(xftemp, Arg(&_i1, 36), xform);
                 }
             }
-            else if (IsEqual(dynfam, 80, _text + 171896 /* "TWO-VECTOR" */, 10))
+            else if (IsEqual(dynfam, 80, _text + 171896 /* KV2VEC = "TWO-VECTOR" */, 10))
             {
                 //
                 // Now XFORM is the state transformation mapping from
@@ -1170,7 +1170,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1195,7 +1195,7 @@ public unsafe partial class SpiceLib
                         _ERRINT_core(_text + 992 /* "#" */, 1, &i);
                         _ERRCH_core(_text + 992 /* "#" */, 1, axname, 80);
                         SIGERR(_text + 172120 /* "SPICE(INVALIDAXIS)" */, 18);
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1215,7 +1215,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1223,7 +1223,7 @@ public unsafe partial class SpiceLib
                     CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), vecdef + (i - 1) * 80, 80, vecdef + (i - 1) * 80, 80);
                     UCASE(vecdef + (i - 1) * 80, 80, vecdef + (i - 1) * 80, 80);
 
-                    if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172144 /* "OBSERVER_TARGET_POSITION" */, 24))
+                    if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172144 /* KVPOSV = "OBSERVER_TARGET_POSITION" */, 24))
                     {
                         //
                         // The vector is the position of a target relative
@@ -1244,12 +1244,12 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
                     }
-                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172176 /* "OBSERVER_TARGET_VELOCITY" */, 24))
+                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172176 /* KVVELV = "OBSERVER_TARGET_VELOCITY" */, 24))
                     {
                         //
                         // At this point, S2(*,I) contains position and
@@ -1277,7 +1277,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1302,7 +1302,7 @@ public unsafe partial class SpiceLib
                             //
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1351,7 +1351,7 @@ public unsafe partial class SpiceLib
                                 _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                                 _ERRINT_core(_text + 992 /* "#" */, 1, &frid);
                                 SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1372,7 +1372,7 @@ public unsafe partial class SpiceLib
 
                                 if (FAILED())
                                 {
-                                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                     *first = first_value;
                                     return;
                                 }
@@ -1395,7 +1395,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1404,7 +1404,7 @@ public unsafe partial class SpiceLib
                             MOVED(stemp, Arg(&_i1, 6), &s2[i * 6 - 6]);
                         }
                     }
-                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172520 /* "TARGET_NEAR_POINT" */, 17))
+                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 172520 /* KVNEAR = "TARGET_NEAR_POINT" */, 17))
                     {
                         //
                         // At this point, S2(*,I) contains velocity and
@@ -1446,7 +1446,7 @@ public unsafe partial class SpiceLib
                             _ERRINT_core(_text + 992 /* "#" */, 1, &targ);
                             _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                             SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1469,7 +1469,7 @@ public unsafe partial class SpiceLib
                         //
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1480,7 +1480,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1493,7 +1493,7 @@ public unsafe partial class SpiceLib
                             _ERRINT_core(_text + 992 /* "#" */, 1, &targ);
                             _ERRINT_core(_text + 992 /* "#" */, 1, &obs);
                             SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1523,14 +1523,14 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
 
                         MXVG(xipm, stemp, Arg(&_i1, 6), Arg(&_i2, 6), &s2[i * 6 - 6]);
                     }
-                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 173336 /* "CONSTANT" */, 8))
+                    else if (IsEqual(vecdef + (i - 1) * 80, 80, _text + 173336 /* KVCONS = "CONSTANT" */, 8))
                     {
                         //
                         // At this point, S2(*,I) contains position and
@@ -1578,7 +1578,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1601,7 +1601,7 @@ public unsafe partial class SpiceLib
                                 _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                                 _ERRCH_core(_text + 992 /* "#" */, 1, cvcorr, 5);
                                 SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1623,7 +1623,7 @@ public unsafe partial class SpiceLib
                                     _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                                     _ERRINT_core(_text + 992 /* "#" */, 1, &frid);
                                     SIGERR(_text + 141768 /* "SPICE(FRAMEDATANOTFOUND)" */, 24);
-                                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                     *first = first_value;
                                     return;
                                 }
@@ -1656,7 +1656,7 @@ public unsafe partial class SpiceLib
 
                                     if (FAILED())
                                     {
-                                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                         *first = first_value;
                                         return;
                                     }
@@ -1686,7 +1686,7 @@ public unsafe partial class SpiceLib
 
                                 if (FAILED())
                                 {
-                                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                     *first = first_value;
                                     return;
                                 }
@@ -1708,7 +1708,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1716,7 +1716,7 @@ public unsafe partial class SpiceLib
                         CMPRSS(_text + 488 /* " " */, 1, Arg(&_i1, 0), spec, 80, spec, 80);
                         UCASE(spec, 80, spec, 80);
 
-                        if (IsEqual(spec, 80, _text + 149944 /* "RECTANGULAR" */, 11))
+                        if (IsEqual(spec, 80, _text + 149944 /* KVRECC = "RECTANGULAR" */, 11))
                         {
                             //
                             // The coordinate system is rectangular.
@@ -1725,7 +1725,7 @@ public unsafe partial class SpiceLib
                             //
                             _ZZDYNVAD_core(inname, 32, infram, itmvec + (i - 1) * 32, 32, Arg(&_i1, 3), &n, dirvec);
                         }
-                        else if ((IsEqual(spec, 80, _text + 149976 /* "LATITUDINAL" */, 11)) || (IsEqual(spec, 80, _text + 173992 /* "RA/DEC" */, 6)))
+                        else if ((IsEqual(spec, 80, _text + 149976 /* KVLATC = "LATITUDINAL" */, 11)) || (IsEqual(spec, 80, _text + 173992 /* KVRADC = "RA/DEC" */, 6)))
                         {
                             //
                             // The coordinate system is latitudinal or RA/DEC.
@@ -1734,7 +1734,7 @@ public unsafe partial class SpiceLib
                             //
                             _ZZDYNVAC_core(inname, 32, infram, itmunt + (i - 1) * 32, 32, Arg(&_i1, 1), &n, units, 80);
 
-                            if (IsEqual(spec, 80, _text + 149976 /* "LATITUDINAL" */, 11))
+                            if (IsEqual(spec, 80, _text + 149976 /* KVLATC = "LATITUDINAL" */, 11))
                             {
                                 //
                                 // Look up longitude and latitude.
@@ -1746,8 +1746,8 @@ public unsafe partial class SpiceLib
                                 //
                                 // Convert angles from input units to radians.
                                 //
-                                _CONVRT_core(&lon, units, 80, _text + 5896 /* "RADIANS" */, 7, &angles[0]);
-                                _CONVRT_core(&lat, units, 80, _text + 5896 /* "RADIANS" */, 7, &angles[1]);
+                                _CONVRT_core(&lon, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[0]);
+                                _CONVRT_core(&lat, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[1]);
                             }
                             else
                             {
@@ -1761,13 +1761,13 @@ public unsafe partial class SpiceLib
                                 //
                                 // Convert angles from input units to radians.
                                 //
-                                _CONVRT_core(&ra, units, 80, _text + 5896 /* "RADIANS" */, 7, &angles[0]);
-                                _CONVRT_core(&dec, units, 80, _text + 5896 /* "RADIANS" */, 7, &angles[1]);
+                                _CONVRT_core(&ra, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[0]);
+                                _CONVRT_core(&dec, units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &angles[1]);
                             }
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1783,7 +1783,7 @@ public unsafe partial class SpiceLib
                             _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                             _ERRCH_core(_text + 992 /* "#" */, 1, spec, 80);
                             SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -1807,7 +1807,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1844,7 +1844,7 @@ public unsafe partial class SpiceLib
 
                             if (FAILED())
                             {
-                                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                                 *first = first_value;
                                 return;
                             }
@@ -1868,7 +1868,7 @@ public unsafe partial class SpiceLib
                         _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                         _ERRCH_core(_text + 992 /* "#" */, 1, vecdef + (i - 1) * 80, 80);
                         SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1892,7 +1892,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1923,9 +1923,9 @@ public unsafe partial class SpiceLib
                     _ERRDP_core(_text + 992 /* "#" */, 1, &sep);
                     _ERRDP_core(_text + 992 /* "#" */, 1, &minsep);
                     _ERRCH_core(_text + 992 /* "#" */, 1, timstr, 50);
-                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169512 /* "ANGLE_SEP_TOL" */, 13);
+                    _ERRCH_core(_text + 992 /* "#" */, 1, _text + 169512 /* KWATOL = "ANGLE_SEP_TOL" */, 13);
                     SIGERR(_text + 37536 /* "SPICE(DEGENERATECASE)" */, 21);
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1946,7 +1946,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -1954,7 +1954,7 @@ public unsafe partial class SpiceLib
                     MXMG(xf2000, xftemp, Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), xform);
                 }
             }
-            else if (IsEqual(dynfam, 80, _text + 175112 /* "EULER" */, 5))
+            else if (IsEqual(dynfam, 80, _text + 175112 /* KVEULR = "EULER" */, 5))
             {
                 //
                 // This is the end of the work specific to two-vector frames.
@@ -1981,14 +1981,14 @@ public unsafe partial class SpiceLib
                 //
                 epoch = 0.0;
 
-                _ZZDYNVAD_core(inname, 32, infram, _text + 175120 /* "EPOCH" */, 5, Arg(&_i1, 1), &n, &epoch);
+                _ZZDYNVAD_core(inname, 32, infram, _text + 175120 /* KWEPOC = "EPOCH" */, 5, Arg(&_i1, 1), &n, &epoch);
 
                 delta = t0 - epoch;
 
                 //
                 // Now the axis sequence.
                 //
-                _ZZDYNVAI_core(inname, 32, infram, _text + 175128 /* "AXES" */, 4, Arg(&_i1, 3), &n, iaxes);
+                _ZZDYNVAI_core(inname, 32, infram, _text + 175128 /* KWEUAX = "AXES" */, 4, Arg(&_i1, 3), &n, iaxes);
 
                 //
                 // Now the coefficients for the angles.
@@ -2012,11 +2012,11 @@ public unsafe partial class SpiceLib
                 //
                 // Look up the units associated with the angles.
                 //
-                _ZZDYNVAC_core(inname, 32, infram, _text + 169632 /* "UNITS" */, 5, Arg(&_i1, 1), &n, units, 80);
+                _ZZDYNVAC_core(inname, 32, infram, _text + 169632 /* KWUNIT = "UNITS" */, 5, Arg(&_i1, 1), &n, units, 80);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -2032,8 +2032,8 @@ public unsafe partial class SpiceLib
                     //
                     // Convert units.  Fill in the Euler angle state vector.
                     //
-                    _CONVRT_core(&poly[0], units, 80, _text + 5896 /* "RADIANS" */, 7, &eulang[i - 1]);
-                    _CONVRT_core(&poly[1], units, 80, _text + 5896 /* "RADIANS" */, 7, &eulang[i + 3 - 1]);
+                    _CONVRT_core(&poly[0], units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &eulang[i - 1]);
+                    _CONVRT_core(&poly[1], units, 80, _text + 5896 /* KVRADN = "RADIANS" */, 7, &eulang[i + 3 - 1]);
                 }
 
                 //
@@ -2042,7 +2042,7 @@ public unsafe partial class SpiceLib
                 //
                 _EUL2XF_core(eulang, &iaxes[0], &iaxes[1], &iaxes[2], xform);
             }
-            else if (IsEqual(dynfam, 80, _text + 175136 /* "PRODUCT" */, 7))
+            else if (IsEqual(dynfam, 80, _text + 175136 /* KVPROD = "PRODUCT" */, 7))
             {
                 //
                 // This is the end of the work specific to Euler frames.
@@ -2062,12 +2062,12 @@ public unsafe partial class SpiceLib
                 //
                 // Look up the "from" and "to" frames that define the product.
                 //
-                _ZZDYNVAC_core(inname, 32, infram, _text + 175144 /* "FROM_FRAMES" */, 11, Arg(&_i1, mxnfac), &m, fframs, 32);
-                _ZZDYNVAC_core(inname, 32, infram, _text + 175160 /* "TO_FRAMES" */, 9, Arg(&_i1, mxnfac), &n, tframs, 32);
+                _ZZDYNVAC_core(inname, 32, infram, _text + 175144 /* KWFFRM = "FROM_FRAMES" */, 11, Arg(&_i1, mxnfac), &m, fframs, 32);
+                _ZZDYNVAC_core(inname, 32, infram, _text + 175160 /* KWTFRM = "TO_FRAMES" */, 9, Arg(&_i1, mxnfac), &n, tframs, 32);
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -2079,7 +2079,7 @@ public unsafe partial class SpiceLib
                     _ERRINT_core(_text + 992 /* "#" */, 1, &m);
                     _ERRINT_core(_text + 992 /* "#" */, 1, &n);
                     SIGERR(_text + 175296 /* "SPICE(BADFRAMECOUNT)" */, 20);
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -2099,7 +2099,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -2116,7 +2116,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -2131,7 +2131,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, dynfam, 80);
                 _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
                 SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                 *first = first_value;
                 return;
             }
@@ -2147,14 +2147,14 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, dynstl, 80);
             _ERRCH_core(_text + 992 /* "#" */, 1, inname, 32);
             SIGERR(_text + 8336 /* "SPICE(NOTSUPPORTED)" */, 19);
-            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
             *first = first_value;
             return;
         }
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+            _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
             *first = first_value;
             return;
         }
@@ -2200,7 +2200,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+                    _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -2249,7 +2249,7 @@ public unsafe partial class SpiceLib
         // XFORM and BASFRM are set.
         //
 
-        _CHKOUT_core(_text + 169544 /* "ZZDYNFR0" */, 8);
+        _CHKOUT_core(_text + 169544 /* RNAME = "ZZDYNFR0" */, 8);
         *first = first_value;
         return;
     }

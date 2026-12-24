@@ -249,9 +249,9 @@ public unsafe partial class TSpiceMain
         //
         // Open a text file to capture the progress report.
         //
-        if (_SpiceLib.EXISTS(_text + 227904 /* "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;
@@ -262,7 +262,7 @@ public unsafe partial class TSpiceMain
             xunit_value = *xunit;
         }
 
-        _SpiceLib.TXTOPN(_text + 227904 /* "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
@@ -387,7 +387,7 @@ public unsafe partial class TSpiceMain
         // Close and delete the existing log.
         //
         _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
-        _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+        _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
@@ -400,7 +400,7 @@ public unsafe partial class TSpiceMain
         //
         // Open a new log file.
         //
-        _SpiceLib.TXTOPN(_text + 227904 /* "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
@@ -731,7 +731,7 @@ public unsafe partial class TSpiceMain
         // Close and delete the existing log.
         //
         _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
-        _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+        _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
@@ -744,7 +744,7 @@ public unsafe partial class TSpiceMain
         //
         // Open a new log file.
         //
-        _SpiceLib.TXTOPN(_text + 227904 /* "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
@@ -948,7 +948,7 @@ public unsafe partial class TSpiceMain
         // Close and delete the existing log.
         //
         _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
-        _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+        _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
         *frac = frac_value;
         *i = i_value;
         *iostat = iostat_value;
@@ -961,7 +961,7 @@ public unsafe partial class TSpiceMain
         //
         // Open a new log file.
         //
-        _SpiceLib.TXTOPN(_text + 227904 /* "zzgfrpwk.txt" */, 12, xunit);
+        _SpiceLib.TXTOPN(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12, xunit);
         xunit_value = *xunit;
         *frac = frac_value;
         *i = i_value;
@@ -1195,11 +1195,11 @@ public unsafe partial class TSpiceMain
         iostat_value = *iostat;
         xunit_value = *xunit;
 
-        if (_SpiceLib.EXISTS(_text + 227904 /* "zzgfrpwk.txt" */, 12))
+        if (_SpiceLib.EXISTS(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12))
         {
             _io.Require(_io.Close(ProgramUnits.F_ZZGFRPWK.Value, xunit_value));
 
-            _SpiceLib.DELFIL(_text + 227904 /* "zzgfrpwk.txt" */, 12);
+            _SpiceLib.DELFIL(_text + 227904 /* REPFIL = "zzgfrpwk.txt" */, 12);
             *frac = frac_value;
             *i = i_value;
             *iostat = iostat_value;

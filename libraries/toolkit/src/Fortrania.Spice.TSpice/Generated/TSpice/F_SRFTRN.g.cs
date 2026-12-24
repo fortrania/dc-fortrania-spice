@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -383,7 +383,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -393,7 +393,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -493,7 +493,7 @@ public unsafe partial class TSpiceMain
         //
         // Install variables in the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, 10), kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, 10), kernam, 36);
         *j = j_value;
         *nkvar = nkvar_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -502,7 +502,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -512,44 +512,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
-        nkvar_value = *nkvar;
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        _SpiceLib.ZZSRFKER(kernam, 36, nornam, 36, kersid, kerbid, extker, n, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
-
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
-        nkvar_value = *nkvar;
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, 10), kerbid);
-        *j = j_value;
-        *nkvar = nkvar_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        j_value = *j;
-        nkvar_value = *nkvar;
-        found_value = *found;
-
-        *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -568,7 +531,44 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        nkvar_value = *nkvar;
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, 10), kerbid);
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        *nkvar = nkvar_value;
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        nkvar_value = *nkvar;
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        _SpiceLib.ZZSRFKER(kernam, 36, nornam, 36, kersid, kerbid, extker, n, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
+
+        *j = j_value;
+        *nkvar = nkvar_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 369120 /* "SPICE(ARRAYSIZEMISMATCH)" */, 24, ok);
+        j_value = *j;
+        nkvar_value = *nkvar;
+        found_value = *found;
+
+        *nkvar = nkvar_value;
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -578,7 +578,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -587,7 +587,7 @@ public unsafe partial class TSpiceMain
         nkvar_value = *nkvar;
         found_value = *found;
 
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, 10), kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, 10), kersid);
         *j = j_value;
         *nkvar = nkvar_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -626,7 +626,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -636,7 +636,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -646,7 +646,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         //
         // Install variables in the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nkvar_value + 3), krnam2, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, Arg(&_i1, nkvar_value + 3), krnam2, 36);
         *j = j_value;
         *nkvar = nkvar_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -713,7 +713,7 @@ public unsafe partial class TSpiceMain
         nkvar_value = *nkvar;
         found_value = *found;
 
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, nkvar_value + 3), krbid2);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, Arg(&_i1, nkvar_value + 3), krbid2);
         *j = j_value;
         *nkvar = nkvar_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -721,7 +721,7 @@ public unsafe partial class TSpiceMain
         nkvar_value = *nkvar;
         found_value = *found;
 
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, nkvar_value + 3), krsid2);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, Arg(&_i1, nkvar_value + 3), krsid2);
         *j = j_value;
         *nkvar = nkvar_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -762,7 +762,7 @@ public unsafe partial class TSpiceMain
         Assign(krnam2 + 999 * 36, 36, _text + 1072 /* " " */, 1);
 
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -772,7 +772,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -828,7 +828,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -838,7 +838,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -848,7 +848,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1104,7 +1104,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1114,7 +1114,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1124,7 +1124,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1203,7 +1203,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1213,7 +1213,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1223,7 +1223,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1449,7 +1449,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1459,7 +1459,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1469,7 +1469,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1617,7 +1617,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1627,7 +1627,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1637,7 +1637,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1713,7 +1713,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, kernam, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1723,7 +1723,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, kerbid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1733,7 +1733,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, kersid);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1953,7 +1953,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1963,7 +1963,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -1973,7 +1973,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -2129,7 +2129,7 @@ public unsafe partial class TSpiceMain
         // Install variables in the kernel pool.
         //
         *nkvar = nkvar_value;
-        _SpiceLib.PCPOOL(_text + 137864 /* "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
+        _SpiceLib.PCPOOL(_text + 137864 /* KVNNAM = "NAIF_SURFACE_NAME" */, 17, nkvar, krnam2, 36);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -2139,7 +2139,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137912 /* "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
+        _SpiceLib.PIPOOL(_text + 137912 /* KVBNAM = "NAIF_SURFACE_BODY" */, 17, nkvar, krbid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;
@@ -2149,7 +2149,7 @@ public unsafe partial class TSpiceMain
         found_value = *found;
 
         *nkvar = nkvar_value;
-        _SpiceLib.PIPOOL(_text + 137888 /* "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
+        _SpiceLib.PIPOOL(_text + 137888 /* KVCNAM = "NAIF_SURFACE_CODE" */, 17, nkvar, krsid2);
         nkvar_value = *nkvar;
         *j = j_value;
         *nkvar = nkvar_value;

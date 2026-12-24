@@ -827,16 +827,16 @@ public unsafe partial class SpiceLib
         // Use a logical flag to indicate whether this is a segment-level
         // coverage description.
         //
-        seglvl = EQSTR(level, level_len, _text + 7200 /* "SEGMENT" */, 7) ? 1 : 0;
+        seglvl = EQSTR(level, level_len, _text + 7200 /* KWSEG = "SEGMENT" */, 7) ? 1 : 0;
 
         //
         // Check coverage level keyword.
         //
-        if (!(seglvl != 0 || EQSTR(level, level_len, _text + 7208 /* "INTERVAL" */, 8)))
+        if (!(seglvl != 0 || EQSTR(level, level_len, _text + 7208 /* KWINTV = "INTERVAL" */, 8)))
         {
             SETMSG(_text + 7224 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 7200 /* "SEGMENT" */, 7);
-            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 7208 /* "INTERVAL" */, 8);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 7200 /* KWSEG = "SEGMENT" */, 7);
+            _ERRCH_core(_text + 992 /* "#" */, 1, _text + 7208 /* KWINTV = "INTERVAL" */, 8);
             _ERRCH_core(_text + 992 /* "#" */, 1, level, level_len);
             SIGERR(_text + 7288 /* "SPICE(INVALIDOPTION)" */, 20);
             _CHKOUT_core(_text + 7112 /* "CKCOV" */, 5);

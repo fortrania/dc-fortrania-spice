@@ -405,7 +405,7 @@ public unsafe partial class ChronosMain
         // Are there any keys on the command line? Is one of the usage keys
         // present? Display USAGE and STOP if yes.
         //
-        if (!(found != 0) || clflag[_SpiceLib.ISRCHC(_text + 56 /* "-USAGE" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 64 /* "-U" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
+        if (!(found != 0) || clflag[_SpiceLib.ISRCHC(_text + 56 /* USGKEY = "-USAGE" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 64 /* UKEY = "-U" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
         {
             _DSPLAY_core(_text + 72 /* "USAGE" */, 5, _text + 80 /* "STOP" */, 4);
         }
@@ -413,7 +413,7 @@ public unsafe partial class ChronosMain
         //
         // Are there any help keys? Display HELP and STOP if yes.
         //
-        if (clflag[_SpiceLib.ISRCHC(_text + 88 /* "-HELP" */, 5, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 96 /* "-H" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
+        if (clflag[_SpiceLib.ISRCHC(_text + 88 /* HLPKEY = "-HELP" */, 5, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 || clflag[_SpiceLib.ISRCHC(_text + 96 /* HKEY = "-H" */, 2, Arg(&_i2, maxkey), clkeys, 32) - 1] != 0)
         {
             _DSPLAY_core(_text + 104 /* "HELP" */, 4, _text + 80 /* "STOP" */, 4);
         }
@@ -422,7 +422,7 @@ public unsafe partial class ChronosMain
         // What about template key? Display TEMPLATE and STOP if it's
         // present.
         //
-        if (clflag[_SpiceLib.ISRCHC(_text + 112 /* "-TEMPLATE" */, 9, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0)
+        if (clflag[_SpiceLib.ISRCHC(_text + 112 /* TMLKEY = "-TEMPLATE" */, 9, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0)
         {
             _DSPLAY_core(_text + 128 /* "TEMPLATE" */, 8, _text + 80 /* "STOP" */, 4);
         }
@@ -430,18 +430,18 @@ public unsafe partial class ChronosMain
         //
         // If batch mode was requested, set the flag.
         //
-        batmod = clflag[_SpiceLib.ISRCHC(_text + 144 /* "-BATCH" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 ? 1 : 0;
+        batmod = clflag[_SpiceLib.ISRCHC(_text + 144 /* BATKEY = "-BATCH" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 ? 1 : 0;
 
         //
         // If no label printing was requested, set the flag.
         //
-        nolabl = clflag[_SpiceLib.ISRCHC(_text + 152 /* "-NOLABEL" */, 8, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 ? 1 : 0;
+        nolabl = clflag[_SpiceLib.ISRCHC(_text + 152 /* LBLKEY = "-NOLABEL" */, 8, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0 ? 1 : 0;
 
         //
         // If printing trace was requested, set "speaker" ON. Also, change
         // label setting -- when trace ON label should be printed.
         //
-        if (clflag[_SpiceLib.ISRCHC(_text + 168 /* "-TRACE" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0)
+        if (clflag[_SpiceLib.ISRCHC(_text + 168 /* TRCKEY = "-TRACE" */, 6, Arg(&_i1, maxkey), clkeys, 32) - 1] != 0)
         {
             SPEKON();
             _DSPLAY_core(_text + 176 /* "VERSION" */, 7, _text + 184 /* "PROCEED" */, 7);
@@ -473,14 +473,14 @@ public unsafe partial class ChronosMain
             {
                 Assign(curkey, 32, clkeys + (i - 1) * 32, 32);
 
-                if (IsEqual(curkey, 32, _text + 224 /* "-SETUP" */, 6))
+                if (IsEqual(curkey, 32, _text + 224 /* STPKEY = "-SETUP" */, 6))
                 {
                     //
                     // It's a setup file name.
                     //
                     Assign(setpfn, 256, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                 }
-                else if (IsEqual(curkey, 32, _text + 232 /* "-FROM" */, 5))
+                else if (IsEqual(curkey, 32, _text + 232 /* FRMKEY = "-FROM" */, 5))
                 {
                     //
                     // It's "from" time system.
@@ -488,7 +488,7 @@ public unsafe partial class ChronosMain
                     Assign(fromts, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                     _SpiceLib.UCASE(fromts, 32, fromts, 32);
                 }
-                else if (IsEqual(curkey, 32, _text + 240 /* "-FROMTYPE" */, 9))
+                else if (IsEqual(curkey, 32, _text + 240 /* FRTKEY = "-FROMTYPE" */, 9))
                 {
                     //
                     // It's "from" time type.
@@ -496,7 +496,7 @@ public unsafe partial class ChronosMain
                     Assign(fromtt, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                     _SpiceLib.UCASE(fromtt, 32, fromtt, 32);
                 }
-                else if (IsEqual(curkey, 32, _text + 256 /* "-TO" */, 3))
+                else if (IsEqual(curkey, 32, _text + 256 /* TOKEY = "-TO" */, 3))
                 {
                     //
                     // It's "to" time system.
@@ -504,7 +504,7 @@ public unsafe partial class ChronosMain
                     Assign(tots, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                     _SpiceLib.UCASE(tots, 32, tots, 32);
                 }
-                else if (IsEqual(curkey, 32, _text + 264 /* "-TOTYPE" */, 7))
+                else if (IsEqual(curkey, 32, _text + 264 /* TOTKEY = "-TOTYPE" */, 7))
                 {
                     //
                     // It's "to" time type.
@@ -512,42 +512,42 @@ public unsafe partial class ChronosMain
                     Assign(tott, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                     _SpiceLib.UCASE(tott, 32, tott, 32);
                 }
-                else if (IsEqual(curkey, 32, _text + 272 /* "-FORMAT" */, 7))
+                else if (IsEqual(curkey, 32, _text + 272 /* FMTKEY = "-FORMAT" */, 7))
                 {
                     //
                     // It's "to" time format.
                     //
                     Assign(tofrmt, 256, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                 }
-                else if (IsEqual(curkey, 32, _text + 280 /* "-TIME" */, 5))
+                else if (IsEqual(curkey, 32, _text + 280 /* TIMKEY = "-TIME" */, 5))
                 {
                     //
                     // It's input time string.
                     //
                     Assign(intime, 256, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                 }
-                else if (IsEqual(curkey, 32, _text + 288 /* "-SC" */, 3))
+                else if (IsEqual(curkey, 32, _text + 288 /* SIDKEY = "-SC" */, 3))
                 {
                     //
                     // It's spacecraft ID; save it in string.
                     //
                     Assign(scstr, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                 }
-                else if (IsEqual(curkey, 32, _text + 296 /* "-CENTER" */, 7))
+                else if (IsEqual(curkey, 32, _text + 296 /* BODKEY = "-CENTER" */, 7))
                 {
                     //
                     // It's body ID; save it in string.
                     //
                     Assign(censtr, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                 }
-                else if (IsEqual(curkey, 32, _text + 304 /* "-LANDINGTIME" */, 12))
+                else if (IsEqual(curkey, 32, _text + 304 /* LSTKEY = "-LANDINGTIME" */, 12))
                 {
                     //
                     // It's landing time.
                     //
                     Assign(lsttim, 32, clvals + (i - 1) * 2048, _SpiceLib.RTRIM(clvals + (i - 1) * 2048, 2048));
                 }
-                else if (IsEqual(curkey, 32, _text + 320 /* "-SOL1INDEX" */, 10))
+                else if (IsEqual(curkey, 32, _text + 320 /* SOLKEY = "-SOL1INDEX" */, 10))
                 {
                     //
                     // It's SOL 1 index; save it in string and integer.
@@ -584,7 +584,7 @@ public unsafe partial class ChronosMain
         else
         {
             _SpiceLib.SETMSG(_text + 576 /* "Time system from which the time must be converted wasn't specified on the command line using # switch." */, 102);
-            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 232 /* "-FROM" */, 5);
+            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 232 /* FRMKEY = "-FROM" */, 5);
             _SpiceLib.SIGERR(_text + 680 /* "SPICE(NOFROMTIMESYSTEM)" */, 23);
         }
 
@@ -604,7 +604,7 @@ public unsafe partial class ChronosMain
         else
         {
             _SpiceLib.SETMSG(_text + 824 /* "Time system to which the time must be converted wasn't specified on the command line using # switch." */, 100);
-            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 256 /* "-TO" */, 3);
+            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 256 /* TOKEY = "-TO" */, 3);
             _SpiceLib.SIGERR(_text + 928 /* "SPICE(NOTOTIMESYSTEM)" */, 21);
         }
 
@@ -680,13 +680,13 @@ public unsafe partial class ChronosMain
         //
         if (IsEqual(setpfn, 256, _text + 216 /* " " */, 1))
         {
-            _Support.ZZGETENV(_text + 1432 /* "CHRONOS_SETUP_FILE" */, 18, setpfn, 256);
+            _Support.ZZGETENV(_text + 1432 /* STPENV = "CHRONOS_SETUP_FILE" */, 18, setpfn, 256);
 
             if (IsEqual(setpfn, 256, _text + 216 /* " " */, 1))
             {
                 _SpiceLib.SETMSG(_text + 1456 /* "Setup file name or kernel file names weren't provided neither on the command line using # switch nor via environment variable '#'." */, 130);
-                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 224 /* "-SETUP" */, 6);
-                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1432 /* "CHRONOS_SETUP_FILE" */, 18);
+                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 224 /* STPKEY = "-SETUP" */, 6);
+                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1432 /* STPENV = "CHRONOS_SETUP_FILE" */, 18);
                 _SpiceLib.SIGERR(_text + 1592 /* "SPICE(NOFILENAMES)" */, 18);
             }
 
@@ -717,7 +717,7 @@ public unsafe partial class ChronosMain
                 {
                     _SpiceLib.SETMSG(_text + 1616 /* "The file '#' listed in the environment variable '#' doesn't exist." */, 66);
                     _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, hfname, 256);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1432 /* "CHRONOS_SETUP_FILE" */, 18);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1432 /* STPENV = "CHRONOS_SETUP_FILE" */, 18);
                     _SpiceLib.SIGERR(_text + 1688 /* "SPICE(FILEDOESNTEXIST1)" */, 23);
                 }
                 else
@@ -777,9 +777,9 @@ public unsafe partial class ChronosMain
             // SCLK routine calls) or if input/output type is LST, ERT, ETT,
             // or and LT (used in SPK/LTIME calls.)
             //
-            if (IsEqual(fromts, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+            if (IsEqual(fromts, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
             {
-                _SpiceLib.GIPOOL(_text + 1848 /* "SPACECRAFT_ID" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), &n, &scid, &found);
+                _SpiceLib.GIPOOL(_text + 1848 /* SIDKWD = "SPACECRAFT_ID" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), &n, &scid, &found);
                 if (found != 0)
                 {
                     _SpiceLib.INTSTR(&scid, scstr, 32);
@@ -801,9 +801,9 @@ public unsafe partial class ChronosMain
             //
             // Body ID is only needed if input or output time system is LST.
             //
-            if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+            if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
             {
-                _SpiceLib.GIPOOL(_text + 2000 /* "CENTER_ID" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, &bodyid, &found);
+                _SpiceLib.GIPOOL(_text + 2000 /* BODKWD = "CENTER_ID" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, &bodyid, &found);
                 if (found != 0)
                 {
                     _SpiceLib.INTSTR(&bodyid, censtr, 32);
@@ -826,9 +826,9 @@ public unsafe partial class ChronosMain
             // Landing time is only needed if input or output time system is
             // LST.
             //
-            if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+            if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
             {
-                _SpiceLib.GCPOOL(_text + 2152 /* "LANDING_TIME" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, lsttim, 32, &found);
+                _SpiceLib.GCPOOL(_text + 2152 /* LSTKWD = "LANDING_TIME" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), &n, lsttim, 32, &found);
 
                 //
                 // If LST hasn't been provided in either way, it's OK. It only
@@ -851,9 +851,9 @@ public unsafe partial class ChronosMain
             // First SOL index is only needed if input or output time system
             // is LST.
             //
-            if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+            if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
             {
-                _SpiceLib.GIPOOL(_text + 2168 /* "LANDING_SOL_INDEX" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, &solzer, &found);
+                _SpiceLib.GIPOOL(_text + 2168 /* SOLKWD = "LANDING_SOL_INDEX" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), &n, &solzer, &found);
 
                 //
                 // If it has not been found, it's OK. It will be set to the
@@ -899,7 +899,7 @@ public unsafe partial class ChronosMain
             // LSK keyword; it would be in the POOL if the setup file was an
             // old fashion setup.
             //
-            _SpiceLib.GCPOOL(_text + 2288 /* "LEAPSECONDS_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, lskfn, 256, &found);
+            _SpiceLib.GCPOOL(_text + 2288 /* LSKKWD = "LEAPSECONDS_FILE" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), &n, lskfn, 256, &found);
 
             if (found != 0)
             {
@@ -911,14 +911,14 @@ public unsafe partial class ChronosMain
                 {
                     _SpiceLib.SETMSG(_text + 2312 /* "LSK file '#' provided in the setup file using '#' keyworddoesn't exist." */, 71);
                     _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, lskfn, 256);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2288 /* "LEAPSECONDS_FILE" */, 16);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2288 /* LSKKWD = "LEAPSECONDS_FILE" */, 16);
                     _SpiceLib.SIGERR(_text + 2384 /* "SPICE(LSKDOESNTEXIST)" */, 21);
                 }
             }
             else
             {
                 _SpiceLib.SETMSG(_text + 2408 /* "LSK file name wasn't provided in the setup file using '#' keyword or KERNELS_TO_LOAD keyword. LSK data has also not been provided as part of the setup file." */, 156);
-                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2288 /* "LEAPSECONDS_FILE" */, 16);
+                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2288 /* LSKKWD = "LEAPSECONDS_FILE" */, 16);
                 _SpiceLib.SIGERR(_text + 2568 /* "SPICE(NOLSKFILENAME)" */, 20);
             }
         }
@@ -931,14 +931,14 @@ public unsafe partial class ChronosMain
         // ETT, or and LT (these require position computation, which may
         // include CK calls somewhere in the chain.)
         //
-        if (IsEqual(fromts, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+        if (IsEqual(fromts, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
         {
             //
             // No attempt to check for already loaded SCLK constants -- too
             // much hassle. Simply get SCLK name from the POOL and try to
             // load the file provided in it (if exists.)
             //
-            _SpiceLib.GCPOOL(_text + 2592 /* "SCLK_FILE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, sclkfn, 256, &found);
+            _SpiceLib.GCPOOL(_text + 2592 /* SCLKWD = "SCLK_FILE" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), &n, sclkfn, 256, &found);
 
             if (found != 0)
             {
@@ -950,7 +950,7 @@ public unsafe partial class ChronosMain
                 {
                     _SpiceLib.SETMSG(_text + 2608 /* "SCLK file '#' provided in the setup file using '#' keyworddoesn't exist." */, 72);
                     _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, sclkfn, 256);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2592 /* "SCLK_FILE" */, 9);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2592 /* SCLKWD = "SCLK_FILE" */, 9);
                     _SpiceLib.SIGERR(_text + 2688 /* "SPICE(SCLKDOESNTEXIST)" */, 22);
                 }
             }
@@ -962,20 +962,20 @@ public unsafe partial class ChronosMain
         // if on of the time types is LST, LSN, ERT, ETT or LT we will try
         // to look for appropriate, old-style-setup keywords.
         //
-        if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+        if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
         {
             //
             // Look for and load SPKs, if any are provided through the SPK
             // keyword.
             //
-            _SpiceLib.DTPOOL(_text + 2712 /* "SPK_FILES" */, 9, &found, &n, hwd, 32);
+            _SpiceLib.DTPOOL(_text + 2712 /* SPKKWD = "SPK_FILES" */, 9, &found, &n, hwd, 32);
 
             if (found != 0 && n >= 1 && *hwd == 'C')
             {
                 int _last2 = n;
                 for (i = 1; i <= _last2; i += 1)
                 {
-                    _SpiceLib.GCPOOL(_text + 2712 /* "SPK_FILES" */, 9, &i, Arg(&_i1, 1), &j, spkfn, 256, &found);
+                    _SpiceLib.GCPOOL(_text + 2712 /* SPKKWD = "SPK_FILES" */, 9, &i, Arg(&_i1, 1), &j, spkfn, 256, &found);
                     if (_SpiceLib.EXISTS(spkfn, 256))
                     {
                         _SpiceLib.FURNSH(spkfn, 256);
@@ -984,7 +984,7 @@ public unsafe partial class ChronosMain
                     {
                         _SpiceLib.SETMSG(_text + 2728 /* "SPK file '#' provided in the setup file using '#' keyword doesn't exist." */, 72);
                         _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, spkfn, 256);
-                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2712 /* "SPK_FILES" */, 9);
+                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2712 /* SPKKWD = "SPK_FILES" */, 9);
                         _SpiceLib.SIGERR(_text + 2808 /* "SPICE(SPKDOESNTEXIST)" */, 21);
                     }
                 }
@@ -994,14 +994,14 @@ public unsafe partial class ChronosMain
             // Look for and load CKs, if any are provided through the CK
             // keyword.
             //
-            _SpiceLib.DTPOOL(_text + 2832 /* "CK_FILES" */, 8, &found, &n, hwd, 32);
+            _SpiceLib.DTPOOL(_text + 2832 /* CKKWD = "CK_FILES" */, 8, &found, &n, hwd, 32);
 
             if (found != 0 && n >= 1 && *hwd == 'C')
             {
                 int _last3 = n;
                 for (i = 1; i <= _last3; i += 1)
                 {
-                    _SpiceLib.GCPOOL(_text + 2832 /* "CK_FILES" */, 8, &i, Arg(&_i1, 1), &j, ckfn, 256, &found);
+                    _SpiceLib.GCPOOL(_text + 2832 /* CKKWD = "CK_FILES" */, 8, &i, Arg(&_i1, 1), &j, ckfn, 256, &found);
 
                     if (_SpiceLib.EXISTS(ckfn, 256))
                     {
@@ -1011,7 +1011,7 @@ public unsafe partial class ChronosMain
                     {
                         _SpiceLib.SETMSG(_text + 2848 /* "CK file '#' provided in the setup file using '#' keyword doesn't exist." */, 71);
                         _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, ckfn, 256);
-                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2832 /* "CK_FILES" */, 8);
+                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2832 /* CKKWD = "CK_FILES" */, 8);
                         _SpiceLib.SIGERR(_text + 2920 /* "SPICE(CKDOESNTEXIST)" */, 20);
                     }
                 }
@@ -1021,14 +1021,14 @@ public unsafe partial class ChronosMain
             // Look for and load FKs, if any are provided through the FK
             // keyword.
             //
-            _SpiceLib.DTPOOL(_text + 2944 /* "FRAMES_FILE" */, 11, &found, &n, hwd, 32);
+            _SpiceLib.DTPOOL(_text + 2944 /* FRAKWD = "FRAMES_FILE" */, 11, &found, &n, hwd, 32);
 
             if (found != 0 && n >= 1 && *hwd == 'C')
             {
                 int _last4 = n;
                 for (i = 1; i <= _last4; i += 1)
                 {
-                    _SpiceLib.GCPOOL(_text + 2944 /* "FRAMES_FILE" */, 11, &i, Arg(&_i1, 1), &j, frafn, 256, &found);
+                    _SpiceLib.GCPOOL(_text + 2944 /* FRAKWD = "FRAMES_FILE" */, 11, &i, Arg(&_i1, 1), &j, frafn, 256, &found);
 
                     if (_SpiceLib.EXISTS(frafn, 256))
                     {
@@ -1038,7 +1038,7 @@ public unsafe partial class ChronosMain
                     {
                         _SpiceLib.SETMSG(_text + 2960 /* "FK file '#' provided in the setup file using '#' keyword doesn't exist." */, 71);
                         _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, frafn, 256);
-                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2944 /* "FRAMES_FILE" */, 11);
+                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 2944 /* FRAKWD = "FRAMES_FILE" */, 11);
                         _SpiceLib.SIGERR(_text + 3032 /* "SPICE(FKDOESNTEXIST)" */, 20);
                     }
                 }
@@ -1054,14 +1054,14 @@ public unsafe partial class ChronosMain
             // Look for and load FKs, if any are provided through the FK
             // keyword.
             //
-            _SpiceLib.DTPOOL(_text + 3056 /* "PCK_FILE" */, 8, &found, &n, hwd, 32);
+            _SpiceLib.DTPOOL(_text + 3056 /* PCKKWD = "PCK_FILE" */, 8, &found, &n, hwd, 32);
 
             if (found != 0 && n >= 1 && *hwd == 'C')
             {
                 int _last5 = n;
                 for (i = 1; i <= _last5; i += 1)
                 {
-                    _SpiceLib.GCPOOL(_text + 3056 /* "PCK_FILE" */, 8, &i, Arg(&_i1, 1), &j, pckfn, 256, &found);
+                    _SpiceLib.GCPOOL(_text + 3056 /* PCKKWD = "PCK_FILE" */, 8, &i, Arg(&_i1, 1), &j, pckfn, 256, &found);
 
                     if (_SpiceLib.EXISTS(pckfn, 256))
                     {
@@ -1071,7 +1071,7 @@ public unsafe partial class ChronosMain
                     {
                         _SpiceLib.SETMSG(_text + 3072 /* "PCK file '#' provided in the setup file using '#' keyword doesn't exist." */, 72);
                         _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, pckfn, 256);
-                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 3056 /* "PCK_FILE" */, 8);
+                        _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 3056 /* PCKKWD = "PCK_FILE" */, 8);
                         _SpiceLib.SIGERR(_text + 3152 /* "SPICE(PCKDOESNTEXIST)" */, 21);
                     }
                 }

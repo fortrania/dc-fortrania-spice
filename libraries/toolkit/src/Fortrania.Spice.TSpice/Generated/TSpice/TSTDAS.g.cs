@@ -302,7 +302,6 @@ public unsafe partial class TSpiceMain
         int* type = (int*)(_state + 61508);
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int fileno_value = *fileno;
         int nclust_value = *nclust;
@@ -640,7 +639,7 @@ public unsafe partial class TSpiceMain
                             k_value = (fileno_value * filex) + (recno_value * recx) + i_value;
                         }
 
-                        *(crec + (j_value - 1) * 1024 + i_value - 1) = *Arg(&_c1, k_value % 128);
+                        *(crec + (j_value - 1) * 1024 + i_value - 1) = *ToCharacter(k_value % 128);
                     }
 
                     nwritn[type_value - 1] = nwritn[type_value - 1] + nwrite_value;

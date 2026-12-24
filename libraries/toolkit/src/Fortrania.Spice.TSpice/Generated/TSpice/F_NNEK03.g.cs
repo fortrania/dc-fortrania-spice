@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         //
         fileno = 1;
 
-        _TestUtil.TSTEK(_text + 167960 /* "test1.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
+        _TestUtil.TSTEK(_text + 167960 /* EK1NAT = "test1.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -256,10 +256,10 @@ public unsafe partial class TSpiceMain
         //
         // Replace the EK with a non-native version.
         //
-        _T_BINGO_core(_text + 167960 /* "test1.ek" */, 8, _text + 259880 /* "test1nn.ek" */, 10, &nnbff);
+        _T_BINGO_core(_text + 167960 /* EK1NAT = "test1.ek" */, 8, _text + 259880 /* EK1 = "test1nn.ek" */, 10, &nnbff);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 167960 /* "test1.ek" */, 8);
+        _SpiceLib.DELFIL(_text + 167960 /* EK1NAT = "test1.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         // removed when the current test family is done with its
         // task.
         //
-        _TestUtil.TFILES(_text + 259880 /* "test1nn.ek" */, 10);
+        _TestUtil.TFILES(_text + 259880 /* EK1 = "test1nn.ek" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
@@ -278,7 +278,7 @@ public unsafe partial class TSpiceMain
         // Find out how many segments are in the EK.  By the specification
         // of TSTEK, there's one segment per table.
         //
-        _SpiceLib.EKOPR(_text + 259880 /* "test1nn.ek" */, 10, &handle);
+        _SpiceLib.EKOPR(_text + 259880 /* EK1 = "test1nn.ek" */, 10, &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         nseg = _SpiceLib.EKNSEG(&handle);
@@ -293,7 +293,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the EK into the query system.
         //
-        _SpiceLib.FURNSH(_text + 259880 /* "test1nn.ek" */, 10);
+        _SpiceLib.FURNSH(_text + 259880 /* EK1 = "test1nn.ek" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -304,16 +304,16 @@ public unsafe partial class TSpiceMain
         //
         // Make a copy of EK1 and load it as well.
         //
-        _TestUtil.TSTEK(_text + 169624 /* "test2.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
+        _TestUtil.TSTEK(_text + 169624 /* EK2NAT = "test2.ek" */, 8, &fileno, Arg(&_i1, maxrow), Arg(&_i2, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Replace the EK with a non-native version.
         //
-        _T_BINGO_core(_text + 169624 /* "test2.ek" */, 8, _text + 260000 /* "test2nn.ek" */, 10, &nnbff);
+        _T_BINGO_core(_text + 169624 /* EK2NAT = "test2.ek" */, 8, _text + 260000 /* EK2 = "test2nn.ek" */, 10, &nnbff);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 169624 /* "test2.ek" */, 8);
+        _SpiceLib.DELFIL(_text + 169624 /* EK2NAT = "test2.ek" */, 8);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -321,7 +321,7 @@ public unsafe partial class TSpiceMain
         // removed when the current test family is done with its
         // task.
         //
-        _TestUtil.TFILES(_text + 260000 /* "test2nn.ek" */, 10);
+        _TestUtil.TFILES(_text + 260000 /* EK2 = "test2nn.ek" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
@@ -329,7 +329,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 260016 /* "Continuing previous case; using EK2" */, 35);
 
-        _SpiceLib.FURNSH(_text + 260000 /* "test2nn.ek" */, 10);
+        _SpiceLib.FURNSH(_text + 260000 /* EK2 = "test2nn.ek" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -446,10 +446,10 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 171328 /* "Unload EKs from query system." */, 29);
 
-        _SpiceLib.UNLOAD(_text + 259880 /* "test1nn.ek" */, 10);
+        _SpiceLib.UNLOAD(_text + 259880 /* EK1 = "test1nn.ek" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 260000 /* "test2nn.ek" */, 10);
+        _SpiceLib.UNLOAD(_text + 260000 /* EK2 = "test2nn.ek" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

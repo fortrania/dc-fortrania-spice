@@ -240,25 +240,25 @@ public unsafe partial class TSpiceMain
         //
         // Create default test PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.TSTPCK(_text + 396168 /* "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Create test SPK.
         //
-        if (_SpiceLib.EXISTS(_text + 396192 /* "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396192 /* "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.TSTSPK(_text + 396192 /* "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
@@ -809,16 +809,16 @@ public unsafe partial class TSpiceMain
         _SpiceLib.KCLEAR();
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        if (_SpiceLib.EXISTS(_text + 396192 /* "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(handle);
-            _SpiceLib.DELFIL(_text + 396192 /* "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 

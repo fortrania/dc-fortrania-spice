@@ -81,6 +81,15 @@ are not yet where a build finds them:
 
    In PowerShell the two are set first, `$env:BuildKind = 'ci'` and
    `$env:BuildNumber = '<number>'`.
+
+   The runtime among them refers to the library of the kernel it calls,
+   `Dracocephalum.Numerics`, which has no release either. It is made the
+   same way, in a clone of
+   [dc-numerics](https://github.com/dracocephalum/dc-numerics), into the
+   same folder, with the number the runtime names for it: the dependency
+   of the package `Fortrania.Runtime` just made says which.
+
+       BuildKind=ci BuildNumber=<number> dotnet pack libraries/core/Dracocephalum.Numerics.slnx -c Release -o <folder>
 2. **Point this repository's restore at that folder**, with two files at
    its root, both of which git ignores. `nuget.local.config` is
    `nuget.config` with the folder added as a source, and the packages
@@ -90,6 +99,7 @@ are not yet where a build finds them:
 
        <packageSource key="fortrania">
          <package pattern="Fortrania*" />
+         <package pattern="Dracocephalum.Numerics*" />
        </packageSource>
 
    `Build.local.props` names it as the configuration to restore with:

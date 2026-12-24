@@ -794,7 +794,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 31528 /* "BEGIN_COMMENT_BLOCK" */, 19))
+                if (IsEqual(word, 255, _text + 31528 /* BEGCOM = "BEGIN_COMMENT_BLOCK" */, 19))
                 {
                     //
                     // Get the comment block index.
@@ -851,7 +851,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 31760 /* "END_COMMENT_BLOCK" */, 17))
+                else if (IsEqual(word, 255, _text + 31760 /* ENDCOM = "END_COMMENT_BLOCK" */, 17))
                 {
                     //
                     // Get the data block index.
@@ -951,7 +951,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 32104 /* "TOTAL_COMMENT_BLOCKS" */, 20))
+                else if (IsEqual(word, 255, _text + 32104 /* TCMBLK = "TOTAL_COMMENT_BLOCKS" */, 20))
                 {
                     //
                     // We have the total comment blocks keyword to parse, so
@@ -1230,7 +1230,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 32592 /* "BEGIN_CHARACTER_BLOCK" */, 21))
+                if (IsEqual(word, 255, _text + 32592 /* BCBLK = "BEGIN_CHARACTER_BLOCK" */, 21))
                 {
                     //
                     // Get the block number.
@@ -1287,7 +1287,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 32792 /* "END_CHARACTER_BLOCK" */, 19))
+                else if (IsEqual(word, 255, _text + 32792 /* ECBLK = "END_CHARACTER_BLOCK" */, 19))
                 {
                     //
                     // Get the data block index.
@@ -1387,7 +1387,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 33152 /* "TOTAL_CHARACTER_BLOCKS" */, 22))
+                else if (IsEqual(word, 255, _text + 33152 /* TCBLKS = "TOTAL_CHARACTER_BLOCKS" */, 22))
                 {
                     //
                     // We have the total data blocks keyword to parse, so get
@@ -1647,7 +1647,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 33568 /* "BEGIN_DP_BLOCK" */, 14))
+                if (IsEqual(word, 255, _text + 33568 /* BDBLK = "BEGIN_DP_BLOCK" */, 14))
                 {
                     //
                     // Get the block number.
@@ -1704,7 +1704,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 33776 /* "END_DP_BLOCK" */, 12))
+                else if (IsEqual(word, 255, _text + 33776 /* EDBLK = "END_DP_BLOCK" */, 12))
                 {
                     //
                     // Get the data block index.
@@ -1804,7 +1804,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 34152 /* "TOTAL_DP_BLOCKS" */, 15))
+                else if (IsEqual(word, 255, _text + 34152 /* TDBLKS = "TOTAL_DP_BLOCKS" */, 15))
                 {
                     //
                     // We have the total data blocks keyword to parse, so get
@@ -2063,7 +2063,7 @@ public unsafe partial class SpiceLib
                 //
                 NEXTWD(line, 255, word, 255, rest, 255);
 
-                if (IsEqual(word, 255, _text + 34672 /* "BEGIN_INTEGER_BLOCK" */, 19))
+                if (IsEqual(word, 255, _text + 34672 /* BIBLK = "BEGIN_INTEGER_BLOCK" */, 19))
                 {
                     //
                     // Get the block number.
@@ -2120,7 +2120,7 @@ public unsafe partial class SpiceLib
                     inblk = 1;
                     blkcnt = blkcnt + 1;
                 }
-                else if (IsEqual(word, 255, _text + 34872 /* "END_INTEGER_BLOCK" */, 17))
+                else if (IsEqual(word, 255, _text + 34872 /* EIBLK = "END_INTEGER_BLOCK" */, 17))
                 {
                     //
                     // Get the data block index.
@@ -2220,7 +2220,7 @@ public unsafe partial class SpiceLib
                     //
                     inblk = 0;
                 }
-                else if (IsEqual(word, 255, _text + 35216 /* "TOTAL_INTEGER_BLOCKS" */, 20))
+                else if (IsEqual(word, 255, _text + 35216 /* TIBLKS = "TOTAL_INTEGER_BLOCKS" */, 20))
                 {
                     //
                     // We have the total data blocks keyword to parse, so get

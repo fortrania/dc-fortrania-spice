@@ -484,17 +484,17 @@ public unsafe partial class SpiceLib
         // frame ID. We'll need the frame name before we can create the
         // name of the kernel variable for the frame ID.
         //
-        _REPMI_core(_text + 246232 /* "FRAME_#_CENTER" */, 14, _text + 992 /* "#" */, 1, framid, kvcent, 32);
-        _REPMI_core(_text + 246248 /* "FRAME_#_CLASS" */, 13, _text + 992 /* "#" */, 1, framid, kvclas, 32);
-        _REPMI_core(_text + 246264 /* "FRAME_#_CLASS_ID" */, 16, _text + 992 /* "#" */, 1, framid, kvclid, 32);
-        _REPMI_core(_text + 60672 /* "FRAME_#_NAME" */, 12, _text + 992 /* "#" */, 1, framid, kvfnam, 32);
+        _REPMI_core(_text + 246232 /* TMCENT = "FRAME_#_CENTER" */, 14, _text + 992 /* "#" */, 1, framid, kvcent, 32);
+        _REPMI_core(_text + 246248 /* TMCLAS = "FRAME_#_CLASS" */, 13, _text + 992 /* "#" */, 1, framid, kvclas, 32);
+        _REPMI_core(_text + 246264 /* TMCLID = "FRAME_#_CLASS_ID" */, 16, _text + 992 /* "#" */, 1, framid, kvclid, 32);
+        _REPMI_core(_text + 60672 /* TMFNAM = "FRAME_#_NAME" */, 12, _text + 992 /* "#" */, 1, framid, kvfnam, 32);
 
         //
         // Switch frame specification variables:
         //
-        _REPMI_core(_text + 246288 /* "FRAME_#_ALIGNED_WITH" */, 20, _text + 992 /* "#" */, 1, framid, kvalgn, 32);
-        _REPMI_core(_text + 246312 /* "FRAME_#_START" */, 13, _text + 992 /* "#" */, 1, framid, kvstrt, 32);
-        _REPMI_core(_text + 246328 /* "FRAME_#_STOP" */, 12, _text + 992 /* "#" */, 1, framid, kvstop, 32);
+        _REPMI_core(_text + 246288 /* TMALGN = "FRAME_#_ALIGNED_WITH" */, 20, _text + 992 /* "#" */, 1, framid, kvalgn, 32);
+        _REPMI_core(_text + 246312 /* TMSTRT = "FRAME_#_START" */, 13, _text + 992 /* "#" */, 1, framid, kvstrt, 32);
+        _REPMI_core(_text + 246328 /* TMSTOP = "FRAME_#_STOP" */, 12, _text + 992 /* "#" */, 1, framid, kvstop, 32);
 
         //
         // Below, we use logical flags to describe the status
@@ -528,7 +528,7 @@ public unsafe partial class SpiceLib
             //
             // Use the frame name to fetch the switch frame ID variable.
             //
-            REPMC(_text + 246344 /* "FRAME_#" */, 7, _text + 992 /* "#" */, 1, frname, 32, kvid, 32);
+            REPMC(_text + 246344 /* TMID = "FRAME_#" */, 7, _text + 992 /* "#" */, 1, frname, 32, kvid, 32);
 
             GIPOOL(kvid, 32, Arg(&_i1, 1), Arg(&_i2, 1), &n, &fid, &kvfnd[1]);
 

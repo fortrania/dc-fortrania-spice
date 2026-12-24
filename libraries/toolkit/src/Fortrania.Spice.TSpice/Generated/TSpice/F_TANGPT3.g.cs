@@ -463,9 +463,9 @@ public unsafe partial class TSpiceMain
         //
         // Create default test PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -510,7 +510,7 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        _TestUtil.T_PCK10(_text + 396168 /* "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK10(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16, Arg(&_i1, 1), Arg(&_i2, 1));
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -557,9 +557,9 @@ public unsafe partial class TSpiceMain
         //
         // Create test SPK.
         //
-        if (_SpiceLib.EXISTS(_text + 396192 /* "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396192 /* "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -604,7 +604,7 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        _TestUtil.TSTSPK(_text + 396192 /* "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), han0);
+        _TestUtil.TSTSPK(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16, Arg(&_i1, 1), han0);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -651,9 +651,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a Mars orbiter SPK file.
         //
-        if (_SpiceLib.EXISTS(_text + 398672 /* "tangpt_test1.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 398672 /* "tangpt_test1.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -698,7 +698,7 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        _SpiceLib.SPKOPN(_text + 398672 /* "tangpt_test1.bsp" */, 16, _text + 398672 /* "tangpt_test1.bsp" */, 16, Arg(&_i1, 0), han1);
+        _SpiceLib.SPKOPN(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, _text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, Arg(&_i1, 0), han1);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -953,7 +953,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the new spacecraft SPK file.
         //
-        _SpiceLib.SPKLEF(_text + 398672 /* "tangpt_test1.bsp" */, 16, han1);
+        _SpiceLib.SPKLEF(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16, han1);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -1000,7 +1000,7 @@ public unsafe partial class TSpiceMain
         //
         // Add the orbiter's name/ID mapping to the kernel pool.
         //
-        _SpiceLib.PCPOOL(_text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&_i1, 1), _text + 398592 /* "MARS_LOW_ORBITER" */, 16);
+        _SpiceLib.PCPOOL(_text + 236024 /* "NAIF_BODY_NAME" */, 14, Arg(&_i1, 1), _text + 398592 /* SCNAME = "MARS_LOW_ORBITER" */, 16);
         *az = az_value;
         *azdelt = azdelt_value;
         *el = el_value;
@@ -4705,9 +4705,9 @@ public unsafe partial class TSpiceMain
         usestl_value = *usestl;
         xptfnd_value = *xptfnd;
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK0 = "tangpt_test0.tpc" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -4752,9 +4752,9 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396168 /* "tangpt_test0.tpc" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 396168 /* "tangpt_test0.tpc" */, 16);
+            _SpiceLib.DELFIL(_text + 396168 /* PCK1 = "tangpt_test0.tpc" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -4799,10 +4799,10 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        if (_SpiceLib.EXISTS(_text + 396192 /* "tangpt_test0.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(han0);
-            _SpiceLib.DELFIL(_text + 396192 /* "tangpt_test0.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 396192 /* SPK0 = "tangpt_test0.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;
@@ -4847,10 +4847,10 @@ public unsafe partial class TSpiceMain
             xptfnd_value = *xptfnd;
         }
 
-        if (_SpiceLib.EXISTS(_text + 398672 /* "tangpt_test1.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16))
         {
             _SpiceLib.SPKUEF(han1);
-            _SpiceLib.DELFIL(_text + 398672 /* "tangpt_test1.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 398672 /* SPK1 = "tangpt_test1.bsp" */, 16);
             *az = az_value;
             *azdelt = azdelt_value;
             *el = el_value;

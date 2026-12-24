@@ -509,7 +509,7 @@ public unsafe partial class SpiceLib
         //
         // Initialize the visibility calculation.
         //
-        ZZGFFVIN(inst, inst_len, _text + 60320 /* "RAY" */, 3, raydir, _text + 488 /* " " */, 1, rframe, rframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
+        ZZGFFVIN(inst, inst_len, _text + 60320 /* RYSHAP = "RAY" */, 3, raydir, _text + 488 /* " " */, 1, rframe, rframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
 
         if (FAILED())
         {

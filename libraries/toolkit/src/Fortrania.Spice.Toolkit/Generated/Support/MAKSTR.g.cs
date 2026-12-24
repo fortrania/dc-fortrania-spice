@@ -546,7 +546,6 @@ public unsafe partial class Support
         int k = 0;
         int max = 0;
         int min = 0;
-        byte _c1 = 0;
 
         // $ Abstract
         //
@@ -833,7 +832,7 @@ public unsafe partial class Support
                     // Roll over the characters, We aren't done we
                     // need to keep stepping back through the string
                     //
-                    *(next + i - 1) = *Arg(&_c1, min);
+                    *(next + i - 1) = *ToCharacter(min);
                 }
                 else if ((k > (int)(_text + 37296 /* "9" */)[0]) && (k < (int)(_text + 38136 /* "a" */)[0]))
                 {
@@ -851,7 +850,7 @@ public unsafe partial class Support
                     // We didn't need to roll over the character so we just
                     // put in the new one and we can quit now.
                     //
-                    *(next + i - 1) = *Arg(&_c1, k);
+                    *(next + i - 1) = *ToCharacter(k);
                     return;
                 }
 

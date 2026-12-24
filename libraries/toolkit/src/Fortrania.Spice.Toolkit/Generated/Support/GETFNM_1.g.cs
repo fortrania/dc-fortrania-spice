@@ -404,7 +404,6 @@ public unsafe partial class Support
         int myvlid = 0;
         byte* _s1 = _locals + 2093;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int valid_value = *valid;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -444,12 +443,12 @@ public unsafe partial class Support
 
             for (i = 0; i <= 32; i += 1)
             {
-                *(badchr + i + 1 - 1) = *Arg(&_c1, i);
+                *(badchr + i + 1 - 1) = *ToCharacter(i);
             }
 
             for (i = 1; i <= 129; i += 1)
             {
-                *(badchr + 33 + i - 1) = *Arg(&_c1, 126 + i);
+                *(badchr + 33 + i - 1) = *ToCharacter(126 + i);
             }
         }
 
@@ -463,7 +462,7 @@ public unsafe partial class Support
         //
         // Check to see if we have a valid status for the filename.
         //
-        if ((!IsEqual(status, 3, _text + 36560 /* "OLD" */, 3)) && (!IsEqual(status, 3, _text + 36568 /* "NEW" */, 3)))
+        if ((!IsEqual(status, 3, _text + 36560 /* OSTAT = "OLD" */, 3)) && (!IsEqual(status, 3, _text + 36568 /* NSTAT = "NEW" */, 3)))
         {
             _SpiceLib.SETMSG(_text + 36824 /* "The file status '#' was not valid. The file status must have a value of 'NEW' or 'OLD'." */, 87);
             _SpiceLib._ERRCH_core(_text + 112 /* "#" */, 1, status, 3);
@@ -499,7 +498,7 @@ public unsafe partial class Support
             //
             if (IsEqual(myprmt, 80, _text + 48 /* " " */, 1))
             {
-                _SpiceLib.PROMPT(_text + 36616 /* "Filename? " */, 10, myfnam, 1000);
+                _SpiceLib.PROMPT(_text + 36616 /* DPRMPT = "Filename? " */, 10, myfnam, 1000);
             }
             else
             {
@@ -563,7 +562,7 @@ public unsafe partial class Support
                 // had no bad characters. So, now we take care of the status
                 // question.
                 //
-                if (IsEqual(status, 3, _text + 36560 /* "OLD" */, 3))
+                if (IsEqual(status, 3, _text + 36560 /* OSTAT = "OLD" */, 3))
                 {
                     if (!_SpiceLib.EXISTS(myfnam, _SpiceLib.RTRIM(myfnam, 1000)))
                     {
@@ -574,7 +573,7 @@ public unsafe partial class Support
                         _SpiceLib.SIGERR(_text + 37096 /* "SPICE(FILEDOESNOTEXIST)" */, 23);
                     }
                 }
-                else if (IsEqual(status, 3, _text + 36568 /* "NEW" */, 3))
+                else if (IsEqual(status, 3, _text + 36568 /* NSTAT = "NEW" */, 3))
                 {
                     if (_SpiceLib.EXISTS(myfnam, _SpiceLib.RTRIM(myfnam, 1000)))
                     {

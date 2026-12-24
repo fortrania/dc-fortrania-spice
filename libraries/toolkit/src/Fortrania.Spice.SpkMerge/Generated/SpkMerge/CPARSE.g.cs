@@ -814,7 +814,6 @@ public unsafe partial class SpkMergeMain
         }
         byte* _s1 = _locals;
         int _i1 = 0;
-        byte _c1 = 0;
         int kwlook(byte* kw, int* nkwd, byte* kwnam) => _SpiceLib.ISRCHC(kw, 32, nkwd, kwnam, 32);
         static int numchl(int kwn, int* chlptr) => chlptr[kwn] - chlptr[kwn - 1];
         int chlook(int kwn, int chn, int* chlptr, int* chlnum)
@@ -1027,7 +1026,7 @@ public unsafe partial class SpkMergeMain
                 //
                 Assign(ln, 350, line, line_len);
 
-                _SpiceLib.REPLCH(ln, 350, Arg(&_c1, tab), 1, _text + 160 /* " " */, 1, ln, 350);
+                _SpiceLib.REPLCH(ln, 350, ToCharacter(tab), 1, _text + 160 /* " " */, 1, ln, 350);
                 _SpiceLib.LJUST(ln, 350, ln, 350);
 
                 //

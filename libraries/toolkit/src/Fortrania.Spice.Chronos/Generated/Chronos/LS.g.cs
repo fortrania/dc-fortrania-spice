@@ -339,7 +339,7 @@ public unsafe partial class ChronosMain
         //
         // Look up the direction of the North pole of the central body.
         //
-        _SpiceLib.TIPBOD(_text + 5448 /* "J2000" */, 5, body, et, tipm);
+        _SpiceLib.TIPBOD(_text + 5448 /* REF = "J2000" */, 5, body, et, tipm);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -349,7 +349,7 @@ public unsafe partial class ChronosMain
         //
         // Get the geometric state of the body relative to the sun.
         //
-        _SpiceLib.SPKEZ(body, et, _text + 5448 /* "J2000" */, 5, _text + 5064 /* "NONE" */, 4, Arg(&_i1, sun), state, &lt);
+        _SpiceLib.SPKEZ(body, et, _text + 5448 /* REF = "J2000" */, 5, _text + 5064 /* "NONE" */, 4, Arg(&_i1, sun), state, &lt);
 
         //
         // Get the unit direction vector parallel to the angular velocity
@@ -387,7 +387,7 @@ public unsafe partial class ChronosMain
         // aberration corrections, this is not necessarily the negative of
         // the state we've just found.
         //
-        _SpiceLib.SPKEZ(Arg(&_i1, sun), et, _text + 5448 /* "J2000" */, 5, corr, corr_len, body, state, &lt);
+        _SpiceLib.SPKEZ(Arg(&_i1, sun), et, _text + 5448 /* REF = "J2000" */, 5, corr, corr_len, body, state, &lt);
 
         //
         // Now transform the position of the Sun into the "equator and

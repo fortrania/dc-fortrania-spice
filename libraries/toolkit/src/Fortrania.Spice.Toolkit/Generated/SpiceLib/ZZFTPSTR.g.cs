@@ -364,7 +364,6 @@ public unsafe partial class SpiceLib
         byte* asc206 = _locals + 35;
         int i = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
 
@@ -377,12 +376,12 @@ public unsafe partial class SpiceLib
             // Convert the integer parameters to their non-printing ASCII
             // equivalents.
             //
-            *asc000 = *Arg(&_c1, int000);
-            *asc010 = *Arg(&_c1, int010);
-            *asc013 = *Arg(&_c1, int013);
-            *asc016 = *Arg(&_c1, int016);
-            *asc129 = *Arg(&_c1, int129);
-            *asc206 = *Arg(&_c1, int206);
+            *asc000 = *ToCharacter(int000);
+            *asc010 = *ToCharacter(int010);
+            *asc013 = *ToCharacter(int013);
+            *asc016 = *ToCharacter(int016);
+            *asc129 = *ToCharacter(int129);
+            *asc206 = *ToCharacter(int206);
 
             //
             // Now build the individual components of the test clusters.

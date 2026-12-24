@@ -190,7 +190,6 @@ public unsafe partial class InspektMain
         int merge = 0;
         int found = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int n_value = *n;
         int from_value = *from;
@@ -201,7 +200,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 6840 /* "NSPDEL" */, 6);
+        _SpiceLib.CHKIN(_text + 6840 /* RNAME = "NSPDEL" */, 6);
 
         //
         // Look up the delimiter to use as well as the character to use to
@@ -218,7 +217,7 @@ public unsafe partial class InspektMain
 
         if (IsEqual(delim, 4, _text + 6888 /* "TAB" */, 3))
         {
-            Assign(del, 4, Arg(&_c1, 9), 1);
+            Assign(del, 4, ToCharacter(9), 1);
         }
         else if (IsEqual(delim, 4, _text + 6896 /* "SPACE" */, 5))
         {
@@ -298,7 +297,7 @@ public unsafe partial class InspektMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 6840 /* "NSPDEL" */, 6);
+        _SpiceLib.CHKOUT(_text + 6840 /* RNAME = "NSPDEL" */, 6);
         return;
     }
 

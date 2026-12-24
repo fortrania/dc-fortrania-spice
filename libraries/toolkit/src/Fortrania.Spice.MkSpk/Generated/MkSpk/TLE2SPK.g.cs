@@ -624,7 +624,7 @@ public unsafe partial class MkSpkMain
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
             _SpiceLib.SETMSG(_text + 20384 /* "Processing of two-line element data requires the setup file keyword '#' to be set to #." */, 87);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17520 /* "CENTER_ID" */, 9);
+            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 17520 /* KCENID = "CENTER_ID" */, 9);
             _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, center));
             _SpiceLib.SIGERR(_text + 20472 /* "SPICE(INCONSISTCENTERID)" */, 24);
         }
@@ -633,7 +633,7 @@ public unsafe partial class MkSpkMain
         // Check reference frame.
         //
         _SpiceLib.NAMFRM(frnmvl, frnmvl_len, frcode);
-        _SpiceLib.NAMFRM(_text + 12120 /* "J2000" */, 5, framid);
+        _SpiceLib.NAMFRM(_text + 12120 /* FRAME = "J2000" */, 5, framid);
 
         if (*frcode != *framid)
         {
@@ -644,8 +644,8 @@ public unsafe partial class MkSpkMain
             _SpiceLib.DAFCLS(handle);
             _SpiceLib.DELFIL(outfn, 255);
             _SpiceLib.SETMSG(_text + 20504 /* "Processing of two-line element data requires the setup file keyword '#' to be set to '#'." */, 89);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15408 /* "REF_FRAME_NAME" */, 14);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 12120 /* "J2000" */, 5);
+            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 15408 /* KRFRNM = "REF_FRAME_NAME" */, 14);
+            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 12120 /* FRAME = "J2000" */, 5);
             _SpiceLib.SIGERR(_text + 20600 /* "SPICE(INCONSISTFRAME)" */, 21);
         }
 
@@ -772,7 +772,7 @@ public unsafe partial class MkSpkMain
             _SpiceLib.DELFIL(outfn, 255);
             _SpiceLib.SETMSG(_text + 21016 /* "The following geophysical constants were not provided to the program or their values were not scalar DP numbers: #. Check whether the name of a geophysical constants PCK file was provided in the setup file keyword '#', and if so, whether the file contains appropriate values for the keywords listed above. " */, 306);
             _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, geolst, _SpiceLib.RTRIM(geolst, 255) - 1);
-            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 19808 /* "PCK_FILE" */, 8);
+            _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 19808 /* PCKFIL = "PCK_FILE" */, 8);
             _SpiceLib.SIGERR(_text + 21328 /* "SPICE(MISSINGGEOCONSTS)" */, 23);
         }
 

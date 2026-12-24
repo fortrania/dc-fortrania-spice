@@ -267,7 +267,7 @@ public unsafe partial class FrmDiffMain
         //
         // Check in.
         //
-        _SpiceLib.CHKIN(_text + 2048 /* "frmdiff" */, 7);
+        _SpiceLib.CHKIN(_text + 2048 /* PGMNAM = "frmdiff" */, 7);
 
         //
         // Reset default error messages.
@@ -489,8 +489,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 15112 /* "The attitude must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the first kernel '#'. #." */, 146);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 15264 /* "SPICE(JEOPARDIZEDRUN0)" */, 22);
@@ -507,8 +507,8 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 15288 /* "The attitude must be computable using the first kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 124);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 15416 /* "SPICE(NOTENOUGHDATA0)" */, 21);
                 }
@@ -552,8 +552,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 15440 /* "The first attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the first kernel '#'. #." */, 167);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 15608 /* "SPICE(JEOPARDIZEDRUN1)" */, 22);
@@ -570,8 +570,8 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 15632 /* "The first attitude to be compared must be computable using the first kernel '#' and supporting  kernels '#' provided after the keys '#' and '#'. #" */, 146);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 15784 /* "SPICE(NOTENOUGHDATA1)" */, 21);
                 }
@@ -596,8 +596,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 15808 /* "The second attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the second kernel '#'. #." */, 169);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 15984 /* "SPICE(JEOPARDIZEDRUN2)" */, 22);
@@ -614,8 +614,8 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 16008 /* "The second attitude to be compared must be computable using the second kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 147);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 16160 /* "SPICE(NOTENOUGHDATA2)" */, 21);
                 }
@@ -651,8 +651,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 16184 /* "The attitude must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 140);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 16328 /* "SPICE(JEOPARDIZEDRUN3)" */, 22);
@@ -669,8 +669,8 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 16352 /* "The attitude must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 118);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 16472 /* "SPICE(NOTENOUGHDATA3)" */, 21);
                 }
@@ -714,8 +714,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 16496 /* "The first attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 161);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 16664 /* "SPICE(JEOPARDIZEDRUN4)" */, 22);
@@ -732,8 +732,8 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 16688 /* "The first attitude to be compared must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 139);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 16832 /* "SPICE(NOTENOUGHDATA4)" */, 21);
                 }
@@ -758,8 +758,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 16856 /* "The second attitude to be compared must not be computable using only supporting kernels '#' provided after the keys '#' and '#' without loading the kernel '#'. #." */, 162);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 17024 /* "SPICE(JEOPARDIZEDRUN5)" */, 22);
@@ -776,8 +776,8 @@ public unsafe partial class FrmDiffMain
                     _SpiceLib.SETMSG(_text + 17048 /* "The second attitude to be compared must be computable using the kernel '#' and supporting kernels '#' provided after the keys '#' and '#'. #" */, 140);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, kernam + 1 * 1024, 1024);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 17192 /* "SPICE(NOTENOUGHDATA5)" */, 21);
                 }
@@ -811,8 +811,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 17216 /* "The attitude must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 103);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 17320 /* "SPICE(NOTENOUGHDATA6)" */, 21);
                 }
@@ -854,8 +854,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 17344 /* "The first attitude to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 124);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* "-k1" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 32 /* KE1KEY = "-k1" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 17472 /* "SPICE(NOTENOUGHDATA7)" */, 21);
                 }
@@ -878,8 +878,8 @@ public unsafe partial class FrmDiffMain
                 {
                     _SpiceLib.SETMSG(_text + 17496 /* "The second attitude to be compared must be computable using the supporting kernels '#' provided after the keys '#' and '#'. #" */, 125);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, hlline, 5120);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* "-k" */, 2);
-                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* "-k2" */, 3);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text /* KERKEY = "-k" */, 2);
+                    _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, _text + 64 /* KE2KEY = "-k2" */, 3);
                     _SpiceLib.ERRCH(_text + 2040 /* "#" */, 1, error, 1840);
                     _SpiceLib.SIGERR(_text + 17624 /* "SPICE(NOTENOUGHDATA8)" */, 21);
                 }
@@ -897,7 +897,7 @@ public unsafe partial class FrmDiffMain
         // applicable to first attitude set, just like we did in CHWCML
         // before processing begin and end time command line arguments.
         //
-        if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3640 /* "sclk" */, 4) || _SpiceLib.EQSTR(timfmt, 1024, _text + 3648 /* "sclkd" */, 5) || _SpiceLib.EQSTR(timfmt, 1024, _text + 3656 /* "ticks" */, 5))
+        if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3640 /* SCSVAL = "sclk" */, 4) || _SpiceLib.EQSTR(timfmt, 1024, _text + 3648 /* SCDVAL = "sclkd" */, 5) || _SpiceLib.EQSTR(timfmt, 1024, _text + 3656 /* SCTVAL = "ticks" */, 5))
         {
             if (sclkid[0] != 0)
             {
@@ -1113,7 +1113,7 @@ public unsafe partial class FrmDiffMain
             // For coverage reports we need to change some wording and drop
             // some lines.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 3720 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3728 /* "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3728 /* DGVAL = "dumpg" */, 5))
             {
                 Assign(infmsg + 1 * 1024, 1024, _text + 18096 /* "# Coverage for rotation" */, 23);
             }
@@ -1290,7 +1290,7 @@ public unsafe partial class FrmDiffMain
             // For coverage reports we need to change some wording and drop
             // some lines.
             //
-            if (_SpiceLib.EQSTR(diftyp, 32, _text + 3720 /* "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3728 /* "dumpg" */, 5))
+            if (_SpiceLib.EQSTR(diftyp, 32, _text + 3720 /* DCVAL = "dumpc" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3728 /* DGVAL = "dumpg" */, 5))
             {
                 Assign(infmsg + 1 * 1024, 1024, _text + 18296 /* "# Coverage overlap for rotation" */, 31);
                 Assign(infmsg + 10 * 1024, 1024, _text + 18328 /* "# and rotation" */, 14);
@@ -1308,28 +1308,28 @@ public unsafe partial class FrmDiffMain
         //
         // Fill in time type.
         //
-        if (_SpiceLib.EQSTR(diftyp, 32, _text + 3664 /* "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3672 /* "stats" */, 5))
+        if (_SpiceLib.EQSTR(diftyp, 32, _text + 3664 /* BASVAL = "basic" */, 5) || _SpiceLib.EQSTR(diftyp, 32, _text + 3672 /* STSVAL = "stats" */, 5))
         {
             infprt[tlidx_value - 1] = 0;
             infprt[tlidx_value + 1 - 1] = 0;
         }
         else
         {
-            if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3632 /* "et" */, 2))
+            if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3632 /* ETVAL = "et" */, 2))
             {
                 _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18344 /* "are TDB seconds past J2000" */, 26, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
-            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3656 /* "ticks" */, 5))
+            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3656 /* SCTVAL = "ticks" */, 5))
             {
                 _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18376 /* "are SCLK ticks computed using SCLK ID $" */, 39, infmsg + (tlidx_value - 1) * 1024, 1024);
                 _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
-            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3640 /* "sclk" */, 4))
+            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3640 /* SCSVAL = "sclk" */, 4))
             {
                 _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18416 /* "are SCLKs computed using SCLK ID $" */, 34, infmsg + (tlidx_value - 1) * 1024, 1024);
                 _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
             }
-            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3648 /* "sclkd" */, 5))
+            else if (_SpiceLib.EQSTR(timfmt, 1024, _text + 3648 /* SCDVAL = "sclkd" */, 5))
             {
                 _SpiceLib.REPMC(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, _text + 18456 /* "are decimal SCLKs computed using SCLK ID $" */, 42, infmsg + (tlidx_value - 1) * 1024, 1024);
                 _SpiceLib.REPMI(infmsg + (tlidx_value - 1) * 1024, 1024, _text + 18088 /* "$" */, 1, myscid, infmsg + (tlidx_value - 1) * 1024, 1024);
@@ -1367,7 +1367,7 @@ public unsafe partial class FrmDiffMain
         //
         // Check out.
         //
-        _SpiceLib.CHKOUT(_text + 2048 /* "frmdiff" */, 7);
+        _SpiceLib.CHKOUT(_text + 2048 /* PGMNAM = "frmdiff" */, 7);
 
         //
         // We are done. :-)

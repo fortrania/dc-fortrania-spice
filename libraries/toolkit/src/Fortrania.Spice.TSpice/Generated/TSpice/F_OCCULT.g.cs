@@ -259,16 +259,16 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
-        _TestUtil._NATSPK_core(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), &han1);
+        _TestUtil._NATSPK_core(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), &han1);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 218232 /* "generic.bsp" */, 11, Arg(&_i1, 1), &han2);
+        _TestUtil._TSTSPK_core(_text + 218232 /* SPK2 = "generic.bsp" */, 11, Arg(&_i1, 1), &han2);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._NATPCK_core(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 218248 /* "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
@@ -797,10 +797,10 @@ public unsafe partial class TSpiceMain
         //
         // Start by creating the basic DSK.
         //
-        if (_SpiceLib.EXISTS(_text + 262552 /* "occult_nat.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 262552 /* DSK = "occult_nat.bds" */, 14))
         {
-            _SpiceLib.UNLOAD(_text + 262552 /* "occult_nat.bds" */, 14);
-            _SpiceLib.DELFIL(_text + 262552 /* "occult_nat.bds" */, 14);
+            _SpiceLib.UNLOAD(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
@@ -813,7 +813,7 @@ public unsafe partial class TSpiceMain
         Assign(aframe, 20, _text + 223632 /* "ALPHAFIXED" */, 10);
         Assign(bframe, 20, _text + 178760 /* "BETAFIXED" */, 9);
 
-        _TestUtil._NATDSK_core(_text + 262552 /* "occult_nat.bds" */, 14, aframe, 20, &nlon, &nlat, bframe, 20, &nlon, &nlat);
+        _TestUtil._NATDSK_core(_text + 262552 /* DSK = "occult_nat.bds" */, 14, aframe, 20, &nlon, &nlat, bframe, 20, &nlon, &nlat);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -859,7 +859,7 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, _text + 262552 /* "occult_nat.bds" */, 14);
+        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, _text + 262552 /* DSK = "occult_nat.bds" */, 14);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -885,7 +885,7 @@ public unsafe partial class TSpiceMain
         //
         // Append the patch segment to the existing DSK.
         //
-        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, _text + 262552 /* "occult_nat.bds" */, 14);
+        _TestUtil._T_SECDS2_core(&bodyid, &surfid, frame, 20, &first, &last, &corsys, corpar, bounds, &c, &c, &c, &nlon, &nlat, &makvtl, &usepad, _text + 262552 /* DSK = "occult_nat.bds" */, 14);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -893,13 +893,13 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 262568 /* "Check for non-occultation just prior to transit start, for point BETA and DSK ALPHA. BETA is body 1." */, 100);
 
-        _TestUtil._NATPCK_core(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 262552 /* "occult_nat.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKPOS(_text + 219176 /* "ALPHA" */, 5, Arg(&_d1, 0.0), _text /* "J2000" */, 5, _text + 5248 /* "NONE" */, 4, _text + 190104 /* "sun" */, 3, pos, &lt);
@@ -994,19 +994,19 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&han1);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.SPKUEF(&han2);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 218232 /* "generic.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 218232 /* SPK2 = "generic.bsp" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 262552 /* "occult_nat.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 262552 /* "occult_nat.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 262552 /* DSK = "occult_nat.bds" */, 14);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

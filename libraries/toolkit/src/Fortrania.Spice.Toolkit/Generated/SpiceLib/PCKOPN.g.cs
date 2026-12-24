@@ -370,7 +370,7 @@ public unsafe partial class SpiceLib
         //
         // Just do it. All of the error handling is taken care of for us.
         //
-        DAFONW(name, name_len, _text + 77904 /* "PCK" */, 3, Arg(&_i1, nd), Arg(&_i2, ni), ifname, ifname_len, &ncomr, handle);
+        DAFONW(name, name_len, _text + 77904 /* TYPE = "PCK" */, 3, Arg(&_i1, nd), Arg(&_i2, ni), ifname, ifname_len, &ncomr, handle);
 
         if (FAILED())
         {

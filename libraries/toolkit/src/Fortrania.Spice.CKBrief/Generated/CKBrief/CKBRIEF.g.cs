@@ -472,7 +472,7 @@ public unsafe partial class CKBriefMain
         //
         Assign(line, 256, _text + 24 /* "CKBRIEF -- Version # -- Toolkit Version #" */, 41);
         _SpiceLib.TOSTDO(_text + 72 /* " " */, 1);
-        _SpiceLib.REPMC(line, 256, _text + 80 /* "#" */, 1, _text + 88 /* "6.1.0, June 27, 2014" */, 20, line, 256);
+        _SpiceLib.REPMC(line, 256, _text + 80 /* "#" */, 1, _text + 88 /* VERSN = "6.1.0, June 27, 2014" */, 20, line, 256);
         _SpiceLib.TKVRSN(_text + 112 /* "TOOLKIT" */, 7, hword, 256);
         _SpiceLib.REPMC(line, 256, _text + 80 /* "#" */, 1, hword, 256, line, 256);
         _SpiceLib.TOSTDO(line, 256);
@@ -572,7 +572,7 @@ public unsafe partial class CKBriefMain
         nomerg_value = 0;
         idump_value = 0;
         doall_value = 0;
-        Assign(tout, 256, _text + 3360 /* "ET" */, 2);
+        Assign(tout, 256, _text + 3360 /* ET = "ET" */, 2);
 
         //
         // Reset ancillary strings that will be used in parsing of the
@@ -653,49 +653,49 @@ public unsafe partial class CKBriefMain
                 _SpiceLib.SUFFIX(pass1 + beg_value - 1, end_value - beg_value + 1, Arg(&_i1, 1), pass2, 50000);
                 havfil_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3368 /* "-t" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3368 /* FTDSP = "-t" */, 2))
             {
                 //
                 // Display summary in tabular format.
                 //
                 *tdsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3376 /* "-g" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3376 /* FGROUP = "-g" */, 2))
             {
                 //
                 // Group summaries for objects with the same coverage
                 //
                 *gdsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3384 /* "-rel" */, 4))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3384 /* FREL = "-rel" */, 4))
             {
                 //
                 // Display names of base frames
                 //
                 *fdsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3392 /* "-n" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3392 /* FFNAME = "-n" */, 2))
             {
                 //
                 // Display names of reference frames associated with CK IDs.
                 //
                 *ndsp = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3400 /* "-h" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3400 /* FHELP = "-h" */, 2))
             {
                 //
                 // Print the help.
                 //
                 help_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3408 /* "-v" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3408 /* FVRSN = "-v" */, 2))
             {
                 //
                 // Print the version.
                 //
                 vrsn_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3416 /* "-f" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3416 /* FSFILE = "-f" */, 2))
             {
                 //
                 // We have got a file containing names of the CK, LSK
@@ -720,49 +720,49 @@ public unsafe partial class CKBriefMain
                     end_value = start_value - 1;
                 }
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3424 /* "-utc" */, 4))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3424 /* FUTC = "-utc" */, 4))
             {
                 //
                 // Display times as UTC times.
                 //
-                Assign(tout, 256, _text + 3432 /* "UTC" */, 3);
+                Assign(tout, 256, _text + 3432 /* UTC = "UTC" */, 3);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3440 /* "-sclk" */, 5))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3440 /* FSCLK = "-sclk" */, 5))
             {
                 //
                 // Display times as string SCLK times.
                 //
-                Assign(tout, 256, _text + 3448 /* "SCLK" */, 4);
+                Assign(tout, 256, _text + 3448 /* SCLK = "SCLK" */, 4);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3456 /* "-dpsclk" */, 7))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3456 /* FDPCLK = "-dpsclk" */, 7))
             {
                 //
                 // Display times as DP SCLK or SCLK ticks.
                 //
-                Assign(tout, 256, _text + 3464 /* "TICKS" */, 5);
+                Assign(tout, 256, _text + 3464 /* DPSCLK = "TICKS" */, 5);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3472 /* "-utcdoy" */, 7))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3472 /* FDOY = "-utcdoy" */, 7))
             {
                 //
                 // Display times as UTC/DOY times.
                 //
-                Assign(tout, 256, _text + 3480 /* "UTC/DOY" */, 7);
+                Assign(tout, 256, _text + 3480 /* DOY = "UTC/DOY" */, 7);
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3488 /* "-nm" */, 3))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3488 /* FNOMRG = "-nm" */, 3))
             {
                 //
                 // Set "no-merge" flag.
                 //
                 nomerg_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3496 /* "-dump" */, 5))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3496 /* FDUMP = "-dump" */, 5))
             {
                 //
                 // Set "dump-intervals" flag.
                 //
                 idump_value = 1;
             }
-            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3504 /* "-a" */, 2))
+            else if (IsEqual(pass1 + beg_value - 1, end_value - beg_value + 1, _text + 3504 /* FALL = "-a" */, 2))
             {
                 //
                 // Set "treat-all-as-one" flag.
@@ -992,7 +992,7 @@ public unsafe partial class CKBriefMain
             {
                 _SpiceLib.GETFAT(pass2 + beg_value - 1, end_value - beg_value + 1, arch, 3, type, 3);
 
-                if (IsEqual(type, 3, _text + 3736 /* "CK" */, 2) && IsEqual(arch, 3, _text + 3744 /* "DAF" */, 3))
+                if (IsEqual(type, 3, _text + 3736 /* CK = "CK" */, 2) && IsEqual(arch, 3, _text + 3744 /* DAF = "DAF" */, 3))
                 {
                     //
                     // We don't need to check whether we have enough space

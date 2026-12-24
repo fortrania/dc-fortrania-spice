@@ -467,7 +467,6 @@ public unsafe partial class SpiceLib
         int* slot = (int*)(_state + 60);
         int* value = (int*)(_state + 64);
         int* incr = (int*)(_state + 72);
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int from_value = *from;
         int to_value = *to;
@@ -823,7 +822,7 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            *letter = *Arg(&_c1, value_value + code0_value);
+                            *letter = *ToCharacter(value_value + code0_value);
                             incr_value = no ? 1 : 0;
                         }
                     }
@@ -847,7 +846,7 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            *letter = *Arg(&_c1, value_value + code0_value);
+                            *letter = *ToCharacter(value_value + code0_value);
                             incr_value = no ? 1 : 0;
                         }
                     }

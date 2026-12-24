@@ -261,7 +261,7 @@ public unsafe partial class SpiceLib
         // Next, write the begin comments marker.
         //
         _io.WriteList(ProgramUnits.SPCB2T.Value, *unit);
-        _io.Write(_text + 108440 /* "~NAIF/SPC BEGIN COMMENTS~" */, 25);
+        _io.Write(_text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25);
         iostat = _io.EndWrite();
 
         if (iostat != 0)
@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
         // Finally, write the end comments marker.
         //
         _io.WriteList(ProgramUnits.SPCB2T.Value, *unit);
-        _io.Write(_text + 108568 /* "~NAIF/SPC END COMMENTS~" */, 23);
+        _io.Write(_text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
         iostat = _io.EndWrite();
 
         if (iostat != 0)

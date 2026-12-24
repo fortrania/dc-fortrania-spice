@@ -539,7 +539,6 @@ public unsafe partial class SpiceLib
         int negtiv = 0;
         int fndexp = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int error_value = *error;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
@@ -626,7 +625,7 @@ public unsafe partial class SpiceLib
             //
             // Also get the integer value for the exponent character.
             //
-            iexpch_value = (int)(_text + 38024 /* "^" */)[0];
+            iexpch_value = (int)(_text + 38024 /* EXPCHR = "^" */)[0];
 
             //
             // Initialize some boundary values for error checking while
@@ -806,7 +805,7 @@ public unsafe partial class SpiceLib
             {
                 error_value = 1;
                 Assign(errmsg, errmsg_len, _text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
-                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_c1, letter), 1, errmsg, errmsg_len);
+                REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
                 *error = error_value;
                 *maxdp = maxdp_value;
                 *mindp = mindp_value;

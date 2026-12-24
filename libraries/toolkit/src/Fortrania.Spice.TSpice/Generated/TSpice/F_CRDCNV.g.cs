@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
         // Create the PCK file, load it, and delete it. We need it to get
         // values of radii of naif bodies.
         //
-        _TestUtil._T_PCK08_core(_text + 11768 /* "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._T_PCK08_core(_text + 11768 /* PCK = "test_0008.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 0));
         *ix = ix_value;
         *iy = iy_value;
         *iz = iz_value;

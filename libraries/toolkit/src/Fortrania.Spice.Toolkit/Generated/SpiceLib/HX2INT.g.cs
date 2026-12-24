@@ -395,7 +395,6 @@ public unsafe partial class SpiceLib
         int tmpnum = 0;
         int more = 0;
         int negtiv = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int digbeg_value = *digbeg;
         int digend_value = *digend;
@@ -603,7 +602,7 @@ public unsafe partial class SpiceLib
                 {
                     *error = 1;
                     Assign(errmsg, errmsg_len, _text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_c1, letter), 1, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
                     *digbeg = digbeg_value;
                     *digend = digend_value;
                     *iminus = iminus_value;
@@ -675,7 +674,7 @@ public unsafe partial class SpiceLib
                 {
                     *error = 1;
                     Assign(errmsg, errmsg_len, _text + 71720 /* "ERROR: Illegal character '#' encountered." */, 41);
-                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, Arg(&_c1, letter), 1, errmsg, errmsg_len);
+                    REPMC(errmsg, errmsg_len, _text + 992 /* "#" */, 1, ToCharacter(letter), 1, errmsg, errmsg_len);
                     *digbeg = digbeg_value;
                     *digend = digend_value;
                     *iminus = iminus_value;

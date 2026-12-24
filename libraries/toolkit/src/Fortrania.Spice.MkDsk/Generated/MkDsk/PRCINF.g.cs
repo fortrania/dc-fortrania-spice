@@ -220,7 +220,6 @@ public unsafe partial class MkDskMain
         int i = 0;
         byte* _s1 = _locals + 160;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int first_value = *first;
         if (_SpiceLib.RETURN())
@@ -238,9 +237,9 @@ public unsafe partial class MkDskMain
             // pipe.
             //
 
-            *begmrk = *Arg(&_c1, 92);
+            *begmrk = *ToCharacter(92);
             Assign(begmrk + 1, 79, _text + 2512 /* "begindata" */, 9);
-            *endmrk = *Arg(&_c1, 92);
+            *endmrk = *ToCharacter(92);
             Assign(endmrk + 1, 79, _text + 2528 /* "begintext" */, 9);
 
             Assign(hlptxt, 80, _text + 2544 /* "   MKDSK is a SPICE Toolkit utility program that converts a shape" */, 65);

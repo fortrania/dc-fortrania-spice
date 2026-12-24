@@ -244,7 +244,6 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         double _d1 = 0;
         double _d2 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double delta_value = *delta;
         double first_value = *first;
@@ -301,9 +300,9 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 347456 /* "spk_test_21_v1.bsp" */, 18))
+        if (_SpiceLib.EXISTS(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347456 /* "spk_test_21_v1.bsp" */, 18);
+            _SpiceLib.DELFIL(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18);
             *delta = delta_value;
             *first = first_value;
             *et = et_value;
@@ -323,7 +322,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.SPKOPN(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, _text + 1072 /* " " */, 1, Arg(&_i1, 0), handle);
 
         //
         // Initialize the time and data buffers with values that are
@@ -365,7 +364,7 @@ public unsafe partial class TSpiceMain
         //
         // Initialize segment identifier.
         //
-        Assign(segid, 80, _text + 347480 /* "spkw21 test segment" */, 19);
+        Assign(segid, 80, _text + 347480 /* DEFSID = "spkw21 test segment" */, 19);
 
         //
         // *****************************************************************
@@ -488,9 +487,9 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        Assign(segid, 80, _text + 347480 /* "spkw21 test segment" */, 19);
+        Assign(segid, 80, _text + 347480 /* DEFSID = "spkw21 test segment" */, 19);
 
-        *(segid + 4) = *Arg(&_c1, 7);
+        *(segid + 4) = *ToCharacter(7);
 
         *first = first_value;
         *n = n_value;
@@ -537,7 +536,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        Assign(segid, 80, _text + 347480 /* "spkw21 test segment" */, 19);
+        Assign(segid, 80, _text + 347480 /* DEFSID = "spkw21 test segment" */, 19);
         n_value = 0;
 
         *first = first_value;
@@ -996,7 +995,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete SPK1.
         //
-        _SpiceLib.DELFIL(_text + 347456 /* "spk_test_21_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -1045,7 +1044,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-create SPK1.
         //
-        _SpiceLib.SPKOPN(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, _text + 347456 /* "spk_test_21_v1.bsp" */, 18, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, _text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, Arg(&_i1, 0), handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -1125,7 +1124,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.DAFOPR(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -1417,7 +1416,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         mioidx_value = *mioidx;
         n_value = *n;
-        _SpiceLib.SPKOPA(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, handle);
+        _SpiceLib.SPKOPA(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, handle);
 
         n_value = mxnrec;
         *last = tbuff[n_value - 1];
@@ -1467,7 +1466,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for read access; find the 2nd descriptor.
         //
-        _SpiceLib.DAFOPR(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -1790,7 +1789,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         mioidx_value = *mioidx;
         n_value = *n;
-        _SpiceLib.SPKOPA(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, handle);
+        _SpiceLib.SPKOPA(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, handle);
 
         n_value = mxnrec;
         *last = tbuff[n_value - 1];
@@ -1871,7 +1870,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the file for read access; find the 3rd descriptor.
         //
-        _SpiceLib.DAFOPR(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2176,7 +2175,7 @@ public unsafe partial class TSpiceMain
         //
         // Start out with a generic SPK file.
         //
-        _TestUtil.TSTSPK(_text + 4312 /* "test.bsp" */, 8, Arg(&_i1, 0), han0);
+        _TestUtil.TSTSPK(_text + 4312 /* SPK0 = "test.bsp" */, 8, Arg(&_i1, 0), han0);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2212,7 +2211,7 @@ public unsafe partial class TSpiceMain
 
         Assign(frame, 32, _text /* "J2000" */, 5);
 
-        _SpiceLib.FURNSH(_text + 4312 /* "test.bsp" */, 8);
+        _SpiceLib.FURNSH(_text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2268,7 +2267,7 @@ public unsafe partial class TSpiceMain
             t13rec[j_value - 1] = et_value;
         }
 
-        _SpiceLib.UNLOAD(_text + 4312 /* "test.bsp" */, 8);
+        _SpiceLib.UNLOAD(_text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2368,9 +2367,9 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 347992 /* "spk_test_21_v2.bsp" */, 18))
+        if (_SpiceLib.EXISTS(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 347992 /* "spk_test_21_v2.bsp" */, 18);
+            _SpiceLib.DELFIL(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18);
             *delta = delta_value;
             *first = first_value;
             *et = et_value;
@@ -2390,7 +2389,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.SPKOPN(_text + 347992 /* "spk_test_21_v2.bsp" */, 18, _text + 347992 /* "spk_test_21_v2.bsp" */, 18, Arg(&_i1, 0), han2);
+        _SpiceLib.SPKOPN(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18, _text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18, Arg(&_i1, 0), han2);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2479,7 +2478,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 347992 /* "spk_test_21_v2.bsp" */, 18);
+        _SpiceLib.FURNSH(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2579,7 +2578,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.UNLOAD(_text + 347992 /* "spk_test_21_v2.bsp" */, 18);
+        _SpiceLib.UNLOAD(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2628,7 +2627,7 @@ public unsafe partial class TSpiceMain
         //
         // SPK2 has realistic MDA data.
         //
-        _SpiceLib.DAFOPR(_text + 347992 /* "spk_test_21_v2.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18, handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2762,9 +2761,9 @@ public unsafe partial class TSpiceMain
         first_value = dc[0] + 6400.0;
         *last = dc[1] - 6400.0;
 
-        if (_SpiceLib.EXISTS(_text + 348104 /* "test21sub.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 348104 /* "test21sub.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
             *delta = delta_value;
             *first = first_value;
             *et = et_value;
@@ -2784,7 +2783,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.SPKOPN(_text + 348104 /* "test21sub.bsp" */, 13, _text + 1072 /* " " */, 1, Arg(&_i1, 0), hans);
+        _SpiceLib.SPKOPN(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13, _text + 1072 /* " " */, 1, Arg(&_i1, 0), hans);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -2871,7 +2870,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-open subsetted SPK for DAF search.
         //
-        _SpiceLib.DAFOPR(_text + 348104 /* "test21sub.bsp" */, 13, hans);
+        _SpiceLib.DAFOPR(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13, hans);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3027,7 +3026,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 348104 /* "test21sub.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3053,7 +3052,7 @@ public unsafe partial class TSpiceMain
 
         delta_value = (*last - first_value) / (*nsamp - 1);
 
-        _SpiceLib.FURNSH(_text + 347992 /* "spk_test_21_v2.bsp" */, 18);
+        _SpiceLib.FURNSH(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3102,7 +3101,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.UNLOAD(_text + 347992 /* "spk_test_21_v2.bsp" */, 18);
+        _SpiceLib.UNLOAD(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3124,7 +3123,7 @@ public unsafe partial class TSpiceMain
         //
         // Re-open subsetted SPK for sampling.
         //
-        _SpiceLib.FURNSH(_text + 348104 /* "test21sub.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3173,7 +3172,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.UNLOAD(_text + 348104 /* "test21sub.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3282,7 +3281,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.UNLOAD(_text + 348104 /* "test21sub.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3326,7 +3325,7 @@ public unsafe partial class TSpiceMain
         // We'll use an input segment that has unrealistic data
         // but a large number of records.
         //
-        _SpiceLib.DAFOPR(_text + 347456 /* "spk_test_21_v1.bsp" */, 18, handle);
+        _SpiceLib.DAFOPR(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18, handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3455,9 +3454,9 @@ public unsafe partial class TSpiceMain
         first_value = dc[0] + 10 * _SpiceLib.SPD();
         *last = dc[1] - 10 * _SpiceLib.SPD();
 
-        if (_SpiceLib.EXISTS(_text + 348104 /* "test21sub.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 348104 /* "test21sub.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
             *delta = delta_value;
             *first = first_value;
             *et = et_value;
@@ -3477,7 +3476,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _SpiceLib.SPKOPN(_text + 348104 /* "test21sub.bsp" */, 13, _text + 1072 /* " " */, 1, Arg(&_i1, 0), hans);
+        _SpiceLib.SPKOPN(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13, _text + 1072 /* " " */, 1, Arg(&_i1, 0), hans);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3564,7 +3563,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the subsetted SPK.
         //
-        _SpiceLib.DAFOPR(_text + 348104 /* "test21sub.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13, handle);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3900,7 +3899,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 4312 /* "test.bsp" */, 8);
+        _SpiceLib.DELFIL(_text + 4312 /* SPK0 = "test.bsp" */, 8);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3938,7 +3937,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 347456 /* "spk_test_21_v1.bsp" */, 18);
+        _SpiceLib.DELFIL(_text + 347456 /* SPK1 = "spk_test_21_v1.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3976,7 +3975,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 347992 /* "spk_test_21_v2.bsp" */, 18);
+        _SpiceLib.DELFIL(_text + 347992 /* SPK2 = "spk_test_21_v2.bsp" */, 18);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;
@@ -3995,7 +3994,7 @@ public unsafe partial class TSpiceMain
         mioidx_value = *mioidx;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 348104 /* "test21sub.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 348104 /* SPK21S = "test21sub.bsp" */, 13);
         *delta = delta_value;
         *first = first_value;
         *et = et_value;

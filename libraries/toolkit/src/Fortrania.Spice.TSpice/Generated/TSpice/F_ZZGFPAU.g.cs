@@ -78,15 +78,15 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZGFPAU_passes_UDF(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.UDF(a1, a2);
+            owner.UDF(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -277,16 +277,16 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil._NATPCK_core(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._NATPCK_core(_text + 225912 /* PCK = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK = "nat.pck" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._NATSPK_core(_text + 271160 /* "nat.spk" */, 7, Arg(&_i1, 1), &handle);
+        _TestUtil._NATSPK_core(_text + 271160 /* SPK = "nat.spk" */, 7, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.FURNSH(_text + 271160 /* "nat.spk" */, 7);
+        _SpiceLib.FURNSH(_text + 271160 /* SPK = "nat.spk" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -512,10 +512,10 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK = "nat.pck" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 271160 /* "nat.spk" */, 7);
+        _SpiceLib.DELFIL(_text + 271160 /* SPK = "nat.spk" */, 7);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

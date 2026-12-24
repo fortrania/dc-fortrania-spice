@@ -2017,7 +2017,6 @@ public unsafe partial class SpiceLib
         int* first = (int*)(_state + 102456);
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nd_value = *nd;
         int ni_value = *ni;
@@ -2641,7 +2640,7 @@ public unsafe partial class SpiceLib
         {
             for (i_value = 1; i_value <= crlen; i_value += 1)
             {
-                *(crec + i_value - 1) = *Arg(&_c1, 0);
+                *(crec + i_value - 1) = *ToCharacter(0);
             }
 
             int _last3 = resv_value + 1;
@@ -2653,11 +2652,11 @@ public unsafe partial class SpiceLib
                 //
                 if (i_value == 2)
                 {
-                    *crec = *Arg(&_c1, inteoc);
+                    *crec = *ToCharacter(inteoc);
                 }
                 else
                 {
-                    *crec = *Arg(&_c1, 0);
+                    *crec = *ToCharacter(0);
                 }
 
                 _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
@@ -2791,7 +2790,6 @@ public unsafe partial class SpiceLib
         int* first = (int*)(_state + 102456);
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nd_value = *nd;
         int ni_value = *ni;
@@ -3323,7 +3321,7 @@ public unsafe partial class SpiceLib
         {
             for (i_value = 1; i_value <= crlen; i_value += 1)
             {
-                *(crec + i_value - 1) = *Arg(&_c1, 0);
+                *(crec + i_value - 1) = *ToCharacter(0);
             }
 
             int _last2 = resv_value + 1;

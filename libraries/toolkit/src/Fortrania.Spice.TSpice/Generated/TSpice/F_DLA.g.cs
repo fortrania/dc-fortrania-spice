@@ -227,7 +227,6 @@ public unsafe partial class TSpiceMain
         int _i3 = 0;
         int _i4 = 0;
         double _d1 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int i_value = *i;
         int nfound_value = *nfound;
@@ -292,9 +291,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        if (_SpiceLib.EXISTS(_text + 122632 /* "dlatest0.dla" */, 12))
+        if (_SpiceLib.EXISTS(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122632 /* "dlatest0.dla" */, 12);
+            _SpiceLib.DELFIL(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -318,7 +317,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 1072 /* " " */, 1, _text + 114856 /* "DSK" */, 3, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(_text + 1072 /* " " */, 1, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -364,7 +363,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -385,7 +384,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, han1);
+        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, han1);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -427,7 +426,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DELFIL(_text + 122632 /* "dlatest0.dla" */, 12);
+        _SpiceLib.DELFIL(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -473,7 +472,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* "dlatest0.dla" */, 12, _text + 1072 /* " " */, 1, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 1072 /* " " */, 1, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -519,7 +518,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* "dlatest0.dla" */, 12, Arg(&_c1, 0), 1, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ToCharacter(0), 1, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -565,7 +564,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = -1;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, handle);
+        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, handle);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -613,7 +612,7 @@ public unsafe partial class TSpiceMain
 
         *ncomch = 0;
 
-        _SpiceLib.DLAOPN(_text + 122632 /* "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* "dlatest0.dla" */, 12, ncomch, han0);
+        _SpiceLib.DLAOPN(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122632 /* DLA0 = "dlatest0.dla" */, 12, ncomch, han0);
 
         //
         // Close file and re-open for read access.
@@ -639,7 +638,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DASOPR(_text + 122632 /* "dlatest0.dla" */, 12, han0);
+        _SpiceLib.DASOPR(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12, han0);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -818,9 +817,9 @@ public unsafe partial class TSpiceMain
         // Note that we can't use a DSK for these tests, since DSKs don't
         // contain character data.
         //
-        if (_SpiceLib.EXISTS(_text + 122888 /* "dlatest1.dla" */, 12))
+        if (_SpiceLib.EXISTS(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122888 /* "dlatest1.dla" */, 12);
+            _SpiceLib.DELFIL(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -848,7 +847,7 @@ public unsafe partial class TSpiceMain
         //
         *ncomch = 4096;
 
-        _SpiceLib.DLAOPN(_text + 122888 /* "dlatest1.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122888 /* "dlatest1.dla" */, 12, ncomch, han1);
+        _SpiceLib.DLAOPN(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12, _text + 114856 /* "DSK" */, 3, _text + 122888 /* DLA1 = "dlatest1.dla" */, 12, ncomch, han1);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -1073,7 +1072,7 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        _SpiceLib.DASOPR(_text + 122888 /* "dlatest1.dla" */, 12, han1);
+        _SpiceLib.DASOPR(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12, han1);
         *i = i_value;
         *nfound = nfound_value;
         *nseg = nseg_value;
@@ -3114,9 +3113,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        if (_SpiceLib.EXISTS(_text + 122632 /* "dlatest0.dla" */, 12))
+        if (_SpiceLib.EXISTS(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122632 /* "dlatest0.dla" */, 12);
+            _SpiceLib.DELFIL(_text + 122632 /* DLA0 = "dlatest0.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;
@@ -3159,9 +3158,9 @@ public unsafe partial class TSpiceMain
         xsizei_value = *xsizei;
         found_value = *found;
 
-        if (_SpiceLib.EXISTS(_text + 122888 /* "dlatest1.dla" */, 12))
+        if (_SpiceLib.EXISTS(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 122888 /* "dlatest1.dla" */, 12);
+            _SpiceLib.DELFIL(_text + 122888 /* DLA1 = "dlatest1.dla" */, 12);
             *i = i_value;
             *nfound = nfound_value;
             *nseg = nseg_value;

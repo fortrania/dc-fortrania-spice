@@ -205,7 +205,6 @@ public unsafe partial class TSpiceMain
         int _i1 = 0;
         double _d1 = 0;
         double _d2 = 0;
-        byte _c1 = 0;
 
         //
         // Begin every test family with an open call.
@@ -329,7 +328,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 99544 /* "Case with non-printing characters in SEGID." */, 43);
 
-        *(segid + 4) = *Arg(&_c1, 7);
+        *(segid + 4) = *ToCharacter(7);
 
         _SpiceLib.CKW02(&handle, &begtim, &endtim, &inst, @ref, 8, segid, 42, &nrec, start, stop, quats, avvs, rates);
 

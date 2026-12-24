@@ -30,15 +30,15 @@ public unsafe partial class Support
 
     private static void _NSPOPL_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
-        Support library = Unsafe.As<Support>(target);
-        library.Context.StaticLayoutArena.Push();
+        Support owner = Unsafe.As<Support>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.NSPWLN(a1, a1_len);
+            owner.NSPWLN(a1, a1_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

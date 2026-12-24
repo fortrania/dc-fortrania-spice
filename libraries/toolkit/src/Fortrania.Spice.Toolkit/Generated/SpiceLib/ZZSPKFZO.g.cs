@@ -879,7 +879,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+        _CHKIN_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
 
         if (*pass1 != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
         {
@@ -891,7 +891,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -950,7 +950,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -971,7 +971,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
                 _ERRCH_core(_text + 992 /* "#" */, 1, @ref, ref_len);
                 SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -984,7 +984,7 @@ public unsafe partial class SpiceLib
             if (type == inertl)
             {
                 _ZZSPKFAO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, &dlt);
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1005,7 +1005,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1034,7 +1034,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                    _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                     return;
                 }
 
@@ -1049,7 +1049,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1076,7 +1076,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+                _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
                 return;
             }
 
@@ -1098,7 +1098,7 @@ public unsafe partial class SpiceLib
             MXVG(corxfm, state, Arg(&_i1, 6), Arg(&_i2, 6), starg);
         }
 
-        _CHKOUT_core(_text + 243888 /* "ZZSPKFZO" */, 8);
+        _CHKOUT_core(_text + 243888 /* RNAME = "ZZSPKFZO" */, 8);
         return;
     }
 

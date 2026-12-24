@@ -625,9 +625,9 @@ public unsafe partial class TSpiceMain
         //
         // Create a CK file with data for five objects.
         //
-        if (_SpiceLib.EXISTS(_text + 95552 /* "ckcov.bc" */, 8))
+        if (_SpiceLib.EXISTS(_text + 95552 /* CK = "ckcov.bc" */, 8))
         {
-            _SpiceLib.DELFIL(_text + 95552 /* "ckcov.bc" */, 8);
+            _SpiceLib.DELFIL(_text + 95552 /* CK = "ckcov.bc" */, 8);
             *dltang = dltang_value;
             *first = first_value;
             *last = last_value;
@@ -670,7 +670,7 @@ public unsafe partial class TSpiceMain
             useav_value = *useav;
         }
 
-        _SpiceLib.CKOPN(_text + 95552 /* "ckcov.bc" */, 8, _text + 95552 /* "ckcov.bc" */, 8, Arg(&_i1, 0), handle);
+        _SpiceLib.CKOPN(_text + 95552 /* CK = "ckcov.bc" */, 8, _text + 95552 /* CK = "ckcov.bc" */, 8, Arg(&_i1, 0), handle);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -4483,7 +4483,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -4709,7 +4709,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5038,7 +5038,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -5264,7 +5264,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -5603,7 +5603,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, tol, _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, tol, _text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -5829,7 +5829,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, tol, _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, tol, _text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6210,7 +6210,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -6436,7 +6436,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -6786,7 +6786,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -7012,7 +7012,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7349,7 +7349,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -7575,7 +7575,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -7904,7 +7904,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -8130,7 +8130,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 1), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -8469,7 +8469,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, tol, _text + 1584 /* "SCLK" */, 4, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, tol, _text + 1584 /* "SCLK" */, 4, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -8695,7 +8695,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, tol, _text + 1584 /* "SCLK" */, 4, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, tol, _text + 1584 /* "SCLK" */, 4, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9035,7 +9035,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -9261,7 +9261,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -9611,7 +9611,7 @@ public unsafe partial class TSpiceMain
                     useav_value = *useav;
                 }
 
-                _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, cover);
+                _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, cover);
 
                 *dltang = dltang_value;
                 *first = first_value;
@@ -9837,7 +9837,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Compare CKCOV results against those from T_CKCOV.
                     //
-                    T_CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, tmpwin);
+                    T_CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[i_value - 1], Arg(&_i1, 0), _text + 96648 /* "INTERVAL" */, 8, Arg(&_d1, 1.0), _text + 96480 /* "TDB" */, 3, tmpwin);
                     *dltang = dltang_value;
                     *first = first_value;
                     *last = last_value;
@@ -10018,7 +10018,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 97032 /* "UTC" */, 3, cover);
+        _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 97032 /* "UTC" */, 3, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10105,7 +10105,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, -1.0), _text + 96480 /* "TDB" */, 3, cover);
+        _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, -1.0), _text + 96480 /* "TDB" */, 3, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10192,7 +10192,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 95552 /* "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 97160 /* "FILE" */, 4, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
+        _SpiceLib.CKCOV(_text + 95552 /* CK = "ckcov.bc" */, 8, &inst[1], Arg(&_i1, 0), _text + 97160 /* "FILE" */, 4, Arg(&_d1, 0.0), _text + 96480 /* "TDB" */, 3, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10279,7 +10279,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.TXTOPN(_text + 97208 /* "ckcov.xc" */, 8, xunit);
+        _SpiceLib.TXTOPN(_text + 97208 /* XFRCK = "ckcov.xc" */, 8, xunit);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10321,7 +10321,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DAFBT(_text + 95552 /* "ckcov.bc" */, 8, xunit);
+        _SpiceLib.DAFBT(_text + 95552 /* CK = "ckcov.bc" */, 8, xunit);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10365,7 +10365,7 @@ public unsafe partial class TSpiceMain
 
         _io.Require(_io.Close(ProgramUnits.F_CKCOV.Value, *xunit));
 
-        _SpiceLib.CKCOV(_text + 97208 /* "ckcov.xc" */, 8, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(_text + 97208 /* XFRCK = "ckcov.xc" */, 8, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10452,7 +10452,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _TestUtil.TSTSPK(_text + 97288 /* "ckcov.bsp" */, 9, Arg(&_i1, 0), handle);
+        _TestUtil.TSTSPK(_text + 97288 /* SPK = "ckcov.bsp" */, 9, Arg(&_i1, 0), handle);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10494,7 +10494,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 97288 /* "ckcov.bsp" */, 9, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(_text + 97288 /* SPK = "ckcov.bsp" */, 9, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
 
         *dltang = dltang_value;
         *first = first_value;
@@ -10581,7 +10581,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _TestUtil.TSTEK(_text + 97360 /* "ckcov.bes" */, 9, Arg(&_i1, 1), Arg(&_i2, 20), Arg(&_i3, 0), handle);
+        _TestUtil.TSTEK(_text + 97360 /* EK = "ckcov.bes" */, 9, Arg(&_i1, 1), Arg(&_i2, 20), Arg(&_i3, 0), handle);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10623,7 +10623,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKCOV(_text + 97360 /* "ckcov.bes" */, 9, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
+        _SpiceLib.CKCOV(_text + 97360 /* EK = "ckcov.bes" */, 9, &inst[0], Arg(&_i1, 0), _text + 96192 /* "SEGMENT" */, 7, Arg(&_d1, 0.0), _text + 1584 /* "SCLK" */, 4, cover);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -10806,7 +10806,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.INSRTI(&inst[i_value - 1], xids);
         }
 
-        _SpiceLib.CKOBJ(_text + 95552 /* "ckcov.bc" */, 8, ids);
+        _SpiceLib.CKOBJ(_text + 95552 /* CK = "ckcov.bc" */, 8, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11073,7 +11073,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INSRTI(Arg(&_i1, -1000000), ids);
 
-        _SpiceLib.CKOBJ(_text + 95552 /* "ckcov.bc" */, 8, ids);
+        _SpiceLib.CKOBJ(_text + 95552 /* CK = "ckcov.bc" */, 8, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11296,7 +11296,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKOBJ(_text + 97208 /* "ckcov.xc" */, 8, ids);
+        _SpiceLib.CKOBJ(_text + 97208 /* XFRCK = "ckcov.xc" */, 8, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11382,7 +11382,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKOBJ(_text + 97288 /* "ckcov.bsp" */, 9, ids);
+        _SpiceLib.CKOBJ(_text + 97288 /* SPK = "ckcov.bsp" */, 9, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11468,7 +11468,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.CKOBJ(_text + 97360 /* "ckcov.bes" */, 9, ids);
+        _SpiceLib.CKOBJ(_text + 97360 /* EK = "ckcov.bes" */, 9, ids);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11513,7 +11513,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 95552 /* "ckcov.bc" */, 8);
+        _SpiceLib.DELFIL(_text + 95552 /* CK = "ckcov.bc" */, 8);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11555,7 +11555,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DELFIL(_text + 97208 /* "ckcov.xc" */, 8);
+        _SpiceLib.DELFIL(_text + 97208 /* XFRCK = "ckcov.xc" */, 8);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11597,7 +11597,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DELFIL(_text + 97288 /* "ckcov.bsp" */, 9);
+        _SpiceLib.DELFIL(_text + 97288 /* SPK = "ckcov.bsp" */, 9);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;
@@ -11639,7 +11639,7 @@ public unsafe partial class TSpiceMain
         subtyp_value = *subtyp;
         useav_value = *useav;
 
-        _SpiceLib.DELFIL(_text + 97360 /* "ckcov.bes" */, 9);
+        _SpiceLib.DELFIL(_text + 97360 /* EK = "ckcov.bes" */, 9);
         *dltang = dltang_value;
         *first = first_value;
         *last = last_value;

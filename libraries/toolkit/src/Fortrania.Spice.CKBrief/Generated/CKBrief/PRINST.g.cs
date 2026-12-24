@@ -268,7 +268,7 @@ public unsafe partial class CKBriefMain
             _SpiceLib.CCIFRM(Arg(&_i1, 3), id, &frcode, idline, 256, &hint, &found);
             if (!(found != 0))
             {
-                Assign(idline, 256, _text + 6304 /* "NO FRAME FOR #" */, 14);
+                Assign(idline, 256, _text + 6304 /* UNKFL = "NO FRAME FOR #" */, 14);
                 _SpiceLib.REPMI(idline, 256, _text + 80 /* "#" */, 1, id, idline, 256);
             }
         }
@@ -285,15 +285,15 @@ public unsafe partial class CKBriefMain
 
         if (avflag_value == 2)
         {
-            Assign(avline, 256, _text + 6320 /* "*" */, 1);
+            Assign(avline, 256, _text + 6320 /* AVMVAL = "*" */, 1);
         }
         else if (avflag_value == 1)
         {
-            Assign(avline, 256, _text + 6328 /* "Y" */, 1);
+            Assign(avline, 256, _text + 6328 /* YESVAL = "Y" */, 1);
         }
         else
         {
-            Assign(avline, 256, _text + 6336 /* "N" */, 1);
+            Assign(avline, 256, _text + 6336 /* NOVAL = "N" */, 1);
         }
 
         _SpiceLib.FRMNAM(frame, fnline, 256);
@@ -301,7 +301,7 @@ public unsafe partial class CKBriefMain
         {
             if (*frame == 0)
             {
-                Assign(fnline, 256, _text + 6344 /* "MIXED" */, 5);
+                Assign(fnline, 256, _text + 6344 /* MXDVAL = "MIXED" */, 5);
             }
             else
             {
@@ -332,10 +332,10 @@ public unsafe partial class CKBriefMain
             // Check whether coverage is the same as previous one and
             // reassign begin and end time to 'same' flag if so.
             //
-            if (tbegin_value == tbprev_value && tend_value == teprev_value && !IsEqual(tbline, 256, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23) && !IsEqual(teline, 256, _text + 6376 /* "NEED LSK AND SCLK FILES" */, 23))
+            if (tbegin_value == tbprev_value && tend_value == teprev_value && !IsEqual(tbline, 256, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23) && !IsEqual(teline, 256, _text + 6376 /* NOTIME = "NEED LSK AND SCLK FILES" */, 23))
             {
-                Assign(tbline, 256, _text + 6400 /* "   -- same --" */, 13);
-                Assign(teline, 256, _text + 6400 /* "   -- same --" */, 13);
+                Assign(tbline, 256, _text + 6400 /* SAMEFL = "   -- same --" */, 13);
+                Assign(teline, 256, _text + 6400 /* SAMEFL = "   -- same --" */, 13);
             }
 
             //

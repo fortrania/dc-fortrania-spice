@@ -225,7 +225,6 @@ public unsafe partial class TSpiceMain
         byte* tststr = _locals + 1065;
         int lun = 0;
         int iostat = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arch_value = *arch;
         int addftp_value = *addftp;
@@ -318,7 +317,7 @@ public unsafe partial class TSpiceMain
                     // Replace the "<13>" in the first cluster with
                     // "<10>" to generate the error.
                     //
-                    *(ftpstr + (_SpiceLib.RTRIM(lftbkt, 6) + 2) - 1) = *Arg(&_c1, 10);
+                    *(ftpstr + (_SpiceLib.RTRIM(lftbkt, 6) + 2) - 1) = *ToCharacter(10);
                 }
 
                 //
@@ -403,7 +402,7 @@ public unsafe partial class TSpiceMain
                     // Replace the "<13>" in the first cluster with
                     // "<10>" to generate the error.
                     //
-                    *(ftpstr + (_SpiceLib.RTRIM(lftbkt, 6) + 2) - 1) = *Arg(&_c1, 10);
+                    *(ftpstr + (_SpiceLib.RTRIM(lftbkt, 6) + 2) - 1) = *ToCharacter(10);
                 }
 
                 //

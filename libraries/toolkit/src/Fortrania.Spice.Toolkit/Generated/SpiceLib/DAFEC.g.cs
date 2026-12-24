@@ -752,7 +752,6 @@ public unsafe partial class SpiceLib
         int eol = 0;
         int found = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int bufsiz_value = *bufsiz;
         int done_value = *done;
@@ -787,8 +786,8 @@ public unsafe partial class SpiceLib
             first_value = 0;
             nfiles_value = 0;
             lsthan_value = 0;
-            *eocmrk = *Arg(&_c1, inteoc);
-            *eolmrk = *Arg(&_c1, inteol);
+            *eocmrk = *ToCharacter(inteoc);
+            *eolmrk = *ToCharacter(inteol);
 
             for (i = 1; i <= ftsize; i += 1)
             {

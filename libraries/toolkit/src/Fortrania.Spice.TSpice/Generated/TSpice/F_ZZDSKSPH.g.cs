@@ -313,9 +313,9 @@ public unsafe partial class TSpiceMain
         //
         // Create and load the PCK; keep the file.
         //
-        if (_SpiceLib.EXISTS(_text + 503816 /* "zzdsksph_test0.tpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 503816 /* "zzdsksph_test0.tpc" */, 18);
+            _SpiceLib.DELFIL(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         //
         // We'll use FURNSH to perform the load; this'll save grief later.
         //
-        _TestUtil.TSTPCK(_text + 503816 /* "zzdsksph_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -359,7 +359,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503816 /* "zzdsksph_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -551,9 +551,9 @@ public unsafe partial class TSpiceMain
         // separate kernels for the different target bodies.
         //
 
-        if (_SpiceLib.EXISTS(_text + 503896 /* "zzdsksph_topo.tf" */, 16))
+        if (_SpiceLib.EXISTS(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 503896 /* "zzdsksph_topo.tf" */, 16);
+            _SpiceLib.DELFIL(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -574,9 +574,9 @@ public unsafe partial class TSpiceMain
             j_value = *j;
         }
 
-        if (_SpiceLib.EXISTS(_text + 503920 /* "zzdsksph_topo.bsp" */, 17))
+        if (_SpiceLib.EXISTS(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 503920 /* "zzdsksph_topo.bsp" */, 17);
+            _SpiceLib.DELFIL(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -597,7 +597,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
         }
 
-        _TestUtil.T_TOPKER(_text + 503896 /* "zzdsksph_topo.tf" */, 16, _text + 503920 /* "zzdsksph_topo.bsp" */, 17, target, 32, frames, 32, Arg(&_i1, nsites), sitids, sitnms, 32, sitpos, sitfnm, 32, sitfid, first, last, axes, angles);
+        _TestUtil.T_TOPKER(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16, _text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17, target, 32, frames, 32, Arg(&_i1, nsites), sitids, sitnms, 32, sitpos, sitfnm, 32, sitfid, first, last, axes, angles);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -620,7 +620,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the kernels.
         //
-        _SpiceLib.FURNSH(_text + 503896 /* "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.FURNSH(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503920 /* "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.FURNSH(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -682,9 +682,9 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        if (_SpiceLib.EXISTS(_text + 504016 /* "zzdsksph_test0.bds" */, 18))
+        if (_SpiceLib.EXISTS(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+            _SpiceLib.DELFIL(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -830,7 +830,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -942,7 +942,7 @@ public unsafe partial class TSpiceMain
 
         *makvtl = 0;
 
-        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
 
         //
         // The fifth segment of the file will be centered at a point
@@ -1005,7 +1005,7 @@ public unsafe partial class TSpiceMain
 
         *makvtl = 0;
 
-        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
 
         //
         // The sixth segment of the file will be centered at a point
@@ -1067,7 +1067,7 @@ public unsafe partial class TSpiceMain
 
         *makvtl = 0;
 
-        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1091,9 +1091,9 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        if (_SpiceLib.EXISTS(_text + 504184 /* "zzdsksph_test1.bds" */, 18))
+        if (_SpiceLib.EXISTS(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 504184 /* "zzdsksph_test1.bds" */, 18);
+            _SpiceLib.DELFIL(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -1147,7 +1147,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504184 /* "zzdsksph_test1.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -1187,7 +1187,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, c, c, a, nlon, nlat, makvtl, _text + 504184 /* "zzdsksph_test1.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, c, c, a, nlon, nlat, makvtl, _text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -1223,7 +1223,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504184 /* "zzdsksph_test1.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -1356,7 +1356,7 @@ public unsafe partial class TSpiceMain
         // The minimum radius should match the bound in the dscriptor.
         //
 
-        _SpiceLib.DASOPR(_text + 504016 /* "zzdsksph_test0.bds" */, 18, handle);
+        _SpiceLib.DASOPR(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18, handle);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -2171,7 +2171,7 @@ public unsafe partial class TSpiceMain
         //
         // Load Saturn DSK; leave Mars DSK loaded.
         //
-        _SpiceLib.FURNSH(_text + 504184 /* "zzdsksph_test1.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -2254,7 +2254,7 @@ public unsafe partial class TSpiceMain
         // The minimum radius should match the bound in the dscriptor.
         //
 
-        _SpiceLib.DASOPR(_text + 504184 /* "zzdsksph_test1.bds" */, 18, handle);
+        _SpiceLib.DASOPR(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18, handle);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -3065,7 +3065,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.UNLOAD(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -3192,7 +3192,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -3265,7 +3265,7 @@ public unsafe partial class TSpiceMain
 
         *offmag = _SpiceLib.VNORM(offset);
 
-        _SpiceLib.DASOPR(_text + 504016 /* "zzdsksph_test0.bds" */, 18, handle);
+        _SpiceLib.DASOPR(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18, handle);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4055,7 +4055,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.UNLOAD(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4117,7 +4117,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4137,7 +4137,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 503920 /* "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.UNLOAD(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4199,7 +4199,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503920 /* "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.FURNSH(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4219,7 +4219,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 503896 /* "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.UNLOAD(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4281,7 +4281,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503896 /* "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.FURNSH(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4557,7 +4557,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 503816 /* "zzdsksph_test0.tpc" */, 18);
+        _SpiceLib.DELFIL(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4577,7 +4577,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 503896 /* "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.DELFIL(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4597,7 +4597,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 503920 /* "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.DELFIL(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4617,7 +4617,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 504016 /* "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.DELFIL(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4637,7 +4637,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 504184 /* "zzdsksph_test1.bds" */, 18);
+        _SpiceLib.DELFIL(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;

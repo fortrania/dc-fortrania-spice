@@ -395,7 +395,7 @@ public unsafe partial class InspektMain
         // See which attribute is requested and load the value into
         // the output string.
         //
-        if (IsEqual(attr, attr_len, _text + 816 /* "FORMAT" */, 6))
+        if (IsEqual(attr, attr_len, _text + 816 /* FMT = "FORMAT" */, 6))
         {
             if (IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7))
             {
@@ -423,7 +423,7 @@ public unsafe partial class InspektMain
                 Assign(cattr, cattr_len, fmts + (id_value - 1) * 128, 128);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 872 /* "TYPE" */, 4))
+        else if (IsEqual(attr, attr_len, _text + 872 /* TYPE = "TYPE" */, 4))
         {
             if (lenths[id_value - 1] > 0)
             {
@@ -434,28 +434,28 @@ public unsafe partial class InspektMain
                 _SpiceLib.REPMC(pvalue + (types[id_value - 1] - 1) * 64, 64, _text + 704 /* "#" */, 1, _text + 880 /* "*" */, 1, cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 888 /* "ID" */, 2))
+        else if (IsEqual(attr, attr_len, _text + 888 /* CID = "ID" */, 2))
         {
             _SpiceLib.INTSTR(id, cattr, cattr_len);
             id_value = *id;
         }
-        else if (IsEqual(attr, attr_len, _text + 896 /* "ALIAS" */, 5))
+        else if (IsEqual(attr, attr_len, _text + 896 /* ALIAS = "ALIAS" */, 5))
         {
             Assign(cattr, cattr_len, aliass + (id_value - 1) * 64, 64);
         }
-        else if (IsEqual(attr, attr_len, _text + 904 /* "TABLE" */, 5))
+        else if (IsEqual(attr, attr_len, _text + 904 /* TABVAL = "TABLE" */, 5))
         {
             Assign(cattr, cattr_len, tables + (id_value - 1) * 64, 64);
         }
-        else if (IsEqual(attr, attr_len, _text + 912 /* "JUSTIFICATION" */, 13))
+        else if (IsEqual(attr, attr_len, _text + 912 /* JUST = "JUSTIFICATION" */, 13))
         {
             Assign(cattr, cattr_len, justs + (id_value - 1) * 8, 8);
         }
-        else if (IsEqual(attr, attr_len, _text + 928 /* "COLNAM" */, 6))
+        else if (IsEqual(attr, attr_len, _text + 928 /* CNAME = "COLNAM" */, 6))
         {
             Assign(cattr, cattr_len, cnames + (id_value - 1) * 64, 64);
         }
-        else if (IsEqual(attr, attr_len, _text + 936 /* "WIDTH" */, 5))
+        else if (IsEqual(attr, attr_len, _text + 936 /* WIDTH = "WIDTH" */, 5))
         {
             if (types[id_value - 1] == time && IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7) && widths[id_value - 1] < 0)
             {
@@ -490,7 +490,7 @@ public unsafe partial class InspektMain
                 _SpiceLib.INTSTR(&widths[id_value - 1], cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 944 /* "INDEXED" */, 7))
+        else if (IsEqual(attr, attr_len, _text + 944 /* INDXD = "INDEXED" */, 7))
         {
             if (indexd[id_value - 1] != 0)
             {
@@ -501,7 +501,7 @@ public unsafe partial class InspektMain
                 Assign(cattr, cattr_len, _text + 960 /* "NO" */, 2);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 968 /* "NULLOK" */, 6))
+        else if (IsEqual(attr, attr_len, _text + 968 /* NOK = "NULLOK" */, 6))
         {
             if (nullok[id_value - 1] != 0)
             {
@@ -512,7 +512,7 @@ public unsafe partial class InspektMain
                 Assign(cattr, cattr_len, _text + 960 /* "NO" */, 2);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 976 /* "SIZE" */, 4))
+        else if (IsEqual(attr, attr_len, _text + 976 /* SIZE = "SIZE" */, 4))
         {
             if (sizes[id_value - 1] == var)
             {
@@ -523,7 +523,7 @@ public unsafe partial class InspektMain
                 _SpiceLib.INTSTR(&sizes[id_value - 1], cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 1000 /* "HANDLES" */, 7))
+        else if (IsEqual(attr, attr_len, _text + 1000 /* HNDL = "HANDLES" */, 7))
         {
             i_value = 1;
             Assign(cattr, cattr_len, _text + 16 /* " " */, 1);
@@ -551,7 +551,7 @@ public unsafe partial class InspektMain
 
             _SpiceLib.REPMC(cattr, cattr_len, _text + 704 /* "#" */, 1, _text + 16 /* " " */, 1, cattr, cattr_len);
         }
-        else if (IsEqual(attr, attr_len, _text + 1016 /* "NAME" */, 4))
+        else if (IsEqual(attr, attr_len, _text + 1016 /* NAMVAL = "NAME" */, 4))
         {
             Assign(cattr, cattr_len, names + (id_value - 1) * 64, 64);
         }
@@ -708,11 +708,11 @@ public unsafe partial class InspektMain
         //
         *num = 1;
 
-        if (IsEqual(attr, attr_len, _text + 888 /* "ID" */, 2))
+        if (IsEqual(attr, attr_len, _text + 888 /* CID = "ID" */, 2))
         {
             iattr[0] = id_value;
         }
-        else if (IsEqual(attr, attr_len, _text + 936 /* "WIDTH" */, 5))
+        else if (IsEqual(attr, attr_len, _text + 936 /* WIDTH = "WIDTH" */, 5))
         {
             if (types[id_value - 1] == time && IsEqual(fmts + (id_value - 1) * 128, 128, _text + 824 /* "DEFAULT" */, 7) && widths[id_value - 1] < 0)
             {
@@ -749,15 +749,15 @@ public unsafe partial class InspektMain
                 iattr[0] = widths[id_value - 1];
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 976 /* "SIZE" */, 4))
+        else if (IsEqual(attr, attr_len, _text + 976 /* SIZE = "SIZE" */, 4))
         {
             iattr[0] = sizes[id_value - 1];
         }
-        else if (IsEqual(attr, attr_len, _text + 1000 /* "HANDLES" */, 7))
+        else if (IsEqual(attr, attr_len, _text + 1000 /* HNDL = "HANDLES" */, 7))
         {
             _SpiceLib.SYGETI(names + (id_value - 1) * 64, 64, nams, 64, ptrs, hndls, num, iattr, gotone);
         }
-        else if (IsEqual(attr, attr_len, _text + 872 /* "TYPE" */, 4))
+        else if (IsEqual(attr, attr_len, _text + 872 /* TYPE = "TYPE" */, 4))
         {
             iattr[0] = types[id_value - 1];
         }
@@ -1554,7 +1554,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        if (IsEqual(attr, attr_len, _text + 816 /* "FORMAT" */, 6))
+        if (IsEqual(attr, attr_len, _text + 816 /* FMT = "FORMAT" */, 6))
         {
             //
             // We shall adjust the widths of this column if the format
@@ -1612,11 +1612,11 @@ public unsafe partial class InspektMain
                 Assign(fmts + (id_value - 1) * 128, 128, cattr, cattr_len);
             }
         }
-        else if (IsEqual(attr, attr_len, _text + 896 /* "ALIAS" */, 5))
+        else if (IsEqual(attr, attr_len, _text + 896 /* ALIAS = "ALIAS" */, 5))
         {
             Assign(aliass + (id_value - 1) * 64, 64, cattr, cattr_len);
         }
-        else if (IsEqual(attr, attr_len, _text + 912 /* "JUSTIFICATION" */, 13))
+        else if (IsEqual(attr, attr_len, _text + 912 /* JUST = "JUSTIFICATION" */, 13))
         {
             Assign(justs + (id_value - 1) * 8, 8, cattr, cattr_len);
         }
@@ -1748,7 +1748,7 @@ public unsafe partial class InspektMain
             return;
         }
 
-        if (IsEqual(attr, attr_len, _text + 936 /* "WIDTH" */, 5))
+        if (IsEqual(attr, attr_len, _text + 936 /* WIDTH = "WIDTH" */, 5))
         {
             widths[id_value - 1] = iattr[0];
         }
@@ -2906,7 +2906,7 @@ public unsafe partial class InspektMain
         {
             if (*num <= 1)
             {
-                Assign(cattr, cattr_len, _text + 2864 /* "<absent>" */, 8);
+                Assign(cattr, cattr_len, _text + 2864 /* NOCOLM = "<absent>" */, 8);
             }
             else
             {
@@ -2964,7 +2964,7 @@ public unsafe partial class InspektMain
 
             if (*num <= 1)
             {
-                Assign(cattr, cattr_len, _text + 2864 /* "<absent>" */, 8);
+                Assign(cattr, cattr_len, _text + 2864 /* NOCOLM = "<absent>" */, 8);
             }
             else
             {
@@ -2985,7 +2985,7 @@ public unsafe partial class InspektMain
         {
             if (*num == 1)
             {
-                Assign(cattr, cattr_len, _text + 2880 /* "<null>" */, 6);
+                Assign(cattr, cattr_len, _text + 2880 /* NULCOL = "<null>" */, 6);
             }
             else
             {

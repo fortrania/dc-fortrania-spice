@@ -40,29 +40,29 @@ public unsafe partial class TSpiceMain
 
     private static bool _F_ZZDSKBSR_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.ZZDSKBDC(a1, a2, a3);
+            return owner.ZZDSKBDC(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_ZZDSKBSR_passes_ZZDSKNOT(object target, int* a1, int* a2, double* a3)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.ZZDSKNOT(a1, a2, a3);
+            return owner.ZZDSKNOT(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 

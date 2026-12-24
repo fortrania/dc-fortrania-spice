@@ -416,7 +416,6 @@ public unsafe partial class SpiceLib
         int total = 0;
         int found = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int unit_value = *unit;
 
@@ -533,8 +532,8 @@ public unsafe partial class SpiceLib
         // all the comments.  Assign initial values for SPACE, RECORD,
         // and START.
         //
-        *@null = *Arg(&_c1, 0);
-        *eot = *Arg(&_c1, 4);
+        *@null = *ToCharacter(0);
+        *eot = *ToCharacter(4);
         space = 0;
         Assign(record, 1000, _text + 488 /* " " */, 1);
         start = 0;

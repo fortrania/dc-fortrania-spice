@@ -279,7 +279,7 @@ public unsafe partial class SpiceLib
                     _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
                     _io.Write(line, margin);
                     _io.Write(dvalue);
-                    _io.Write(_text + 92424 /* ", " */, 2);
+                    _io.Write(_text + 92424 /* COMMA = ", " */, 2);
                     iostat = _io.EndWrite();
                 }
                 else
@@ -301,7 +301,7 @@ public unsafe partial class SpiceLib
                 _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
                 _io.Write(line, margin);
                 _io.Write(dvalue);
-                _io.Write(_text + 149280 /* "  )" */, 3);
+                _io.Write(_text + 149280 /* RPAREN = "  )" */, 3);
                 iostat = _io.EndWrite();
             }
             else
@@ -310,7 +310,7 @@ public unsafe partial class SpiceLib
                 _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
                 _io.Write(line, margin);
                 _io.Write(dvalue);
-                _io.Write(_text + 92424 /* ", " */, 2);
+                _io.Write(_text + 92424 /* COMMA = ", " */, 2);
                 iostat = _io.EndWrite();
             }
         }

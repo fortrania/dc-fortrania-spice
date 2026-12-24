@@ -362,7 +362,6 @@ public unsafe partial class Support
         int here = 0;
         int there = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int start_value = *start;
         int width_value = *width;
@@ -479,7 +478,7 @@ public unsafe partial class Support
         Assign(quote, 15, _text + 5080 /* "\"'" */, 2);
         Assign(qtype, 15, _text + 5088 /* "PP" */, 2);
 
-        Concat(other, 15).Add(_text + 5096 /* "?!~$@^=_%* /|&+" */, 14).Add(Arg(&_c1, bslash), 1).Pad();
+        Concat(other, 15).Add(_text + 5096 /* "?!~$@^=_%* /|&+" */, 14).Add(ToCharacter(bslash), 1).Pad();
         Assign(otype, 15, _text + 5112 /* "AABBBBAAABBBBBB" */, 15);
 
         //

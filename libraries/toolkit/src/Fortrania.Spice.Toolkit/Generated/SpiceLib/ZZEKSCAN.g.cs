@@ -521,7 +521,7 @@ public unsafe partial class SpiceLib
         int* spcval = (int*)(_state + 5412);
         int* pass1 = (int*)(_state + 5464);
         int _i1 = 0;
-        static bool isquot(byte* chr) => (Compare(chr, 1, AddrOf("'"u8), 1) == 0) || (Compare(chr, 1, AddrOf("\""u8), 1) == 0);
+        static bool isquot(byte* chr) => (Compare(chr, 1, AddrOf("'"u8 /* SQUOTE */), 1) == 0) || (Compare(chr, 1, AddrOf("\""u8 /* DQUOTE */), 1) == 0);
         static bool isdot(byte* chr) => (Compare(chr, 1, AddrOf("."u8), 1) == 0);
         static bool isdigt(byte* chr) => (((int)chr[0] >= (int)AddrOf("0"u8)[0]) && ((int)chr[0] <= (int)AddrOf("9"u8)[0]));
         static bool issign(byte* chr) => (Compare(chr, 1, AddrOf("+"u8), 1) == 0) || (Compare(chr, 1, AddrOf("-"u8), 1) == 0);

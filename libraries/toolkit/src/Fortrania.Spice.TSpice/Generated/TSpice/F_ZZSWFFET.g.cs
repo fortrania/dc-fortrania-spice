@@ -392,13 +392,13 @@ public unsafe partial class TSpiceMain
         Assign(txtbuf + 69 * 80, 80, _text + 592224 /* "                                       13 )" */, 43);
         Assign(txtbuf + 70 * 80, 80, _TestUtil.BEGTXT(_s1, 10), 10);
 
-        if (_SpiceLib.EXISTS(_text + 592768 /* "zzswffet_test0.tf" */, 17))
+        if (_SpiceLib.EXISTS(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17))
         {
-            _TestUtil.KILFIL(_text + 592768 /* "zzswffet_test0.tf" */, 17);
+            _TestUtil.KILFIL(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17);
         }
 
         *nlines = 71;
-        _TestUtil.TSTTXT(_text + 592768 /* "zzswffet_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTTXT(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1648,7 +1648,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
-        _TestUtil.KILFIL(_text + 592768 /* "zzswffet_test0.tf" */, 17);
+        _TestUtil.KILFIL(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

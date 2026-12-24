@@ -320,7 +320,6 @@ public unsafe partial class TSpiceMain
         int _i3 = 0;
         double _d1 = 0;
         double _d2 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double dval_value = *dval;
         int clbase_value = *clbase;
@@ -596,7 +595,7 @@ public unsafe partial class TSpiceMain
         int _last3 = *n;
         for (*i = 1; *i <= _last3; *i += 1)
         {
-            _SpiceLib.DASADC(handle, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), Arg(&_c1, *i), 1);
+            _SpiceLib.DASADC(handle, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), ToCharacter(*i), 1);
             *ival = ival_value;
             *k = k_value;
             *nclust = nclust_value;
@@ -1949,7 +1948,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2052,7 +2051,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -2852,7 +2851,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3020,7 +3019,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3198,7 +3197,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3365,7 +3364,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3632,7 +3631,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -3842,7 +3841,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4074,7 +4073,7 @@ public unsafe partial class TSpiceMain
                 *ival = ival_value;
                 *k = k_value;
                 *nclust = nclust_value;
-                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                 dval_value = *dval;
                 clbase_value = *clbase;
                 clsize_value = *clsize;
@@ -4197,19 +4196,19 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-        _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111056 /* "UNKNOWN FILE" */, 12, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111072 /* "BUFFER SHIFT" */, 12, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111088 /* "BUFFER INSERTION" */, 16, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111128 /* "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111176 /* "SEGREGATION CHECK" */, 17, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111224 /* "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
         *ival = ival_value;
         *k = k_value;
@@ -4325,10 +4324,10 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-        _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111224 /* "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-        _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+        _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
         *ival = ival_value;
         *k = k_value;
@@ -5780,7 +5779,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -6018,13 +6017,13 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -6153,14 +6152,14 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -6326,18 +6325,18 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111056 /* "UNKNOWN FILE" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111072 /* "BUFFER SHIFT" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111088 /* "BUFFER INSERTION" */, 16, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111128 /* "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -6553,7 +6552,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -6787,12 +6786,12 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -6922,13 +6921,13 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -7075,20 +7074,20 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111056 /* "UNKNOWN FILE" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111072 /* "BUFFER SHIFT" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111088 /* "BUFFER INSERTION" */, 16, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111128 /* "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111176 /* "SEGREGATION CHECK" */, 17, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111824 /* "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111856 /* "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111824 /* SLOWSR = "SLOW FILE CLUSTER SEARCH" */, 24, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111856 /* SLOWST = "SLOW FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -7332,7 +7331,7 @@ public unsafe partial class TSpiceMain
                     *ival = ival_value;
                     *k = k_value;
                     *nclust = nclust_value;
-                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, Arg(&_c1, *j), 1, ok);
+                    _TestUtil.CHCKSC(_text + 110264 /* "CVAL" */, 4, cval, 1, _text + 1192 /* "=" */, 1, ToCharacter(*j), 1, ok);
                     dval_value = *dval;
                     clbase_value = *clbase;
                     clsize_value = *clsize;
@@ -7570,10 +7569,10 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111224 /* "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -7709,12 +7708,12 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111224 /* "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;
@@ -7851,19 +7850,19 @@ public unsafe partial class TSpiceMain
             //
             _SpiceLib.SSIZEC(Arg(&_i1, pthdep), exppth, 50);
 
-            _SpiceLib.APPNDC(_text + 111024 /* "DATA TYPE CHECK" */, 15, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111040 /* "NOT SAME FILE" */, 13, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111056 /* "UNKNOWN FILE" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111072 /* "BUFFER SHIFT" */, 12, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111088 /* "BUFFER INSERTION" */, 16, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111128 /* "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111152 /* "GET FILE SUMMARY (0)" */, 20, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111176 /* "SEGREGATION CHECK" */, 17, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111112 /* "SET TBFAST" */, 10, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111200 /* "ADDRESS RANGE CHECK" */, 19, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111224 /* "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
-            _SpiceLib.APPNDC(_text + 111256 /* "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111024 /* TYPCHK = "DATA TYPE CHECK" */, 15, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111040 /* NOTSAM = "NOT SAME FILE" */, 13, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111056 /* UNKNWN = "UNKNOWN FILE" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111072 /* BUFSHF = "BUFFER SHIFT" */, 12, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111088 /* BUFINS = "BUFFER INSERTION" */, 16, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111128 /* GETACC = "LOOK UP ACCESS METHOD" */, 21, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111152 /* GFSUM0 = "GET FILE SUMMARY (0)" */, 20, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111176 /* SEGCHK = "SEGREGATION CHECK" */, 17, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111112 /* SETTBF = "SET TBFAST" */, 10, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111200 /* ADDCHK = "ADDRESS RANGE CHECK" */, 19, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111224 /* FASTST = "FAST FILE SET CLUSTER PARAMS" */, 28, exppth, 50);
+            _SpiceLib.APPNDC(_text + 111256 /* CALC = "CALCULATE RECORD AND WORD" */, 25, exppth, 50);
 
             *ival = ival_value;
             *k = k_value;

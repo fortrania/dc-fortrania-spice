@@ -30,15 +30,15 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZGFILU_passes_UDDC(object target, void* a1, object a1_target, double* a2, double* a3, int* a4)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.UDDC(a1, a1_target, a2, a3, a4);
+            owner.UDDC(a1, a1_target, a2, a3, a4);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -233,13 +233,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
-        _TestUtil._TSTSPK_core(_text + 218232 /* "generic.bsp" */, 11, Arg(&_i1, 1), &han1);
+        _TestUtil._TSTSPK_core(_text + 218232 /* SPK1 = "generic.bsp" */, 11, Arg(&_i1, 1), &han1);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._NATPCK_core(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 218248 /* "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
@@ -313,7 +313,7 @@ public unsafe partial class TSpiceMain
         //
         // Now create an SPK file containing a type 8 segment for OCTL.
         //
-        _SpiceLib.SPKOPN(_text + 220904 /* "octl_test.bsp" */, 13, _text + 220904 /* "octl_test.bsp" */, 13, Arg(&_i1, 0), &handle);
+        _SpiceLib.SPKOPN(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, _text + 220904 /* OCTSPK = "octl_test.bsp" */, 13, Arg(&_i1, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -349,7 +349,7 @@ public unsafe partial class TSpiceMain
         // Get the OCTL ID code from the kernel we just
         // loaded.
         //
-        _SpiceLib.BODN2C(_text + 220920 /* "OCTL" */, 4, &octid, &found);
+        _SpiceLib.BODN2C(_text + 220920 /* OCTL = "OCTL" */, 4, &octid, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
 
@@ -365,7 +365,7 @@ public unsafe partial class TSpiceMain
         //
         // Now load the OCTL SPK file.
         //
-        _SpiceLib.FURNSH(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         // *********************************************************************
@@ -913,13 +913,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&han1);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 218232 /* "generic.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 218232 /* SPK1 = "generic.bsp" */, 11);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 220904 /* "octl_test.bsp" */, 13);
+        _SpiceLib.DELFIL(_text + 220904 /* OCTSPK = "octl_test.bsp" */, 13);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

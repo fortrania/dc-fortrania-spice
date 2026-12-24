@@ -730,7 +730,7 @@ public unsafe partial class ChronosMain
                 {
                     Assign(curkey, 32, clkeys + (i_value - 1) * 32, 32);
 
-                    if (IsEqual(curkey, 32, _text + 232 /* "-FROM" */, 5))
+                    if (IsEqual(curkey, 32, _text + 232 /* FRMKEY = "-FROM" */, 5))
                     {
                         //
                         // It's "from" time system.
@@ -738,7 +738,7 @@ public unsafe partial class ChronosMain
                         Assign(fromts, 32, clvals + (i_value - 1) * 256, 256);
                         _SpiceLib.UCASE(fromts, 32, fromts, 32);
                     }
-                    else if (IsEqual(curkey, 32, _text + 240 /* "-FROMTYPE" */, 9))
+                    else if (IsEqual(curkey, 32, _text + 240 /* FRTKEY = "-FROMTYPE" */, 9))
                     {
                         //
                         // It's "from" time type.
@@ -746,7 +746,7 @@ public unsafe partial class ChronosMain
                         Assign(fromtt, 32, clvals + (i_value - 1) * 256, 256);
                         _SpiceLib.UCASE(fromtt, 32, fromtt, 32);
                     }
-                    else if (IsEqual(curkey, 32, _text + 256 /* "-TO" */, 3))
+                    else if (IsEqual(curkey, 32, _text + 256 /* TOKEY = "-TO" */, 3))
                     {
                         //
                         // It's "to" time system.
@@ -754,7 +754,7 @@ public unsafe partial class ChronosMain
                         Assign(tots, 32, clvals + (i_value - 1) * 256, 256);
                         _SpiceLib.UCASE(tots, 32, tots, 32);
                     }
-                    else if (IsEqual(curkey, 32, _text + 264 /* "-TOTYPE" */, 7))
+                    else if (IsEqual(curkey, 32, _text + 264 /* TOTKEY = "-TOTYPE" */, 7))
                     {
                         //
                         // It's "to" time type.
@@ -762,35 +762,35 @@ public unsafe partial class ChronosMain
                         Assign(tott, 32, clvals + (i_value - 1) * 256, 256);
                         _SpiceLib.UCASE(tott, 32, tott, 32);
                     }
-                    else if (IsEqual(curkey, 32, _text + 272 /* "-FORMAT" */, 7))
+                    else if (IsEqual(curkey, 32, _text + 272 /* FMTKEY = "-FORMAT" */, 7))
                     {
                         //
                         // It's "to" time format.
                         //
                         Assign(tofrmt, 256, clvals + (i_value - 1) * 256, 256);
                     }
-                    else if (IsEqual(curkey, 32, _text + 288 /* "-SC" */, 3))
+                    else if (IsEqual(curkey, 32, _text + 288 /* SIDKEY = "-SC" */, 3))
                     {
                         //
                         // It's spacecraft ID; save it in string.
                         //
                         Assign(scstr, 32, clvals + (i_value - 1) * 256, 256);
                     }
-                    else if (IsEqual(curkey, 32, _text + 296 /* "-CENTER" */, 7))
+                    else if (IsEqual(curkey, 32, _text + 296 /* BODKEY = "-CENTER" */, 7))
                     {
                         //
                         // It's body ID; save it in string.
                         //
                         Assign(censtr, 32, clvals + (i_value - 1) * 256, 256);
                     }
-                    else if (IsEqual(curkey, 32, _text + 304 /* "-LANDINGTIME" */, 12))
+                    else if (IsEqual(curkey, 32, _text + 304 /* LSTKEY = "-LANDINGTIME" */, 12))
                     {
                         //
                         // It's landing time.
                         //
                         Assign(lsttim, 32, clvals + (i_value - 1) * 256, 256);
                     }
-                    else if (IsEqual(curkey, 32, _text + 320 /* "-SOL1INDEX" */, 10))
+                    else if (IsEqual(curkey, 32, _text + 320 /* SOLKEY = "-SOL1INDEX" */, 10))
                     {
                         //
                         // It's SOL 1 index; save it in string.
@@ -835,7 +835,7 @@ public unsafe partial class ChronosMain
             else
             {
                 _SpiceLib.SETMSG(_text + 576 /* "Time system from which the time must be converted wasn't specified on the command line using # switch." */, 102);
-                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 232 /* "-FROM" */, 5);
+                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 232 /* FRMKEY = "-FROM" */, 5);
                 _SpiceLib.SIGERR(_text + 680 /* "SPICE(NOFROMTIMESYSTEM)" */, 23);
                 _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                 *et = et_value;
@@ -889,7 +889,7 @@ public unsafe partial class ChronosMain
             else
             {
                 _SpiceLib.SETMSG(_text + 824 /* "Time system to which the time must be converted wasn't specified on the command line using # switch." */, 100);
-                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 256 /* "-TO" */, 3);
+                _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 256 /* TOKEY = "-TO" */, 3);
                 _SpiceLib.SIGERR(_text + 928 /* "SPICE(NOTOTIMESYSTEM)" */, 21);
                 _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                 *et = et_value;
@@ -1059,7 +1059,7 @@ public unsafe partial class ChronosMain
                     // formats. for other systems we will just leave blank
                     // cases, maybe check will be added later.
                     //
-                    if (IsEqual(tots, 32, _text + 3816 /* "UTC" */, 3) || IsEqual(tots, 32, _text + 3824 /* "ET" */, 2))
+                    if (IsEqual(tots, 32, _text + 3816 /* UTCSYS = "UTC" */, 3) || IsEqual(tots, 32, _text + 3824 /* ETSYS = "ET" */, 2))
                     {
                         //
                         // We run TPICTR and use Bill logic -- if it fails, then
@@ -1075,10 +1075,10 @@ public unsafe partial class ChronosMain
                             Assign(tofrmt, 256, hline, 256);
                         }
                     }
-                    else if (IsEqual(tots, 32, _text + 1808 /* "SCLK" */, 4))
+                    else if (IsEqual(tots, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4))
                     {
                     }
-                    else if (IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+                    else if (IsEqual(tots, 32, _text + 1816 /* LSTSYS = "LST" */, 3))
                     {
                         //
                         // No checks for now.
@@ -1130,7 +1130,7 @@ public unsafe partial class ChronosMain
             // time system, LST type in the LST time system, and for ERT, ETT
             // and LT types in the UTC and ET systems.
             //
-            if (IsEqual(fromts, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+            if (IsEqual(fromts, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
             {
                 //
                 // Check that the s/c ID has been provided.
@@ -1138,7 +1138,7 @@ public unsafe partial class ChronosMain
                 if (IsEqual(scstr, 32, _text + 216 /* " " */, 1))
                 {
                     _SpiceLib.SETMSG(_text + 4392 /* "S/c ID required to do conversion between specified time systems and types has not been provided after # switch." */, 111);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 288 /* "-SC" */, 3);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 288 /* SIDKEY = "-SC" */, 3);
                     _SpiceLib.SIGERR(_text + 4504 /* "SPICE(NOSPACECRAFTID)" */, 21);
                     _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                     *et = et_value;
@@ -1193,7 +1193,7 @@ public unsafe partial class ChronosMain
             // Process the center body ID. It is required only for  LST
             // time system.
             //
-            if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 3864 /* "LSUN" */, 4) || IsEqual(tott, 32, _text + 3864 /* "LSUN" */, 4))
+            if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 3864 /* LSNTYP = "LSUN" */, 4) || IsEqual(tott, 32, _text + 3864 /* LSNTYP = "LSUN" */, 4))
             {
                 //
                 // Check that the body ID has been provided.
@@ -1201,7 +1201,7 @@ public unsafe partial class ChronosMain
                 if (IsEqual(censtr, 32, _text + 216 /* " " */, 1))
                 {
                     _SpiceLib.SETMSG(_text + 4608 /* "Body ID required to do conversion between specified time systems and types has not been provided after # switch." */, 112);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 296 /* "-CENTER" */, 7);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 296 /* BODKEY = "-CENTER" */, 7);
                     _SpiceLib.SIGERR(_text + 4504 /* "SPICE(NOSPACECRAFTID)" */, 21);
                     _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                     *et = et_value;
@@ -1337,7 +1337,7 @@ public unsafe partial class ChronosMain
         // subsystems), and, therefore, it's hard to determine whether it
         // had to be re-computed even if the command line didn't change.
         //
-        if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+        if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
         {
             if (!IsEqual(lsttim, 32, _text + 216 /* " " */, 1))
             {
@@ -1600,21 +1600,21 @@ public unsafe partial class ChronosMain
                 SPEAK(_text + 5792 /* "  Output time format: NOT APPLICABLE" */, 36);
             }
 
-            if (IsEqual(fromts, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+            if (IsEqual(fromts, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(tots, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4) || IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
             {
                 Assign(hline, 256, _text + 5832 /* "  Spacecraft NAIF ID: #" */, 23);
                 _SpiceLib.REPMI(hline, 256, _text + 416 /* "#" */, 1, scid, hline, 256);
                 SPEAK(hline, 256);
             }
 
-            if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3) || IsEqual(fromtt, 32, _text + 3864 /* "LSUN" */, 4) || IsEqual(tott, 32, _text + 3864 /* "LSUN" */, 4) || IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+            if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(fromtt, 32, _text + 3864 /* LSNTYP = "LSUN" */, 4) || IsEqual(tott, 32, _text + 3864 /* LSNTYP = "LSUN" */, 4) || IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2) || IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
             {
                 Assign(hline, 256, _text + 5856 /* " Center body NAIF ID: #" */, 23);
                 _SpiceLib.REPMI(hline, 256, _text + 416 /* "#" */, 1, bodyid, hline, 256);
                 SPEAK(hline, 256);
             }
 
-            if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+            if (IsEqual(fromts, 32, _text + 1816 /* LSTTYP = "LST" */, 3) || IsEqual(tots, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
             {
                 if (!IsEqual(lsttim, 32, _text + 216 /* " " */, 1))
                 {
@@ -1668,13 +1668,13 @@ public unsafe partial class ChronosMain
             // Let's do real work. First we need to convert from whatever
             // "from" system we have got to spacecraft ET. UTC case is first.
             //
-            if (IsEqual(fromts, 32, _text + 3816 /* "UTC" */, 3))
+            if (IsEqual(fromts, 32, _text + 3816 /* UTCSYS = "UTC" */, 3))
             {
                 //
                 // If we have got time string, we need to check whether it's
                 // parsable. And if it is, convert it to ET.
                 //
-                if (IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 3832 /* "SCET" */, 4))
+                if (IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 3832 /* SCTTYP = "SCET" */, 4))
                 {
                     //
                     // Convert UTC to ET. Nothing can be simpler if you have
@@ -1752,7 +1752,7 @@ public unsafe partial class ChronosMain
                 //
                 // What else depending on the type do we need to do with it?
                 //
-                if (IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3))
+                if (IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3))
                 {
                     //
                     // For the ERT type, we need to adjust our ET time to be on
@@ -1765,7 +1765,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3))
+                else if (IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3))
                 {
                     //
                     // For the ETT type, we need to adjust our ET time to be on
@@ -1778,14 +1778,14 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2))
+                else if (IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2))
                 {
                     //
                     // Light time as an input??? Whoever specified it must be
                     // crazy!
                     //
                     _SpiceLib.SETMSG(_text + 6448 /* "Input time type '#' doesn't make any sense. Cannot process it." */, 62);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1840 /* "LT" */, 2);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1840 /* LTTYP = "LT" */, 2);
                     _SpiceLib.SIGERR(_text + 6512 /* "SPICE(BADINPUTTYPE)" */, 19);
                     _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                     *et = et_value;
@@ -1805,7 +1805,7 @@ public unsafe partial class ChronosMain
                     *first = first_value;
                     return;
                 }
-                else if (IsEqual(fromtt, 32, _text + 3832 /* "SCET" */, 4))
+                else if (IsEqual(fromtt, 32, _text + 3832 /* SCTTYP = "SCET" */, 4))
                 {
                 }
                 else
@@ -1836,7 +1836,7 @@ public unsafe partial class ChronosMain
                     return;
                 }
             }
-            else if (IsEqual(fromts, 32, _text + 3824 /* "ET" */, 2))
+            else if (IsEqual(fromts, 32, _text + 3824 /* ETSYS = "ET" */, 2))
             {
                 //
                 // We are done with UTC case. The next case is ET.
@@ -1848,7 +1848,7 @@ public unsafe partial class ChronosMain
                 // some calendar format. If we have got time string, we need
                 // to check whether it's parsable.
                 //
-                if (IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(fromtt, 32, _text + 3832 /* "SCET" */, 4))
+                if (IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3) || IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(fromtt, 32, _text + 3832 /* SCTTYP = "SCET" */, 4))
                 {
                     //
                     // Add TDB and run TPARTV/TCHECK to see if input ET time is
@@ -1897,7 +1897,7 @@ public unsafe partial class ChronosMain
                     _SpiceLib.STR2ET(line, 256, et);
                     et_value = *et;
                 }
-                else if (IsEqual(fromtt, 32, _text + 3856 /* "SECONDS" */, 7))
+                else if (IsEqual(fromtt, 32, _text + 3856 /* SECTYP = "SECONDS" */, 7))
                 {
                     //
                     // DP number of seconds is stored in the input string. Run
@@ -1935,7 +1935,7 @@ public unsafe partial class ChronosMain
                 //
                 // What else depending on the type do we need to do with it?
                 //
-                if (IsEqual(fromtt, 32, _text + 1824 /* "ERT" */, 3))
+                if (IsEqual(fromtt, 32, _text + 1824 /* ERTTYP = "ERT" */, 3))
                 {
                     //
                     // For the ERT type, we need to adjust our ET time to be on
@@ -1948,7 +1948,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(fromtt, 32, _text + 1832 /* "ETT" */, 3))
+                else if (IsEqual(fromtt, 32, _text + 1832 /* ETTTYP = "ETT" */, 3))
                 {
                     //
                     // For the ETT type, we need to adjust our ET time to be on
@@ -1961,14 +1961,14 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(fromtt, 32, _text + 1840 /* "LT" */, 2))
+                else if (IsEqual(fromtt, 32, _text + 1840 /* LTTYP = "LT" */, 2))
                 {
                     //
                     // Light time as an input??? Whoever specified it must be
                     // crazy!
                     //
                     _SpiceLib.SETMSG(_text + 6448 /* "Input time type '#' doesn't make any sense. Cannot process it." */, 62);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1840 /* "LT" */, 2);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 1840 /* LTTYP = "LT" */, 2);
                     _SpiceLib.SIGERR(_text + 6512 /* "SPICE(BADINPUTTYPE)" */, 19);
                     _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                     *et = et_value;
@@ -1988,10 +1988,10 @@ public unsafe partial class ChronosMain
                     *first = first_value;
                     return;
                 }
-                else if (IsEqual(fromtt, 32, _text + 3856 /* "SECONDS" */, 7))
+                else if (IsEqual(fromtt, 32, _text + 3856 /* SECTYP = "SECONDS" */, 7))
                 {
                 }
-                else if (IsEqual(fromtt, 32, _text + 3832 /* "SCET" */, 4))
+                else if (IsEqual(fromtt, 32, _text + 3832 /* SCTTYP = "SCET" */, 4))
                 {
                     //
                     // Hey, we don't need to do anything, we already parsed the
@@ -2026,7 +2026,7 @@ public unsafe partial class ChronosMain
                     return;
                 }
             }
-            else if (IsEqual(fromts, 32, _text + 1808 /* "SCLK" */, 4))
+            else if (IsEqual(fromts, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4))
             {
                 //
                 // We are done with ET case also. Now SCLK system
@@ -2036,7 +2036,7 @@ public unsafe partial class ChronosMain
                 // Convert SCLK to ET. First, convert whatever string we have
                 // got to SCLK ticks.
                 //
-                if (IsEqual(fromtt, 32, _text + 1808 /* "SCLK" */, 4))
+                if (IsEqual(fromtt, 32, _text + 1808 /* SCLTYP = "SCLK" */, 4))
                 {
                     //
                     // For string SCLK we just pull it though SCENCD and see
@@ -2044,7 +2044,7 @@ public unsafe partial class ChronosMain
                     //
                     _SpiceLib.SCENCD(scid, intime, 256, sclkdp);
                 }
-                else if (IsEqual(fromtt, 32, _text + 3840 /* "HEX" */, 3))
+                else if (IsEqual(fromtt, 32, _text + 3840 /* HEXTYP = "HEX" */, 3))
                 {
                     //
                     // Well, for hex we need to convert each field (except
@@ -2100,7 +2100,7 @@ public unsafe partial class ChronosMain
                     // Now we parse portion of input time after slash using
                     // delimiter list from type 1 SCLK.
                     //
-                    _SpiceLib.LPARSM(intime + _SpiceLib.POS(intime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1 - 1, 256 - (_SpiceLib.POS(intime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1) + 1, _text + 7000 /* " -.,:" */, 5, Arg(&_i2, maxfld), n, fields, 32);
+                    _SpiceLib.LPARSM(intime + _SpiceLib.POS(intime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1 - 1, 256 - (_SpiceLib.POS(intime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1) + 1, _text + 7000 /* SCDLMS = " -.,:" */, 5, Arg(&_i2, maxfld), n, fields, 32);
                     n_value = *n;
 
                     //
@@ -2150,7 +2150,7 @@ public unsafe partial class ChronosMain
                     //
                     _SpiceLib.SCENCD(scid, hline, 256, sclkdp);
                 }
-                else if (IsEqual(fromtt, 32, _text + 3848 /* "TICKS" */, 5))
+                else if (IsEqual(fromtt, 32, _text + 3848 /* TIKTYP = "TICKS" */, 5))
                 {
                     //
                     // For SCLK ticks we just need to convert string to DP.
@@ -2211,7 +2211,7 @@ public unsafe partial class ChronosMain
                 _SpiceLib.SCT2E(scid, sclkdp, et);
                 et_value = *et;
             }
-            else if (IsEqual(fromts, 32, _text + 1816 /* "LST" */, 3))
+            else if (IsEqual(fromts, 32, _text + 1816 /* LSTSYS = "LST" */, 3))
             {
                 //
                 // The last is LST case.
@@ -2220,7 +2220,7 @@ public unsafe partial class ChronosMain
                 //
                 // Again, processing depend on a time type.
                 //
-                if (IsEqual(fromtt, 32, _text + 1816 /* "LST" */, 3))
+                if (IsEqual(fromtt, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
                 {
                     //
                     // Convert local true solar time to ET. Check if there was
@@ -2234,10 +2234,10 @@ public unsafe partial class ChronosMain
                         //
                         _SpiceLib.UCASE(intime, 256, hline, 256);
 
-                        if (_SpiceLib.POS(hline, 256, _text + 7208 /* "SOL" */, 3, Arg(&_i1, 1)) == 0)
+                        if (_SpiceLib.POS(hline, 256, _text + 7208 /* SOLMKR = "SOL" */, 3, Arg(&_i1, 1)) == 0)
                         {
                             _SpiceLib.SETMSG(_text + 7216 /* "\"#\" key is not present in the input LST time string \"#\". Cannot process this input time. " */, 89);
-                            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 7208 /* "SOL" */, 3);
+                            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 7208 /* SOLMKR = "SOL" */, 3);
                             _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, intime, 256);
                             _SpiceLib.SIGERR(_text + 7312 /* "SPICE(NOSOLMARKER)" */, 18);
                             _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
@@ -2259,7 +2259,7 @@ public unsafe partial class ChronosMain
                             return;
                         }
 
-                        _SpiceLib.NEXTWD(intime + _SpiceLib.POS(hline, 256, _text + 7208 /* "SOL" */, 3, Arg(&_i1, 1)) + _SpiceLib.RTRIM(_text + 7208 /* "SOL" */, 3) - 1, 256 - (_SpiceLib.POS(hline, 256, _text + 7208 /* "SOL" */, 3, Arg(&_i1, 1)) + _SpiceLib.RTRIM(_text + 7208 /* "SOL" */, 3)) + 1, hword, 32, line, 256);
+                        _SpiceLib.NEXTWD(intime + _SpiceLib.POS(hline, 256, _text + 7208 /* SOLMKR = "SOL" */, 3, Arg(&_i1, 1)) + _SpiceLib.RTRIM(_text + 7208 /* SOLMKR = "SOL" */, 3) - 1, 256 - (_SpiceLib.POS(hline, 256, _text + 7208 /* SOLMKR = "SOL" */, 3, Arg(&_i1, 1)) + _SpiceLib.RTRIM(_text + 7208 /* SOLMKR = "SOL" */, 3)) + 1, hword, 32, line, 256);
 
                         *solday = solday_value;
                         _SpiceLib.NPARSI(hword, 32, solday, error, 256, n);
@@ -2268,7 +2268,7 @@ public unsafe partial class ChronosMain
                         if (n_value != 0)
                         {
                             _SpiceLib.SETMSG(_text + 7336 /* "SOL day specified after \"#\" key in the input LST time string \"#\" is not an integer number. " */, 91);
-                            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 7208 /* "SOL" */, 3);
+                            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 7208 /* SOLMKR = "SOL" */, 3);
                             _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, intime, 256);
                             _SpiceLib.SIGERR(_text + 7432 /* "SPICE(BADSOLDAY)" */, 16);
                             _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
@@ -2293,7 +2293,7 @@ public unsafe partial class ChronosMain
                         if (solday_value < solzer_value)
                         {
                             _SpiceLib.SETMSG(_text + 7456 /* "SOL day specified after \"#\" key in the input LST time string \"#\" is less than landing SOL #. " */, 93);
-                            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 7208 /* "SOL" */, 3);
+                            _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 7208 /* SOLMKR = "SOL" */, 3);
                             _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, intime, 256);
                             *solzer = solzer_value;
                             _SpiceLib.ERRINT(_text + 416 /* "#" */, 1, solzer);
@@ -2341,7 +2341,7 @@ public unsafe partial class ChronosMain
                         // ET seconds. These HR:MN:SC.### are currently
                         // contained the LINE variable.
                         //
-                        _SpiceLib.LPARSM(line, 256, _text + 7560 /* " :" */, 2, Arg(&_i1, maxfld), n, fields, 32);
+                        _SpiceLib.LPARSM(line, 256, _text + 7560 /* LSDLMS = " :" */, 2, Arg(&_i1, maxfld), n, fields, 32);
                         n_value = *n;
                         if (n_value > 3)
                         {
@@ -2467,14 +2467,14 @@ public unsafe partial class ChronosMain
                         return;
                     }
                 }
-                else if (IsEqual(fromtt, 32, _text + 3864 /* "LSUN" */, 4))
+                else if (IsEqual(fromtt, 32, _text + 3864 /* LSNTYP = "LSUN" */, 4))
                 {
                     //
                     // Longitude of the Sun as an input??? Whoever specified
                     // it must be crazy!
                     //
                     _SpiceLib.SETMSG(_text + 6448 /* "Input time type '#' doesn't make any sense. Cannot process it." */, 62);
-                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 3864 /* "LSUN" */, 4);
+                    _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, _text + 3864 /* LSNTYP = "LSUN" */, 4);
                     _SpiceLib.SIGERR(_text + 6512 /* "SPICE(BADINPUTTYPE)" */, 19);
                     _SpiceLib.CHKOUT(_text + 4032 /* "CRONOS" */, 6);
                     *et = et_value;
@@ -2547,13 +2547,13 @@ public unsafe partial class ChronosMain
             // first (again).
             //
 
-            if (IsEqual(tots, 32, _text + 3816 /* "UTC" */, 3))
+            if (IsEqual(tots, 32, _text + 3816 /* UTCSYS = "UTC" */, 3))
             {
                 //
                 // Convert UTC to ET. Do we need any computation depending on
                 // type?
                 //
-                if (IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3))
+                if (IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3))
                 {
                     //
                     // For the ERT type, we need to adjust our ET time to be on
@@ -2566,7 +2566,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3))
+                else if (IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3))
                 {
                     //
                     // For the ETT type, we need to adjust our ET time to be on
@@ -2579,7 +2579,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+                else if (IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
                 {
                     //
                     // For the LT type, we need to compute light time. Call
@@ -2591,7 +2591,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(tott, 32, _text + 3832 /* "SCET" */, 4))
+                else if (IsEqual(tott, 32, _text + 3832 /* SCTTYP = "SCET" */, 4))
                 {
                 }
                 else
@@ -2623,7 +2623,7 @@ public unsafe partial class ChronosMain
                 //
                 // Do we need any additional formatting depending on type?
                 //
-                if (IsEqual(tott, 32, _text + 3832 /* "SCET" */, 4) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3))
+                if (IsEqual(tott, 32, _text + 3832 /* SCTTYP = "SCET" */, 4) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3))
                 {
                     //
                     // For SCET and ERT output is a time string. So we need a
@@ -2662,7 +2662,7 @@ public unsafe partial class ChronosMain
                     _SpiceLib.TIMOUT(et, tofrmt, 256, outime, 256);
                     et_value = *et;
                 }
-                else if (IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+                else if (IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
                 {
                     //
                     // For LT output is a DP number ... but still stored in
@@ -2671,7 +2671,7 @@ public unsafe partial class ChronosMain
                     _SpiceLib.DPFMT(lt, tofrmt, 256, outime, 256);
                 }
             }
-            else if (IsEqual(tots, 32, _text + 3824 /* "ET" */, 2))
+            else if (IsEqual(tots, 32, _text + 3824 /* ETSYS = "ET" */, 2))
             {
                 //
                 // Second case is ET.
@@ -2681,7 +2681,7 @@ public unsafe partial class ChronosMain
                 // Convert ET to ET. Silly, huh? :) Not at all :) Sometime we
                 // even need to compute something depending on type.
                 //
-                if (IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3))
+                if (IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3))
                 {
                     //
                     // For the ERT type, we need to adjust our ET time to be on
@@ -2694,7 +2694,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3))
+                else if (IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3))
                 {
                     //
                     // For the ETT type, we need to adjust our ET time to be on
@@ -2707,7 +2707,7 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+                else if (IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
                 {
                     //
                     // For the LT type, we need to compute it. Call LTIME for
@@ -2719,10 +2719,10 @@ public unsafe partial class ChronosMain
                     ettemp_value = *ettemp;
                     et_value = ettemp_value;
                 }
-                else if (IsEqual(tott, 32, _text + 3856 /* "SECONDS" */, 7))
+                else if (IsEqual(tott, 32, _text + 3856 /* SECTYP = "SECONDS" */, 7))
                 {
                 }
-                else if (IsEqual(tott, 32, _text + 3832 /* "SCET" */, 4))
+                else if (IsEqual(tott, 32, _text + 3832 /* SCTTYP = "SCET" */, 4))
                 {
                     //
                     // Nothing for the seconds.
@@ -2758,7 +2758,7 @@ public unsafe partial class ChronosMain
                 //
                 // What about formatting output?
                 //
-                if (IsEqual(tott, 32, _text + 3832 /* "SCET" */, 4) || IsEqual(tott, 32, _text + 1832 /* "ETT" */, 3) || IsEqual(tott, 32, _text + 1824 /* "ERT" */, 3))
+                if (IsEqual(tott, 32, _text + 3832 /* SCTTYP = "SCET" */, 4) || IsEqual(tott, 32, _text + 1832 /* ETTTYP = "ETT" */, 3) || IsEqual(tott, 32, _text + 1824 /* ERTTYP = "ERT" */, 3))
                 {
                     //
                     // SCET, ERT and ETT are to be formatted as time string.
@@ -2802,14 +2802,14 @@ public unsafe partial class ChronosMain
                     _SpiceLib.TIMOUT(et, tofrmh, 256, outime, 256);
                     et_value = *et;
                 }
-                else if (IsEqual(tott, 32, _text + 1840 /* "LT" */, 2))
+                else if (IsEqual(tott, 32, _text + 1840 /* LTTYP = "LT" */, 2))
                 {
                     //
                     // Store DP number in output string for LT.
                     //
                     _SpiceLib.DPFMT(lt, tofrmt, 256, outime, 256);
                 }
-                else if (IsEqual(tott, 32, _text + 3856 /* "SECONDS" */, 7))
+                else if (IsEqual(tott, 32, _text + 3856 /* SECTYP = "SECONDS" */, 7))
                 {
                     //
                     // Do the same as for ET seconds.
@@ -2819,7 +2819,7 @@ public unsafe partial class ChronosMain
                     et_value = *et;
                 }
             }
-            else if (IsEqual(tots, 32, _text + 1808 /* "SCLK" */, 4))
+            else if (IsEqual(tots, 32, _text + 1808 /* SCLSYS = "SCLK" */, 4))
             {
                 //
                 // SCLK case goes third.
@@ -2829,7 +2829,7 @@ public unsafe partial class ChronosMain
                 // Convert SCLK to ET. Any additional computations/
                 // formatting?
                 //
-                if (IsEqual(tott, 32, _text + 1808 /* "SCLK" */, 4))
+                if (IsEqual(tott, 32, _text + 1808 /* SCLTYP = "SCLK" */, 4))
                 {
                     //
                     // Output is plain SCLK. This is the easiest one.
@@ -2839,7 +2839,7 @@ public unsafe partial class ChronosMain
                     et_value = *et;
                     _SpiceLib.SCDECD(scid, sclkdp, outime, 256);
                 }
-                else if (IsEqual(tott, 32, _text + 3840 /* "HEX" */, 3))
+                else if (IsEqual(tott, 32, _text + 3840 /* HEXTYP = "HEX" */, 3))
                 {
                     //
                     // It's a little more headache with outputting HEX. But
@@ -2855,7 +2855,7 @@ public unsafe partial class ChronosMain
                     // for that. Just go ahead -- parse, convert to HEX and
                     // rebuild the string
                     //
-                    _SpiceLib.LPARSM(outime + _SpiceLib.POS(outime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1 - 1, 256 - (_SpiceLib.POS(outime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1) + 1, _text + 7000 /* " -.,:" */, 5, Arg(&_i2, maxfld), n, fields, 32);
+                    _SpiceLib.LPARSM(outime + _SpiceLib.POS(outime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1 - 1, 256 - (_SpiceLib.POS(outime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)) + 1) + 1, _text + 7000 /* SCDLMS = " -.,:" */, 5, Arg(&_i2, maxfld), n, fields, 32);
                     n_value = *n;
 
                     Assign(hline, 256, outime, _SpiceLib.POS(outime, 256, _text + 3792 /* "/" */, 1, Arg(&_i1, 1)));
@@ -2882,7 +2882,7 @@ public unsafe partial class ChronosMain
 
                     Assign(outime, 256, hline, 256);
                 }
-                else if (IsEqual(tott, 32, _text + 3848 /* "TICKS" */, 5))
+                else if (IsEqual(tott, 32, _text + 3848 /* TIKTYP = "TICKS" */, 5))
                 {
                     //
                     // Ticks is easy too. But let's do them as integer.
@@ -2898,7 +2898,7 @@ public unsafe partial class ChronosMain
                     _SpiceLib.SIGERR(_text + 8640 /* "SPICE(CHRONOSBUG7)" */, 18);
                 }
             }
-            else if (IsEqual(tots, 32, _text + 1816 /* "LST" */, 3))
+            else if (IsEqual(tots, 32, _text + 1816 /* LSTSYS = "LST" */, 3))
             {
                 //
                 // At last, output LST case.
@@ -2907,7 +2907,7 @@ public unsafe partial class ChronosMain
                 //
                 // Any additional computation depending on type?
                 //
-                if (IsEqual(tott, 32, _text + 1816 /* "LST" */, 3))
+                if (IsEqual(tott, 32, _text + 1816 /* LSTTYP = "LST" */, 3))
                 {
                     //
                     // Convert LST to ET.
@@ -2942,7 +2942,7 @@ public unsafe partial class ChronosMain
                         // Put SOL day number into the output string.
                         //
                         Assign(outime, 256, _text + 8664 /* "# # #" */, 5);
-                        _SpiceLib.REPMC(outime, 256, _text + 416 /* "#" */, 1, _text + 7208 /* "SOL" */, 3, outime, 256);
+                        _SpiceLib.REPMC(outime, 256, _text + 416 /* "#" */, 1, _text + 7208 /* SOLMKR = "SOL" */, 3, outime, 256);
                         *solday = solday_value;
                         _SpiceLib.REPMI(outime, 256, _text + 416 /* "#" */, 1, solday, outime, 256);
                         solday_value = *solday;
@@ -3006,7 +3006,7 @@ public unsafe partial class ChronosMain
                     //
                     _SpiceLib.REPMC(outime, 256, _text + 416 /* "#" */, 1, hword, 32, outime, 256);
                 }
-                else if (IsEqual(tott, 32, _text + 3864 /* "LSUN" */, 4))
+                else if (IsEqual(tott, 32, _text + 3864 /* LSNTYP = "LSUN" */, 4))
                 {
                     //
                     // We need to compute longitude if the Sun -- measure of

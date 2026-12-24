@@ -125,7 +125,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 633360 /* "T_MKBOX" */, 7);
+        _SpiceLib.CHKIN(_text + 633360 /* RNAME = "T_MKBOX" */, 7);
 
         minlat = bounds[2];
 
@@ -281,7 +281,7 @@ public unsafe partial class TSpiceMain
 
         *radius = _SpiceLib.VNORM(diag);
 
-        _SpiceLib.CHKOUT(_text + 633360 /* "T_MKBOX" */, 7);
+        _SpiceLib.CHKOUT(_text + 633360 /* RNAME = "T_MKBOX" */, 7);
         *lr = lr_value;
         *lt = lt_value;
         *lz = lz_value;

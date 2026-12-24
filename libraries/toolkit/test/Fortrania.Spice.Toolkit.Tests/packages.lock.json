@@ -112,6 +112,11 @@
           "System.Management": "6.0.1"
         }
       },
+      "Dracocephalum.Numerics": {
+        "type": "Transitive",
+        "resolved": "0.1.0-ci.9",
+        "contentHash": "6g+7kWBerEN9PoqbGupPOeaMyLSsPYjZyKwwaSidnhkXE+Kq0HuMHuIENotJOpElNm1ip6QZ+0BDMaERzH1Q4A=="
+      },
       "EmptyFiles": {
         "type": "Transitive",
         "resolved": "4.4.0",
@@ -537,14 +542,17 @@
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.201, )"
+          "Fortrania.Runtime": "[0.1.0-ci.266, )"
         }
       },
       "Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.201, )",
-        "resolved": "0.1.0-ci.201",
-        "contentHash": "/AX7IhLiAtLB9CUHk4JEmP4hYg/8z6Rk/ftehNXxdKxRJWFUsWT2TAfE7S2JvwmvjAz1Pt4US1pEm5VCKLlFCA=="
+        "requested": "[0.1.0-ci.266, )",
+        "resolved": "0.1.0-ci.266",
+        "contentHash": "dkO7NZ3WlB4viGw8O/gToc9bqC99kAykDaz5Y3T3R6J/L5Ryyf3kG37vDnSBwXXmfsfmQEdvBs27+/FF/R6U2A==",
+        "dependencies": {
+          "Dracocephalum.Numerics": "0.1.0-ci.9"
+        }
       },
       "Microsoft.Extensions.Hosting": {
         "type": "CentralTransitive",

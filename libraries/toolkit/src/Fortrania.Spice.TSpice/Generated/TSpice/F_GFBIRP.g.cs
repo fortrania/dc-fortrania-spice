@@ -40,85 +40,85 @@ public unsafe partial class TSpiceMain
 
     private static void _F_GFBIRP_passes_GFSTEP(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFSTEP(a1, a2);
+            owner.GFSTEP(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFBIRP_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFREFN(a1, a2, a3, a4, a5);
+            owner.GFREFN(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFBIRP_passes_T_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.T_GFREPI(a1, a2, a2_len, a3, a3_len);
+            owner.T_GFREPI(a1, a2, a2_len, a3, a3_len);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFBIRP_passes_T_GFREPU(object target, double* a1, double* a2, double* a3)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.T_GFREPU(a1, a2, a3);
+            owner.T_GFREPU(a1, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFBIRP_passes_T_GFREPF(object target)
     {
-        global::Fortrania.Spice.TSpice.TestUtil library = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.TSpice.TestUtil owner = Unsafe.As<global::Fortrania.Spice.TSpice.TestUtil>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.T_GFREPF();
+            owner.T_GFREPF();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static bool _F_GFBIRP_passes_GFBAIL(object target)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.GFBAIL();
+            return owner.GFBAIL();
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         // Create and load Nat's solar system SPK, PCK/FK, and IK
         // files.
         //
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         measur_value = *measur;
         xmesur_value = *xmesur;
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han2);
+        _TestUtil.NATSPK(_text + 178720 /* NSPK = "nat.bsp" */, 7, Arg(&_i1, 1), han2);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
@@ -374,7 +374,7 @@ public unsafe partial class TSpiceMain
         measur_value = *measur;
         xmesur_value = *xmesur;
 
-        _TestUtil.NATIK(_text + 178728 /* "nat.ti" */, 6, _text + 178720 /* "nat.bsp" */, 7, _text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.NATIK(_text + 178728 /* NIK = "nat.ti" */, 6, _text + 178720 /* NSPK = "nat.bsp" */, 7, _text + 178712 /* NPCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;
@@ -1161,7 +1161,7 @@ public unsafe partial class TSpiceMain
         measur_value = *measur;
         xmesur_value = *xmesur;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* NSPK = "nat.bsp" */, 7);
         *et0 = et0_value;
         *et1 = et1_value;
         *measur = measur_value;

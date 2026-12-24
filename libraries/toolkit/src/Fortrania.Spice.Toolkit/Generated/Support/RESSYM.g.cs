@@ -85,10 +85,9 @@ public unsafe partial class Support
         int change = 0;
         int tran1 = 0;
         int tran2 = 0;
-        byte _c1 = 0;
         _SpiceLib._CHKIN_core(_text + 54352 /* "RESSYM" */, 6);
 
-        *tab = *Arg(&_c1, 9);
+        *tab = *ToCharacter(9);
         *space = (byte)' ';
 
         GETEQ(equote, 1);

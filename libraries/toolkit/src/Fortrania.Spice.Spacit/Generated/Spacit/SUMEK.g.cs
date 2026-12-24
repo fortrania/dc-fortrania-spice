@@ -378,7 +378,7 @@ public unsafe partial class SpacitMain
             return;
         }
 
-        _SpiceLib.REPMC(_text + 6536 /* "Summary for EK file: #" */, 22, _text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
+        _SpiceLib.REPMC(_text + 6536 /* FNMLBL = "Summary for EK file: #" */, 22, _text + 656 /* "#" */, 1, binfnm, binfnm_len, fnmout, 255);
         _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
         _SpiceLib.WRITLN(separ, 80, Arg(&_i1, stdout));
         _SpiceLib.WRITLN(_text + 696 /* " " */, 1, Arg(&_i1, stdout));
@@ -611,19 +611,19 @@ public unsafe partial class SpacitMain
                 {
                     _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp + 1 * 4, 4, line, 255);
                     Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else if (cdscrs[j * 11 - 10] == @int)
                 {
                     _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp + 2 * 4, 4, line, 255);
                     Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else if (cdscrs[j * 11 - 10] == time)
                 {
                     _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, strtyp + 3 * 4, 4, line, 255);
                     Assign(line + 41, 214, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else
                 {
@@ -641,13 +641,13 @@ public unsafe partial class SpacitMain
                 Assign(line + 48, 207, _text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 8] == ifalse)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* "N" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* NO = "N" */, 1, line, 255);
                     Assign(line + 54, 201, _text + 656 /* "#" */, 1);
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* "n/a" */, 3, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6800 /* NOTAPP = "n/a" */, 3, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* "Y" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* YES = "Y" */, 1, line, 255);
                     Assign(line + 54, 201, _text + 656 /* "#" */, 1);
                     _SpiceLib.REPMI(line, 255, _text + 656 /* "#" */, 1, &cdscrs[j * 11 - 8], line, 255);
                 }
@@ -658,11 +658,11 @@ public unsafe partial class SpacitMain
                 Assign(line + 65, 190, _text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 6] != ifalse)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* "Y" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* YES = "Y" */, 1, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* "N" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* NO = "N" */, 1, line, 255);
                 }
 
                 //
@@ -671,11 +671,11 @@ public unsafe partial class SpacitMain
                 Assign(line + 71, 184, _text + 656 /* "#" */, 1);
                 if (cdscrs[j * 11 - 4] != ifalse)
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* "Y" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6880 /* YES = "Y" */, 1, line, 255);
                 }
                 else
                 {
-                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* "N" */, 1, line, 255);
+                    _SpiceLib.REPMC(line, 255, _text + 656 /* "#" */, 1, _text + 6872 /* NO = "N" */, 1, line, 255);
                 }
 
                 //

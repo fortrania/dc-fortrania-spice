@@ -201,7 +201,6 @@ public unsafe partial class Support
         byte* myprm = _locals + 134;
         int end = 0;
         int _i1 = 0;
-        byte _c1 = 0;
 
         //
         // Read the first statement. Use the prompt. Return immediately
@@ -211,7 +210,7 @@ public unsafe partial class Support
         Assign(myprm, 132, prmpt, prmpt_len);
         Assign(line, 132, _text + 48 /* " " */, 1);
         *space = (byte)' ';
-        *tab = *Arg(&_c1, 9);
+        *tab = *ToCharacter(9);
 
         //
         // Set up the white-space/line-break accountant.

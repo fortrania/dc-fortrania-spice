@@ -24,7 +24,7 @@
   <ItemGroup>
     <!-- Set against the reference compiler bit for bit: strict arithmetic,
          the textbook's, whatever the runtime's default becomes. -->
-    <RuntimeHostConfigurationOption Include="Fortrania.EnableFusedArithmetic" Value="false" />
+    <RuntimeHostConfigurationOption Include="Fortrania.KernelArithmeticAccuracy" Value="Basic" />
   </ItemGroup>
 
 </Project>

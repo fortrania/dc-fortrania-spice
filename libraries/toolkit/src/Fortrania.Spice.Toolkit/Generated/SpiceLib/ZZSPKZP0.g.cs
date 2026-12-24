@@ -923,7 +923,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            CHKIN(_text + 244944 /* "ZZSPKZP0" */, 8);
+            CHKIN(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
         }
 
         //
@@ -973,7 +973,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
                 ERRCH(_text + 992 /* "#" */, 1, @ref, ref_len);
                 SIGERR(_text + 1160 /* "SPICE(UNKNOWNFRAME)" */, 19);
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -985,7 +985,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -998,7 +998,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 113792 /* "The requested output frame '#' is not recognized by the reference frame subsystem. Please check that the appropriate kernels have been loaded and that you have correctly entered the name of the output frame. " */, 208);
                 ERRCH(_text + 992 /* "#" */, 1, @ref, ref_len);
                 SIGERR(_text + 114008 /* "SPICE(UNKNOWNFRAME2)" */, 20);
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
 
                 *ltcent = ltcent_value;
                 *i = i_value;
@@ -1015,7 +1015,7 @@ public unsafe partial class SpiceLib
             {
                 ZZSPKSB0(obs, et, @ref, ref_len, sobs);
                 ZZSPKPA0(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1038,7 +1038,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1067,7 +1067,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1094,7 +1094,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+                CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
                 *ltcent = ltcent_value;
                 *i = i_value;
                 *first = first_value;
@@ -1105,7 +1105,7 @@ public unsafe partial class SpiceLib
             MXV(xform, postn, ptarg);
         }
 
-        CHKOUT(_text + 244944 /* "ZZSPKZP0" */, 8);
+        CHKOUT(_text + 244944 /* RNAME = "ZZSPKZP0" */, 8);
         *ltcent = ltcent_value;
         *i = i_value;
         *first = first_value;

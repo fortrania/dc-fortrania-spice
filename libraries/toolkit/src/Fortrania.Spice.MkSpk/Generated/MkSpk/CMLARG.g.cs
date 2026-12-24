@@ -282,7 +282,6 @@ public unsafe partial class MkSpkMain
         byte* _s1 = _locals + 1591;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
 
         //
         // Standard SPICE error handling.
@@ -299,8 +298,8 @@ public unsafe partial class MkSpkMain
         //
         // Form the terms that must enclose setup assignments
         //
-        Concat(begdat, 11).Add(Arg(&_c1, bslash), 1).Add(_text + 608 /* "begindata                                                                       " */, 80).Pad();
-        Concat(begtxt, 11).Add(Arg(&_c1, bslash), 1).Add(_text + 696 /* "begintext                                                                       " */, 80).Pad();
+        Concat(begdat, 11).Add(ToCharacter(bslash), 1).Add(_text + 608 /* "begindata                                                                       " */, 80).Pad();
+        Concat(begtxt, 11).Add(ToCharacter(bslash), 1).Add(_text + 696 /* "begintext                                                                       " */, 80).Pad();
 
         //
         // Read command line. Add one space at the beginning and one the
@@ -454,11 +453,11 @@ public unsafe partial class MkSpkMain
             //
             if (_SpiceLib.POS(line, 512, _text + 3136 /* " -t " */, 4, Arg(&_i1, 1)) != 0)
             {
-                Assign(cmltmg, 11, _text + 5392 /* "-t" */, 2);
+                Assign(cmltmg, 11, _text + 5392 /* CMLTMS = "-t" */, 2);
             }
             else if (_SpiceLib.POS(line, 512, _text + 3144 /* " -template " */, 11, Arg(&_i1, 1)) != 0)
             {
-                Assign(cmltmg, 11, _text + 5400 /* "-template" */, 9);
+                Assign(cmltmg, 11, _text + 5400 /* CMLTML = "-template" */, 9);
             }
 
             //
@@ -506,16 +505,16 @@ public unsafe partial class MkSpkMain
                 //
                 // Check whether we can recognize input data type.
                 //
-                if (!_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && !_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && !_SpiceLib.EQSTR(inptyp, 11, _text + 400 /* "EQ_ELEMENTS" */, 11) && !_SpiceLib.EQSTR(inptyp, 11, _text + 5456 /* "TL_ELEMENTS" */, 11))
+                if (!_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && !_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && !_SpiceLib.EQSTR(inptyp, 11, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && !_SpiceLib.EQSTR(inptyp, 11, _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
                 {
                     _SpiceLib.SETMSG(_text + 5472 /* "Input data type '#' specified on command line after '#'/'#' option is not recognized. Supported input data types are #, #, # and #." */, 131);
                     _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, inptyp, 11);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5392 /* "-t" */, 2);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5400 /* "-template" */, 9);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 392 /* "STATES" */, 6);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 368 /* "ELEMENTS" */, 8);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 400 /* "EQ_ELEMENTS" */, 11);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5456 /* "TL_ELEMENTS" */, 11);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5392 /* CMLTMS = "-t" */, 2);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5400 /* CMLTML = "-template" */, 9);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 392 /* INSTTP = "STATES" */, 6);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 368 /* INELTP = "ELEMENTS" */, 8);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11);
                     _SpiceLib.SIGERR(_text + 5608 /* "SPICE(UNRECOGNDATATYPE)" */, 23);
                 }
             }
@@ -562,7 +561,7 @@ public unsafe partial class MkSpkMain
             Concat(messge + 5 * 80, 80).Add(_text + 6112 /* "   OUTPUT_SPK_TYPE   = " */, 23).Add(outtyp, 11).Pad();
             Assign(messge + 6 * 80, 80, _text + 6136 /* "   OBJECT_ID         = NAIF numeric code of the object" */, 54);
 
-            if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 5)
+            if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 5)
             {
                 //
                 // Input type is STATES, output type is 5.
@@ -574,7 +573,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 8)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 8)
             {
                 //
                 // Input type is STATES, output type is 8.
@@ -587,7 +586,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 9)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 9)
             {
                 //
                 // Input type is STATES, output type is 9.
@@ -600,7 +599,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 12)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 12)
             {
                 //
                 // Input type is STATES, output type is 12.
@@ -613,7 +612,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 13)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 13)
             {
                 //
                 // Input type is STATES, output type is 13.
@@ -626,7 +625,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 15)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 15)
             {
                 //
                 // Input type is STATES, output type is 15.
@@ -641,7 +640,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* "STATES" */, 6) && ioutyp == 17)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 392 /* INSTTP = "STATES" */, 6) && ioutyp == 17)
             {
                 //
                 // Input type is STATES, output type is 17.
@@ -656,7 +655,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 5)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 5)
             {
                 //
                 // Input type is ELEMENTS, output type is 5.
@@ -668,7 +667,7 @@ public unsafe partial class MkSpkMain
 
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 8)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 8)
             {
                 //
                 // Input type is ELEMENTS, output type is 8.
@@ -682,7 +681,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 9)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 9)
             {
                 //
                 // Input type is ELEMENTS, output type is 9.
@@ -696,7 +695,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 12)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 12)
             {
                 //
                 // Input type is ELEMENTS, output type is 12.
@@ -710,7 +709,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 13)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 13)
             {
                 //
                 // Input type is ELEMENTS, output type is 13.
@@ -724,7 +723,7 @@ public unsafe partial class MkSpkMain
                 _SpiceLib.TOSTDO(messge + 33 * 80, 80);
                 _SpiceLib.TOSTDO(messge + 34 * 80, 80);
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 15)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 15)
             {
                 //
                 // Input type is ELEMENTS, output type is 15.
@@ -739,7 +738,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* "ELEMENTS" */, 8) && ioutyp == 17)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 368 /* INELTP = "ELEMENTS" */, 8) && ioutyp == 17)
             {
                 //
                 // Input type is ELEMENTS, output type is 17.
@@ -754,7 +753,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 400 /* "EQ_ELEMENTS" */, 11) && ioutyp == 17)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11) && ioutyp == 17)
             {
                 //
                 // Input type is EQ_ELEMENTS, output type is 17.
@@ -769,7 +768,7 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.TOSTDO(messge + (i - 1) * 80, 80);
                 }
             }
-            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 5456 /* "TL_ELEMENTS" */, 11) && ioutyp == 10)
+            else if (_SpiceLib.EQSTR(inptyp, 11, _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11) && ioutyp == 10)
             {
                 //
                 // Input type is TL_ELEMENTS, output type is 10.
@@ -841,7 +840,7 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6736 /* "-setup" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6736 /* "-setup" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6736 /* "-setup" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6736 /* "-setup" */, 6)) + 1, cmdfil, cmdfil_len, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6736 /* CMLSET = "-setup" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6736 /* CMLSET = "-setup" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6736 /* CMLSET = "-setup" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6736 /* CMLSET = "-setup" */, 6)) + 1, cmdfil, cmdfil_len, rest, 512);
         }
 
         //
@@ -854,7 +853,7 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6760 /* "-input" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6760 /* "-input" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6760 /* "-input" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6760 /* "-input" */, 6)) + 1, inpfn, inpfn_len, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6760 /* CMLINP = "-input" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6760 /* CMLINP = "-input" */, 6)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6760 /* CMLINP = "-input" */, 6, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6760 /* CMLINP = "-input" */, 6)) + 1, inpfn, inpfn_len, rest, 512);
         }
 
         //
@@ -867,7 +866,7 @@ public unsafe partial class MkSpkMain
         }
         else
         {
-            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6784 /* "-output" */, 7, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6784 /* "-output" */, 7)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6784 /* "-output" */, 7, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6784 /* "-output" */, 7)) + 1, outfn, outfn_len, rest, 512);
+            _SpiceLib.NEXTWD(line + (_SpiceLib.POS(line, 512, _text + 6784 /* CMLOUT = "-output" */, 7, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6784 /* CMLOUT = "-output" */, 7)) - 1, 512 - (_SpiceLib.POS(line, 512, _text + 6784 /* CMLOUT = "-output" */, 7, Arg(&_i1, 1)) + _SpiceLib.NBLEN(_text + 6784 /* CMLOUT = "-output" */, 7)) + 1, outfn, outfn_len, rest, 512);
         }
 
         //

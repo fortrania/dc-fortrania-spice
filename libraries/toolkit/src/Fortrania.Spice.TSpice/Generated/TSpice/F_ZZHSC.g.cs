@@ -204,7 +204,6 @@ public unsafe partial class TSpiceMain
         byte* _s1 = _locals + 2800;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
 
         //
         // Set timing reporting. Set to .FALSE. to suppress screen output.
@@ -272,19 +271,19 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.LJUCRS(Arg(&_i1, 0), bltnam + (i - 1) * 36, 36, titems + (j - 1) * 32, 32);
                 for (k = 1; k <= 9; k += 1)
                 {
-                    _SpiceLib.REPMC(Concat(_s1, 7).Add(_text + 529912 /* "#_" */, 2).Add(Arg(&_c1, (int)(_text + 1832 /* "A" */)[0] + k - 1), 1).Add(_text + 529920 /* "_CAM" */, 4).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
+                    _SpiceLib.REPMC(Concat(_s1, 7).Add(_text + 529912 /* "#_" */, 2).Add(ToCharacter((int)(_text + 1832 /* "A" */)[0] + k - 1), 1).Add(_text + 529920 /* "_CAM" */, 4).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
                 }
                 for (k = 10; k <= 19; k += 1)
                 {
-                    _SpiceLib.REPMC(Concat(_s1, 7).Add(_text + 529912 /* "#_" */, 2).Add(Arg(&_c1, (int)(_text + 1832 /* "A" */)[0] + k - 1), 1).Add(_text + 529928 /* "_SPE" */, 4).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
+                    _SpiceLib.REPMC(Concat(_s1, 7).Add(_text + 529912 /* "#_" */, 2).Add(ToCharacter((int)(_text + 1832 /* "A" */)[0] + k - 1), 1).Add(_text + 529928 /* "_SPE" */, 4).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
                 }
                 for (k = 20; k <= 29; k += 1)
                 {
-                    _SpiceLib.REPMC(Concat(_s1, 10).Add(_text + 529912 /* "#_" */, 2).Add(Arg(&_c1, (int)(_text + 1832 /* "A" */)[0] + k - 20), 1).Add(_text + 529936 /* "_DETECT" */, 7).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
+                    _SpiceLib.REPMC(Concat(_s1, 10).Add(_text + 529912 /* "#_" */, 2).Add(ToCharacter((int)(_text + 1832 /* "A" */)[0] + k - 20), 1).Add(_text + 529936 /* "_DETECT" */, 7).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
                 }
                 for (k = 30; k <= 39; k += 1)
                 {
-                    _SpiceLib.REPMC(Concat(_s1, 10).Add(_text + 529912 /* "#_" */, 2).Add(Arg(&_c1, (int)(_text + 1832 /* "A" */)[0] + k - 20), 1).Add(_text + 529944 /* "_SENSOR" */, 7).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
+                    _SpiceLib.REPMC(Concat(_s1, 10).Add(_text + 529912 /* "#_" */, 2).Add(ToCharacter((int)(_text + 1832 /* "A" */)[0] + k - 20), 1).Add(_text + 529944 /* "_SENSOR" */, 7).End(&_i1), _i1, _text + 1000 /* "#" */, 1, titems + (j - 1) * 32, 32, titems + (j + k - 1) * 32, 32);
                 }
                 j = j + 40;
             }

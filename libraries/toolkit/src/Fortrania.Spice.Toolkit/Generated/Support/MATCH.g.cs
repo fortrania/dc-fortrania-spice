@@ -257,7 +257,7 @@ public unsafe partial class Support
             _SpiceLib.CHKIN(_text + 49288 /* "MATCH" */, 5);
         }
 
-        match = MATCHM(@string, string_len, templ, templ_len, _text + 1744 /* "*" */, 1, _text + 48552 /* "%" */, 1, _text + 4872 /* "~" */, 1, _text + 46592 /* "|" */, 1) ? 1 : 0;
+        match = MATCHM(@string, string_len, templ, templ_len, _text + 1744 /* WSTR = "*" */, 1, _text + 48552 /* WCHR = "%" */, 1, _text + 4872 /* NOTCHR = "~" */, 1, _text + 46592 /* ORCHR = "|" */, 1) ? 1 : 0;
 
         _SpiceLib.CHKOUT(_text + 49288 /* "MATCH" */, 5);
         return match != 0;

@@ -397,7 +397,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 372112 /* "NEXTWD: Non trivial case." */, 25);
 
-        Assign(@string, 49, _text + 372144 /* " Now is the time,   for all good men     to come." */, 49);
+        Assign(@string, 49, _text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49);
 
         for (*i = 1; *i <= nwords - 1; *i += 1)
         {
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 372296 /* "NTHWD: NTH nonpositive" */, 22);
 
-        _SpiceLib.NTHWD(_text + 372144 /* " Now is the time,   for all good men     to come." */, 49, Arg(&_i1, 0), word, 5, loc);
+        _SpiceLib.NTHWD(_text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, Arg(&_i1, 0), word, 5, loc);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
 
         for (*i = 1; *i <= nwords; *i += 1)
         {
-            _SpiceLib.NTHWD(_text + 372144 /* " Now is the time,   for all good men     to come." */, 49, i, word, 5, loc);
+            _SpiceLib.NTHWD(_text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, i, word, 5, loc);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, xpword + (*i - 1) * 5, 5, ok);
@@ -468,7 +468,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 372352 /* "NTHWD: NTH too large -- greater than number of words on input string." */, 69);
 
-        _SpiceLib.NTHWD(_text + 372144 /* " Now is the time,   for all good men     to come." */, 49, Arg(&_i1, 30), word, 5, loc);
+        _SpiceLib.NTHWD(_text + 372144 /* TSTSTR = " Now is the time,   for all good men     to come." */, 49, Arg(&_i1, 30), word, 5, loc);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.CHCKSC(_text + 306496 /* "WORD" */, 4, word, 5, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);

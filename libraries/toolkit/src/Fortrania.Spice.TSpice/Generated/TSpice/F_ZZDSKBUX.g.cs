@@ -497,9 +497,9 @@ public unsafe partial class TSpiceMain
         //
         // We'll need a generic text PCK. Keep the file after loading it.
         //
-        if (_SpiceLib.EXISTS(_text + 498064 /* "zzdskbux_test0.tpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 498064 /* "zzdskbux_test0.tpc" */, 18);
+            _SpiceLib.DELFIL(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18);
             *ctrlat = ctrlat_value;
             *ctrlon = ctrlon_value;
             *dfrlat = dfrlat_value;
@@ -564,7 +564,7 @@ public unsafe partial class TSpiceMain
             vix_value = *vix;
         }
 
-        _TestUtil.TSTPCK(_text + 498064 /* "zzdskbux_test0.tpc" */, 18, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18, Arg(&_i1, 1), Arg(&_i2, 1));
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -643,13 +643,13 @@ public unsafe partial class TSpiceMain
         {
             if (i_value == 1)
             {
-                Assign(topfk, 255, _text + 498088 /* "zzdskbux_mars_topo.tf" */, 21);
-                Assign(topspk, 255, _text + 498112 /* "zzdskbux_mars_topo.bsp" */, 22);
+                Assign(topfk, 255, _text + 498088 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
+                Assign(topspk, 255, _text + 498112 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
             }
             else
             {
-                Assign(topfk, 255, _text + 498136 /* "zzdskbux_saturn_topo.tf" */, 23);
-                Assign(topspk, 255, _text + 498160 /* "zzdskbux_saturn_topo.bsp" */, 24);
+                Assign(topfk, 255, _text + 498136 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
+                Assign(topspk, 255, _text + 498160 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
             }
 
             Assign(target, 32, targs + (i_value - 1) * 32, 32);
@@ -1145,7 +1145,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the topocentric kernels.
         //
-        _SpiceLib.FURNSH(_text + 498088 /* "zzdskbux_mars_topo.tf" */, 21);
+        _SpiceLib.FURNSH(_text + 498088 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1209,7 +1209,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.FURNSH(_text + 498112 /* "zzdskbux_mars_topo.bsp" */, 22);
+        _SpiceLib.FURNSH(_text + 498112 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.FURNSH(_text + 498136 /* "zzdskbux_saturn_topo.tf" */, 23);
+        _SpiceLib.FURNSH(_text + 498136 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.FURNSH(_text + 498160 /* "zzdskbux_saturn_topo.bsp" */, 24);
+        _SpiceLib.FURNSH(_text + 498160 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19760,7 +19760,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498064 /* "zzdskbux_test0.tpc" */, 18);
+        _SpiceLib.DELFIL(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19824,7 +19824,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498088 /* "zzdskbux_mars_topo.tf" */, 21);
+        _SpiceLib.DELFIL(_text + 498088 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19888,7 +19888,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498136 /* "zzdskbux_saturn_topo.tf" */, 23);
+        _SpiceLib.DELFIL(_text + 498136 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19952,7 +19952,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498112 /* "zzdskbux_mars_topo.bsp" */, 22);
+        _SpiceLib.DELFIL(_text + 498112 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -20016,7 +20016,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498160 /* "zzdskbux_saturn_topo.bsp" */, 24);
+        _SpiceLib.DELFIL(_text + 498160 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;

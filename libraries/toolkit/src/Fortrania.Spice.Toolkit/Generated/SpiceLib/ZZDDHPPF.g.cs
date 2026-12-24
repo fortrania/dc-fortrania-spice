@@ -508,7 +508,6 @@ public unsafe partial class SpiceLib
         int found = 0;
         int ftperr = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         static int zzichr(byte* carg) => (int)carg[0] - Math.Max(-1, Math.Min(0, (int)carg[0])) * 256;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int arch_value = *arch;
@@ -541,7 +540,7 @@ public unsafe partial class SpiceLib
             //
             // Construct and store the NULL valued byte.
             //
-            *@null = *Arg(&_c1, intnul);
+            *@null = *ToCharacter(intnul);
 
             //
             // Retrieve the BFF and ARCH names.

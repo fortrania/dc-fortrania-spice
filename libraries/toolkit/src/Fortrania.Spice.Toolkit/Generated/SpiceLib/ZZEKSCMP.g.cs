@@ -637,7 +637,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                zzekscmp = MATCHI(eltc, cmplen, cval, cvlen, _text + 600 /* "*" */, 1, _text + 94192 /* "%" */, 1) ? 1 : 0;
+                zzekscmp = MATCHI(eltc, cmplen, cval, cvlen, _text + 600 /* WSTR = "*" */, 1, _text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
             }
         }
         else if ((op_value == unlike) && (dtype_value == chr))
@@ -648,7 +648,7 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                zzekscmp = !MATCHI(eltc, cmplen, cval, cvlen, _text + 600 /* "*" */, 1, _text + 94192 /* "%" */, 1) ? 1 : 0;
+                zzekscmp = !MATCHI(eltc, cmplen, cval, cvlen, _text + 600 /* WSTR = "*" */, 1, _text + 94192 /* WCHR = "%" */, 1) ? 1 : 0;
             }
         }
         else

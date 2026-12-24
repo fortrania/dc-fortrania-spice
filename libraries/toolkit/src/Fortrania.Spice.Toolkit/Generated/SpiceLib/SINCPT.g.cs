@@ -47,43 +47,43 @@ public unsafe partial class SpiceLib
 
     private static void _SINCPT_passes_ZZRAYNP(object target, double* a1, double* a2, double* a3, double* a4, double* a5)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZRAYNP(a1, a2, a3, a4, a5);
+            owner.ZZRAYNP(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _SINCPT_passes_ZZMAXRAD(object target, double* a1)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZMAXRAD(a1);
+            owner.ZZMAXRAD(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _SINCPT_passes_ZZRAYSFX(object target, double* a1, double* a2, double* a3, double* a4, int* a5)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZRAYSFX(a1, a2, a3, a4, a5);
+            owner.ZZRAYSFX(a1, a2, a3, a4, a5);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1966,7 +1966,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _CHKIN_core(_text + 107840 /* "SINCPT" */, 6);
+        _CHKIN_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
 
         //
         // Nothing has been found yet.
@@ -1998,7 +1998,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+                _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -2043,7 +2043,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 46136 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 234);
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2056,7 +2056,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 72912 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit, or that you failed to load a kernel containing a name-ID mapping for this body." */, 236);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 1000 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2071,7 +2071,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 79616 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
             _ERRCH_core(_text + 992 /* "#" */, 1, obsrvr, obsrvr_len);
             SIGERR(_text + 72456 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2086,7 +2086,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2097,7 +2097,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _ERRCH_core(_text + 992 /* "#" */, 1, fixref, fixref_len);
             SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2113,7 +2113,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 992 /* "#" */, 1, target, target_len);
             _ERRINT_core(_text + 992 /* "#" */, 1, &fxcent);
             SIGERR(_text + 1296 /* "SPICE(INVALIDFRAME)" */, 19);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2126,7 +2126,7 @@ public unsafe partial class SpiceLib
         {
             SETMSG(_text + 107848 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
             SIGERR(_text + 47432 /* "SPICE(ZEROVECTOR)" */, 17);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2141,7 +2141,7 @@ public unsafe partial class SpiceLib
 
         if (FAILED())
         {
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2152,7 +2152,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 1024 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _ERRCH_core(_text + 992 /* "#" */, 1, dref, dref_len);
             SIGERR(_text + 72648 /* "SPICE(NOFRAME)" */, 14);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2190,7 +2190,7 @@ public unsafe partial class SpiceLib
             _ZZPRSMET_core(&trgcde, method, method_len, Arg(&_i1, maxsrf), shpstr, 9, subtyp, 20, pri, nsurf, srflst, pntdef, 20, trmstr, 20);
             if (FAILED())
             {
-                _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+                _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -2212,7 +2212,7 @@ public unsafe partial class SpiceLib
                 SETMSG(_text + 73256 /* "[1] Returned shape value from method string was <#>." */, 52);
                 _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
                 SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-                _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+                _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -2228,7 +2228,7 @@ public unsafe partial class SpiceLib
                 _ERRCH_core(_text + 992 /* "#" */, 1, subtyp, 20);
                 _ERRCH_core(_text + 992 /* "#" */, 1, method, method_len);
                 SIGERR(_text + 1384 /* "SPICE(INVALIDMETHOD)" */, 20);
-                _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+                _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
                 *shape = shape_value;
                 *first = first_value;
                 return;
@@ -2275,7 +2275,7 @@ public unsafe partial class SpiceLib
             SETMSG(_text + 108104 /* "[2] Returned shape value from method string was <#>." */, 52);
             _ERRCH_core(_text + 992 /* "#" */, 1, shpstr, 9);
             SIGERR(_text + 11592 /* "SPICE(BUG)" */, 10);
-            _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+            _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
             *shape = shape_value;
             *first = first_value;
             return;
@@ -2290,7 +2290,7 @@ public unsafe partial class SpiceLib
         shape_value = *shape;
         first_value = *first;
 
-        _CHKOUT_core(_text + 107840 /* "SINCPT" */, 6);
+        _CHKOUT_core(_text + 107840 /* RNAME = "SINCPT" */, 6);
         *shape = shape_value;
         *first = first_value;
         return;

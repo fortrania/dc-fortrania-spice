@@ -90,57 +90,57 @@ public unsafe partial class TSpiceMain
 
     private static void _F_ZZGFCOU_passes_ZZGFCOG(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOG(a1, a2);
+            owner.ZZGFCOG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCOU_passes_UDF(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.UDF(a1, a2);
+            owner.UDF(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCOU_passes_ZZGFCOCG(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOCG(a1, a2);
+            owner.ZZGFCOCG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_ZZGFCOU_passes_ZZGFCOSG(object target, double* a1, double* a2)
     {
-        global::Fortrania.Spice.Toolkit.SpiceLib library = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOSG(a1, a2);
+            owner.ZZGFCOSG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -495,12 +495,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 513264 /* "zzgfcou.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 513264 /* PCK = "zzgfcou.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 513280 /* "zzgfcou.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 513280 /* SPK = "zzgfcou.bsp" */, 11, Arg(&_i1, 1), handle);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;
@@ -561,7 +561,7 @@ public unsafe partial class TSpiceMain
         decres_value = *decres;
 
         Assign(abcorr, 200, _text + 141664 /* "CN+S" */, 4);
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -780,7 +780,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
         Assign(method, 80, _text + 487016 /* "Near point" */, 10);
 
@@ -845,7 +845,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -1038,7 +1038,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
         Assign(target, 36, _text + 136856 /* "Mars" */, 4);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
@@ -1063,7 +1063,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -1088,7 +1088,7 @@ public unsafe partial class TSpiceMain
         //
         // Make sure an error is NOT signaled for the POSDEF case.
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -1131,7 +1131,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -1167,7 +1167,7 @@ public unsafe partial class TSpiceMain
         // Make sure an error is NOT signaled for the POSDEF
         // and SOBDEF cases.
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -1189,7 +1189,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 229008 /* "NEAR POINT: ELLIPSOID" */, 21);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
@@ -1233,7 +1233,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
@@ -1362,7 +1362,7 @@ public unsafe partial class TSpiceMain
         // case. (Since the system is latitudinal, the radii
         // are not needed for the coordinate computation.)
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -1429,7 +1429,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8);
         Assign(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8);
@@ -1543,7 +1543,7 @@ public unsafe partial class TSpiceMain
         //
         // Set the coordinate system to planetographic.
         //
-        Assign(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14);
+        Assign(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), Arg(&_d3, 1.0), badrad);
         _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
@@ -1588,7 +1588,7 @@ public unsafe partial class TSpiceMain
         //
         // Set the vector definition to sub-observer point.
         //
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 513544 /* "Ellipsoid: near point" */, 21);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), badrad);
@@ -1636,7 +1636,7 @@ public unsafe partial class TSpiceMain
         // system is planetographic, radii for the frame center are
         // needed.
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), badrad);
         _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
@@ -1704,7 +1704,7 @@ public unsafe partial class TSpiceMain
         // Repeat the above test with a frame whose center
         // is not the target.
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(@ref, 32, _text + 126888 /* "IAU_MARS" */, 8);
 
         _SpiceLib.GDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
@@ -1812,7 +1812,7 @@ public unsafe partial class TSpiceMain
         //
         // Surface intercept computation:
         //
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
 
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
@@ -1888,7 +1888,7 @@ public unsafe partial class TSpiceMain
         //
         // Sub-observer computation:
         //
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 513544 /* "Ellipsoid: near point" */, 21);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
@@ -1936,7 +1936,7 @@ public unsafe partial class TSpiceMain
         // Set the vector definition to position. Use a frame whose center
         // is not the target.
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(@ref, 32, _text + 126888 /* "IAU_MARS" */, 8);
 
         _SpiceLib.GDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
@@ -2044,7 +2044,7 @@ public unsafe partial class TSpiceMain
         //
         // Surface intercept computation:
         //
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
 
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
@@ -2120,7 +2120,7 @@ public unsafe partial class TSpiceMain
         //
         // Sub-observer computation:
         //
-        Assign(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
+        Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 513544 /* "Ellipsoid: near point" */, 21);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
@@ -2168,7 +2168,7 @@ public unsafe partial class TSpiceMain
         // Set the vector definition to position. Use a frame whose center
         // is not the target.
         //
-        Assign(vecdef, 32, _text + 173832 /* "POSITION" */, 8);
+        Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(@ref, 32, _text + 126888 /* "IAU_MARS" */, 8);
 
         _SpiceLib.GDPOOL(_text + 137704 /* "BODY499_RADII" */, 13, Arg(&_i1, 1), Arg(&_i2, 3), n, radii, found);
@@ -2273,7 +2273,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
         Assign(@ref, 32, _text + 513744 /* "ITRF95" */, 6);
 
@@ -2326,7 +2326,7 @@ public unsafe partial class TSpiceMain
         //
         // This error is detected post-initialization.
         //
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
         Assign(@ref, 32, _text + 179304 /* "ITRF93" */, 6);
 
@@ -2605,7 +2605,7 @@ public unsafe partial class TSpiceMain
         // This error is detected post-initialization.
         //
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         *trgid = 399;
@@ -2677,7 +2677,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        Assign(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
+        Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         *trgid = 399;
@@ -3158,11 +3158,11 @@ public unsafe partial class TSpiceMain
         {
             Assign(vecdef, 32, vcdefs + (nd_value - 1) * 32, 32);
 
-            if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+            if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
             {
                 Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
             }
-            else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+            else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
             {
                 Assign(method, 80, _text + 231944 /* "Near point: ellipsoid" */, 21);
             }
@@ -3230,7 +3230,7 @@ public unsafe partial class TSpiceMain
                         //
                         // --- Case: ------------------------------------------------------
                         //
-                        if (IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8))
+                        if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
                             //
                             // For vectors defined by positions, we don't
@@ -3382,7 +3382,7 @@ public unsafe partial class TSpiceMain
                         // Test ZZGFCOIN and ZZGFCOG: compare against
                         // results from ZZGFCOQ.
                         //
-                        if (IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8))
+                        if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
                             Assign(title, 200, _text + 514120 /* "#; #-# position; #; #; #" */, 24);
 
@@ -3392,7 +3392,7 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, @ref, 32, title, 200);
                         }
-                        else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+                        else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                         {
                             Assign(title, 200, _text + 512912 /* "#; # sub # point on #; #; #" */, 27);
 
@@ -3402,7 +3402,7 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, target, 36, title, 200);
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, abcorr, 200, title, 200);
                         }
-                        else if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                        else if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                         {
                             nf_value = *ns % 4 + 1;
                             Assign(dref, 32, eframe + (nf_value - 1) * 32, 32);
@@ -3441,7 +3441,7 @@ public unsafe partial class TSpiceMain
                         si_value = *si;
                         decres_value = *decres;
 
-                        if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                        if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                         {
                             //
                             // Look up the direction vector.
@@ -3524,7 +3524,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Look up the expected position vector.
                         //
-                        if (IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8))
+                        if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
                             _SpiceLib.SPKPOS(target, 36, et, @ref, 32, abcorr, 200, obsrvr, 36, xpos, lt);
                             *delta = delta_value;
@@ -3545,7 +3545,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
                         }
-                        else if (IsEqual(vecdef, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18))
+                        else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                         {
                             _SpiceLib.SUBPNT(method, 80, target, 36, et, @ref, 32, abcorr, 200, obsrvr, 36, xpos, trgepc, srfvec);
                             *delta = delta_value;
@@ -3612,33 +3612,33 @@ public unsafe partial class TSpiceMain
                         //
                         // Convert position vector to current coordinate system.
                         //
-                        if (IsEqual(crdsys, 32, _text + 217800 /* "RECTANGULAR" */, 11))
+                        if (IsEqual(crdsys, 32, _text + 217800 /* RECSYS = "RECTANGULAR" */, 11))
                         {
                             _SpiceLib.MOVED(xpos, Arg(&_i1, 3), xcoord);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 221776 /* "LATITUDINAL" */, 11))
+                        else if (IsEqual(crdsys, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
                         {
                             _SpiceLib.RECLAT(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 222512 /* "RA/DEC" */, 6))
+                        else if (IsEqual(crdsys, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                         {
                             _SpiceLib.RECRAD(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 221232 /* "SPHERICAL" */, 9))
+                        else if (IsEqual(crdsys, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                         {
                             _SpiceLib.RECSPH(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 466592 /* "CYLINDRICAL" */, 11))
+                        else if (IsEqual(crdsys, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
                         {
                             _SpiceLib.RECCYL(xpos, &xcoord[0], &xcoord[1], &xcoord[2]);
                         }
-                        else if (IsEqual(crdsys, 32, _text + 226920 /* "GEODETIC" */, 8))
+                        else if (IsEqual(crdsys, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8))
                         {
                             *re = re_value;
                             _SpiceLib.RECGEO(xpos, re, f, &xcoord[0], &xcoord[1], &xcoord[2]);
                             re_value = *re;
                         }
-                        else if (IsEqual(crdsys, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                        else if (IsEqual(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                         {
                             *re = re_value;
                             _SpiceLib.RECPGR(center, 36, xpos, re, f, &xcoord[0], &xcoord[1], &xcoord[2]);
@@ -3712,11 +3712,11 @@ public unsafe partial class TSpiceMain
                         //
                         // Find the expected coordinate rate.
                         //
-                        if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 217800 /* "RECTANGULAR" */, 11))
+                        if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 217800 /* RECSYS = "RECTANGULAR" */, 11))
                         {
                             _SpiceLib.IDENT(jacobi);
                         }
-                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221776 /* "LATITUDINAL" */, 11))
+                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221776 /* LATSYS = "LATITUDINAL" */, 11))
                         {
                             _SpiceLib.DLATDR(&xstate[0], &xstate[1], &xstate[2], jacobi);
                             *delta = delta_value;
@@ -3737,7 +3737,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
                         }
-                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 222512 /* "RA/DEC" */, 6))
+                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 222512 /* RADSYS = "RA/DEC" */, 6))
                         {
                             _SpiceLib.DLATDR(&xstate[0], &xstate[1], &xstate[2], jacobi);
                             *delta = delta_value;
@@ -3758,7 +3758,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
                         }
-                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221232 /* "SPHERICAL" */, 9))
+                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 221232 /* SPHSYS = "SPHERICAL" */, 9))
                         {
                             _SpiceLib.DSPHDR(&xstate[0], &xstate[1], &xstate[2], jacobi);
                             *delta = delta_value;
@@ -3779,7 +3779,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
                         }
-                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 466592 /* "CYLINDRICAL" */, 11))
+                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11))
                         {
                             _SpiceLib.DCYLDR(&xstate[0], &xstate[1], &xstate[2], jacobi);
                             *delta = delta_value;
@@ -3800,7 +3800,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
                         }
-                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 226920 /* "GEODETIC" */, 8))
+                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 226920 /* GEOSYS = "GEODETIC" */, 8))
                         {
                             *re = re_value;
                             _SpiceLib.DGEODR(&xstate[0], &xstate[1], &xstate[2], re, f, jacobi);
@@ -3823,7 +3823,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
                         }
-                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 174600 /* "PLANETOGRAPHIC" */, 14))
+                        else if (IsEqual(sysnms + (si_value - 1) * 32, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                         {
                             *re = re_value;
                             _SpiceLib.DPGRDR(center, 36, &xstate[0], &xstate[1], &xstate[2], re, f, jacobi);
@@ -4107,7 +4107,7 @@ public unsafe partial class TSpiceMain
                             // Caution: altitudes of surface points are
                             // just noise, so don't check these.
                             //
-                            if ((IsEqual(vecdef, 32, _text + 173832 /* "POSITION" */, 8)) || (!IsEqual(crdnam, 32, _text + 226960 /* "ALTITUDE" */, 8)))
+                            if ((IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8)) || (!IsEqual(crdnam, 32, _text + 226960 /* ALTCRD = "ALTITUDE" */, 8)))
                             {
                                 *delta = delta_value;
                                 *re = re_value;
@@ -4185,7 +4185,7 @@ public unsafe partial class TSpiceMain
                                 // signs of the rates of the sine and cosine of
                                 // the coordinate from the ZZGFCOU package.
                                 //
-                                if ((IsEqual(crdnam, 32, _text + 159352 /* "LATITUDE" */, 8)) || (IsEqual(crdnam, 32, _text + 159368 /* "LONGITUDE" */, 9)) || (IsEqual(crdnam, 32, _text + 222520 /* "RIGHT ASCENSION" */, 15)) || (IsEqual(crdnam, 32, _text + 102184 /* "X" */, 1)) || (IsEqual(crdnam, 32, _text + 145664 /* "Y" */, 1)) || (IsEqual(crdnam, 32, _text + 102152 /* "Z" */, 1)) || (IsEqual(crdnam, 32, _text + 512504 /* "DECLINATION" */, 11)) || (IsEqual(crdnam, 32, _text + 221248 /* "COLATITUDE" */, 10)))
+                                if ((IsEqual(crdnam, 32, _text + 159352 /* LATCRD = "LATITUDE" */, 8)) || (IsEqual(crdnam, 32, _text + 159368 /* LONCRD = "LONGITUDE" */, 9)) || (IsEqual(crdnam, 32, _text + 222520 /* RACRD = "RIGHT ASCENSION" */, 15)) || (IsEqual(crdnam, 32, _text + 102184 /* XCRD = "X" */, 1)) || (IsEqual(crdnam, 32, _text + 145664 /* YCRD = "Y" */, 1)) || (IsEqual(crdnam, 32, _text + 102152 /* ZCRD = "Z" */, 1)) || (IsEqual(crdnam, 32, _text + 512504 /* DECCRD = "DECLINATION" */, 11)) || (IsEqual(crdnam, 32, _text + 221248 /* CLTCRD = "COLATITUDE" */, 10)))
                                 {
                                     //
                                     // Check sign of sine rate.
@@ -4723,7 +4723,7 @@ public unsafe partial class TSpiceMain
                         // End of coordinate loop.
                         //
 
-                        if (IsEqual(vecdef, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23))
+                        if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                         {
                             //
                             // --- Case: ------------------------------------------------------
@@ -5033,7 +5033,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        _SpiceLib.DELFIL(_text + 513280 /* "zzgfcou.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 513280 /* SPK = "zzgfcou.bsp" */, 11);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;

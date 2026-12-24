@@ -449,7 +449,7 @@ public unsafe partial class TSpiceMain
         // This file lacks both interval directories and mini-segment
         // epoch directories.
         //
-        _SpiceLib.SPKOPN(_text + 345784 /* "sp19t1.bsp" */, 10, _text + 345784 /* "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, _text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 345784 /* "sp19t1.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -725,7 +725,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &dscsts[*pktbeg * 6 - 6], &dscepc[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &dscsts[*pktbeg * 6 - 6], &dscepc[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -788,7 +788,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 345784 /* "sp19t1.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -891,7 +891,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKOPN(_text + 363792 /* "sp19subset.bsp" */, 14, _text + 363792 /* "sp19subset.bsp" */, 14, Arg(&_i1, 0), subhan);
+        _SpiceLib.SPKOPN(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, _text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, Arg(&_i1, 0), subhan);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -998,7 +998,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.FURNSH(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1190,7 +1190,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.UNLOAD(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1214,7 +1214,7 @@ public unsafe partial class TSpiceMain
         // Remove the trivial SPK we created; we'll create a new
         // one with more complexity.
         //
-        _SpiceLib.DELFIL(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.DELFIL(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1237,7 +1237,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the input file as well.
         //
-        _SpiceLib.DELFIL(_text + 345784 /* "sp19t1.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1302,7 +1302,7 @@ public unsafe partial class TSpiceMain
         // This file lacks both interval directories and mini-segment
         // epoch directories.
         //
-        _SpiceLib.SPKOPN(_text + 346032 /* "sp19t2.bsp" */, 10, _text + 346032 /* "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, _text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1440,7 +1440,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 346032 /* "sp19t2.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1620,7 +1620,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[(*pktbeg - 1) * *pktsiz + 1 - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[(*pktbeg - 1) * *pktsiz + 1 - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 346032 /* "sp19t2.bsp" */, 10, handle);
+        _SpiceLib.DAFOPR(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1805,7 +1805,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKOPN(_text + 363792 /* "sp19subset.bsp" */, 14, _text + 363792 /* "sp19subset.bsp" */, 14, Arg(&_i1, 0), subhan);
+        _SpiceLib.SPKOPN(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, _text + 363792 /* SUB19 = "sp19subset.bsp" */, 14, Arg(&_i1, 0), subhan);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -1912,7 +1912,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.FURNSH(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2035,7 +2035,7 @@ public unsafe partial class TSpiceMain
         //
         // Buffer expected states.
         //
-        _SpiceLib.UNLOAD(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.UNLOAD(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2055,7 +2055,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.FURNSH(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2101,7 +2101,7 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        _SpiceLib.UNLOAD(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.UNLOAD(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2121,7 +2121,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.FURNSH(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2212,7 +2212,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.UNLOAD(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.UNLOAD(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2236,7 +2236,7 @@ public unsafe partial class TSpiceMain
         // Remove the trivial SPK we created; we'll create a new
         // one with more complexity.
         //
-        _SpiceLib.DELFIL(_text + 363792 /* "sp19subset.bsp" */, 14);
+        _SpiceLib.DELFIL(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2259,7 +2259,7 @@ public unsafe partial class TSpiceMain
         //
         // Delete the input file as well.
         //
-        _SpiceLib.DELFIL(_text + 346032 /* "sp19t2.bsp" */, 10);
+        _SpiceLib.DELFIL(_text + 346032 /* SP19T2 = "sp19t2.bsp" */, 10);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2322,7 +2322,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.SPKOPN(_text + 364224 /* "sp19mixed.bsp" */, 13, _text + 364224 /* "sp19mixed.bsp" */, 13, Arg(&_i1, 0), handle);
+        _SpiceLib.SPKOPN(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, _text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, Arg(&_i1, 0), handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2665,7 +2665,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -2793,7 +2793,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -2851,7 +2851,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3022,7 +3022,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3060,7 +3060,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3100,7 +3100,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3120,7 +3120,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3160,7 +3160,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3221,9 +3221,9 @@ public unsafe partial class TSpiceMain
         //
         // Clean up the subset file.
         //
-        if (_SpiceLib.EXISTS(_text + 363688 /* "spk19tempsub.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -3268,7 +3268,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3445,7 +3445,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3483,7 +3483,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3523,7 +3523,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3543,7 +3543,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3583,7 +3583,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3641,9 +3641,9 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* "spk19tempsub.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -3688,7 +3688,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3859,7 +3859,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -3897,7 +3897,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3937,7 +3937,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3957,7 +3957,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -3997,7 +3997,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4055,9 +4055,9 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* "spk19tempsub.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -4102,7 +4102,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4273,7 +4273,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4311,7 +4311,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4351,7 +4351,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4371,7 +4371,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4411,7 +4411,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4469,9 +4469,9 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* "spk19tempsub.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -4523,7 +4523,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4717,7 +4717,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 0), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -4755,7 +4755,7 @@ public unsafe partial class TSpiceMain
         // Compare states looked up from the input file and the subset
         // file.
         //
-        _SpiceLib.FURNSH(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.FURNSH(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4795,7 +4795,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 364224 /* "sp19mixed.bsp" */, 13);
+        _SpiceLib.UNLOAD(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4815,7 +4815,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.FURNSH(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.FURNSH(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4855,7 +4855,7 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        _SpiceLib.UNLOAD(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+        _SpiceLib.UNLOAD(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -4913,9 +4913,9 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 363688 /* "spk19tempsub.bsp" */, 16))
+        if (_SpiceLib.EXISTS(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 363688 /* "spk19tempsub.bsp" */, 16);
+            _SpiceLib.DELFIL(_text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -4960,7 +4960,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5124,7 +5124,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5182,7 +5182,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5352,7 +5352,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5410,7 +5410,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5599,7 +5599,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5657,7 +5657,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -5843,7 +5843,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -5901,7 +5901,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6091,7 +6091,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6149,7 +6149,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6345,7 +6345,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, tmpfst, tmplst, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6403,7 +6403,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6584,7 +6584,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6642,7 +6642,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -6823,7 +6823,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -6881,7 +6881,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7069,7 +7069,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7127,7 +7127,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7315,7 +7315,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7373,7 +7373,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7555,7 +7555,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7613,7 +7613,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -7795,7 +7795,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -7853,7 +7853,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -8016,7 +8016,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8074,7 +8074,7 @@ public unsafe partial class TSpiceMain
         //
         // Search the input file for the segment we'll copy from.
         //
-        _SpiceLib.DAFOPR(_text + 364224 /* "sp19mixed.bsp" */, 13, handle);
+        _SpiceLib.DAFOPR(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13, handle);
         *endepc = endepc_value;
         *escale = escale_value;
         *epcto = epcto_value;
@@ -8246,7 +8246,7 @@ public unsafe partial class TSpiceMain
         *npad = npad_value;
         *pktto = pktto_value;
         *to = to_value;
-        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
+        T_SPKS19(handle, descr, segid, 60, begin, end, _text + 363688 /* TMPSUB = "spk19tempsub.bsp" */, 16, xbody, xcentr, xref, 32, begin, end, tmpniv, &tmpnpk[*ivbeg - 1], &subtps[*ivbeg - 1], &degres[*ivbeg - 1], &packts[*pktoff - 1], &epochs[*pktbeg - 1], &tmpivb[*ivbeg - 1], sellst, Arg(&_i1, 1), ok);
         ok_value = *ok;
         endepc_value = *endepc;
         escale_value = *escale;
@@ -8301,9 +8301,9 @@ public unsafe partial class TSpiceMain
         pktto_value = *pktto;
         to_value = *to;
 
-        if (_SpiceLib.EXISTS(_text + 344928 /* "test19err.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 344928 /* SPK19E = "test19err.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 344928 /* "test19err.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 344928 /* SPK19E = "test19err.bsp" */, 13);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8324,9 +8324,9 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        if (_SpiceLib.EXISTS(_text + 364224 /* "sp19mixed.bsp" */, 13))
+        if (_SpiceLib.EXISTS(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 364224 /* "sp19mixed.bsp" */, 13);
+            _SpiceLib.DELFIL(_text + 364224 /* SP19MX = "sp19mixed.bsp" */, 13);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8347,9 +8347,9 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        if (_SpiceLib.EXISTS(_text + 345784 /* "sp19t1.bsp" */, 10))
+        if (_SpiceLib.EXISTS(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10))
         {
-            _SpiceLib.DELFIL(_text + 345784 /* "sp19t1.bsp" */, 10);
+            _SpiceLib.DELFIL(_text + 345784 /* SP19T1 = "sp19t1.bsp" */, 10);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;
@@ -8370,9 +8370,9 @@ public unsafe partial class TSpiceMain
             to_value = *to;
         }
 
-        if (_SpiceLib.EXISTS(_text + 363792 /* "sp19subset.bsp" */, 14))
+        if (_SpiceLib.EXISTS(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 363792 /* "sp19subset.bsp" */, 14);
+            _SpiceLib.DELFIL(_text + 363792 /* SUB19 = "sp19subset.bsp" */, 14);
             *endepc = endepc_value;
             *escale = escale_value;
             *epcto = epcto_value;

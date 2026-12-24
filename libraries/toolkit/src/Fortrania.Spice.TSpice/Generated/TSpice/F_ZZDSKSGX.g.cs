@@ -211,7 +211,7 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and discard generic test PCK.
         //
-        _TestUtil.TSTPCK(_text + 503536 /* "zzdsksgx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 503536 /* PCK0 = "zzdsksgx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -225,13 +225,13 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 503552 /* "zzdsksgx_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 503552 /* "zzdsksgx_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 503552 /* "zzdsksgx_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 503568 /* "Mars segment: check intercept." */, 30);
 
-        _SpiceLib.DASOPR(_text + 503552 /* "zzdsksgx_0.bds" */, 14, handle);
+        _SpiceLib.DASOPR(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14, handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DLABFS(handle, dladsc, found);
@@ -327,7 +327,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DASCLS(handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 503552 /* "zzdsksgx_0.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

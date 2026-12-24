@@ -196,13 +196,13 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 487248 /* "Set-up: create PCK." */, 19);
 
-        if (_SpiceLib.EXISTS(_text + 487272 /* "zzbodvcd.tpc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 487272 /* "zzbodvcd.tpc" */, 12);
+            _SpiceLib.DELFIL(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_PCK08(_text + 487272 /* "zzbodvcd.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -338,7 +338,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
-        _SpiceLib.DELFIL(_text + 487272 /* "zzbodvcd.tpc" */, 12);
+        _SpiceLib.DELFIL(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

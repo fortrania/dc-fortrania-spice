@@ -374,9 +374,9 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.VPACK(Arg(&_d1, 30000.0), Arg(&_d2, 40000.0), Arg(&_d3, 50000.0), center);
                 _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), normal);
 
-                if (_SpiceLib.EXISTS(_text + 132392 /* "dskrb2_test.bds" */, 15))
+                if (_SpiceLib.EXISTS(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15))
                 {
-                    _SpiceLib.DELFIL(_text + 132392 /* "dskrb2_test.bds" */, 15);
+                    _SpiceLib.DELFIL(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
                     *a = a_value;
                     *c = c_value;
                     *dist = dist_value;
@@ -407,7 +407,7 @@ public unsafe partial class TSpiceMain
                 *xmin = xmin_value;
                 *i = i_value;
                 *shapix = shapix_value;
-                _TestUtil.T_TORUS(bodyid, surfid, fixref, 32, npolyv, ncross, r, rcross, center, normal, _text + 132392 /* "dskrb2_test.bds" */, 15);
+                _TestUtil.T_TORUS(bodyid, surfid, fixref, 32, npolyv, ncross, r, rcross, center, normal, _text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
                 a_value = *a;
                 alt_value = *alt;
                 c_value = *c;
@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Extract the plate set from the DSK we just created.
                 //
-                _SpiceLib.DASOPR(_text + 132392 /* "dskrb2_test.bds" */, 15, handle);
+                _SpiceLib.DASOPR(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15, handle);
                 *a = a_value;
                 *c = c_value;
                 *dist = dist_value;
@@ -1298,7 +1298,7 @@ public unsafe partial class TSpiceMain
         nv_value = *nv;
         shapix_value = *shapix;
 
-        _SpiceLib.DELFIL(_text + 132392 /* "dskrb2_test.bds" */, 15);
+        _SpiceLib.DELFIL(_text + 132392 /* DSK0 = "dskrb2_test.bds" */, 15);
         *a = a_value;
         *c = c_value;
         *dist = dist_value;

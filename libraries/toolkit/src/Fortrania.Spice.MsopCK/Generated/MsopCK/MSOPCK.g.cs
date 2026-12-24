@@ -752,7 +752,6 @@ public unsafe partial class MsopCKMain
         double _d1 = 0;
         double _d2 = 0;
         double _d3 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         double intrvl_value = *intrvl;
         double qerror_value = *qerror;
@@ -872,7 +871,7 @@ public unsafe partial class MsopCKMain
                 Assign(templt, 80, _text + 1688 /* "   MSOPCK Setup File Template. See MSOPCK User's Guide for more" */, 63);
                 Assign(templt + 1 * 80, 80, _text + 1752 /* "   information." */, 15);
                 Assign(templt + 2 * 80, 80, _text + 120 /* " " */, 1);
-                Concat(templt + 3 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 688 /* "begindata" */, 9).Pad();
+                Concat(templt + 3 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 688 /* "begindata" */, 9).Pad();
                 Assign(templt + 4 * 80, 80, _text + 120 /* " " */, 1);
                 Assign(templt + 5 * 80, 80, _text + 1768 /* "      LSK_FILE_NAME           = 'LSK file name'" */, 47);
                 Assign(templt + 6 * 80, 80, _text + 1816 /* "      SCLK_FILE_NAME          = 'SCLK file name'" */, 48);
@@ -916,7 +915,7 @@ public unsafe partial class MsopCKMain
                 Assign(templt + 44 * 80, 80, _text + 120 /* " " */, 1);
                 Assign(templt + 45 * 80, 80, _text + 3792 /* "      PRODUCER_ID             = 'producer group/person name'" */, 60);
                 Assign(templt + 46 * 80, 80, _text + 120 /* " " */, 1);
-                Concat(templt + 47 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(Arg(&_c1, bslash), 1).Add(_text + 1136 /* "begintext" */, 9).Pad();
+                Concat(templt + 47 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 1136 /* "begintext" */, 9).Pad();
                 Assign(templt + 48 * 80, 80, _text + 120 /* " " */, 1);
 
                 for (i_value = 1; i_value <= temcnt; i_value += 1)
@@ -1043,7 +1042,7 @@ public unsafe partial class MsopCKMain
         // if it is not there.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 4352 /* "FRAMES_FILE_NAME" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), n, framef, 265, found);
+        _SpiceLib.GCPOOL(_text + 4352 /* FRAKWD = "FRAMES_FILE_NAME" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), n, framef, 265, found);
         n_value = *n;
         if (*found != 0)
         {
@@ -1056,13 +1055,13 @@ public unsafe partial class MsopCKMain
         // where we may be asked to make an fake SCLK.
         //
         *n = n_value;
-        _SpiceLib.GIPOOL(_text + 4376 /* "INSTRUMENT_ID" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, instid, found);
+        _SpiceLib.GIPOOL(_text + 4376 /* INSKWD = "INSTRUMENT_ID" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, instid, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 4392 /* "No NAIF Instrument ID was provided in the setup file using the keyword '#'." */, 75);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4376 /* "INSTRUMENT_ID" */, 13);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4376 /* INSKWD = "INSTRUMENT_ID" */, 13);
             _SpiceLib.SIGERR(_text + 4472 /* "SPICE(NOINSTRUMENTID)" */, 21);
         }
 
@@ -1082,13 +1081,13 @@ public unsafe partial class MsopCKMain
         // Get producer ID string.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 4712 /* "PRODUCER_ID" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), n, prodid, 265, found);
+        _SpiceLib.GCPOOL(_text + 4712 /* PIDKWD = "PRODUCER_ID" */, 11, Arg(&_i1, 1), Arg(&_i2, 1), n, prodid, 265, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 4728 /* "No producer ID was provided in the setup file using the keyword '#'." */, 68);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4712 /* "PRODUCER_ID" */, 11);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4712 /* PIDKWD = "PRODUCER_ID" */, 11);
             _SpiceLib.SIGERR(_text + 4800 /* "SPICE(NOPRODUCERID)" */, 19);
         }
 
@@ -1096,13 +1095,13 @@ public unsafe partial class MsopCKMain
         // Get the name of and load LSK file.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 4824 /* "LSK_FILE_NAME" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, lskf, 265, found);
+        _SpiceLib.GCPOOL(_text + 4824 /* LSKKWD = "LSK_FILE_NAME" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, lskf, 265, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 4840 /* "No leapseconds file name was provided in the setup file using the keyword '#'." */, 78);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4824 /* "LSK_FILE_NAME" */, 13);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4824 /* LSKKWD = "LSK_FILE_NAME" */, 13);
             _SpiceLib.SIGERR(_text + 4920 /* "SPICE(NOSLKFILENAME)" */, 20);
         }
         else
@@ -1114,10 +1113,10 @@ public unsafe partial class MsopCKMain
         // Try to get both setup file keywords related to SCLK files.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 4944 /* "SCLK_FILE_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), n, sclkf, 265, found1);
+        _SpiceLib.GCPOOL(_text + 4944 /* SCLKWD = "SCLK_FILE_NAME" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), n, sclkf, 265, found1);
         n_value = *n;
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 4960 /* "MAKE_FAKE_SCLK" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), n, fsclkf, 265, found2);
+        _SpiceLib.GCPOOL(_text + 4960 /* MFSKWD = "MAKE_FAKE_SCLK" */, 14, Arg(&_i1, 1), Arg(&_i2, 1), n, fsclkf, 265, found2);
         n_value = *n;
 
         if (*found1 != 0 && *found2 != 0)
@@ -1126,8 +1125,8 @@ public unsafe partial class MsopCKMain
             // Both SCLK keywords were provided. Complain and stop.
             //
             _SpiceLib.SETMSG(_text + 4976 /* "Only one of the SCLK keywords '#' and '#' can be present in the setup file. The setup file '#' contained both of them." */, 118);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4944 /* "SCLK_FILE_NAME" */, 14);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4960 /* "MAKE_FAKE_SCLK" */, 14);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4944 /* SCLKWD = "SCLK_FILE_NAME" */, 14);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4960 /* MFSKWD = "MAKE_FAKE_SCLK" */, 14);
             _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, setupf, 265);
             _SpiceLib.SIGERR(_text + 5096 /* "SPICE(TWOSCLKFILENAMES)" */, 23);
         }
@@ -1150,7 +1149,7 @@ public unsafe partial class MsopCKMain
             {
                 _SpiceLib.SETMSG(_text + 5120 /* "The SCLK file '#' specified using the setup file keyword '#' already exists. " */, 77);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, fsclkf, 265);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4960 /* "MAKE_FAKE_SCLK" */, 14);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4960 /* MFSKWD = "MAKE_FAKE_SCLK" */, 14);
                 _SpiceLib.SIGERR(_text + 5200 /* "SPICE(FAKESCLKEXISTS)" */, 21);
             }
             else
@@ -1170,8 +1169,8 @@ public unsafe partial class MsopCKMain
             // and stop.
             //
             _SpiceLib.SETMSG(_text + 5248 /* "Neither the name of an existing SCLK file was provided using the setup file keyword '#' nor the name of a fake SCLK to be made was given using the keyword '#'." */, 159);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4944 /* "SCLK_FILE_NAME" */, 14);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4960 /* "MAKE_FAKE_SCLK" */, 14);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4944 /* SCLKWD = "SCLK_FILE_NAME" */, 14);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4960 /* MFSKWD = "MAKE_FAKE_SCLK" */, 14);
             _SpiceLib.SIGERR(_text + 5408 /* "SPICE(NOSCLKFILENAMES)" */, 22);
         }
 
@@ -1179,14 +1178,14 @@ public unsafe partial class MsopCKMain
         // Get CK type...
         //
         *n = n_value;
-        _SpiceLib.GIPOOL(_text + 5432 /* "CK_TYPE" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), n, cktype, found);
+        _SpiceLib.GIPOOL(_text + 5432 /* TYPKWD = "CK_TYPE" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), n, cktype, found);
         cktype_value = *cktype;
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 5440 /* "No output CK segment type was provided in the setup file using the keyword '#'." */, 79);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5432 /* "CK_TYPE" */, 7);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5432 /* TYPKWD = "CK_TYPE" */, 7);
             _SpiceLib.SIGERR(_text + 5520 /* "SPICE(NOCKSEGMENTTYPE)" */, 22);
         }
 
@@ -1201,7 +1200,7 @@ public unsafe partial class MsopCKMain
             _SpiceLib.SETMSG(_text + 5544 /* "The output CK segment type value '#' provided in the setup file keyword '#' is not acceptable. Acceptable values are 1, 2 and 3." */, 128);
             _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, cktype);
             cktype_value = *cktype;
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5432 /* "CK_TYPE" */, 7);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5432 /* TYPKWD = "CK_TYPE" */, 7);
             _SpiceLib.SIGERR(_text + 5680 /* "SPICE(BADCKTYPESPEC)" */, 20);
         }
 
@@ -1209,13 +1208,13 @@ public unsafe partial class MsopCKMain
         // Get reference frame name.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 5704 /* "REFERENCE_FRAME_NAME" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), n, frmnam, 40, found);
+        _SpiceLib.GCPOOL(_text + 5704 /* REFKWD = "REFERENCE_FRAME_NAME" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), n, frmnam, 40, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 5728 /* "No reference frame name was provided in the setup file using keyword '#'." */, 73);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5704 /* "REFERENCE_FRAME_NAME" */, 20);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5704 /* REFKWD = "REFERENCE_FRAME_NAME" */, 20);
             _SpiceLib.SIGERR(_text + 5808 /* "SPICE(NOFRAMENAME)" */, 18);
         }
         else
@@ -1230,7 +1229,7 @@ public unsafe partial class MsopCKMain
             {
                 _SpiceLib.SETMSG(_text + 5832 /* "The reference frame '#' specified using the setup file keyword '#' is not recognized." */, 85);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, frmnam, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5704 /* "REFERENCE_FRAME_NAME" */, 20);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5704 /* REFKWD = "REFERENCE_FRAME_NAME" */, 20);
                 _SpiceLib.SIGERR(_text + 5920 /* "SPICE(UNRECOGNIZEDFRAME)" */, 24);
             }
         }
@@ -1239,38 +1238,38 @@ public unsafe partial class MsopCKMain
         // Look whether angular rates are present or not.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 5952 /* "ANGULAR_RATE_PRESENT" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+        _SpiceLib.GCPOOL(_text + 5952 /* ARPKWD = "ANGULAR_RATE_PRESENT" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 5976 /* "No angular rate flag was provided in the setup file using the keyword '#'." */, 74);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* "ANGULAR_RATE_PRESENT" */, 20);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* ARPKWD = "ANGULAR_RATE_PRESENT" */, 20);
             _SpiceLib.SIGERR(_text + 6056 /* "SPICE(NOANGULARRATEFLAG)" */, 24);
         }
 
         //
         // Does the flag have a value that we expected?
         //
-        if (_SpiceLib.EQSTR(word, 40, _text + 6088 /* "YES" */, 3))
+        if (_SpiceLib.EQSTR(word, 40, _text + 6088 /* YESVAL = "YES" */, 3))
         {
             angrat_value = 1;
             muarat_value = 0;
             avgrat_value = 0;
         }
-        else if (_SpiceLib.EQSTR(word, 40, _text + 6096 /* "NO" */, 2))
+        else if (_SpiceLib.EQSTR(word, 40, _text + 6096 /* NOVAL = "NO" */, 2))
         {
             angrat_value = 0;
             muarat_value = 0;
             avgrat_value = 0;
         }
-        else if (_SpiceLib.EQSTR(word, 40, _text + 6104 /* "MAKE UP" */, 7))
+        else if (_SpiceLib.EQSTR(word, 40, _text + 6104 /* MUPVAL = "MAKE UP" */, 7))
         {
             angrat_value = 0;
             muarat_value = 1;
             avgrat_value = 1;
         }
-        else if (_SpiceLib.EQSTR(word, 40, _text + 6112 /* "MAKE UP/NO AVERAGING" */, 20))
+        else if (_SpiceLib.EQSTR(word, 40, _text + 6112 /* MUNVAL = "MAKE UP/NO AVERAGING" */, 20))
         {
             angrat_value = 0;
             muarat_value = 1;
@@ -1279,12 +1278,12 @@ public unsafe partial class MsopCKMain
         else
         {
             _SpiceLib.SETMSG(_text + 6136 /* "The angular rate flag specified using the setup file keyword '#' has the value '#' while it can be only '#', '#', '#' or '#'." */, 125);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* "ANGULAR_RATE_PRESENT" */, 20);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* ARPKWD = "ANGULAR_RATE_PRESENT" */, 20);
             _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* "YES" */, 3);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6096 /* "NO" */, 2);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6104 /* "MAKE UP" */, 7);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6112 /* "MAKE UP/NO AVERAGING" */, 20);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* YESVAL = "YES" */, 3);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6096 /* NOVAL = "NO" */, 2);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6104 /* MUPVAL = "MAKE UP" */, 7);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6112 /* MUNVAL = "MAKE UP/NO AVERAGING" */, 20);
             _SpiceLib.SIGERR(_text + 6264 /* "SPICE(BADANGULARRATEFLAG)" */, 25);
         }
 
@@ -1298,7 +1297,7 @@ public unsafe partial class MsopCKMain
             {
                 _SpiceLib.SETMSG(_text + 6296 /* "The angular rate flag '#' specified in the setup file keyword '#' is applicable only for the output CK types 2 and 3." */, 117);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* "ANGULAR_RATE_PRESENT" */, 20);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* ARPKWD = "ANGULAR_RATE_PRESENT" */, 20);
                 _SpiceLib.SIGERR(_text + 6416 /* "SPICE(NARATESFLAG)" */, 18);
             }
         }
@@ -1310,9 +1309,9 @@ public unsafe partial class MsopCKMain
         if (!(angrat_value != 0) && !(muarat_value != 0) && cktype_value == 2)
         {
             _SpiceLib.SETMSG(_text + 6440 /* "The angular rate flag specified in the setup file keyword '#' must be set to '#' (in which case angular rates must be present in the input file) or '#' (in which case angular rates will manufactured by the program) if creation of a type 2 CK file was requested." */, 261);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* "ANGULAR_RATE_PRESENT" */, 20);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* "YES" */, 3);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6104 /* "MAKE UP" */, 7);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 5952 /* ARPKWD = "ANGULAR_RATE_PRESENT" */, 20);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* YESVAL = "YES" */, 3);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6104 /* MUPVAL = "MAKE UP" */, 7);
             _SpiceLib.SIGERR(_text + 6704 /* "SPICE(NORATESFORTYPE2CK)" */, 24);
         }
 
@@ -1322,7 +1321,7 @@ public unsafe partial class MsopCKMain
         // makes sense.
         //
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 6736 /* "QUATERNION_NORM_ERROR" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), n, qerror, found);
+        _SpiceLib.GDPOOL(_text + 6736 /* QERKWD = "QUATERNION_NORM_ERROR" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), n, qerror, found);
         qerror_value = *qerror;
         n_value = *n;
 
@@ -1337,7 +1336,7 @@ public unsafe partial class MsopCKMain
                 _SpiceLib.SETMSG(_text + 6760 /* "The quaternion normalization error value '#' provided in the setup file using the keyword '#' doesn't make sense. It should be less than 1 but greater than 0." */, 158);
                 _SpiceLib.ERRDP(_text + 1232 /* "#" */, 1, qerror);
                 qerror_value = *qerror;
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6736 /* "QUATERNION_NORM_ERROR" */, 21);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6736 /* QERKWD = "QUATERNION_NORM_ERROR" */, 21);
                 _SpiceLib.SIGERR(_text + 6920 /* "SPICE(BADQUATTHRESHOLD)" */, 23);
             }
             qfilter_value = 1;
@@ -1356,7 +1355,7 @@ public unsafe partial class MsopCKMain
             // thresholds are also optional.
             //
             *n = n_value;
-            _SpiceLib.DTPOOL(_text + 6944 /* "ANGULAR_RATE_THRESHOLD" */, 22, found, n, word, 40);
+            _SpiceLib.DTPOOL(_text + 6944 /* AERKWD = "ANGULAR_RATE_THRESHOLD" */, 22, found, n, word, 40);
             n_value = *n;
 
             if (!(*found != 0))
@@ -1371,7 +1370,7 @@ public unsafe partial class MsopCKMain
                 if (n_value != 3 || !IsEqual(word, 40, _text + 6968 /* "N" */, 1))
                 {
                     _SpiceLib.SETMSG(_text + 6976 /* "The number of values provided for the maximum angular rate using the setup file keyword '#' is not equal to 3 or one of its elements is not a DP number." */, 152);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6944 /* "ANGULAR_RATE_THRESHOLD" */, 22);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6944 /* AERKWD = "ANGULAR_RATE_THRESHOLD" */, 22);
                     _SpiceLib.SIGERR(_text + 7136 /* "SPICE(BADANGRATEERROR)" */, 22);
                 }
 
@@ -1380,7 +1379,7 @@ public unsafe partial class MsopCKMain
                 // check them.
                 //
                 *n = n_value;
-                _SpiceLib.GDPOOL(_text + 6944 /* "ANGULAR_RATE_THRESHOLD" */, 22, Arg(&_i1, 1), Arg(&_i2, 3), n, rerror, found);
+                _SpiceLib.GDPOOL(_text + 6944 /* AERKWD = "ANGULAR_RATE_THRESHOLD" */, 22, Arg(&_i1, 1), Arg(&_i2, 3), n, rerror, found);
                 n_value = *n;
 
                 for (i_value = 1; i_value <= 3; i_value += 1)
@@ -1389,7 +1388,7 @@ public unsafe partial class MsopCKMain
                     {
                         _SpiceLib.SETMSG(_text + 7160 /* "The maximum angular rate value '#' provided in the setup file using the keyword '#' doesn't make sense. It should be greater than 0." */, 132);
                         _SpiceLib.ERRDP(_text + 1232 /* "#" */, 1, &rerror[i_value - 1]);
-                        _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6944 /* "ANGULAR_RATE_THRESHOLD" */, 22);
+                        _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6944 /* AERKWD = "ANGULAR_RATE_THRESHOLD" */, 22);
                         _SpiceLib.SIGERR(_text + 7296 /* "SPICE(BADRATETHRESHOLD)" */, 23);
                     }
                 }
@@ -1401,7 +1400,7 @@ public unsafe partial class MsopCKMain
             // Find out relative to what frame angular rates are.
             //
             *n = n_value;
-            _SpiceLib.GCPOOL(_text + 7320 /* "ANGULAR_RATE_FRAME" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+            _SpiceLib.GCPOOL(_text + 7320 /* ARFKWD = "ANGULAR_RATE_FRAME" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
             n_value = *n;
 
             if (!(*found != 0))
@@ -1418,21 +1417,21 @@ public unsafe partial class MsopCKMain
                 //
                 // Keyword was there. See if we can recognize value.
                 //
-                if (_SpiceLib.EQSTR(word, 40, _text + 7344 /* "INSTRUMENT" */, 10))
+                if (_SpiceLib.EQSTR(word, 40, _text + 7344 /* INSVAL = "INSTRUMENT" */, 10))
                 {
                     insarf_value = 1;
                 }
-                else if (_SpiceLib.EQSTR(word, 40, _text + 7360 /* "REFERENCE" */, 9))
+                else if (_SpiceLib.EQSTR(word, 40, _text + 7360 /* REFVAL = "REFERENCE" */, 9))
                 {
                     insarf_value = 0;
                 }
                 else
                 {
                     _SpiceLib.SETMSG(_text + 7376 /* "The angular rate reference frame flag specified using the setup file keyword '#' has value '#' while it can be only '#' or '#'." */, 127);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7320 /* "ANGULAR_RATE_FRAME" */, 18);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7320 /* ARFKWD = "ANGULAR_RATE_FRAME" */, 18);
                     _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7344 /* "INSTRUMENT" */, 10);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7360 /* "REFERENCE" */, 9);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7344 /* INSVAL = "INSTRUMENT" */, 10);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7360 /* REFVAL = "REFERENCE" */, 9);
                     _SpiceLib.SIGERR(_text + 7504 /* "SPICE(BADRATEFRAMEFLAG)" */, 23);
                 }
             }
@@ -1443,7 +1442,7 @@ public unsafe partial class MsopCKMain
         //
         *intrvl = intrvl_value;
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 7528 /* "MAXIMUM_VALID_INTERVAL" */, 22, Arg(&_i1, 1), Arg(&_i2, 1), n, intrvl, found);
+        _SpiceLib.GDPOOL(_text + 7528 /* INTKWD = "MAXIMUM_VALID_INTERVAL" */, 22, Arg(&_i1, 1), Arg(&_i2, 1), n, intrvl, found);
         intrvl_value = *intrvl;
         n_value = *n;
 
@@ -1457,7 +1456,7 @@ public unsafe partial class MsopCKMain
         //
         *timcor = timcor_value;
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 7552 /* "TIME_CORRECTION" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), n, timcor, found);
+        _SpiceLib.GDPOOL(_text + 7552 /* TCRKWD = "TIME_CORRECTION" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), n, timcor, found);
         timcor_value = *timcor;
         n_value = *n;
 
@@ -1471,7 +1470,7 @@ public unsafe partial class MsopCKMain
         // default value.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 7568 /* "CK_SEGMENT_ID" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, segid, 40, found);
+        _SpiceLib.GCPOOL(_text + 7568 /* SIDKWD = "CK_SEGMENT_ID" */, 13, Arg(&_i1, 1), Arg(&_i2, 1), n, segid, 40, found);
         n_value = *n;
 
         if (!(*found != 0))
@@ -1488,7 +1487,7 @@ public unsafe partial class MsopCKMain
         if (!(appndf_value != 0))
         {
             *n = n_value;
-            _SpiceLib.GCPOOL(_text + 7584 /* "INTERNAL_FILE_NAME" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), n, ifname, 80, found);
+            _SpiceLib.GCPOOL(_text + 7584 /* IFNKWD = "INTERNAL_FILE_NAME" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), n, ifname, 80, found);
             n_value = *n;
 
             if (!(*found != 0))
@@ -1501,7 +1500,7 @@ public unsafe partial class MsopCKMain
             // containing comments if such was provided.
             //
             *n = n_value;
-            _SpiceLib.GCPOOL(_text + 7608 /* "COMMENTS_FILE_NAME" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), n, cmmntf, 265, found);
+            _SpiceLib.GCPOOL(_text + 7608 /* CMMKWD = "COMMENTS_FILE_NAME" */, 18, Arg(&_i1, 1), Arg(&_i2, 1), n, cmmntf, 265, found);
             n_value = *n;
 
             if (*found != 0)
@@ -1510,7 +1509,7 @@ public unsafe partial class MsopCKMain
                 {
                     _SpiceLib.SETMSG(_text + 7632 /* "The external comments file '#' specified using the setup file keyword '#' doesn't exist." */, 88);
                     _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, cmmntf, 265);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7608 /* "COMMENTS_FILE_NAME" */, 18);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7608 /* CMMKWD = "COMMENTS_FILE_NAME" */, 18);
                     _SpiceLib.SIGERR(_text + 7728 /* "SPICE(NOCOMMENTSFILE)" */, 21);
                 }
             }
@@ -1522,13 +1521,13 @@ public unsafe partial class MsopCKMain
         // What is our input data type?
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 7752 /* "INPUT_DATA_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), n, dtype, 40, found);
+        _SpiceLib.GCPOOL(_text + 7752 /* DTPKWD = "INPUT_DATA_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), n, dtype, 40, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 7768 /* "No input data type identifier was provided in the setup file using the keyword '#'." */, 83);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7752 /* "INPUT_DATA_TYPE" */, 15);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7752 /* DTPKWD = "INPUT_DATA_TYPE" */, 15);
             _SpiceLib.SIGERR(_text + 7856 /* "SPICE(NODATATYPEFLAG)" */, 21);
         }
         else
@@ -1536,7 +1535,7 @@ public unsafe partial class MsopCKMain
             //
             // Can we recognize this data type?
             //
-            if (_SpiceLib.EQSTR(dtype, 40, _text + 7880 /* "MSOP QUATERNIONS" */, 16) || _SpiceLib.EQSTR(dtype, 40, _text + 7904 /* "SPICE QUATERNIONS" */, 17) || _SpiceLib.EQSTR(dtype, 40, _text + 7928 /* "EULER ANGLES" */, 12) || _SpiceLib.EQSTR(dtype, 40, _text + 7944 /* "MATRICES" */, 8))
+            if (_SpiceLib.EQSTR(dtype, 40, _text + 7880 /* DMQUAT = "MSOP QUATERNIONS" */, 16) || _SpiceLib.EQSTR(dtype, 40, _text + 7904 /* DSQUAT = "SPICE QUATERNIONS" */, 17) || _SpiceLib.EQSTR(dtype, 40, _text + 7928 /* DEULER = "EULER ANGLES" */, 12) || _SpiceLib.EQSTR(dtype, 40, _text + 7944 /* DMATRX = "MATRICES" */, 8))
             {
             }
             else
@@ -1549,11 +1548,11 @@ public unsafe partial class MsopCKMain
                 //
                 _SpiceLib.SETMSG(_text + 7960 /* "The input data type '#' specified using the setup file keyword '#' is not recognized. Acceptable values are '#', '#', '#' and '#'." */, 130);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, dtype, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7752 /* "INPUT_DATA_TYPE" */, 15);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7880 /* "MSOP QUATERNIONS" */, 16);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7904 /* "SPICE QUATERNIONS" */, 17);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7928 /* "EULER ANGLES" */, 12);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7944 /* "MATRICES" */, 8);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7752 /* DTPKWD = "INPUT_DATA_TYPE" */, 15);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7880 /* DMQUAT = "MSOP QUATERNIONS" */, 16);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7904 /* DSQUAT = "SPICE QUATERNIONS" */, 17);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7928 /* DEULER = "EULER ANGLES" */, 12);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7944 /* DMATRX = "MATRICES" */, 8);
                 _SpiceLib.SIGERR(_text + 8096 /* "SPICE(BADDATATYPEFLAG)" */, 22);
             }
         }
@@ -1562,13 +1561,13 @@ public unsafe partial class MsopCKMain
         // What is our input time type?
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 8120 /* "INPUT_TIME_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), n, ttype, 40, found);
+        _SpiceLib.GCPOOL(_text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15, Arg(&_i1, 1), Arg(&_i2, 1), n, ttype, 40, found);
         n_value = *n;
 
         if (!(*found != 0))
         {
             _SpiceLib.SETMSG(_text + 8136 /* "No input time type identifier was provided in the setup file using the keyword '#'." */, 83);
-            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* "INPUT_TIME_TYPE" */, 15);
+            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15);
             _SpiceLib.SIGERR(_text + 8224 /* "SPICE(NOTIMETYPEFLAG)" */, 21);
         }
         else
@@ -1576,10 +1575,10 @@ public unsafe partial class MsopCKMain
             //
             // Can we recognize this time type?
             //
-            if (_SpiceLib.EQSTR(ttype, 40, _text + 4496 /* "SCLK" */, 4) || _SpiceLib.EQSTR(ttype, 40, _text + 8248 /* "UTC" */, 3) || _SpiceLib.EQSTR(ttype, 40, _text + 8256 /* "ET" */, 2) || _SpiceLib.EQSTR(ttype, 40, _text + 8264 /* "TICKS" */, 5))
+            if (_SpiceLib.EQSTR(ttype, 40, _text + 4496 /* TTSCLK = "SCLK" */, 4) || _SpiceLib.EQSTR(ttype, 40, _text + 8248 /* TTUTC = "UTC" */, 3) || _SpiceLib.EQSTR(ttype, 40, _text + 8256 /* TTET = "ET" */, 2) || _SpiceLib.EQSTR(ttype, 40, _text + 8264 /* TTTICK = "TICKS" */, 5))
             {
             }
-            else if (_SpiceLib.EQSTR(ttype, 40, _text + 8272 /* "DSCLK" */, 5))
+            else if (_SpiceLib.EQSTR(ttype, 40, _text + 8272 /* TTDCLK = "DSCLK" */, 5))
             {
                 //
                 // Yes, we can. For time types SCLK, UTC, TICKS, and ET we
@@ -1595,8 +1594,8 @@ public unsafe partial class MsopCKMain
                 if (_SpiceLib.SCTYPE(scid) != 1)
                 {
                     _SpiceLib.SETMSG(_text + 8280 /* "The input time type '#' specified using the setup file keyword '#' can be used only when input time tags are to be converted to type 1 SPICE SCLKs. The type of the clock associated with s/c ID '#' was not 1; it was #." */, 217);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* "DSCLK" */, 5);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* "INPUT_TIME_TYPE" */, 15);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* TTDCLK = "DSCLK" */, 5);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15);
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, scid);
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, Arg(&_i1, _SpiceLib.SCTYPE(scid)));
                     _SpiceLib.SIGERR(_text + 8504 /* "SPICE(NOTTYPE1SCLK)" */, 19);
@@ -1609,8 +1608,8 @@ public unsafe partial class MsopCKMain
                 if (*nfilds != 2)
                 {
                     _SpiceLib.SETMSG(_text + 8544 /* "The input time type '#' specified using the setup file keyword '#' can be used only when input time tags are to be converted to type 1 SPICE SCLKs that have exactly two fields. The number of fields in the clock associated with s/c ID '#' was not 2; it was #." */, 258);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* "DSCLK" */, 5);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* "INPUT_TIME_TYPE" */, 15);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* TTDCLK = "DSCLK" */, 5);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15);
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, scid);
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, nfilds);
                     _SpiceLib.SIGERR(_text + 8808 /* "SPICE(NOTTWOFIELDSCLK)" */, 22);
@@ -1622,8 +1621,8 @@ public unsafe partial class MsopCKMain
                 if (n_value != 2)
                 {
                     _SpiceLib.SETMSG(_text + 8848 /* "The input time type '#' specified using the setup file keyword '#' can be used only when input time tags are to be converted to type 1 SPICE SCLKs that have exactly two fields. The number of values in MODULI keyword for the clock associated with s/c ID '#' was not 2; it was #." */, 277);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* "DSCLK" */, 5);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* "INPUT_TIME_TYPE" */, 15);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* TTDCLK = "DSCLK" */, 5);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15);
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, scid);
                     *n = n_value;
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, n);
@@ -1637,8 +1636,8 @@ public unsafe partial class MsopCKMain
                 if (n_value != 2)
                 {
                     _SpiceLib.SETMSG(_text + 9168 /* "The input time type '#' specified using the setup file keyword '#' can be used only when input time tags are to be converted to type 1 SPICE SCLKs that have exactly two fields. The number of values in OFFSETS keyword for the clock associated with s/c ID '#' was not 2; it was #." */, 278);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* "DSCLK" */, 5);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* "INPUT_TIME_TYPE" */, 15);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* TTDCLK = "DSCLK" */, 5);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15);
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, scid);
                     *n = n_value;
                     _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, n);
@@ -1653,12 +1652,12 @@ public unsafe partial class MsopCKMain
                 //
                 _SpiceLib.SETMSG(_text + 9472 /* "The input time type '#' specified using the setup file keyword '#' is not recognized. Acceptable values are '#', '#', '#', '#', and '#'." */, 136);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, ttype, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* "INPUT_TIME_TYPE" */, 15);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4496 /* "SCLK" */, 4);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8248 /* "UTC" */, 3);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8264 /* "TICKS" */, 5);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* "DSCLK" */, 5);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8256 /* "ET" */, 2);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8120 /* TTPKWD = "INPUT_TIME_TYPE" */, 15);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 4496 /* TTSCLK = "SCLK" */, 4);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8248 /* TTUTC = "UTC" */, 3);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8264 /* TTTICK = "TICKS" */, 5);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8272 /* TTDCLK = "DSCLK" */, 5);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 8256 /* TTET = "ET" */, 2);
                 _SpiceLib.SIGERR(_text + 9616 /* "SPICE(BADTIMETYPEFLAG)" */, 22);
             }
         }
@@ -1667,21 +1666,21 @@ public unsafe partial class MsopCKMain
         // If input data type is Euler angles, we need to know what the
         // order of rotation is.
         //
-        if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* "EULER ANGLES" */, 12))
+        if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* DEULER = "EULER ANGLES" */, 12))
         {
             //
             // Run DTPOOL first -- it tells us more that GDPOOL.
             //
             *n = n_value;
-            _SpiceLib.DTPOOL(_text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21, found, n, word, 40);
+            _SpiceLib.DTPOOL(_text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21, found, n, word, 40);
             n_value = *n;
 
             if (!(*found != 0))
             {
                 _SpiceLib.SETMSG(_text + 9664 /* "The order of rotations must be provided using the setup file keyword '#' if the '#' setup file keyword is set to '#'." */, 117);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7752 /* "INPUT_DATA_TYPE" */, 15);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7928 /* "EULER ANGLES" */, 12);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7752 /* DTPKWD = "INPUT_DATA_TYPE" */, 15);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 7928 /* DEULER = "EULER ANGLES" */, 12);
                 _SpiceLib.SIGERR(_text + 9784 /* "SPICE(NOROTATIONORDER)" */, 22);
             }
             else
@@ -1692,7 +1691,7 @@ public unsafe partial class MsopCKMain
                 if (n_value != 3)
                 {
                     _SpiceLib.SETMSG(_text + 9808 /* "The number of values provided using the setup file keyword '#' is not equal 3." */, 78);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21);
                     _SpiceLib.SIGERR(_text + 9888 /* "SPICE(BADROTATIONSORDER)" */, 24);
                 }
 
@@ -1703,7 +1702,7 @@ public unsafe partial class MsopCKMain
                 if (IsEqual(word, 40, _text + 9920 /* "C" */, 1))
                 {
                     *n = n_value;
-                    _SpiceLib.GCPOOL(_text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21, Arg(&_i1, 1), Arg(&_i2, 3), n, eaxis, 1, found);
+                    _SpiceLib.GCPOOL(_text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21, Arg(&_i1, 1), Arg(&_i2, 3), n, eaxis, 1, found);
                     n_value = *n;
                     for (i_value = 1; i_value <= 3; i_value += 1)
                     {
@@ -1723,7 +1722,7 @@ public unsafe partial class MsopCKMain
                         {
                             _SpiceLib.SETMSG(_text + 9952 /* "The element '#' of the Euler rotations order provided using the setup file keyword '#' is  not 'X', 'Y' or 'Z'." */, 111);
                             _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, eaxis + (i_value - 1), 1);
-                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21);
+                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21);
                             _SpiceLib.SIGERR(_text + 10064 /* "SPICE(BADROTATIONAXISXYZ)" */, 25);
                         }
                     }
@@ -1731,7 +1730,7 @@ public unsafe partial class MsopCKMain
                 else if (IsEqual(word, 40, _text + 6968 /* "N" */, 1))
                 {
                     *n = n_value;
-                    _SpiceLib.GIPOOL(_text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21, Arg(&_i1, 1), Arg(&_i2, 3), n, eulaxs, found);
+                    _SpiceLib.GIPOOL(_text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21, Arg(&_i1, 1), Arg(&_i2, 3), n, eulaxs, found);
                     n_value = *n;
                     for (i_value = 1; i_value <= 3; i_value += 1)
                     {
@@ -1739,7 +1738,7 @@ public unsafe partial class MsopCKMain
                         {
                             _SpiceLib.SETMSG(_text + 10096 /* "The element # of the Euler rotations order provided using the setup file keyword '#' is not 1, 2 or 3." */, 102);
                             _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, &eulaxs[i_value - 1]);
-                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21);
+                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21);
                             _SpiceLib.SIGERR(_text + 10200 /* "SPICE(BADROTATIONAXIS123)" */, 25);
                         }
                     }
@@ -1747,7 +1746,7 @@ public unsafe partial class MsopCKMain
                 else
                 {
                     _SpiceLib.SETMSG(_text + 10232 /* "The kernel pool variable '#' type was '#'." */, 42);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* "EULER_ROTATIONS_ORDER" */, 21);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 9640 /* EULKWD = "EULER_ROTATIONS_ORDER" */, 21);
                     _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
                     _SpiceLib.SIGERR(_text + 10280 /* "SPICE(BADROTAXESFORMAT)" */, 23);
                 }
@@ -1757,33 +1756,33 @@ public unsafe partial class MsopCKMain
             // We need to know the input angle units.
             //
             *n = n_value;
-            _SpiceLib.GCPOOL(_text + 10304 /* "EULER_ANGLE_UNITS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+            _SpiceLib.GCPOOL(_text + 10304 /* EUUKWD = "EULER_ANGLE_UNITS" */, 17, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
             n_value = *n;
             if (!(*found != 0))
             {
                 _SpiceLib.SETMSG(_text + 10328 /* "No units for input Euler angles were provided in the setup file using the keyword '#'." */, 86);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10304 /* "EULER_ANGLE_UNITS" */, 17);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10304 /* EUUKWD = "EULER_ANGLE_UNITS" */, 17);
                 _SpiceLib.SIGERR(_text + 10416 /* "SPICE(NOEULERANGLEUNITS)" */, 24);
             }
 
             //
             // Do we recognize these units?
             //
-            if (_SpiceLib.EQSTR(word, 40, _text + 10448 /* "DEGREES" */, 7))
+            if (_SpiceLib.EQSTR(word, 40, _text + 10448 /* DEGVAL = "DEGREES" */, 7))
             {
                 earate_value = _SpiceLib.RPD();
             }
-            else if (_SpiceLib.EQSTR(word, 40, _text + 10456 /* "RADIANS" */, 7))
+            else if (_SpiceLib.EQSTR(word, 40, _text + 10456 /* RADVAL = "RADIANS" */, 7))
             {
                 earate_value = 1.0;
             }
             else
             {
                 _SpiceLib.SETMSG(_text + 10464 /* "The Euler angle units specified using the setup file keyword '#' were '#'. Acceptable values are only '#' and '#'." */, 114);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10304 /* "EULER_ANGLE_UNITS" */, 17);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10304 /* EUUKWD = "EULER_ANGLE_UNITS" */, 17);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10448 /* "DEGREES" */, 7);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10456 /* "RADIANS" */, 7);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10448 /* DEGVAL = "DEGREES" */, 7);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10456 /* RADVAL = "RADIANS" */, 7);
                 _SpiceLib.SIGERR(_text + 10584 /* "SPICE(BADEULERANGLEUNITS)" */, 25);
             }
 
@@ -1791,7 +1790,7 @@ public unsafe partial class MsopCKMain
             // Body or Space rotation? If no marker, default to space.
             //
             *n = n_value;
-            _SpiceLib.GCPOOL(_text + 10616 /* "EULER_ROTATIONS_TYPE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+            _SpiceLib.GCPOOL(_text + 10616 /* EULTYP = "EULER_ROTATIONS_TYPE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
             n_value = *n;
 
             if (!(*found != 0))
@@ -1800,21 +1799,21 @@ public unsafe partial class MsopCKMain
             }
             else
             {
-                if (_SpiceLib.EQSTR(word, 40, _text + 10640 /* "BODY" */, 4))
+                if (_SpiceLib.EQSTR(word, 40, _text + 10640 /* BODVAL = "BODY" */, 4))
                 {
                     eulbod_value = 1;
                 }
-                else if (_SpiceLib.EQSTR(word, 40, _text + 10648 /* "SPACE" */, 5))
+                else if (_SpiceLib.EQSTR(word, 40, _text + 10648 /* SPAVAL = "SPACE" */, 5))
                 {
                     eulbod_value = 0;
                 }
                 else
                 {
                     _SpiceLib.SETMSG(_text + 10656 /* "The Euler rotation type specified using the setup file keyword '#' was '#' while it can be only '#'  or '#'." */, 108);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10616 /* "EULER_ROTATIONS_TYPE" */, 20);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10616 /* EULTYP = "EULER_ROTATIONS_TYPE" */, 20);
                     _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10640 /* "BODY" */, 4);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10648 /* "SPACE" */, 5);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10640 /* BODVAL = "BODY" */, 4);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10648 /* SPAVAL = "SPACE" */, 5);
                     _SpiceLib.SIGERR(_text + 10768 /* "SPICE(BADROTATIONTYPE)" */, 22);
                 }
             }
@@ -1825,7 +1824,7 @@ public unsafe partial class MsopCKMain
         // must be applied to our orientation.
         //
         *n = n_value;
-        _SpiceLib.DTPOOL(_text + 10792 /* "OFFSET_ROTATION_ANGLES" */, 22, found, n, word, 40);
+        _SpiceLib.DTPOOL(_text + 10792 /* ORAKWD = "OFFSET_ROTATION_ANGLES" */, 22, found, n, word, 40);
         n_value = *n;
 
         if (*found != 0)
@@ -1838,7 +1837,7 @@ public unsafe partial class MsopCKMain
             if (n_value != 3 || !IsEqual(word, 40, _text + 6968 /* "N" */, 1))
             {
                 _SpiceLib.SETMSG(_text + 10816 /* "Too few or too many offset angle values were specified using the setup file keyword '#' or these values weren't numbers." */, 120);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10792 /* "OFFSET_ROTATION_ANGLES" */, 22);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10792 /* ORAKWD = "OFFSET_ROTATION_ANGLES" */, 22);
                 _SpiceLib.SIGERR(_text + 10944 /* "SPICE(BADOFFSETANGLES)" */, 22);
             }
             else
@@ -1847,7 +1846,7 @@ public unsafe partial class MsopCKMain
                 // Get values for angles.
                 //
                 *n = n_value;
-                _SpiceLib.GDPOOL(_text + 10792 /* "OFFSET_ROTATION_ANGLES" */, 22, Arg(&_i1, 1), Arg(&_i2, 3), n, offang, found);
+                _SpiceLib.GDPOOL(_text + 10792 /* ORAKWD = "OFFSET_ROTATION_ANGLES" */, 22, Arg(&_i1, 1), Arg(&_i2, 3), n, offang, found);
                 n_value = *n;
             }
 
@@ -1855,12 +1854,12 @@ public unsafe partial class MsopCKMain
             // Now let's see whether there are axis for these angles.
             //
             *n = n_value;
-            _SpiceLib.DTPOOL(_text + 10968 /* "OFFSET_ROTATION_AXES" */, 20, found, n, word, 40);
+            _SpiceLib.DTPOOL(_text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20, found, n, word, 40);
             n_value = *n;
             if (!(*found != 0) || n_value != 3)
             {
                 _SpiceLib.SETMSG(_text + 10992 /* "No offset angle axes were specified using the setup file keyword '#' or this keyword didn't contain an array of three values." */, 125);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* "OFFSET_ROTATION_AXES" */, 20);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20);
                 _SpiceLib.SIGERR(_text + 11120 /* "SPICE(NOOFFSETANGLEAXES)" */, 24);
             }
             else
@@ -1873,7 +1872,7 @@ public unsafe partial class MsopCKMain
                 if (IsEqual(word, 40, _text + 9920 /* "C" */, 1))
                 {
                     *n = n_value;
-                    _SpiceLib.GCPOOL(_text + 10968 /* "OFFSET_ROTATION_AXES" */, 20, Arg(&_i1, 1), Arg(&_i2, 3), n, offaxs, 1, found);
+                    _SpiceLib.GCPOOL(_text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20, Arg(&_i1, 1), Arg(&_i2, 3), n, offaxs, 1, found);
                     n_value = *n;
                     for (i_value = 1; i_value <= 3; i_value += 1)
                     {
@@ -1893,7 +1892,7 @@ public unsafe partial class MsopCKMain
                         {
                             _SpiceLib.SETMSG(_text + 11152 /* "The element '#' of the offset rotations order provided using the setup file keyword '#' is not 'X', 'Y' or 'Z'." */, 111);
                             _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, offaxs + (i_value - 1), 1);
-                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* "OFFSET_ROTATION_AXES" */, 20);
+                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20);
                             _SpiceLib.SIGERR(_text + 11264 /* "SPICE(BADOFFSETAXISXYZ)" */, 23);
                         }
                     }
@@ -1901,7 +1900,7 @@ public unsafe partial class MsopCKMain
                 else if (IsEqual(word, 40, _text + 6968 /* "N" */, 1))
                 {
                     *n = n_value;
-                    _SpiceLib.GIPOOL(_text + 10968 /* "OFFSET_ROTATION_AXES" */, 20, Arg(&_i1, 1), Arg(&_i2, 3), n, offaxi, found);
+                    _SpiceLib.GIPOOL(_text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20, Arg(&_i1, 1), Arg(&_i2, 3), n, offaxi, found);
                     n_value = *n;
                     for (i_value = 1; i_value <= 3; i_value += 1)
                     {
@@ -1909,7 +1908,7 @@ public unsafe partial class MsopCKMain
                         {
                             _SpiceLib.SETMSG(_text + 10096 /* "The element # of the Euler rotations order provided using the setup file keyword '#' is not 1, 2 or 3." */, 102);
                             _SpiceLib.ERRINT(_text + 1232 /* "#" */, 1, &offaxi[i_value - 1]);
-                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* "OFFSET_ROTATION_AXES" */, 20);
+                            _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20);
                             _SpiceLib.SIGERR(_text + 11288 /* "SPICE(BADOFFSETAXIS123)" */, 23);
                         }
                     }
@@ -1917,7 +1916,7 @@ public unsafe partial class MsopCKMain
                 else
                 {
                     _SpiceLib.SETMSG(_text + 10232 /* "The kernel pool variable '#' type was '#'." */, 42);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* "OFFSET_ROTATION_AXES" */, 20);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10968 /* ORXKWD = "OFFSET_ROTATION_AXES" */, 20);
                     _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
                     _SpiceLib.SIGERR(_text + 11312 /* "SPICE(BADOFFSETAXESFORMAT)" */, 26);
                 }
@@ -1927,12 +1926,12 @@ public unsafe partial class MsopCKMain
             // And, what are the units?
             //
             *n = n_value;
-            _SpiceLib.DTPOOL(_text + 11344 /* "OFFSET_ROTATION_UNITS" */, 21, found, n, word, 40);
+            _SpiceLib.DTPOOL(_text + 11344 /* ORUKWD = "OFFSET_ROTATION_UNITS" */, 21, found, n, word, 40);
             n_value = *n;
             if (!(*found != 0) || n_value != 1 || !IsEqual(word, 40, _text + 9920 /* "C" */, 1))
             {
                 _SpiceLib.SETMSG(_text + 11368 /* "No offset angle units were specified using the setup file keyword '#' or this keyword wasn't set to a character string." */, 119);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11344 /* "OFFSET_ROTATION_UNITS" */, 21);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11344 /* ORUKWD = "OFFSET_ROTATION_UNITS" */, 21);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
                 _SpiceLib.SIGERR(_text + 11488 /* "SPICE(NOOFFSETANGLEUNITS)" */, 25);
             }
@@ -1942,10 +1941,10 @@ public unsafe partial class MsopCKMain
                 // Get units flag. Apply conversion to offset angles.
                 //
                 *n = n_value;
-                _SpiceLib.GCPOOL(_text + 11344 /* "OFFSET_ROTATION_UNITS" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+                _SpiceLib.GCPOOL(_text + 11344 /* ORUKWD = "OFFSET_ROTATION_UNITS" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
                 n_value = *n;
 
-                if (_SpiceLib.EQSTR(word, 40, _text + 10448 /* "DEGREES" */, 7))
+                if (_SpiceLib.EQSTR(word, 40, _text + 10448 /* DEGVAL = "DEGREES" */, 7))
                 {
                     //
                     // Go from degrees to radians.
@@ -1955,7 +1954,7 @@ public unsafe partial class MsopCKMain
                         offang[i_value - 1] = offang[i_value - 1] * _SpiceLib.RPD();
                     }
                 }
-                else if (_SpiceLib.EQSTR(word, 40, _text + 10456 /* "RADIANS" */, 7))
+                else if (_SpiceLib.EQSTR(word, 40, _text + 10456 /* RADVAL = "RADIANS" */, 7))
                 {
                 }
                 else
@@ -1964,10 +1963,10 @@ public unsafe partial class MsopCKMain
                     // No conversion needed.
                     //
                     _SpiceLib.SETMSG(_text + 11520 /* "The offset angle units specified in using the setup file keyword '#' were '#' while they can be only '#' or '#'." */, 112);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11344 /* "OFFSET_ROTATION_UNITS" */, 21);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11344 /* ORUKWD = "OFFSET_ROTATION_UNITS" */, 21);
                     _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10448 /* "DEGREES" */, 7);
-                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10456 /* "RADIANS" */, 7);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10448 /* DEGVAL = "DEGREES" */, 7);
+                    _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 10456 /* RADVAL = "RADIANS" */, 7);
                     _SpiceLib.SIGERR(_text + 11640 /* "SPICE(BADOFFSETANGUNITS)" */, 24);
                 }
             }
@@ -1995,7 +1994,7 @@ public unsafe partial class MsopCKMain
         // flag indicating that.)
         //
         *n = n_value;
-        _SpiceLib.GDPOOL(_text + 11672 /* "DOWN_SAMPLE_TOLERANCE" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), n, sdntol, dnsmpl);
+        _SpiceLib.GDPOOL(_text + 11672 /* SDNKWD = "DOWN_SAMPLE_TOLERANCE" */, 21, Arg(&_i1, 1), Arg(&_i2, 1), n, sdntol, dnsmpl);
         n_value = *n;
         dnsmpl_value = *dnsmpl;
 
@@ -2004,26 +2003,26 @@ public unsafe partial class MsopCKMain
         // table is to be included into the comments and screen output.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 11696 /* "INCLUDE_INTERVAL_TABLE" */, 22, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+        _SpiceLib.GCPOOL(_text + 11696 /* IITKWD = "INCLUDE_INTERVAL_TABLE" */, 22, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
         n_value = *n;
 
         if (*found != 0)
         {
-            if (_SpiceLib.EQSTR(word, 40, _text + 6088 /* "YES" */, 3))
+            if (_SpiceLib.EQSTR(word, 40, _text + 6088 /* YESVAL = "YES" */, 3))
             {
                 addtab_value = 1;
             }
-            else if (_SpiceLib.EQSTR(word, 40, _text + 6096 /* "NO" */, 2))
+            else if (_SpiceLib.EQSTR(word, 40, _text + 6096 /* NOVAL = "NO" */, 2))
             {
                 addtab_value = 0;
             }
             else
             {
                 _SpiceLib.SETMSG(_text + 11720 /* "The setup file keyword '#' indicating whether an interpolation intervals table should be included into the output CK file comment area and the program's output had value '#'. The only allowed values for this keyword are '#' and '#'." */, 232);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11696 /* "INCLUDE_INTERVAL_TABLE" */, 22);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11696 /* IITKWD = "INCLUDE_INTERVAL_TABLE" */, 22);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* "YES" */, 3);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6096 /* "NO" */, 2);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* YESVAL = "YES" */, 3);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6096 /* NOVAL = "NO" */, 2);
                 _SpiceLib.SIGERR(_text + 11960 /* "SPICE(BADTABLEFLAG)" */, 19);
             }
         }
@@ -2037,26 +2036,26 @@ public unsafe partial class MsopCKMain
         // records to be strictly time-ordered.
         //
         *n = n_value;
-        _SpiceLib.GCPOOL(_text + 11984 /* "CHECK_TIME_ORDER" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
+        _SpiceLib.GCPOOL(_text + 11984 /* CTOKWD = "CHECK_TIME_ORDER" */, 16, Arg(&_i1, 1), Arg(&_i2, 1), n, word, 40, found);
         n_value = *n;
 
         if (*found != 0)
         {
-            if (_SpiceLib.EQSTR(word, 40, _text + 6088 /* "YES" */, 3))
+            if (_SpiceLib.EQSTR(word, 40, _text + 6088 /* YESVAL = "YES" */, 3))
             {
                 chkto_value = 1;
             }
-            else if (_SpiceLib.EQSTR(word, 40, _text + 6096 /* "NO" */, 2))
+            else if (_SpiceLib.EQSTR(word, 40, _text + 6096 /* NOVAL = "NO" */, 2))
             {
                 chkto_value = 0;
             }
             else
             {
                 _SpiceLib.SETMSG(_text + 12008 /* "The setup file keyword '#' indicating whether input records should be checked to be strictly time-ordered had value '#'. The only allowed values for this keyword are '#' and '#'." */, 178);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11984 /* "CHECK_TIME_ORDER" */, 16);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 11984 /* CTOKWD = "CHECK_TIME_ORDER" */, 16);
                 _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, word, 40);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* "YES" */, 3);
-                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6096 /* "NO" */, 2);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6088 /* YESVAL = "YES" */, 3);
+                _SpiceLib.ERRCH(_text + 1232 /* "#" */, 1, _text + 6096 /* NOVAL = "NO" */, 2);
                 _SpiceLib.SIGERR(_text + 12192 /* "SPICE(BADCHECKFLAG)" */, 19);
             }
         }
@@ -2084,15 +2083,15 @@ public unsafe partial class MsopCKMain
         //
         // For quats, angles, and matrices, add their corresponding size.
         //
-        if (_SpiceLib.EQSTR(dtype, 40, _text + 7880 /* "MSOP QUATERNIONS" */, 16) || _SpiceLib.EQSTR(dtype, 40, _text + 7904 /* "SPICE QUATERNIONS" */, 17))
+        if (_SpiceLib.EQSTR(dtype, 40, _text + 7880 /* DMQUAT = "MSOP QUATERNIONS" */, 16) || _SpiceLib.EQSTR(dtype, 40, _text + 7904 /* DSQUAT = "SPICE QUATERNIONS" */, 17))
         {
             nitems_value = nitems_value + 4;
         }
-        else if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* "EULER ANGLES" */, 12))
+        else if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* DEULER = "EULER ANGLES" */, 12))
         {
             nitems_value = nitems_value + 3;
         }
-        else if (_SpiceLib.EQSTR(dtype, 40, _text + 7944 /* "MATRICES" */, 8))
+        else if (_SpiceLib.EQSTR(dtype, 40, _text + 7944 /* DMATRX = "MATRICES" */, 8))
         {
             nitems_value = nitems_value + 9;
         }
@@ -2176,7 +2175,7 @@ public unsafe partial class MsopCKMain
                 //
                 _SpiceLib.NEXTWD(line, 265, word, 40, line, 265);
 
-                if (_SpiceLib.EQSTR(ttype, 40, _text + 4496 /* "SCLK" */, 4))
+                if (_SpiceLib.EQSTR(ttype, 40, _text + 4496 /* TTSCLK = "SCLK" */, 4))
                 {
                     *sclkdp = sclkdp_value;
                     _SpiceLib.SCENCD(scid, word, 40, sclkdp);
@@ -2185,11 +2184,11 @@ public unsafe partial class MsopCKMain
                     _SpiceLib.SCT2E(scid, sclkdp, &startt[*index - 1]);
                     sclkdp_value = *sclkdp;
                 }
-                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8248 /* "UTC" */, 3))
+                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8248 /* TTUTC = "UTC" */, 3))
                 {
                     _SpiceLib.STR2ET(word, 40, &startt[*index - 1]);
                 }
-                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8264 /* "TICKS" */, 5))
+                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8264 /* TTTICK = "TICKS" */, 5))
                 {
                     *sclkdp = sclkdp_value;
                     _SpiceLib.NPARSD(word, 40, sclkdp, error, 265, ptr);
@@ -2210,7 +2209,7 @@ public unsafe partial class MsopCKMain
                     _SpiceLib.SCT2E(scid, sclkdp, &startt[*index - 1]);
                     sclkdp_value = *sclkdp;
                 }
-                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8256 /* "ET" */, 2))
+                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8256 /* TTET = "ET" */, 2))
                 {
                     _SpiceLib.NPARSD(word, 40, &startt[*index - 1], error, 265, ptr);
                     ptr_value = *ptr;
@@ -2225,7 +2224,7 @@ public unsafe partial class MsopCKMain
                         _SpiceLib.SIGERR(_text + 12760 /* "SPICE(BADET1)" */, 13);
                     }
                 }
-                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8272 /* "DSCLK" */, 5))
+                else if (_SpiceLib.EQSTR(ttype, 40, _text + 8272 /* TTDCLK = "DSCLK" */, 5))
                 {
                     //
                     // A decimal SCLK must be a DP number.
@@ -2317,7 +2316,7 @@ public unsafe partial class MsopCKMain
                 {
                     _SpiceLib.NEXTWD(line, 265, word, 40, line, 265);
 
-                    if (_SpiceLib.EQSTR(ttype, 40, _text + 4496 /* "SCLK" */, 4))
+                    if (_SpiceLib.EQSTR(ttype, 40, _text + 4496 /* TTSCLK = "SCLK" */, 4))
                     {
                         *sclkdp = sclkdp_value;
                         _SpiceLib.SCENCD(scid, word, 40, sclkdp);
@@ -2326,11 +2325,11 @@ public unsafe partial class MsopCKMain
                         _SpiceLib.SCT2E(scid, sclkdp, &stopt[*index - 1]);
                         sclkdp_value = *sclkdp;
                     }
-                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8248 /* "UTC" */, 3))
+                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8248 /* TTUTC = "UTC" */, 3))
                     {
                         _SpiceLib.STR2ET(word, 40, &stopt[*index - 1]);
                     }
-                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8264 /* "TICKS" */, 5))
+                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8264 /* TTTICK = "TICKS" */, 5))
                     {
                         *sclkdp = sclkdp_value;
                         _SpiceLib.NPARSD(word, 40, sclkdp, error, 265, ptr);
@@ -2351,7 +2350,7 @@ public unsafe partial class MsopCKMain
                         _SpiceLib.SCT2E(scid, sclkdp, &stopt[*index - 1]);
                         sclkdp_value = *sclkdp;
                     }
-                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8256 /* "ET" */, 2))
+                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8256 /* TTET = "ET" */, 2))
                     {
                         _SpiceLib.NPARSD(word, 40, &stopt[*index - 1], error, 265, ptr);
                         ptr_value = *ptr;
@@ -2366,7 +2365,7 @@ public unsafe partial class MsopCKMain
                             _SpiceLib.SIGERR(_text + 13096 /* "SPICE(BADET2)" */, 13);
                         }
                     }
-                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8272 /* "DSCLK" */, 5))
+                    else if (_SpiceLib.EQSTR(ttype, 40, _text + 8272 /* TTDCLK = "DSCLK" */, 5))
                     {
                         //
                         // A decimal SCLK must be a DP number.
@@ -2436,7 +2435,7 @@ public unsafe partial class MsopCKMain
                 // data part of the input record and convert it to the
                 // quaternion.
                 //
-                if (_SpiceLib.EQSTR(dtype, 40, _text + 7880 /* "MSOP QUATERNIONS" */, 16))
+                if (_SpiceLib.EQSTR(dtype, 40, _text + 7880 /* DMQUAT = "MSOP QUATERNIONS" */, 16))
                 {
                     //
                     // For MSOP-type quaternions we first extract them into an
@@ -2467,7 +2466,7 @@ public unsafe partial class MsopCKMain
                     quats[*index * 4 - 2] = -hquat[1];
                     quats[*index * 4 - 1] = -hquat[2];
                 }
-                else if (_SpiceLib.EQSTR(dtype, 40, _text + 7904 /* "SPICE QUATERNIONS" */, 17))
+                else if (_SpiceLib.EQSTR(dtype, 40, _text + 7904 /* DSQUAT = "SPICE QUATERNIONS" */, 17))
                 {
                     //
                     // For SPICE-style quaternions we simply extract them
@@ -2489,7 +2488,7 @@ public unsafe partial class MsopCKMain
                         }
                     }
                 }
-                else if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* "EULER ANGLES" */, 12))
+                else if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* DEULER = "EULER ANGLES" */, 12))
                 {
                     //
                     // For Euler angles we extract them into an intermediate
@@ -2542,7 +2541,7 @@ public unsafe partial class MsopCKMain
                     //
                     _SpiceLib.M2Q(mat, &quats[*index * 4 - 4]);
                 }
-                else if (_SpiceLib.EQSTR(dtype, 40, _text + 7944 /* "MATRICES" */, 8))
+                else if (_SpiceLib.EQSTR(dtype, 40, _text + 7944 /* DMATRX = "MATRICES" */, 8))
                 {
                     //
                     // For matrices we extract them into an intermediate
@@ -2603,7 +2602,7 @@ public unsafe partial class MsopCKMain
                         // be expressed in units consistent with units for
                         // angles.
                         //
-                        if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* "EULER ANGLES" */, 12))
+                        if (_SpiceLib.EQSTR(dtype, 40, _text + 7928 /* DEULER = "EULER ANGLES" */, 12))
                         {
                             avvs[i_value + *index * 3 - 4] = avvs[i_value + *index * 3 - 4] * earate_value;
                         }
@@ -2905,17 +2904,17 @@ public unsafe partial class MsopCKMain
                 //
                 // Write segment interval table header.
                 //
-                Assign(hline, 265, _text + 13808 /* "SEG.SUMMARY: ID #, COVERG: # #" */, 30);
+                Assign(hline, 265, _text + 13808 /* SEGHED = "SEG.SUMMARY: ID #, COVERG: # #" */, 30);
                 _SpiceLib.REPMI(hline, 265, _text + 1232 /* "#" */, 1, instid, hline, 265);
-                _SpiceLib.TIMOUT(&startt[0], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                _SpiceLib.TIMOUT(&startt[0], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                 _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
                 if (cktype_value == 2 && !(muarat_value != 0))
                 {
-                    _SpiceLib.TIMOUT(&stopt[*index - 1], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                    _SpiceLib.TIMOUT(&stopt[*index - 1], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                 }
                 else
                 {
-                    _SpiceLib.TIMOUT(&startt[*index - 1], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                    _SpiceLib.TIMOUT(&startt[*index - 1], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                 }
                 _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
                 _SpiceLib.WRITLN(hline, 265, silun);
@@ -2945,7 +2944,7 @@ public unsafe partial class MsopCKMain
                     // comment area coverage table a warning message saying
                     // that segment contains discrete data.
                     //
-                    Assign(hline, 265, _text + 13864 /* "DISCRETE POINTING DATA -- COVERAGE SUMMARY IS NOT APPLICABLE" */, 60);
+                    Assign(hline, 265, _text + 13864 /* SEGTY1 = "DISCRETE POINTING DATA -- COVERAGE SUMMARY IS NOT APPLICABLE" */, 60);
                     _SpiceLib.WRITLN(hline, 265, silun);
                 }
                 else if (cktype_value == 2)
@@ -3080,11 +3079,11 @@ public unsafe partial class MsopCKMain
                     {
                         if (i_value == *index)
                         {
-                            Assign(hline, 265, _text + 14048 /* "      #    #" */, 12);
+                            Assign(hline, 265, _text + 14048 /* SEGLIN = "      #    #" */, 12);
 
-                            _SpiceLib.TIMOUT(hrate, _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                            _SpiceLib.TIMOUT(hrate, _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                             _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
-                            _SpiceLib.TIMOUT(&stopt[i_value - 1], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                            _SpiceLib.TIMOUT(&stopt[i_value - 1], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                             _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
 
                             _SpiceLib.WRITLN(hline, 265, silun);
@@ -3093,11 +3092,11 @@ public unsafe partial class MsopCKMain
                         {
                             if (stopt[i_value - 1] < startt[i_value + 1 - 1])
                             {
-                                Assign(hline, 265, _text + 14048 /* "      #    #" */, 12);
+                                Assign(hline, 265, _text + 14048 /* SEGLIN = "      #    #" */, 12);
 
-                                _SpiceLib.TIMOUT(hrate, _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                                _SpiceLib.TIMOUT(hrate, _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                                 _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
-                                _SpiceLib.TIMOUT(&stopt[i_value - 1], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                                _SpiceLib.TIMOUT(&stopt[i_value - 1], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                                 _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
 
                                 _SpiceLib.WRITLN(hline, 265, silun);
@@ -3365,10 +3364,10 @@ public unsafe partial class MsopCKMain
                     int _last29 = nints_value;
                     for (i_value = 1; i_value <= _last29; i_value += 1)
                     {
-                        Assign(hline, 265, _text + 14048 /* "      #    #" */, 12);
-                        _SpiceLib.TIMOUT(&rates[i_value - 1], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                        Assign(hline, 265, _text + 14048 /* SEGLIN = "      #    #" */, 12);
+                        _SpiceLib.TIMOUT(&rates[i_value - 1], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                         _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
-                        _SpiceLib.TIMOUT(&stopt[i_value - 1], _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+                        _SpiceLib.TIMOUT(&stopt[i_value - 1], _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
                         _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
                         _SpiceLib.WRITLN(hline, 265, silun);
                     }
@@ -3602,7 +3601,7 @@ public unsafe partial class MsopCKMain
         _SpiceLib.SCT2E(scid, begtim, tmpdp);
         tmpdp_value = *tmpdp;
         *begtim = tmpdp_value;
-        _SpiceLib.TIMOUT(begtim, _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+        _SpiceLib.TIMOUT(begtim, _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
         _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
         _SpiceLib.WRITLN(hline, 265, scrtch);
 
@@ -3610,7 +3609,7 @@ public unsafe partial class MsopCKMain
         _SpiceLib.SCT2E(scid, endtim, tmpdp);
         tmpdp_value = *tmpdp;
         *endtim = tmpdp_value;
-        _SpiceLib.TIMOUT(endtim, _text + 13840 /* "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
+        _SpiceLib.TIMOUT(endtim, _text + 13840 /* PICTUR = "YYYY-MM-DDTHR:MN:SC.###" */, 23, hword, 40);
         _SpiceLib.REPMC(hline, 265, _text + 1232 /* "#" */, 1, hword, 40, hline, 265);
         _SpiceLib.WRITLN(hline, 265, scrtch);
 

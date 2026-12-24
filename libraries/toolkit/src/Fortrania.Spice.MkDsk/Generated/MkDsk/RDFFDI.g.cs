@@ -349,7 +349,6 @@ public unsafe partial class MkDskMain
         int dati = 0;
         double datd = 0;
         int _i1 = 0;
-        byte _c1 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int nd_value = *nd;
         int ni_value = *ni;
@@ -441,8 +440,8 @@ public unsafe partial class MkDskMain
         //
         // Convert any tabs or carriage returns to blanks.
         //
-        _SpiceLib.REPLCH(line, 255, Arg(&_c1, 9), 1, _text + 96 /* " " */, 1, line, 255);
-        _SpiceLib.REPLCH(line, 255, Arg(&_c1, 13), 1, _text + 96 /* " " */, 1, line, 255);
+        _SpiceLib.REPLCH(line, 255, ToCharacter(9), 1, _text + 96 /* " " */, 1, line, 255);
+        _SpiceLib.REPLCH(line, 255, ToCharacter(13), 1, _text + 96 /* " " */, 1, line, 255);
 
         //
         // Does the number of data items exceed MAXITM?

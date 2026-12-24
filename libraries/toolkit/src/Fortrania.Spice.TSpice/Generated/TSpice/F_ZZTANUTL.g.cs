@@ -323,9 +323,9 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 608808 /* "zztanutl.tpc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 608808 /* "zztanutl.tpc" */, 12);
+            _SpiceLib.DELFIL(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
             *sdir = sdir_value;
@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _TestUtil.T_PCK08(_text + 608808 /* "zztanutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -385,12 +385,12 @@ public unsafe partial class TSpiceMain
         *nlon = 220;
         *nlat = 110;
 
-        if (_SpiceLib.EXISTS(_text + 608824 /* "zztanutl_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608824 /* "zztanutl_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608824 /* "zztanutl_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
         //
         // Load main Mars DSK.
         //
-        _SpiceLib.FURNSH(_text + 608824 /* "zztanutl_0.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -431,15 +431,15 @@ public unsafe partial class TSpiceMain
         *nlon = 190;
         *nlat = 95;
 
-        if (_SpiceLib.EXISTS(_text + 608840 /* "zztanutl_1.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608840 /* "zztanutl_1.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         }
 
         //
         // Create and load the second DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608840 /* "zztanutl_1.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608840 /* "zztanutl_1.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -479,15 +479,15 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 608856 /* "zztanutl_2.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608856 /* "zztanutl_2.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         }
 
         //
         // Create and load the first Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608856 /* "zztanutl_2.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -502,7 +502,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608856 /* "zztanutl_2.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -527,15 +527,15 @@ public unsafe partial class TSpiceMain
         *nlon = 80;
         *nlat = 40;
 
-        if (_SpiceLib.EXISTS(_text + 608872 /* "zztanutl_3.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608872 /* "zztanutl_3.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
         }
 
         //
         // Create and load the second Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608872 /* "zztanutl_3.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -550,7 +550,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608872 /* "zztanutl_3.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1115,7 +1115,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608808 /* "zztanutl.tpc" */, 12);
+        _SpiceLib.FURNSH(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1198,7 +1198,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608824 /* "zztanutl_0.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1212,7 +1212,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.UNLOAD(_text + 608840 /* "zztanutl_1.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1226,7 +1226,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.UNLOAD(_text + 608856 /* "zztanutl_2.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1240,7 +1240,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.UNLOAD(_text + 608872 /* "zztanutl_3.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1332,7 +1332,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608856 /* "zztanutl_2.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5776,7 +5776,7 @@ public unsafe partial class TSpiceMain
         //
         // Load DSKs.
         //
-        _SpiceLib.FURNSH(_text + 608824 /* "zztanutl_0.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5791,7 +5791,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608840 /* "zztanutl_1.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5806,7 +5806,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608856 /* "zztanutl_2.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5821,7 +5821,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608872 /* "zztanutl_3.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -13667,9 +13667,9 @@ public unsafe partial class TSpiceMain
         //
         // Create and load Nat's SPK and PCK.
         //
-        if (_SpiceLib.EXISTS(_text + 178720 /* "nat.bsp" */, 7))
+        if (_SpiceLib.EXISTS(_text + 178720 /* SPK1 = "nat.bsp" */, 7))
         {
-            _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+            _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
             *sdir = sdir_value;
@@ -13685,7 +13685,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), handle);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), handle);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -13700,9 +13700,9 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 178712 /* "nat.tpc" */, 7))
+        if (_SpiceLib.EXISTS(_text + 178712 /* PCK1 = "nat.tpc" */, 7))
         {
-            _SpiceLib.DELFIL(_text + 178712 /* "nat.tpc" */, 7);
+            _SpiceLib.DELFIL(_text + 178712 /* PCK1 = "nat.tpc" */, 7);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
             *sdir = sdir_value;
@@ -13718,7 +13718,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _TestUtil.NATPCK(_text + 178712 /* "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 178712 /* PCK1 = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -13737,9 +13737,9 @@ public unsafe partial class TSpiceMain
         // Create DSK containing three nested tori. The object is
         // centered at body Alpha.
         //
-        if (_SpiceLib.EXISTS(_text + 617240 /* "zztanutl_4.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 617240 /* "zztanutl_4.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
         }
 
         Assign(fixref, 32, _text + 219656 /* "ALPHA_VIEW_XY" */, 13);
@@ -13785,7 +13785,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* "zztanutl_4.bds" */, 14);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13818,7 +13818,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* "zztanutl_4.bds" */, 14);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13851,7 +13851,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* "zztanutl_4.bds" */, 14);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13872,7 +13872,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 617240 /* "zztanutl_4.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15784,7 +15784,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 608808 /* "zztanutl.tpc" */, 12);
+        _SpiceLib.DELFIL(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15799,7 +15799,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.DELFIL(_text + 178712 /* "nat.tpc" */, 7);
+        _SpiceLib.DELFIL(_text + 178712 /* PCK1 = "nat.tpc" */, 7);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15828,7 +15828,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15843,7 +15843,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608824 /* "zztanutl_0.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15857,36 +15857,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 608824 /* "zztanutl_0.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-
-        _SpiceLib.UNLOAD(_text + 608840 /* "zztanutl_1.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-        _SpiceLib.DELFIL(_text + 608840 /* "zztanutl_1.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15901,7 +15872,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608856 /* "zztanutl_2.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15915,36 +15886,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 608856 /* "zztanutl_2.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-
-        _SpiceLib.UNLOAD(_text + 608872 /* "zztanutl_3.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-        _SpiceLib.DELFIL(_text + 608872 /* "zztanutl_3.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15959,7 +15901,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 617240 /* "zztanutl_4.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15973,7 +15915,65 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 617240 /* "zztanutl_4.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+
+        _SpiceLib.UNLOAD(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+        _SpiceLib.DELFIL(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+
+        _SpiceLib.UNLOAD(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+        _SpiceLib.DELFIL(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;

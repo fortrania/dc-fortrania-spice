@@ -1156,7 +1156,7 @@ public unsafe partial class MkSpkMain
             {
                 _SpiceLib.SETMSG(_text + 7536 /* "The segment ID string '#' specified in the '#' keyword is longer than 40 characters. " */, 85);
                 _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, sgidvl, 80);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 7624 /* "SEGMENT_ID" */, 10);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 7624 /* KSEGID = "SEGMENT_ID" */, 10);
                 _SpiceLib.SIGERR(_text + 7640 /* "SPICE(SEGIDTOOLONG)" */, 19);
             }
         }
@@ -1207,7 +1207,7 @@ public unsafe partial class MkSpkMain
         // Continue collecting setup information. We will need to look for
         // different sets of additional items for TLEs vs other types.
         //
-        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 5456 /* "TL_ELEMENTS" */, 11))
+        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
         {
             //
             // Output SPK type is 10. We continue to get setup file
@@ -1245,15 +1245,15 @@ public unsafe partial class MkSpkMain
                 // error.
                 //
                 _SpiceLib.SETMSG(_text + 7896 /* "Both keywords, '#' and '#', must be provided in the setup file to explicitly specify the IDs to look for in the input TLE and to use in the output SPK file. Only '#' was provided for this run." */, 192);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8096 /* "TLE_INPUT_OBJ_ID" */, 16);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8120 /* "TLE_SPK_OBJ_ID" */, 14);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8096 /* KTLTID = "TLE_INPUT_OBJ_ID" */, 16);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8120 /* KTLSID = "TLE_SPK_OBJ_ID" */, 14);
                 if (found1_value != 0)
                 {
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8096 /* "TLE_INPUT_OBJ_ID" */, 16);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8096 /* KTLTID = "TLE_INPUT_OBJ_ID" */, 16);
                 }
                 else
                 {
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8120 /* "TLE_SPK_OBJ_ID" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8120 /* KTLSID = "TLE_SPK_OBJ_ID" */, 14);
                 }
                 _SpiceLib.SIGERR(_text + 8136 /* "SPICE(MISSINGTLEKEYWORD)" */, 24);
             }
@@ -1279,14 +1279,14 @@ public unsafe partial class MkSpkMain
                     _SpiceLib.SETMSG(_text + 8208 /* "The keyword '#' cannot be provided together with the '#' and '#' keywords." */, 74);
                     if (found1_value != 0)
                     {
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8288 /* "OBJECT_ID" */, 9);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8288 /* KOBJID = "OBJECT_ID" */, 9);
                     }
                     else
                     {
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8304 /* "OBJECT_NAME" */, 11);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8304 /* KOBJNM = "OBJECT_NAME" */, 11);
                     }
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8096 /* "TLE_INPUT_OBJ_ID" */, 16);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8120 /* "TLE_SPK_OBJ_ID" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8096 /* KTLTID = "TLE_INPUT_OBJ_ID" */, 16);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8120 /* KTLSID = "TLE_SPK_OBJ_ID" */, 14);
                     _SpiceLib.SIGERR(_text + 8320 /* "SPICE(KEYWORDSMISMATCH1)" */, 24);
                 }
             }
@@ -1311,8 +1311,8 @@ public unsafe partial class MkSpkMain
             if (found1_value != 0 && *found3 != 0)
             {
                 _SpiceLib.SETMSG(_text + 8432 /* "The keywords '#' and '#' cannot be provided at the same time." */, 61);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8512 /* "TLE_START_PAD" */, 13);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8512 /* KTLBPD = "TLE_START_PAD" */, 13);
                 _SpiceLib.SIGERR(_text + 8528 /* "SPICE(KEYWORDSMISMATCH2)" */, 24);
             }
             else if (found1_value != 0)
@@ -1337,8 +1337,8 @@ public unsafe partial class MkSpkMain
             if (found2_value != 0 && *found4 != 0)
             {
                 _SpiceLib.SETMSG(_text + 8432 /* "The keywords '#' and '#' cannot be provided at the same time." */, 61);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
-                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8592 /* "TLE_STOP_PAD" */, 12);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
+                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8592 /* KTLEPD = "TLE_STOP_PAD" */, 12);
                 _SpiceLib.SIGERR(_text + 8608 /* "SPICE(KEYWORDSMISMATCH3)" */, 24);
             }
             else if (found2_value != 0)
@@ -1366,8 +1366,8 @@ public unsafe partial class MkSpkMain
                 if (etend_value <= etbeg_value)
                 {
                     _SpiceLib.SETMSG(_text + 8640 /* "The stop time specified in setup file keyword '#' is less than or equal to the start time specified in the setup file keyword '#'." */, 130);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
                     _SpiceLib.SIGERR(_text + 8776 /* "SPICE(INVERSTIMES2)" */, 19);
                 }
             }
@@ -1414,8 +1414,8 @@ public unsafe partial class MkSpkMain
                 if (etend_value < etbeg_value)
                 {
                     _SpiceLib.SETMSG(_text + 8872 /* "The stop time specified in setup file keyword '#' is smaller than the start time specified in the setup file keyword '#'." */, 121);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
                     _SpiceLib.SIGERR(_text + 9000 /* "SPICE(INVERSTARTSTOPTIME)" */, 25);
                 }
             }
@@ -1475,8 +1475,8 @@ public unsafe partial class MkSpkMain
                         //
                         _SpiceLib.SETMSG(_text + 9136 /* "When input record parameters delimiter character ('#') specified in setup file keyword '#' is one of the characters that can be used in a valid input time string, two time tags cannot be present in an input record and therefore epoch of periapsis cannot be included in the list of parameters in the '#' keyword. " */, 312);
                         _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, delmvl, 1);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9456 /* "DATA_DELIMITER" */, 14);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* "DATA_ORDER" */, 10);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9456 /* KDATDL = "DATA_DELIMITER" */, 14);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10);
                         _SpiceLib.SIGERR(_text + 9472 /* "SPICE(CANTUSEPERIAPEPOCH)" */, 25);
                     }
                     else
@@ -1545,7 +1545,7 @@ public unsafe partial class MkSpkMain
                 // For output SPK type 8 we need GM only if the input type is
                 // not STATES.
                 //
-                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* "STATES" */, 6)))
+                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* INSTTP = "STATES" */, 6)))
                 {
                     _SETUPD_core(_text + 9528 /* "CENTER BODY GM" */, 14, cngmvl, found);
 
@@ -1569,7 +1569,7 @@ public unsafe partial class MkSpkMain
                 if (*pldgvl <= 0 || *pldgvl > maxdeg)
                 {
                     _SpiceLib.SETMSG(_text + 9576 /* "The degree of Lagrange polynomial specified in the setup keyword '#' must be a positive number less than #. It was #." */, 117);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* "POLYNOM_DEGREE" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, maxdeg + 1));
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, pldgvl);
                     _SpiceLib.SIGERR(_text + 9712 /* "SPICE(BADLAGRANGEDEGREE)" */, 24);
@@ -1594,7 +1594,7 @@ public unsafe partial class MkSpkMain
                 // For output SPK type 9 we need GM only if input type is not
                 // STATES.
                 //
-                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* "STATES" */, 6)))
+                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* INSTTP = "STATES" */, 6)))
                 {
                     _SETUPD_core(_text + 9528 /* "CENTER BODY GM" */, 14, cngmvl, found);
 
@@ -1618,7 +1618,7 @@ public unsafe partial class MkSpkMain
                 if (*pldgvl <= 0 || *pldgvl > maxdeg)
                 {
                     _SpiceLib.SETMSG(_text + 9576 /* "The degree of Lagrange polynomial specified in the setup keyword '#' must be a positive number less than #. It was #." */, 117);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* "POLYNOM_DEGREE" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, maxdeg + 1));
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, pldgvl);
                     _SpiceLib.SIGERR(_text + 9712 /* "SPICE(BADLAGRANGEDEGREE)" */, 24);
@@ -1636,7 +1636,7 @@ public unsafe partial class MkSpkMain
                 // For output SPK type 12 we need GM only if the input type is
                 // not STATES.
                 //
-                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* "STATES" */, 6)))
+                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* INSTTP = "STATES" */, 6)))
                 {
                     _SETUPD_core(_text + 9528 /* "CENTER BODY GM" */, 14, cngmvl, found);
 
@@ -1661,7 +1661,7 @@ public unsafe partial class MkSpkMain
                 if (*pldgvl <= 0 || *pldgvl > maxdeg)
                 {
                     _SpiceLib.SETMSG(_text + 9744 /* "The degree of Hermit polynomial specified in the setup keyword '#' must be a positive number less than #. It was #." */, 115);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* "POLYNOM_DEGREE" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, maxdeg + 1));
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, pldgvl);
                     _SpiceLib.SIGERR(_text + 9864 /* "SPICE(BADHERMITDEGREE)" */, 22);
@@ -1670,7 +1670,7 @@ public unsafe partial class MkSpkMain
                 if (!_SpiceLib.ODD(pldgvl))
                 {
                     _SpiceLib.SETMSG(_text + 9888 /* "The degree of Hermit polynomial specified in the setup keyword '#' must be an odd number. It was #. " */, 100);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* "POLYNOM_DEGREE" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, pldgvl);
                     _SpiceLib.SIGERR(_text + 9992 /* "SPICE(EVENHERMITDEGREE)" */, 23);
                 }
@@ -1696,7 +1696,7 @@ public unsafe partial class MkSpkMain
                 // For output SPK type 13 we need GM only if input type is not
                 // STATES.
                 //
-                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* "STATES" */, 6)))
+                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* INSTTP = "STATES" */, 6)))
                 {
                     _SETUPD_core(_text + 9528 /* "CENTER BODY GM" */, 14, cngmvl, found);
 
@@ -1721,7 +1721,7 @@ public unsafe partial class MkSpkMain
                 if (*pldgvl <= 0 || *pldgvl > maxdeg)
                 {
                     _SpiceLib.SETMSG(_text + 9744 /* "The degree of Hermit polynomial specified in the setup keyword '#' must be a positive number less than #. It was #." */, 115);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* "POLYNOM_DEGREE" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, Arg(&_i1, maxdeg + 1));
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, pldgvl);
                     _SpiceLib.SIGERR(_text + 9864 /* "SPICE(BADHERMITDEGREE)" */, 22);
@@ -1730,7 +1730,7 @@ public unsafe partial class MkSpkMain
                 if (!_SpiceLib.ODD(pldgvl))
                 {
                     _SpiceLib.SETMSG(_text + 9888 /* "The degree of Hermit polynomial specified in the setup keyword '#' must be an odd number. It was #. " */, 100);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* "POLYNOM_DEGREE" */, 14);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 9696 /* KPLDEG = "POLYNOM_DEGREE" */, 14);
                     _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, pldgvl);
                     _SpiceLib.SIGERR(_text + 9992 /* "SPICE(EVENHERMITDEGREE)" */, 23);
                 }
@@ -1766,14 +1766,14 @@ public unsafe partial class MkSpkMain
                 if (!(statfl_value != 0))
                 {
                     _SpiceLib.SETMSG(_text + 10016 /* "Start time required for the output SPK type 15 was not provided in the setup file keyword '#'." */, 94);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
                     _SpiceLib.SIGERR(_text + 10112 /* "SPICE(NOSTARTTIME4SPK15)" */, 24);
                 }
 
                 if (!(stotfl_value != 0))
                 {
                     _SpiceLib.SETMSG(_text + 10144 /* "Stop time required for the output SPK type 15 was not provided in the setup file keyword '#'." */, 93);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
                     _SpiceLib.SIGERR(_text + 10240 /* "SPICE(NOSTOPTIME4SPK15)" */, 23);
                 }
 
@@ -1843,7 +1843,7 @@ public unsafe partial class MkSpkMain
                 // For output SPK type 17 we need GM if input data type is not
                 // EQ_ELEMENTS.
                 //
-                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 400 /* "EQ_ELEMENTS" */, 11)))
+                if (!(IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11)))
                 {
                     _SETUPD_core(_text + 9528 /* "CENTER BODY GM" */, 14, cngmvl, found);
 
@@ -1866,14 +1866,14 @@ public unsafe partial class MkSpkMain
                 if (!(statfl_value != 0))
                 {
                     _SpiceLib.SETMSG(_text + 10344 /* "Start time required for the output SPK type 17 was not provided in the setup file keyword '#'." */, 94);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
                     _SpiceLib.SIGERR(_text + 10440 /* "SPICE(NOSTARTTIME4SPK17)" */, 24);
                 }
 
                 if (!(stotfl_value != 0))
                 {
                     _SpiceLib.SETMSG(_text + 10472 /* "Stop time required for the output SPK type 17 was not provided in the setup file keyword '#'." */, 93);
-                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
+                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
                     _SpiceLib.SIGERR(_text + 10568 /* "SPICE(NOSTOPTIME4SPK17)" */, 23);
                 }
 
@@ -1918,7 +1918,7 @@ public unsafe partial class MkSpkMain
             // If setup file keyword was set to 'yes', re-set append flag
             // to indicate that append was requested.
             //
-            if (IsEqual(appchr, 80, _text + 10608 /* "YES" */, 3))
+            if (IsEqual(appchr, 80, _text + 10608 /* YESVAL = "YES" */, 3))
             {
                 appflg_value = 1;
             }
@@ -2220,7 +2220,7 @@ public unsafe partial class MkSpkMain
         _SpiceLib.TOSTDO(_text + 784 /* " " */, 1);
         _SpiceLib.TOSTDO(_text + 11280 /* "Started processing input data ... " */, 34);
 
-        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 5456 /* "TL_ELEMENTS" */, 11))
+        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 5456 /* INTLTP = "TL_ELEMENTS" */, 11))
         {
             //
             // Process two-line element data and make output SPK of type 10.
@@ -2260,7 +2260,7 @@ public unsafe partial class MkSpkMain
                         _SpiceLib.SETMSG(_text + 11320 /* "# first lines of the input file '#' cannot be ignored as specified in setup file keyword '#' because the total number of lines in the file is less than this number." */, 164);
                         _SpiceLib.ERRINT(_text + 160 /* "#" */, 1, nflnvl);
                         _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, inpfn, 255);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 11488 /* "IGNORE_FIRST_LINE" */, 17);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 11488 /* KIGNFL = "IGNORE_FIRST_LINE" */, 17);
                         _SpiceLib.SIGERR(_text + 11512 /* "SPICE(TOOFEWINPUTLINES)" */, 23);
                     }
                 }
@@ -2403,7 +2403,7 @@ public unsafe partial class MkSpkMain
                                 // buffer.
                                 //
                                 *first = first_value;
-                                neor_value = _SpiceLib.POS(buffer, 1024, _text + 11536 /* "$" */, 1, first);
+                                neor_value = _SpiceLib.POS(buffer, 1024, _text + 11536 /* EORMRK = "$" */, 1, first);
                                 first_value = *first;
                                 npar_value = *nparam;
                                 par_value = param[npar_value - 1];
@@ -2569,7 +2569,7 @@ public unsafe partial class MkSpkMain
                         // input data for SPKW... We process accumulated set of
                         // parameters depending on the input data type.
                         //
-                        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 368 /* "ELEMENTS" */, 8))
+                        if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 368 /* INELTP = "ELEMENTS" */, 8))
                         {
                             //
                             // Input data type is ELEMENTS. We need to convert
@@ -2593,7 +2593,7 @@ public unsafe partial class MkSpkMain
                                 _SpiceLib.DELFIL(outfn, 255);
 
                                 _SpiceLib.SETMSG(Concat(_s1, 693).Add(errstr, _SpiceLib.RTRIM(errstr, 512)).Add(_text + 11712 /* " Verify whether set of orbital elements specified in the keyword '#' of the setup file '#' is correct and whether it's consistent with actual values provided in the input file '#'. " */, 181).End(&_i1), _i1);
-                                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* "DATA_ORDER" */, 10);
+                                _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 168 /* KDATOR = "DATA_ORDER" */, 10);
                                 _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, cmdfil, 255);
                                 _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, inpfn, 255);
                                 _SpiceLib.SIGERR(errstr + 1 * 512, 512);
@@ -2610,7 +2610,7 @@ public unsafe partial class MkSpkMain
                             //
                             epoch[j_value - 1] = dvl[0];
                         }
-                        else if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* "STATES" */, 6))
+                        else if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 392 /* INSTTP = "STATES" */, 6))
                         {
                             //
                             // Input type is STATES. We accumulate state vector
@@ -2879,7 +2879,7 @@ public unsafe partial class MkSpkMain
                                 // Calculate equinoctial elements for output
                                 // type 17.
                                 //
-                                if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 400 /* "EQ_ELEMENTS" */, 11))
+                                if (IsEqual(indtvl, _SpiceLib.RTRIM(indtvl, 80), _text + 400 /* INEQTP = "EQ_ELEMENTS" */, 11))
                                 {
                                     //
                                     // Input data type is EQ_ELEMENTS.
@@ -2945,7 +2945,7 @@ public unsafe partial class MkSpkMain
                                     _SpiceLib.DAFCLS(handle);
                                     _SpiceLib.DELFIL(outfn, 255);
                                     _SpiceLib.SETMSG(_text + 12128 /* "The epoch of the first input data file record is greater than the start time specified in the setup file keyword '#'." */, 117);
-                                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
+                                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
                                     _SpiceLib.SIGERR(_text + 12248 /* "SPICE(INCONSISTSTARTTIME)" */, 25);
                                 }
 
@@ -2962,7 +2962,7 @@ public unsafe partial class MkSpkMain
                                     _SpiceLib.DAFCLS(handle);
                                     _SpiceLib.DELFIL(outfn, 255);
                                     _SpiceLib.SETMSG(_text + 12280 /* "The epoch of the first input data file record is greater than the stop time specified in the setup file keyword '#'." */, 116);
-                                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
+                                    _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
                                     _SpiceLib.SIGERR(_text + 12400 /* "SPICE(INCONSISTSTOPTIME)" */, 24);
                                 }
                             }
@@ -3490,7 +3490,7 @@ public unsafe partial class MkSpkMain
                         _SpiceLib.DAFCLS(handle);
                         _SpiceLib.DELFIL(outfn, 255);
                         _SpiceLib.SETMSG(_text + 13128 /* "The epoch of the last input data file record is smaller than the start time specified in the setup file keyword '#'." */, 116);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* "START_TIME" */, 10);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8496 /* KSTATM = "START_TIME" */, 10);
                         _SpiceLib.SIGERR(_text + 12248 /* "SPICE(INCONSISTSTARTTIME)" */, 25);
                     }
 
@@ -3503,7 +3503,7 @@ public unsafe partial class MkSpkMain
                         _SpiceLib.DAFCLS(handle);
                         _SpiceLib.DELFIL(outfn, 255);
                         _SpiceLib.SETMSG(_text + 13248 /* "The epoch of the last input data file record is smaller than the stop time specified in the setup file keyword '#'." */, 115);
-                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* "STOP_TIME" */, 9);
+                        _SpiceLib.ERRCH(_text + 160 /* "#" */, 1, _text + 8576 /* KSTOTM = "STOP_TIME" */, 9);
                         _SpiceLib.SIGERR(_text + 12400 /* "SPICE(INCONSISTSTOPTIME)" */, 24);
                     }
                 }

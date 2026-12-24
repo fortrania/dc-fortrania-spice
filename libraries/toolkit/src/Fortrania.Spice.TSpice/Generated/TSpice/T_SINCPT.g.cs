@@ -1429,7 +1429,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 634504 /* "T_SINCPT" */, 8);
+        _SpiceLib.CHKIN(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
 
         //
         // Nothing has been found yet.
@@ -1460,7 +1460,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -1545,7 +1545,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SETMSG(_text + 634520 /* "The target, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 155);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, target_len);
             _SpiceLib.SIGERR(_text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1563,7 +1563,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SETMSG(_text + 634680 /* "The observer, '#', is not a recognized name for an ephemeris object. The cause of this problem may be that you need an updated version of the SPICE Toolkit. " */, 157);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
             _SpiceLib.SIGERR(_text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1583,7 +1583,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SETMSG(_text + 634840 /* "In computing the surface intercept point, the observing body and target body are the same. Both are #." */, 102);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
             _SpiceLib.SIGERR(_text + 179488 /* "SPICE(BODIESNOTDISTINCT)" */, 24);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1619,7 +1619,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SETMSG(_text + 634944 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, fixref, fixref_len);
             _SpiceLib.SIGERR(_text + 190584 /* "SPICE(NOFRAME)" */, 14);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1640,7 +1640,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, target_len);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &fxcent);
             _SpiceLib.SIGERR(_text + 5648 /* "SPICE(INVALIDFRAME)" */, 19);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1658,7 +1658,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.SETMSG(_text + 635176 /* "Input ray direction was the zero vector; this vector must be non-zero." */, 70);
             _SpiceLib.SIGERR(_text + 167424 /* "SPICE(ZEROVECTOR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1743,7 +1743,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1759,7 +1759,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SETMSG(_text + 634944 /* "Reference frame # is not recognized by the SPICE frame subsystem. Possibly a required frame definition kernel has not been loaded." */, 130);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, dref, dref_len);
             _SpiceLib.SIGERR(_text + 190584 /* "SPICE(NOFRAME)" */, 14);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -1853,7 +1853,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -1883,7 +1883,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -2067,7 +2067,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, obsrvr, obsrvr_len);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, target, target_len);
                 _SpiceLib.SIGERR(_text + 584400 /* "SPICE(NOSEPARATION)" */, 19);
-                _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -2094,7 +2094,7 @@ public unsafe partial class TSpiceMain
                     // for a solution to exist, even with a better light time
                     // estimate.
                     //
-                    _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2116,7 +2116,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -2136,7 +2136,7 @@ public unsafe partial class TSpiceMain
             {
                 _SpiceLib.VSUB(spoint, obspos, srfvec);
 
-                _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                 *trgepc = trgepc_value;
                 *found = found_value;
                 *first = first_value;
@@ -2199,7 +2199,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                        _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                         *trgepc = trgepc_value;
                         *found = found_value;
                         *first = first_value;
@@ -2222,7 +2222,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                        _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                         *trgepc = trgepc_value;
                         *found = found_value;
                         *first = first_value;
@@ -2261,7 +2261,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (!(found_value != 0))
                 {
-                    _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2316,7 +2316,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2342,7 +2342,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2378,7 +2378,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (!(found_value != 0))
                 {
-                    _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+                    _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
                     *trgepc = trgepc_value;
                     *found = found_value;
                     *first = first_value;
@@ -2423,7 +2423,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SETMSG(_text + 635312 /* "The computation method # was not recognized. " */, 45);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, method, method_len);
             _SpiceLib.SIGERR(_text + 5384 /* "SPICE(INVALIDMETHOD)" */, 20);
-            _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+            _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
             *trgepc = trgepc_value;
             *found = found_value;
             *first = first_value;
@@ -2459,7 +2459,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VSCL(&srflen, udir, srfvec);
 
-        _SpiceLib.CHKOUT(_text + 634504 /* "T_SINCPT" */, 8);
+        _SpiceLib.CHKOUT(_text + 634504 /* RNAME = "T_SINCPT" */, 8);
         *trgepc = trgepc_value;
         *found = found_value;
         *first = first_value;

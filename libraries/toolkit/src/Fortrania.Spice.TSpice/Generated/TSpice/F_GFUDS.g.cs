@@ -49,43 +49,43 @@ public unsafe partial class TSpiceMain
 
     private static void _F_GFUDS_passes_GFQ(object target, double* a1, double* a2)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFQ(a1, a2);
+            owner.GFQ(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFUDS_passes_GFDECR(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFDECR(a1, a1_target, a2, a3);
+            owner.GFDECR(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _F_GFUDS_passes_GFRRDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        TSpiceMain library = Unsafe.As<TSpiceMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.GFRRDC(a1, a1_target, a2, a3);
+            owner.GFRRDC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -301,7 +301,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 232552 /* "gfuds.bsp" */, 9, Arg(&_i1, 0), handl1);
+        _TestUtil.TSTSPK(_text + 232552 /* SPK = "gfuds.bsp" */, 9, Arg(&_i1, 0), handl1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -309,7 +309,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 232552 /* "gfuds.bsp" */, 9);
+        _SpiceLib.FURNSH(_text + 232552 /* SPK = "gfuds.bsp" */, 9);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -320,7 +320,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil.NATPCK(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -328,7 +328,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 0), handl2);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 0), handl2);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1024,7 +1024,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 232552 /* "gfuds.bsp" */, 9);
+        _SpiceLib.DELFIL(_text + 232552 /* SPK = "gfuds.bsp" */, 9);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1032,7 +1032,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1040,7 +1040,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

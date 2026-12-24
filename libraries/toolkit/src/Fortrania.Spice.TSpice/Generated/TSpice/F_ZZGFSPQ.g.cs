@@ -276,7 +276,7 @@ public unsafe partial class TSpiceMain
         //
         // Create an LSK, load using FURNSH.
         //
-        _TestUtil.ZZTSTLSK(_text + 229608 /* "gfsep.tls" */, 9);
+        _TestUtil.ZZTSTLSK(_text + 229608 /* LSK = "gfsep.tls" */, 9);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -296,7 +296,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 229608 /* "gfsep.tls" */, 9);
+        _SpiceLib.FURNSH(_text + 229608 /* LSK = "gfsep.tls" */, 9);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -319,7 +319,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the PCK for Nat's Solar System.
         //
-        _TestUtil.NATPCK(_text + 225912 /* "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.NATPCK(_text + 225912 /* PCK1 = "nat.pck" */, 7, Arg(&_i1, 0), Arg(&_i2, 1));
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.FURNSH(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         //
         // Create the SPK for Nat's Solar System.
         //
-        _TestUtil.NATSPK(_text + 178720 /* "nat.bsp" */, 7, Arg(&_i1, 1), han1);
+        _TestUtil.NATSPK(_text + 178720 /* SPK1 = "nat.bsp" */, 7, Arg(&_i1, 1), han1);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -382,7 +382,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.FURNSH(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.FURNSH(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -930,7 +930,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 229608 /* "gfsep.tls" */, 9);
+        _SpiceLib.DELFIL(_text + 229608 /* LSK = "gfsep.tls" */, 9);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -950,7 +950,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 178720 /* "nat.bsp" */, 7);
+        _SpiceLib.DELFIL(_text + 178720 /* SPK1 = "nat.bsp" */, 7);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;
@@ -970,7 +970,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         k_value = *k;
 
-        _SpiceLib.DELFIL(_text + 225912 /* "nat.pck" */, 7);
+        _SpiceLib.DELFIL(_text + 225912 /* PCK1 = "nat.pck" */, 7);
         *r1 = r1_value;
         *r2 = r2_value;
         *ang1 = ang1_value;

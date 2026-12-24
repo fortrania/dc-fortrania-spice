@@ -1117,9 +1117,9 @@ public unsafe partial class TSpiceMain
         //
         // We'll need a generic PCK:
         //
-        if (_SpiceLib.EXISTS(_text + 310640 /* "sbf_test0.tpc" */, 13))
+        if (_SpiceLib.EXISTS(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13))
         {
-            _SpiceLib.DELFIL(_text + 310640 /* "sbf_test0.tpc" */, 13);
+            _SpiceLib.DELFIL(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13);
             *lat = lat_value;
             *lon = lon_value;
             *j = j_value;
@@ -1135,7 +1135,7 @@ public unsafe partial class TSpiceMain
             ub_value = *ub;
         }
 
-        _TestUtil.TSTPCK(_text + 310640 /* "sbf_test0.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13, Arg(&_i1, 1), Arg(&_i2, 1));
         *lat = lat_value;
         *lon = lon_value;
         *j = j_value;
@@ -2735,7 +2735,7 @@ public unsafe partial class TSpiceMain
         // Unloading the file has the side effect of unloading the
         // test PCK as well. Restore this file.
         //
-        _SpiceLib.FURNSH(_text + 310640 /* "sbf_test0.tpc" */, 13);
+        _SpiceLib.FURNSH(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13);
         *lat = lat_value;
         *lon = lon_value;
         *j = j_value;
@@ -2816,7 +2816,7 @@ public unsafe partial class TSpiceMain
         segctr_value = *segctr;
         ub_value = *ub;
 
-        _SpiceLib.UNLOAD(_text + 310640 /* "sbf_test0.tpc" */, 13);
+        _SpiceLib.UNLOAD(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13);
         *lat = lat_value;
         *lon = lon_value;
         *j = j_value;
@@ -2885,7 +2885,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore FK file.
         //
-        _SpiceLib.FURNSH(_text + 310640 /* "sbf_test0.tpc" */, 13);
+        _SpiceLib.FURNSH(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13);
         *lat = lat_value;
         *lon = lon_value;
         *j = j_value;
@@ -3594,7 +3594,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.KCLEAR();
 
-        _SpiceLib.DELFIL(_text + 310640 /* "sbf_test0.tpc" */, 13);
+        _SpiceLib.DELFIL(_text + 310640 /* PCK0 = "sbf_test0.tpc" */, 13);
         *lat = lat_value;
         *lon = lon_value;
         *j = j_value;

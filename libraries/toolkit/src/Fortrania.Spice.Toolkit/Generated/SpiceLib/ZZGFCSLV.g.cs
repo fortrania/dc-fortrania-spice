@@ -58,71 +58,71 @@ public unsafe partial class SpiceLib
 
     private static void _ZZGFCSLV_passes_UDF(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.UDF(a1, a2);
+            owner.UDF(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFCSLV_passes_ZZGFCOEX(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOEX(a1, a1_target, a2, a3);
+            owner.ZZGFCOEX(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFCSLV_passes_ZZGFCODC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCODC(a1, a1_target, a2, a3);
+            owner.ZZGFCODC(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFCSLV_passes_ZZGFUDLT(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFUDLT(a1, a1_target, a2, a3);
+            owner.ZZGFUDLT(a1, a1_target, a2, a3);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static void _ZZGFCSLV_passes_ZZGFCOG(object target, double* a1, double* a2)
     {
-        SpiceLib library = Unsafe.As<SpiceLib>(target);
-        library.Context.StaticLayoutArena.Push();
+        SpiceLib owner = Unsafe.As<SpiceLib>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            library.ZZGFCOG(a1, a2);
+            owner.ZZGFCOG(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -1052,7 +1052,7 @@ public unsafe partial class SpiceLib
         // find the "existence window": the window over which
         // the intercept and its time derivative are computable.
         //
-        if (IsEqual(locvdf, 80, _text + 71160 /* "SURFACE INTERCEPT POINT" */, 23))
+        if (IsEqual(locvdf, 80, _text + 71160 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
         {
             //
             // Initialize the search for the existence window.
@@ -1193,7 +1193,7 @@ public unsafe partial class SpiceLib
         // have a special case, since the mapping from Cartesian to
         // latitudinal coordinates has a branch discontinuity.
         //
-        if ((IsEqual(loccrd, 80, _text + 169600 /* "LONGITUDE" */, 9)) || (IsEqual(loccrd, 80, _text + 203688 /* "RIGHT ASCENSION" */, 15)))
+        if ((IsEqual(loccrd, 80, _text + 169600 /* LONCRD = "LONGITUDE" */, 9)) || (IsEqual(loccrd, 80, _text + 203688 /* RACRD = "RIGHT ASCENSION" */, 15)))
         {
             //
             // The coordinate is longitude or right ascension.

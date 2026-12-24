@@ -702,16 +702,16 @@ public unsafe partial class TSpiceMain
         // Use a logical flag to indicate whether this is a segment-level
         // coverage description.
         //
-        seglvl = _SpiceLib.EQSTR(level, level_len, _text + 96192 /* "SEGMENT" */, 7) ? 1 : 0;
+        seglvl = _SpiceLib.EQSTR(level, level_len, _text + 96192 /* KWSEG = "SEGMENT" */, 7) ? 1 : 0;
 
         //
         // Check coverage level keyword.
         //
-        if (!(seglvl != 0 || _SpiceLib.EQSTR(level, level_len, _text + 96648 /* "INTERVAL" */, 8)))
+        if (!(seglvl != 0 || _SpiceLib.EQSTR(level, level_len, _text + 96648 /* KWINTV = "INTERVAL" */, 8)))
         {
             _SpiceLib.SETMSG(_text + 630312 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96192 /* "SEGMENT" */, 7);
-            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96648 /* "INTERVAL" */, 8);
+            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96192 /* KWSEG = "SEGMENT" */, 7);
+            _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96648 /* KWINTV = "INTERVAL" */, 8);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, level, level_len);
             _SpiceLib.SIGERR(_text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
             _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);

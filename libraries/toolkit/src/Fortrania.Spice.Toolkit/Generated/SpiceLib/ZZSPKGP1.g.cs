@@ -471,7 +471,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _CHKIN_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+            _CHKIN_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
         }
 
         //
@@ -496,7 +496,7 @@ public unsafe partial class SpiceLib
             *lt = 0.0;
 
             CLEARD(Arg(&_i1, 3), pos);
-            _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+            _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
             *first = first_value;
             return;
         }
@@ -594,7 +594,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                 *first = first_value;
                 return;
             }
@@ -654,7 +654,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                 *first = first_value;
                 return;
             }
@@ -696,7 +696,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                        _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -722,7 +722,7 @@ public unsafe partial class SpiceLib
 
                         if (FAILED())
                         {
-                            _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                            _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                             *first = first_value;
                             return;
                         }
@@ -741,7 +741,7 @@ public unsafe partial class SpiceLib
                 //
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                    _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -835,7 +835,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                    _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -879,7 +879,7 @@ public unsafe partial class SpiceLib
 
                     if (FAILED())
                     {
-                        _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                        _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                         *first = first_value;
                         return;
                     }
@@ -903,7 +903,7 @@ public unsafe partial class SpiceLib
             //
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                 *first = first_value;
                 return;
             }
@@ -952,7 +952,7 @@ public unsafe partial class SpiceLib
             _ERRCH_core(_text + 115296 /* "OBS" */, 3, oname, 40);
             _ERRCH_core(_text + 992 /* "#" */, 1, tstring, 80);
             SIGERR(_text + 115304 /* "SPICE(SPKINSUFFDATA)" */, 20);
-            _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+            _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
             *first = first_value;
             return;
         }
@@ -1020,7 +1020,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                    _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1060,7 +1060,7 @@ public unsafe partial class SpiceLib
 
                 if (FAILED())
                 {
-                    _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                    _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                     *first = first_value;
                     return;
                 }
@@ -1095,7 +1095,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                 *first = first_value;
                 return;
             }
@@ -1130,7 +1130,7 @@ public unsafe partial class SpiceLib
 
             if (FAILED())
             {
-                _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+                _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
                 *first = first_value;
                 return;
             }
@@ -1141,7 +1141,7 @@ public unsafe partial class SpiceLib
 
         *lt = VNORM(pos) / CLIGHT();
 
-        _CHKOUT_core(_text + 244616 /* "ZZSPKGP1" */, 8);
+        _CHKOUT_core(_text + 244616 /* RNAME = "ZZSPKGP1" */, 8);
         *first = first_value;
         return;
     }

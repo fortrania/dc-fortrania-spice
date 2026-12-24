@@ -40,43 +40,43 @@ public unsafe partial class BriefMain
 
     private static bool _BRIEF_passes_IDMCH(object target, int* a1, int* a2)
     {
-        BriefMain library = Unsafe.As<BriefMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        BriefMain owner = Unsafe.As<BriefMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.IDMCH(a1, a2);
+            return owner.IDMCH(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static int _BRIEF_passes_BIGGER(object target, int* a1, int* a2)
     {
-        BriefMain library = Unsafe.As<BriefMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        BriefMain owner = Unsafe.As<BriefMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.BIGGER(a1, a2);
+            return owner.BIGGER(a1, a2);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
     private static int _BRIEF_passes_INC(object target, int* a1)
     {
-        BriefMain library = Unsafe.As<BriefMain>(target);
-        library.Context.StaticLayoutArena.Push();
+        BriefMain owner = Unsafe.As<BriefMain>(target);
+        owner.Context.StaticLayoutArena.Push();
         try
         {
-            return library.INC(a1);
+            return owner.INC(a1);
         }
         finally
         {
-            library.Context.StaticLayoutArena.Pop();
+            owner.Context.StaticLayoutArena.Pop();
         }
     }
 
@@ -690,7 +690,6 @@ public unsafe partial class BriefMain
         byte* _s1 = _large;
         int _i1 = 0;
         int _i2 = 0;
-        byte _c1 = 0;
         /* Kept scalars, in locals while the method runs: stored where it ends, and around a call that may come back to this unit. */
         int end_value = *end;
         int start_value = *start;
@@ -918,7 +917,7 @@ public unsafe partial class BriefMain
 
         ndone_value = 0;
 
-        *tabchr = *Arg(&_c1, 9);
+        *tabchr = *ToCharacter(9);
 
         gotspk_value = 0;
         gotpck_value = 0;
@@ -938,7 +937,7 @@ public unsafe partial class BriefMain
         //
         _SpiceLib.TKVRSN(_text + 2936 /* "TOOLKIT" */, 7, tkv, 64);
         Assign(line, 80, _text + 2944 /* "BRIEF -- Version" */, 16);
-        _SpiceLib.SUFFIX(_text + 2968 /* "4.1.0, September 17, 2021       " */, 32, Arg(&_i1, 1), line, 80);
+        _SpiceLib.SUFFIX(_text + 2968 /* VERSN = "4.1.0, September 17, 2021       " */, 32, Arg(&_i1, 1), line, 80);
         _SpiceLib.SUFFIX(_text + 3008 /* "-- Toolkit Version" */, 18, Arg(&_i1, 1), line, 80);
         _SpiceLib.SUFFIX(tkv, 64, Arg(&_i1, 1), line, 80);
 
