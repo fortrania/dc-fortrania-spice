@@ -1,5 +1,11 @@
 <Solution>
   <Folder Name="/src/">
+    <!-- The toolkit and its test program, which the runner refers to: listed
+         here so that this solution builds them as it is built, and takes
+         what the toolkit's solution built where that is already there. A
+         project a solution only refers to is built as its own default. -->
+    <Project Path="../../libraries/toolkit/src/Fortrania.Spice.Toolkit/Fortrania.Spice.Toolkit.csproj" />
+    <Project Path="../../libraries/toolkit/src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
     <Project Path="src/Fortrania.Spice.TestRunner/Fortrania.Spice.TestRunner.csproj" />
     <Project Path="src/Fortrania.Spice.Translation/Fortrania.Spice.Translation.csproj" />
   </Folder>
