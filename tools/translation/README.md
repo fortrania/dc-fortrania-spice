@@ -57,9 +57,8 @@ in `libraries/toolkit`. Its quick set is a test of this solution,
 `test/Fortrania.Spice.TestRunner.Tests`, for each of the three places
 procedures keep their local buffers in. A pipeline's tests run it with
 what was just built; on a developer's machine it is skipped unless
-`SPICE_TEST_FAMILIES` is set, since it takes minutes there.
- `.github/workflows/families.yml` runs either
-set on the host when it is started by hand. From the repository root:
+`SPICE_TEST_FAMILIES` is set, since it takes minutes there. `.github/workflows/families.yml`
+runs either set on the host when it is started by hand. From the repository root:
 
     dotnet run -c Release --project tools/translation/src/Fortrania.Spice.TestRunner -- --quick
 
