@@ -54,8 +54,11 @@ project and the count of the other two into the build's output:
 `Fortrania.Spice.TestRunner` runs the families of the toolkit's test
 program without its main program. It refers to the test program's project
 in `libraries/toolkit`. Its quick set is a test of this solution,
-`test/Fortrania.Spice.TestRunner.Tests`, so that every build's tests run
-it with what was just built; `.github/workflows/families.yml` runs either
+`test/Fortrania.Spice.TestRunner.Tests`, for each of the three places
+procedures keep their local buffers in. A pipeline's tests run it with
+what was just built; on a developer's machine it is skipped unless
+`SPICE_TEST_FAMILIES` is set, since it takes minutes there.
+ `.github/workflows/families.yml` runs either
 set on the host when it is started by hand. From the repository root:
 
     dotnet run -c Release --project tools/translation/src/Fortrania.Spice.TestRunner -- --quick

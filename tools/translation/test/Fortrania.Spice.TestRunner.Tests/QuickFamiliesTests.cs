@@ -9,14 +9,28 @@ namespace Fortrania.Spice.TestRunner.Tests;
 /// check there is of what the translation does, and takes the place of the
 /// unit tests a translated library has none of.
 /// </summary>
+/// <remarks>
+/// A pipeline runs it for every change. On a developer's machine it is
+/// skipped unless asked for, since it takes minutes there where the other
+/// tests take seconds: set <c>SPICE_TEST_FAMILIES</c> to anything, or run
+/// the runner itself, which takes chosen families too.
+/// </remarks>
 public sealed class QuickFamiliesTests
 {
-    [Fact]
-    public void Run_WhenTheQuickFamiliesAreRun_ShouldPassEveryOne()
+    private const string Asked = "SPICE_TEST_FAMILIES";
+
+    [Theory]
+    [InlineData("balanced")]
+    [InlineData("arena")]
+    [InlineData("stack")]
+    public void Run_WhenTheQuickFamiliesAreRun_ShouldPassEveryOne(string localBuffers)
     {
         // Arrange: what the runner prints is kept, to be shown where a
         // family fails.
-        var options = RunnerOptions.Parse(["--quick"]).ShouldNotBeNull();
+        Assert.SkipUnless(
+            Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable(Asked)),
+            $"The test families are run by the pipelines; here, set {Asked} to run them.");
+        var options = RunnerOptions.Parse(["--quick", "--local-buffers", localBuffers]).ShouldNotBeNull();
         var before = Console.Out;
         using var printed = new StringWriter();
         Console.SetOut(printed);
