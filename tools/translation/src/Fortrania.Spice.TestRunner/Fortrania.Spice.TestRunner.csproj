@@ -8,14 +8,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- The translated test program, which translates as it builds from
-         NAIF's sources: this project is in no solution, so that no build of
-         a solution downloads them. -->
+    <!-- The translated test program. -->
     <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Update="slow-families.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The quick families are run as a test of the tools' solution. -->
+    <InternalsVisibleTo Include="Fortrania.Spice.TestRunner.Tests" />
   </ItemGroup>
 
 </Project>

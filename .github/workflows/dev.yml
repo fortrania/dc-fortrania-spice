@@ -70,8 +70,8 @@ jobs:
       build-kind: dev
 
   # What the translation computes, beside what the reference compiler's
-  # build computes. The toolkit's own test families are not run here:
-  # they are run on a developer's machine, tools/translation/README.md.
+  # build computes. The quick set of the toolkit's own test families is a
+  # test of the tools' solution, and runs with the build above.
   parity:
     name: Parity
     # TEMPORARY: the token that reads the packages this repository builds
