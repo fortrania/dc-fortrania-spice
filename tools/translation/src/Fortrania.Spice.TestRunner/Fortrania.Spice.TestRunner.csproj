@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <None Update="slow-families.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="unsteady-families.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
