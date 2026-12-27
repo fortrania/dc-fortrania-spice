@@ -1,35 +1,23 @@
-# Runs the families of the toolkit's own test program, translated: the
-# widest check there is of what the translation does. The pipelines call
-# it for the quick set, which leaves out the families that take long;
-# started by hand it runs whichever set is asked for.
+# Runs the families of the toolkit's own test program, translated, on the
+# host: started by hand, for the set that is asked for. The pipelines run
+# the quick set themselves, as a test of the tools' solution; this is for
+# every family, the slow ones among them, and for a family's times.
 # tools/translation/README.md, "Run the test families", has the runner.
 name: Test families
 
 on:
-  workflow_call:
-    # TEMPORARY, with the steps that read the registries below.
-    secrets:
-      PACKAGES_READ_TOKEN:
-        required: false
+  workflow_dispatch:
     inputs:
       # quick: without the families listed in slow-families.txt. all:
       # every family, the slow ones and one that compares times among them.
-      set:
-        required: false
-        type: string
-        default: quick
-  workflow_dispatch:
-    inputs:
       set:
         description: Which families
         type: choice
         options:
           - quick
           - all
-        default: quick
+        default: all
 
-# No permissions are named here for a call: a called workflow has what
-# the job that calls it was given. Started by hand it has the same one.
 permissions:
   contents: read
 

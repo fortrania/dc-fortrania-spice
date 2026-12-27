@@ -24,7 +24,6 @@ on:
       - .github/workflows/build.yml
       - '.github/actions/**'
       - .github/workflows/parity.yml
-      - .github/workflows/families.yml
       # What every project inherits from the root, and what decides the
       # bytes of a checkout.
       - .editorconfig
@@ -77,7 +76,8 @@ jobs:
       pack: true
 
   # What the translation computes, beside what the reference compiler's
-  # build computes.
+  # build computes. The quick set of the toolkit's own test families is a
+  # test of the tools' solution, and runs with the build above.
   parity:
     name: Parity
     # TEMPORARY: the token that reads the packages this repository builds
@@ -87,22 +87,9 @@ jobs:
     secrets:
       PACKAGES_READ_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
 
-  # The families of the toolkit's own test program, translated, without
-  # those that take long: the widest check of what the translation does.
-  families:
-    name: Test families
-    # TEMPORARY: the token that reads the packages this repository builds
-    # against, which the called workflow gives its restore; TODO.md has
-    # the entry.
-    uses: ./.github/workflows/families.yml
-    secrets:
-      PACKAGES_READ_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
-    with:
-      set: quick
-
   deploy:
     name: Deploy
-    needs: [build, parity, families]
+    needs: [build, parity]
     if: needs.build.outputs.packed == 'true'
     runs-on: ubuntu-latest
     permissions:
