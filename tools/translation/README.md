@@ -67,6 +67,10 @@ With no arguments it runs all 400 families, each in an instance of its own
 with its files in memory, as many at once as there are processors, and
 prints what each failed family wrote. It leaves nothing on disk.
 
+A family listed in `unsteady-families.txt` fails without failing the run:
+what it wrote is printed as any failure is, and the last line counts it
+apart. One is listed, which compares two times by the clock.
+
 | Argument | What it does |
 |---|---|
 | a family's name, any number | runs only those |

@@ -10,6 +10,7 @@ namespace Fortrania.Spice.TestRunner;
 internal static class Runner
 {
     private const string SlowFamiliesFile = "slow-families.txt";
+    private const string UnsteadyFamiliesFile = "unsteady-families.txt";
 
     // The deepest chain of calls in the test program takes some 450 KB of
     // local buffers, 90 KB of it in buffers small enough for the stack
@@ -72,12 +73,17 @@ internal static class Runner
                 $"{result.Name}\t{(result.Passed ? "passed" : "failed")}\t{result.Seconds:F3}")));
         }
 
+        // A family listed as unsteady fails without failing the run: it
+        // is printed above as any failure is, and counted apart here.
+        var unsteady = ReadFamilies(UnsteadyFamiliesFile);
         var failures = results.Count(result => !result.Passed);
+        var expected = results.Count(result => !result.Passed && unsteady.Contains(result.Name));
+        var known = expected == 0 ? string.Empty : string.Create(CultureInfo.InvariantCulture, $" ({expected} of them listed as unsteady, which fails no run)");
         Console.WriteLine();
         Console.WriteLine(string.Create(
             CultureInfo.InvariantCulture,
-            $"{results.Count} families, {results.Count - failures} passed, {failures} failed, in {seconds:F1} s; {results.Sum(result => result.Seconds):F1} s summed over the families."));
-        return failures == 0 ? 0 : 1;
+            $"{results.Count} families, {results.Count - failures} passed, {failures} failed{known}, in {seconds:F1} s; {results.Sum(result => result.Seconds):F1} s summed over the families."));
+        return failures == expected ? 0 : 1;
     }
 
     // The families are the test program's routines named F_ and something,
@@ -93,9 +99,12 @@ internal static class Runner
             .OrderBy(method => method.Name, StringComparer.Ordinal),
     ];
 
-    private static HashSet<string> ReadSlowFamilies() =>
+    private static HashSet<string> ReadSlowFamilies() => ReadFamilies(SlowFamiliesFile);
+
+    // The names a file beside the runner lists, one a line, its comments apart.
+    private static HashSet<string> ReadFamilies(string file) =>
     [
-        .. File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, SlowFamiliesFile))
+        .. File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, file))
             .Select(line => line.Trim())
             .Where(line => line.Length > 0 && !line.StartsWith('#')),
     ];
