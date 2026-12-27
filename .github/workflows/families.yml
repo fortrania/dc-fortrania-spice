@@ -1,7 +1,8 @@
 # Runs the families of the toolkit's own test program, translated, on the
-# host: started by hand, for the set that is asked for. The pipelines run
-# the quick set themselves, as a test of the tools' solution; this is for
-# every family, the slow ones among them, and for a family's times.
+# host: started by hand, for what is asked for. The pipelines run the quick
+# set themselves, as a test of the tools' solution; this is for every
+# family, the slow ones among them, for the other places procedures may
+# keep their local buffers in, and for a family's times.
 # tools/translation/README.md, "Run the test families", has the runner.
 name: Test families
 
@@ -17,6 +18,16 @@ on:
           - quick
           - all
         default: all
+      # Where procedures keep their local buffers: the large ones in the
+      # context's arena and the rest on the stack, or all in the one place.
+      local-buffers:
+        description: Where local buffers are kept
+        type: choice
+        options:
+          - balanced
+          - arena
+          - stack
+        default: balanced
 
 permissions:
   contents: read
@@ -54,9 +65,10 @@ jobs:
       - name: Run the families
         env:
           SET: ${{ inputs.set }}
+          LOCAL_BUFFERS: ${{ inputs.local-buffers }}
         run: |
           set -o pipefail
-          arguments="--times times.tsv"
+          arguments="--times times.tsv --local-buffers $LOCAL_BUFFERS"
           [ "$SET" = all ] || arguments="--quick $arguments"
           dotnet "$PROGRAM/bin/Release/net10.0/Fortrania.Spice.TestRunner.dll" $arguments | tee families.txt
       - name: Put what they found on the run's page

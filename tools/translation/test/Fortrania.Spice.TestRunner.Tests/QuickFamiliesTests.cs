@@ -13,24 +13,24 @@ namespace Fortrania.Spice.TestRunner.Tests;
 /// A pipeline runs it for every change. On a developer's machine it is
 /// skipped unless asked for, since it takes minutes there where the other
 /// tests take seconds: set <c>SPICE_TEST_FAMILIES</c> to anything, or run
-/// the runner itself, which takes chosen families too.
+/// the runner itself, which takes chosen families too. Every family, the
+/// slow ones among them, and the other places procedures may keep their
+/// local buffers in are run on the host where asked for, by the workflow
+/// that is started by hand.
 /// </remarks>
 public sealed class QuickFamiliesTests
 {
     private const string Asked = "SPICE_TEST_FAMILIES";
 
-    [Theory]
-    [InlineData("balanced")]
-    [InlineData("arena")]
-    [InlineData("stack")]
-    public void Run_WhenTheQuickFamiliesAreRun_ShouldPassEveryOne(string localBuffers)
+    [Fact]
+    public void Run_WhenTheQuickFamiliesAreRun_ShouldPassEveryOne()
     {
         // Arrange: what the runner prints is kept, to be shown where a
         // family fails.
         Assert.SkipUnless(
             Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable(Asked)),
             $"The test families are run by the pipelines; here, set {Asked} to run them.");
-        var options = RunnerOptions.Parse(["--quick", "--local-buffers", localBuffers]).ShouldNotBeNull();
+        var options = RunnerOptions.Parse(["--quick"]).ShouldNotBeNull();
         var before = Console.Out;
         using var printed = new StringWriter();
         Console.SetOut(printed);
