@@ -108,13 +108,13 @@ public unsafe partial class TestUtil
 
         if (_SpiceLib.FAILED())
         {
-            _io.WriteList(ProgramUnits.TSTOPL.Value, 6);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.TSTOPL.Value, 6);
-            _io.Write(_text + 30432 /* "A log file cannot be opened." */, 28);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.TSTOPL.Value, 6);
-            _io.Require(_io.EndWrite());
+            var _writer1 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
+            _io.Require(_writer1.End());
+            var _writer2 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
+            _writer2.Write(_text + 30432 /* "A log file cannot be opened." */, 28);
+            _io.Require(_writer2.End());
+            var _writer3 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
+            _io.Require(_writer3.End());
             throw new FortranStopException(this, ProgramUnits.TSTOPL.Value, 0);
         }
 

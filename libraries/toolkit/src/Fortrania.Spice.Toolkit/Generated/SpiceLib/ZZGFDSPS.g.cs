@@ -274,16 +274,14 @@ public unsafe partial class SpiceLib
         byte* _locals = _region.Start + 208;
         if (_region.CurrentSource == BufferSource.Stack)
         {
-            byte* _onStack = stackalloc byte[88];
+            byte* _onStack = stackalloc byte[80];
             _locals = _onStack;
         }
         byte* tmpstr = _locals;
         int i = 0;
         int iostat = 0;
         int l = 0;
-        byte* _s1 = _locals + 80;
         int _i1 = 0;
-        int _i2 = 0;
 
         //
         // Use discovery check-in.
@@ -302,9 +300,9 @@ public unsafe partial class SpiceLib
         int _last1 = *nlead;
         for (i = 1; i <= _last1; i += 1)
         {
-            _io.WriteFormatted(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-            _io.Write(Concat(_s1, 3).Add(ToCharacter(27), 1).Add(_text + 206128 /* "[B" */, 2).End(&_i1), _i1);
-            _io.Require(_io.EndWrite());
+            var _writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
+            _writer1.Write(_text + 206128 /* "\u001b[B" */, 3);
+            _io.Require(_writer1.End());
         }
 
         //
@@ -312,11 +310,11 @@ public unsafe partial class SpiceLib
         // This places the cursor at the start of the line that
         // was just written.
         //
-        SUFFIX(Concat(_s1, 3).Add(ToCharacter(27), 1).Add(_text + 206136 /* "[A" */, 2).End(&_i1), _i1, Arg(&_i2, 0), tmpstr, 80);
+        SUFFIX(_text + 206136 /* "\u001b[A" */, 3, Arg(&_i1, 0), tmpstr, 80);
 
-        _io.WriteFormatted(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-        _io.Write(tmpstr, RTRIM(tmpstr, 80));
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
+        _writer2.Write(tmpstr, RTRIM(tmpstr, 80));
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {
@@ -335,9 +333,9 @@ public unsafe partial class SpiceLib
         int _last2 = *ntrail;
         for (i = 1; i <= _last2; i += 1)
         {
-            _io.WriteFormatted(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
-            _io.Write(Concat(_s1, 3).Add(ToCharacter(27), 1).Add(_text + 206128 /* "[B" */, 2).End(&_i1), _i1);
-            _io.Require(_io.EndWrite());
+            var _writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, "(A)"u8);
+            _writer3.Write(_text + 206128 /* "\u001b[B" */, 3);
+            _io.Require(_writer3.End());
         }
 
         return;

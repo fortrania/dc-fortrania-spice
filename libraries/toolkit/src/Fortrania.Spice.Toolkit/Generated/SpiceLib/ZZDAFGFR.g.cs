@@ -406,15 +406,15 @@ public unsafe partial class SpiceLib
             // In the native case, just read the components of the file
             // record from the file.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
-            _io.Get(locidw, 8, 1);
-            _io.Get(&locnd, 4, 4);
-            _io.Get(&locni, 4, 4);
-            _io.Get(locifn, 60, 1);
-            _io.Get(&locfwd, 4, 4);
-            _io.Get(&locbwd, 4, 4);
-            _io.Get(&locfre, 4, 4);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
+            _reader1.Read(locidw, 8, 1);
+            _reader1.Read(&locnd, 4, 4);
+            _reader1.Read(&locni, 4, 4);
+            _reader1.Read(locifn, 60, 1);
+            _reader1.Read(&locfwd, 4, 4);
+            _reader1.Read(&locbwd, 4, 4);
+            _reader1.Read(&locfre, 4, 4);
+            iostat = _reader1.End();
 
             //
             // Since this routine does not signal any IOSTAT based
@@ -437,9 +437,9 @@ public unsafe partial class SpiceLib
             //
             // Read the data record as characters.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
-            _io.Get(chrbuf, 1024, 1);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGFR.Value, lun, record: frlocr);
+            _reader2.Read(chrbuf, 1024, 1);
+            iostat = _reader2.End();
 
             //
             // Again, since this routine does not signal any IOSTAT

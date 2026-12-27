@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 579400 /* "F_ZZRYTPDT" */, 10);
+        _TestUtil.TOPEN(_text + 579424 /* "F_ZZRYTPDT" */, 10);
 
         // ***********************************************************************
         //
@@ -238,7 +238,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 533736 /* "Error: negative margin." */, 23);
+        _TestUtil.TCASE(_text + 533760 /* "Error: negative margin." */, 23);
 
         *re = 3000.0;
         *f = 0.1;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579416 /* "Error: zero direction vector." */, 29);
+        _TestUtil.TCASE(_text + 579440 /* "Error: zero direction vector." */, 29);
 
         *margin = 1E-06;
 
@@ -279,7 +279,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579448 /* "Error: longitude bound out of range." */, 36);
+        _TestUtil.TCASE(_text + 579472 /* "Error: longitude bound out of range." */, 36);
 
         _SpiceLib.VMINUS(vertex, raydir);
 
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579488 /* "Setup for simple oblate cases." */, 30);
+        _TestUtil.TCASE(_text + 579512 /* "Setup for simple oblate cases." */, 30);
 
         //
         //
@@ -362,7 +362,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579520 /* "Ray's vertex is inside element." */, 31);
+        _TestUtil.TCASE(_text + 579544 /* "Ray's vertex is inside element." */, 31);
 
         //
         // Create a vertex at maximum altitude. This point will be
@@ -390,7 +390,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579552 /* "Ray misses outer bounding spheroid." */, 35);
+        _TestUtil.TCASE(_text + 579576 /* "Ray misses outer bounding spheroid." */, 35);
 
         _SpiceLib.VPACK(re, Arg(&_d1, 0.0), re, vertex);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -403,7 +403,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579592 /* "Ray hits outer bounding spheroid but misses element." */, 52);
+        _TestUtil.TCASE(_text + 579616 /* "Ray hits outer bounding spheroid but misses element." */, 52);
 
         _SpiceLib.VPACK(re, Arg(&_d1, 0.0), Arg(&_d2, *rp * 0.99), vertex);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -416,7 +416,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579648 /* "Ray hits element on outer bounding spheroid." */, 44);
+        _TestUtil.TCASE(_text + 579672 /* "Ray hits element on outer bounding spheroid." */, 44);
 
         _SpiceLib.VPACK(Arg(&_d1, 2 * *re), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -432,7 +432,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SURFPT(vertex, raydir, emax, emax, pmax, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -442,7 +442,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579712 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
+        _TestUtil.TCASE(_text + 579736 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
 
         _SpiceLib.VPACK(Arg(&_d1, -(4 * *re)), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -467,7 +467,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -477,7 +477,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579792 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
+        _TestUtil.TCASE(_text + 579816 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -494,7 +494,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -504,7 +504,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579872 /* "Ray hits element from west side." */, 32);
+        _TestUtil.TCASE(_text + 579896 /* "Ray hits element from west side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
@@ -537,7 +537,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579912 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -547,7 +547,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579928 /* "Ray hits element from east side." */, 32);
+        _TestUtil.TCASE(_text + 579952 /* "Ray hits element from east side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
@@ -580,7 +580,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579912 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -590,7 +590,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579968 /* "Ray hits element from north side." */, 33);
+        _TestUtil.TCASE(_text + 579992 /* "Ray hits element from north side." */, 33);
 
         _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], Arg(&_d2, 0.0), re, f, vertex);
 
@@ -636,7 +636,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -646,7 +646,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580024 /* "Ray hits element from south side." */, 33);
+        _TestUtil.TCASE(_text + 580048 /* "Ray hits element from south side." */, 33);
 
         _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
@@ -690,7 +690,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580064 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
+        _TestUtil.TCASE(_text + 580088 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = 0.0;
@@ -757,7 +757,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580144 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
+        _TestUtil.TCASE(_text + 580168 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = -(_SpiceLib.PI() / 6);
@@ -819,7 +819,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -829,7 +829,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580232 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
+        _TestUtil.TCASE(_text + 580256 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
 
         bounds[2] = 0.0;
         bounds[3] = _SpiceLib.PI() / 3;
@@ -882,7 +882,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -892,7 +892,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580312 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
+        _TestUtil.TCASE(_text + 580336 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -945,7 +945,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -961,7 +961,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580400 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(_text + 580424 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1018,7 +1018,7 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1028,7 +1028,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580488 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(_text + 580512 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1085,7 +1085,7 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1106,7 +1106,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 580576 /* "Setup for simple prolate cases." */, 31);
+        _TestUtil.TCASE(_text + 580600 /* "Setup for simple prolate cases." */, 31);
 
         //
         //
@@ -1161,7 +1161,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579520 /* "Ray's vertex is inside element." */, 31);
+        _TestUtil.TCASE(_text + 579544 /* "Ray's vertex is inside element." */, 31);
 
         //
         // Create a vertex at maximum altitude. This point will be
@@ -1189,7 +1189,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579552 /* "Ray misses outer bounding spheroid." */, 35);
+        _TestUtil.TCASE(_text + 579576 /* "Ray misses outer bounding spheroid." */, 35);
 
         _SpiceLib.VPACK(rp, Arg(&_d1, 0.0), rp, vertex);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -1202,7 +1202,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579592 /* "Ray hits outer bounding spheroid but misses element." */, 52);
+        _TestUtil.TCASE(_text + 579616 /* "Ray hits outer bounding spheroid but misses element." */, 52);
 
         _SpiceLib.VPACK(Arg(&_d1, *rp * 0.99), Arg(&_d2, 0.0), re, vertex);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), raydir);
@@ -1215,7 +1215,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579648 /* "Ray hits element on outer bounding spheroid." */, 44);
+        _TestUtil.TCASE(_text + 579672 /* "Ray hits element on outer bounding spheroid." */, 44);
 
         _SpiceLib.VPACK(Arg(&_d1, 2 * *re), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -1231,7 +1231,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SURFPT(vertex, raydir, emax, emax, pmax, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -1241,7 +1241,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579712 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
+        _TestUtil.TCASE(_text + 579736 /* "Ray hits element on inner bounding spheroid. Vertex is outside outer spheroid." */, 78);
 
         _SpiceLib.VPACK(Arg(&_d1, -(4 * *re)), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -1268,7 +1268,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -1278,7 +1278,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579792 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
+        _TestUtil.TCASE(_text + 579816 /* "Ray hits element on inner bounding spheroid. Vertex is inside inner spheroid." */, 77);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, *rp / 2), vertex);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), raydir);
@@ -1295,7 +1295,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -1305,7 +1305,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579872 /* "Ray hits element from west side." */, 32);
+        _TestUtil.TCASE(_text + 579896 /* "Ray hits element from west side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
@@ -1338,7 +1338,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579912 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1348,7 +1348,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579928 /* "Ray hits element from east side." */, 32);
+        _TestUtil.TCASE(_text + 579952 /* "Ray hits element from east side." */, 32);
 
         *s = Math.Sqrt(2.0) / 2;
 
@@ -1381,7 +1381,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZINRYPL(vertex, udir, uplnml, @const, maxd, xnxpts, xxpt);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSI(_text + 579912 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 579936 /* "ZZINRYPL XNXTPS" */, 15, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1391,7 +1391,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 579968 /* "Ray hits element from north side." */, 33);
+        _TestUtil.TCASE(_text + 579992 /* "Ray hits element from north side." */, 33);
 
         _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[3], Arg(&_d2, 0.0), re, f, vertex);
 
@@ -1437,7 +1437,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1447,7 +1447,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580024 /* "Ray hits element from south side." */, 33);
+        _TestUtil.TCASE(_text + 580048 /* "Ray hits element from south side." */, 33);
 
         _SpiceLib.GEOREC(Arg(&_d1, 0.0), &bounds[2], &bounds[5], re, f, vertex);
 
@@ -1491,7 +1491,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1506,7 +1506,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580064 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
+        _TestUtil.TCASE(_text + 580088 /* "North element boundary is at 0 latitude. Ray hits element from north side." */, 74);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = 0.0;
@@ -1558,7 +1558,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1568,7 +1568,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580144 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
+        _TestUtil.TCASE(_text + 580168 /* "North element boundary is at negative latitude. Ray hits element from north side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = -(_SpiceLib.PI() / 6);
@@ -1620,7 +1620,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1630,7 +1630,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580232 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
+        _TestUtil.TCASE(_text + 580256 /* "South element boundary is at 0 latitude. Ray hits element from south side." */, 74);
 
         bounds[2] = 0.0;
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1683,7 +1683,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1693,7 +1693,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580312 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
+        _TestUtil.TCASE(_text + 580336 /* "South element boundary is at negative latitude. Ray hits element from south side." */, 81);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1746,7 +1746,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.INCNSG(apex, z, angle, endpt1, endpt2, xnxpts, xpt1, xpt2);
 
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1762,7 +1762,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580400 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(_text + 580424 /* "North element boundary is at positive latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1819,7 +1819,7 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1829,7 +1829,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580488 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
+        _TestUtil.TCASE(_text + 580512 /* "South element boundary is at negative latitude. Ray hits element from the -X direction." */, 87);
 
         bounds[2] = -(_SpiceLib.PI() / 3);
         bounds[3] = _SpiceLib.PI() / 3;
@@ -1886,7 +1886,7 @@ public unsafe partial class TSpiceMain
         //
         // Note: we expect two roots. The second one is the correct one.
         //
-        _TestUtil.CHCKSI(_text + 580008 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 580032 /* "INCNSG XNXPTS" */, 13, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
 
         *tol = tight;
 
@@ -1896,7 +1896,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580608 /* "Oblate case: ray hits positive latitude cone below X-Y plane. No valid roots." */, 77);
+        _TestUtil.TCASE(_text + 580632 /* "Oblate case: ray hits positive latitude cone below X-Y plane. No valid roots." */, 77);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -1985,7 +1985,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580688 /* "Oblate case: ray hits positive latitude cone below X-Y plane, then above X-Y plane. First root is invalid; second root is valid." */, 128);
+        _TestUtil.TCASE(_text + 580712 /* "Oblate case: ray hits positive latitude cone below X-Y plane, then above X-Y plane. First root is invalid; second root is valid." */, 128);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -2095,7 +2095,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580824 /* "Oblate case: ray hits negative latitude cone above X-Y plane. No valid roots." */, 77);
+        _TestUtil.TCASE(_text + 580848 /* "Oblate case: ray hits negative latitude cone above X-Y plane. No valid roots." */, 77);
 
         //
         // In the following case, the ray hits a latitude cone at
@@ -2184,7 +2184,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 580904 /* "Oblate case: ray hits negative latitude cone above X-Y plane, then below X-Y plane. First root is invalid; second root is valid." */, 128);
+        _TestUtil.TCASE(_text + 580928 /* "Oblate case: ray hits negative latitude cone above X-Y plane, then below X-Y plane. First root is invalid; second root is valid." */, 128);
 
         //
         // In the following case, the ray hits a latitude cone at

@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TOPEN(_text + 490896 /* "F_ZZCORSXF" */, 10);
+        _TestUtil.TOPEN(_text + 490920 /* "F_ZZCORSXF" */, 10);
         dlt_value = *dlt;
         ltsign_value = *ltsign;
         i_value = *i;
@@ -219,13 +219,13 @@ public unsafe partial class TSpiceMain
             {
                 *xmit = 1;
                 ltsign_value = 1.0;
-                Assign(title, 80, _text + 490912 /* "Initial matrix filled with index values. XMIT = .TRUE." */, 54);
+                Assign(title, 80, _text + 490936 /* "Initial matrix filled with index values. XMIT = .TRUE." */, 54);
             }
             else
             {
                 *xmit = 0;
                 ltsign_value = -1.0;
-                Assign(title, 80, _text + 490968 /* "Initial matrix filled with index values. XMIT = .FALSE." */, 55);
+                Assign(title, 80, _text + 490992 /* "Initial matrix filled with index values. XMIT = .FALSE." */, 55);
             }
 
             *dlt = dlt_value;
@@ -287,7 +287,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *j = j_value;
             *k = k_value;
-            _TestUtil.CHCKAD(_text + 491024 /* "CORXFM" */, 6, corxfm, _text + 3432 /* "~" */, 1, xcorxf, Arg(&_i1, 36), Arg(&_d1, vtight), ok);
+            _TestUtil.CHCKAD(_text + 491048 /* "CORXFM" */, 6, corxfm, _text + 3432 /* "~" */, 1, xcorxf, Arg(&_i1, 36), Arg(&_d1, vtight), ok);
             dlt_value = *dlt;
             ltsign_value = *ltsign;
             i_value = *i;

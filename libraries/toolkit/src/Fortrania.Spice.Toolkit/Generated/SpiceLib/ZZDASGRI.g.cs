@@ -285,9 +285,9 @@ public unsafe partial class SpiceLib
             //
             // The file has native format.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDASGRI.Value, unit, record: *recno);
-            _io.Get(record, 1024, 4);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDASGRI.Value, unit, record: *recno);
+            _reader1.Read(record, 1024, 4);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
@@ -307,9 +307,9 @@ public unsafe partial class SpiceLib
             // Read the record as a character string, then translate it
             // to an array of integers.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDASGRI.Value, unit, record: *recno);
-            _io.Get(chrrec, 1024, 1);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDASGRI.Value, unit, record: *recno);
+            _reader2.Read(chrrec, 1024, 1);
+            iostat = _reader2.End();
 
             if (iostat != 0)
             {

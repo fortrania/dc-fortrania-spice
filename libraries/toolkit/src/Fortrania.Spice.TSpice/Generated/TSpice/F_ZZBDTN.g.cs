@@ -172,12 +172,12 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 473408 /* "F_ZZBDTN" */, 8);
+        _TestUtil.TOPEN(_text + 473432 /* "F_ZZBDTN" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473424 /* "ZZBODTRN - SPICE(BOGUSENTRY) exception" */, 38);
+        _TestUtil.TCASE(_text + 473448 /* "ZZBODTRN - SPICE(BOGUSENTRY) exception" */, 38);
 
         _SpiceLib.ZZBODTRN(name, 32, &code, &found, usrctr, &update);
 
@@ -186,7 +186,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473464 /* "ZZBODRST - Coverage Test" */, 24);
+        _TestUtil.TCASE(_text + 473488 /* "ZZBODRST - Coverage Test" */, 24);
 
         //
         // Install a new mapping.
@@ -229,7 +229,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473496 /* "ZZBODTRN - Check watchers are properly set" */, 42);
+        _TestUtil.TCASE(_text + 473520 /* "ZZBODTRN - Check watchers are properly set" */, 42);
 
         //
         // Make certain that the initialization block is executed
@@ -240,8 +240,8 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.ZZBODN2C(_text + 5064 /* "EARTH" */, 5, &code, &found);
 
-        Assign(buffer, 200, _text + 473544 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473568 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY'" */, 37);
+        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, _text + 473592 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY'" */, 37);
 
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
 
@@ -250,11 +250,11 @@ public unsafe partial class TSpiceMain
         //
         // Check to see that the watchers are activated.
         //
-        _SpiceLib.CVPOOL(_text + 473608 /* "ZZBODTRN" */, 8, &update);
+        _SpiceLib.CVPOOL(_text + 473632 /* "ZZBODTRN" */, 8, &update);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 473624 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 473648 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
 
         //
         // Clean up.
@@ -265,13 +265,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473632 /* "ZZBODN2C - Coverage Test - UPDATE" */, 33);
+        _TestUtil.TCASE(_text + 473656 /* "ZZBODN2C - Coverage Test - UPDATE" */, 33);
 
         //
         // Cause CVPOOL to set UPDATE to .TRUE.
         //
-        Assign(buffer, 200, _text + 473544 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473672 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_2'" */, 39);
+        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, _text + 473696 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_2'" */, 39);
 
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
 
@@ -281,7 +281,7 @@ public unsafe partial class TSpiceMain
         //
         // Now invoke the module with an unknown name.
         //
-        _SpiceLib.ZZBODN2C(_text + 473712 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
 
-        _SpiceLib.ZZBODN2C(_text + 473728 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473752 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -307,7 +307,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
 
-        _SpiceLib.ZZBODN2C(_text + 473752 /* "    earth    barycenter" */, 23, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473776 /* "    earth    barycenter" */, 23, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -322,7 +322,7 @@ public unsafe partial class TSpiceMain
         code = 0;
         found = 1;
 
-        _SpiceLib.ZZBODN2C(_text + 473712 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -337,7 +337,7 @@ public unsafe partial class TSpiceMain
         code = 0;
         found = 1;
 
-        _SpiceLib.ZZBODN2C(_text + 473728 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473752 /* "ZZBODTRN_TEST_BODY_2" */, 20, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -361,13 +361,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473776 /* "ZZBODN2C - Coverage Test - no UPDATE" */, 36);
+        _TestUtil.TCASE(_text + 473800 /* "ZZBODN2C - Coverage Test - no UPDATE" */, 36);
 
         //
         // Force EXTKER to be set.
         //
-        Assign(buffer, 200, _text + 473544 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473816 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_3'" */, 39);
+        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, _text + 473840 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_3'" */, 39);
 
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 2));
 
@@ -376,7 +376,7 @@ public unsafe partial class TSpiceMain
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473712 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -386,7 +386,7 @@ public unsafe partial class TSpiceMain
         //
         // Now invoke ZZBODN2C with the name defined in the kernel pool.
         //
-        _SpiceLib.ZZBODN2C(_text + 473856 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473880 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473712 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -422,7 +422,7 @@ public unsafe partial class TSpiceMain
 
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473712 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473856 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473880 /* "ZZBODTRN_TEST_BODY_3" */, 20, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
         //
         code = 0;
 
-        _SpiceLib.ZZBODN2C(_text + 473712 /* "<UNDEFINED>" */, 11, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 473736 /* "<UNDEFINED>" */, 11, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -468,15 +468,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 473880 /* "ZZBODC2N - Coverage Test - UPDATE" */, 33);
+        _TestUtil.TCASE(_text + 473904 /* "ZZBODC2N - Coverage Test - UPDATE" */, 33);
 
         //
         // Cause CVPOOL to set UPDATE to .TRUE.
         //
-        Assign(buffer, 200, _text + 473544 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 473920 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_4'" */, 39);
-        Assign(buffer + 2 * 200, 200, _text + 473960 /* "NAIF_BODY_CODE += 3002" */, 22);
-        Assign(buffer + 3 * 200, 200, _text + 473984 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
+        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, _text + 473944 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_4'" */, 39);
+        Assign(buffer + 2 * 200, 200, _text + 473984 /* "NAIF_BODY_CODE += 3002" */, 22);
+        Assign(buffer + 3 * 200, 200, _text + 474008 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
 
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
 
@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474016 /* "ZZBODTRN_TEST_BODY_4" */, 20, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474040 /* "ZZBODTRN_TEST_BODY_4" */, 20, ok);
 
         //
         // Check a built-in assignment, EXTKER failure path no "kernel
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474040 /* "EARTH BARYCENTER" */, 16, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
 
         //
         // Check a built-in assignment, EXTKER failure path with "kernel
@@ -580,15 +580,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474064 /* "ZZBODC2N - Coverage Test - no UPDATE" */, 36);
+        _TestUtil.TCASE(_text + 474088 /* "ZZBODC2N - Coverage Test - no UPDATE" */, 36);
 
         //
         // Force EXTKER to be set.
         //
-        Assign(buffer, 200, _text + 473544 /* "NAIF_BODY_CODE = 3000" */, 21);
-        Assign(buffer + 1 * 200, 200, _text + 474104 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_5'" */, 39);
-        Assign(buffer + 2 * 200, 200, _text + 473960 /* "NAIF_BODY_CODE += 3002" */, 22);
-        Assign(buffer + 3 * 200, 200, _text + 473984 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
+        Assign(buffer, 200, _text + 473568 /* "NAIF_BODY_CODE = 3000" */, 21);
+        Assign(buffer + 1 * 200, 200, _text + 474128 /* "NAIF_BODY_NAME = 'ZZBODTRN_TEST_BODY_5'" */, 39);
+        Assign(buffer + 2 * 200, 200, _text + 473984 /* "NAIF_BODY_CODE += 3002" */, 22);
+        Assign(buffer + 3 * 200, 200, _text + 474008 /* "NAIF_BODY_NAME += 'EARTH'" */, 25);
 
         _SpiceLib.LMPOOL(buffer, 200, Arg(&_i1, 4));
 
@@ -612,7 +612,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474144 /* "ZZBODTRN_TEST_BODY_5" */, 20, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474168 /* "ZZBODTRN_TEST_BODY_5" */, 20, ok);
 
         //
         // Check a built-in code, EXTKER is .TRUE., with no "kernel pool"
@@ -623,7 +623,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474040 /* "EARTH BARYCENTER" */, 16, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
 
         //
         // Check a built-in code, EXTER is .TRUE., with "kernel pool"
@@ -703,7 +703,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474040 /* "EARTH BARYCENTER" */, 16, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474064 /* "EARTH BARYCENTER" */, 16, ok);
 
         //
         // Lastly invoke it with an unknown code.
@@ -722,7 +722,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474168 /* "ZZBODDEF - Exception SPICE(BLANKNAMEASSIGNED)" */, 45);
+        _TestUtil.TCASE(_text + 474192 /* "ZZBODDEF - Exception SPICE(BLANKNAMEASSIGNED)" */, 45);
 
         _SpiceLib.ZZBODDEF(_text + 1072 /* " " */, 1, Arg(&_i1, 1000));
 
@@ -748,13 +748,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474216 /* "ZZBODDEF - Coverage Tests - Name Replace Case" */, 45);
+        _TestUtil.TCASE(_text + 474240 /* "ZZBODDEF - Coverage Tests - Name Replace Case" */, 45);
 
         //
         // Replace the name for EARTH with the same code.  This forces a
         // simple replace, rather than a sort/update.
         //
-        _SpiceLib.ZZBODDEF(_text + 474264 /* "eArTh" */, 5, Arg(&_i1, 399));
+        _SpiceLib.ZZBODDEF(_text + 474288 /* "eArTh" */, 5, Arg(&_i1, 399));
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -766,9 +766,9 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474264 /* "eArTh" */, 5, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474288 /* "eArTh" */, 5, ok);
 
-        _SpiceLib.ZZBODN2C(_text + 474264 /* "eArTh" */, 5, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 474288 /* "eArTh" */, 5, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -781,13 +781,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474272 /* "ZZBODDEF - Coverage Tests - Name Replace Sort" */, 45);
+        _TestUtil.TCASE(_text + 474296 /* "ZZBODDEF - Coverage Tests - Name Replace Sort" */, 45);
 
         //
         // Replace the name for EARTH with a new code.  This forces a
         // compression and append operation.
         //
-        _SpiceLib.ZZBODDEF(_text + 474320 /* "EaRtH" */, 5, Arg(&_i1, 1000));
+        _SpiceLib.ZZBODDEF(_text + 474344 /* "EaRtH" */, 5, Arg(&_i1, 1000));
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -799,9 +799,9 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474320 /* "EaRtH" */, 5, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474344 /* "EaRtH" */, 5, ok);
 
-        _SpiceLib.ZZBODN2C(_text + 474320 /* "EaRtH" */, 5, &code, ok);
+        _SpiceLib.ZZBODN2C(_text + 474344 /* "EaRtH" */, 5, &code, ok);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -814,13 +814,13 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 474328 /* "ZZBODDEF - Coverage Tests - Append New" */, 38);
+        _TestUtil.TCASE(_text + 474352 /* "ZZBODDEF - Coverage Tests - Append New" */, 38);
 
         //
         // Replace the name for EARTH with a new code.  This forces a
         // compression and append operation.
         //
-        _SpiceLib.ZZBODDEF(_text + 474368 /* "SPUDSpam" */, 8, Arg(&_i1, 1000));
+        _SpiceLib.ZZBODDEF(_text + 474392 /* "SPUDSpam" */, 8, Arg(&_i1, 1000));
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -832,9 +832,9 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474368 /* "SPUDSpam" */, 8, ok);
+        _TestUtil._CHCKSC_core(_text + 8544 /* "NAME" */, 4, name, 32, _text + 1192 /* "=" */, 1, _text + 474392 /* "SPUDSpam" */, 8, ok);
 
-        _SpiceLib.ZZBODN2C(_text + 474384 /* "spudspam" */, 8, &code, &found);
+        _SpiceLib.ZZBODN2C(_text + 474408 /* "spudspam" */, 8, &code, &found);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 

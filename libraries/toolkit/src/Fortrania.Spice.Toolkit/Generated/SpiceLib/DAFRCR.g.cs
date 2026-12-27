@@ -259,9 +259,9 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.ReadUnformatted(ProgramUnits.DAFRCR.Value, unit, record: *recno);
-            _io.Get(crec, crec_len, 1);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFRCR.Value, unit, record: *recno);
+            _reader1.Read(crec, crec_len, 1);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {

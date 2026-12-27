@@ -346,7 +346,7 @@ public unsafe partial class TSpiceMain
         *shapix = shapix_value;
         *latlb = latlb_value;
         *latub = latub_value;
-        _TestUtil.TOPEN(_text + 535248 /* "F_ZZINPDT0" */, 10);
+        _TestUtil.TOPEN(_text + 535272 /* "F_ZZINPDT0" */, 10);
         a_value = *a;
         aeps_value = *aeps;
         b_value = *b;
@@ -395,7 +395,7 @@ public unsafe partial class TSpiceMain
         *shapix = shapix_value;
         *latlb = latlb_value;
         *latub = latub_value;
-        _TestUtil.TCASE(_text + 531320 /* "Initialize coordinate bounds" */, 28);
+        _TestUtil.TCASE(_text + 531344 /* "Initialize coordinate bounds" */, 28);
         a_value = *a;
         aeps_value = *aeps;
         b_value = *b;
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
                             // that coordinate.
                             //
 
-                            Assign(stem, 300, _text + 535000 /* "Lon #:#; Lat #:#; Alt #:#; EXCLUD = #;" */, 38);
+                            Assign(stem, 300, _text + 535024 /* "Lon #:#; Lat #:#; Alt #:#; EXCLUD = #;" */, 38);
 
                             _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[0] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 300);
                             _SpiceLib.REPMD(stem, 300, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[1] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 300);
@@ -610,7 +610,7 @@ public unsafe partial class TSpiceMain
                             //
 
                             Assign(title, 300, stem, 300);
-                            _SpiceLib.SUFFIX(_text + 533400 /* "Midpoint case" */, 13, Arg(&_i1, 1), title, 300);
+                            _SpiceLib.SUFFIX(_text + 533424 /* "Midpoint case" */, 13, Arg(&_i1, 1), title, 300);
                             *a = a_value;
                             *aeps = aeps_value;
                             *b = b_value;
@@ -762,7 +762,7 @@ public unsafe partial class TSpiceMain
                             *shapix = shapix_value;
                             *latlb = latlb_value;
                             *latub = latub_value;
-                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                             a_value = *a;
                             aeps_value = *aeps;
                             b_value = *b;
@@ -805,7 +805,7 @@ public unsafe partial class TSpiceMain
                                         //
                                         Assign(title, 300, stem, 300);
 
-                                        _SpiceLib.SUFFIX(_text + 533416 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(_text + 533440 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 300);
                                         *l = l_value;
                                         _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
@@ -1533,7 +1533,7 @@ public unsafe partial class TSpiceMain
                                         *shapix = shapix_value;
                                         *latlb = latlb_value;
                                         *latub = latub_value;
-                                        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         b_value = *b;
@@ -1560,7 +1560,7 @@ public unsafe partial class TSpiceMain
                                         // --- Case: ------------------------------------------------------
                                         //
                                         Assign(title, 300, stem, 300);
-                                        _SpiceLib.SUFFIX(_text + 533456 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(_text + 533480 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 300);
                                         *l = l_value;
                                         _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
@@ -1829,7 +1829,7 @@ public unsafe partial class TSpiceMain
                                         *shapix = shapix_value;
                                         *latlb = latlb_value;
                                         *latub = latub_value;
-                                        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         b_value = *b;
@@ -1856,7 +1856,7 @@ public unsafe partial class TSpiceMain
                                         // --- Case: ------------------------------------------------------
                                         //
                                         Assign(title, 300, stem, 300);
-                                        _SpiceLib.SUFFIX(_text + 533528 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 300);
+                                        _SpiceLib.SUFFIX(_text + 533552 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 300);
                                         *l = l_value;
                                         _SpiceLib.REPMI(title, 300, _text + 1000 /* "#" */, 1, l, title, 300);
                                         l_value = *l;
@@ -2188,7 +2188,7 @@ public unsafe partial class TSpiceMain
                                         *shapix = shapix_value;
                                         *latlb = latlb_value;
                                         *latub = latub_value;
-                                        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                         a_value = *a;
                                         aeps_value = *aeps;
                                         b_value = *b;

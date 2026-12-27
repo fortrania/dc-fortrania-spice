@@ -891,9 +891,9 @@ public unsafe partial class SpiceLib
         //
         if (diropn != 0)
         {
-            _io.ReadUnformatted(ProgramUnits.GETFAT.Value, number, record: 1);
-            _io.Get(tmpwrd, 12, 1);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.GETFAT.Value, number, record: 1);
+            _reader1.Read(tmpwrd, 12, 1);
+            iostat = _reader1.End();
 
             //
             // If we couldn't read from the file as a direct access file with
@@ -951,16 +951,16 @@ public unsafe partial class SpiceLib
                 //
                 // Try to read from the file.
                 //
-                _io.ReadFormatted(ProgramUnits.GETFAT.Value, number, "(A)"u8);
-                _io.Read(tmpwrd, 12);
-                iostat = _io.EndRead();
+                var _reader2 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
+                _reader2.Read(tmpwrd, 12);
+                iostat = _reader2.End();
             }
         }
         else
         {
-            _io.ReadFormatted(ProgramUnits.GETFAT.Value, number, "(A)"u8);
-            _io.Read(tmpwrd, 12);
-            iostat = _io.EndRead();
+            var _reader3 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
+            _reader3.Read(tmpwrd, 12);
+            iostat = _reader3.End();
         }
 
         //

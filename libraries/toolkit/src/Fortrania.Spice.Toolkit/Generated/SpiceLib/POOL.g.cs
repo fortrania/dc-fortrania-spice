@@ -3133,11 +3133,11 @@ public unsafe partial class SpiceLib
         //
         // Indicate the beginning of a data section.
         //
-        _io.WriteFormatted(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        _io.Write(begdat, 10);
-        iostat_value = _io.EndWrite();
-        _io.WriteFormatted(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        iostat_value = _io.EndWrite();
+        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        _writer1.Write(begdat, 10);
+        iostat_value = _writer1.End();
+        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        iostat_value = _writer2.End();
 
         if (iostat_value != 0)
         {
@@ -3295,19 +3295,19 @@ public unsafe partial class SpiceLib
                     //
                     if (dp_value != 0)
                     {
-                        _io.WriteFormatted(ProgramUnits.POOL.Value, unit_value, "(1X,A,D25.17,A)"u8);
-                        _io.Write(line, margin_value);
-                        _io.Write(dvalue_value);
-                        _io.Write(finish, 2);
-                        iostat_value = _io.EndWrite();
+                        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A,D25.17,A)"u8);
+                        _writer3.Write(line, margin_value);
+                        _writer3.Write(dvalue_value);
+                        _writer3.Write(finish, 2);
+                        iostat_value = _writer3.End();
                     }
                     else
                     {
-                        _io.WriteFormatted(ProgramUnits.POOL.Value, unit_value, "(1X,3A)"u8);
-                        _io.Write(line, margin_value);
-                        _io.Write(cvalue, j_value);
-                        _io.Write(finish, 2);
-                        iostat_value = _io.EndWrite();
+                        var _writer4 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,3A)"u8);
+                        _writer4.Write(line, margin_value);
+                        _writer4.Write(cvalue, j_value);
+                        _writer4.Write(finish, 2);
+                        iostat_value = _writer4.End();
                     }
 
                     //
@@ -3359,11 +3359,11 @@ public unsafe partial class SpiceLib
         // Indicate the beginning of a text section. Data sections and
         // text sections must alternate, even if the text section is blank.
         //
-        _io.WriteFormatted(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        iostat_value = _io.EndWrite();
-        _io.WriteFormatted(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
-        _io.Write(begtxt, 10);
-        iostat_value = _io.EndWrite();
+        var _writer5 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        iostat_value = _writer5.End();
+        var _writer6 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, "(1X,A)"u8);
+        _writer6.Write(begtxt, 10);
+        iostat_value = _writer6.End();
 
         if (iostat_value != 0)
         {

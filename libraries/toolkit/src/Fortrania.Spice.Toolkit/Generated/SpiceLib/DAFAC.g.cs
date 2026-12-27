@@ -669,9 +669,9 @@ public unsafe partial class SpiceLib
             {
                 recno = ncomr + 1;
 
-                _io.ReadUnformatted(ProgramUnits.DAFAC.Value, daflun, record: recno);
-                _io.Get(crecrd, 1000, 1);
-                iostat = _io.EndRead();
+                var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFAC.Value, daflun, record: recno);
+                _reader1.Read(crecrd, 1000, 1);
+                iostat = _reader1.End();
 
                 if (iostat != 0)
                 {
@@ -856,9 +856,9 @@ public unsafe partial class SpiceLib
                 //
                 if (curpos > mxcrec)
                 {
-                    _io.WriteUnformatted(ProgramUnits.DAFAC.Value, daflun, record: recno);
-                    _io.Put(crecrd, 1000, 1);
-                    iostat = _io.EndWrite();
+                    var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DAFAC.Value, daflun, record: recno);
+                    _writer2.Write(crecrd, 1000, 1);
+                    iostat = _writer2.End();
 
                     if (iostat != 0)
                     {
@@ -891,9 +891,9 @@ public unsafe partial class SpiceLib
             //
             if (curpos > mxcrec)
             {
-                _io.WriteUnformatted(ProgramUnits.DAFAC.Value, daflun, record: recno);
-                _io.Put(crecrd, 1000, 1);
-                iostat = _io.EndWrite();
+                var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.DAFAC.Value, daflun, record: recno);
+                _writer3.Write(crecrd, 1000, 1);
+                iostat = _writer3.End();
 
                 if (iostat != 0)
                 {
@@ -935,9 +935,9 @@ public unsafe partial class SpiceLib
             // the record and get set up to add the end of comments mark on
             // the next record.
             //
-            _io.WriteUnformatted(ProgramUnits.DAFAC.Value, daflun, record: recno);
-            _io.Put(crecrd, 1000, 1);
-            iostat = _io.EndWrite();
+            var _writer4 = _io.BeginUnformattedWrite(ProgramUnits.DAFAC.Value, daflun, record: recno);
+            _writer4.Write(crecrd, 1000, 1);
+            iostat = _writer4.End();
 
             if (iostat != 0)
             {
@@ -962,9 +962,9 @@ public unsafe partial class SpiceLib
         //
         *(crecrd + curpos - 1) = *eocmrk;
 
-        _io.WriteUnformatted(ProgramUnits.DAFAC.Value, daflun, record: recno);
-        _io.Put(crecrd, 1000, 1);
-        iostat = _io.EndWrite();
+        var _writer5 = _io.BeginUnformattedWrite(ProgramUnits.DAFAC.Value, daflun, record: recno);
+        _writer5.Write(crecrd, 1000, 1);
+        iostat = _writer5.End();
 
         if (iostat != 0)
         {

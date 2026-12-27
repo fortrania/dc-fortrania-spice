@@ -1755,9 +1755,9 @@ public unsafe partial class SpiceLib
         ZZDDHHLU(handle, _text + 7552 /* "DAF" */, 3, Arg(&_i1, 0), &unit);
         handle_value = *handle;
 
-        _io.WriteUnformatted(ProgramUnits.DAFRWD.Value, unit, record: recno_value);
-        _io.Put(drec, 1024, 8);
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFRWD.Value, unit, record: recno_value);
+        _writer1.Write(drec, 1024, 8);
+        iostat = _writer1.End();
 
         //
         // If the record was buffered, replace it---with the input

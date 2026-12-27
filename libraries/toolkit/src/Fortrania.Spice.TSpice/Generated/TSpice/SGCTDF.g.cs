@@ -188,7 +188,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 625432 /* "SGCTDF" */, 6);
+            _SpiceLib.CHKIN(_text + 625456 /* "SGCTDF" */, 6);
         }
 
         //
@@ -202,7 +202,7 @@ public unsafe partial class TSpiceMain
         // FILE exists. If it does remove it.
         //
         _TestUtil.KILFIL(file, file_len);
-        _SpiceLib.DAFONW(file, file_len, _text + 625440 /* "DAF/TST" */, 7, nd, ni, _text + 625448 /* "Test DAF F_SGMETA" */, 17, Arg(&_i1, 0), handle);
+        _SpiceLib.DAFONW(file, file_len, _text + 625464 /* "DAF/TST" */, 7, nd, ni, _text + 625472 /* "Test DAF F_SGMETA" */, 17, Arg(&_i1, 0), handle);
 
         //
         // Create each of the segments.  Note this is terribly inefficient,
@@ -216,7 +216,7 @@ public unsafe partial class TSpiceMain
             // irrelevant, since we are only trying to test the functionality
             // of SGMETA.
             //
-            _SpiceLib.DAFBNA(handle, descr, _text + 625472 /* "Test Segment" */, 12);
+            _SpiceLib.DAFBNA(handle, descr, _text + 625496 /* "Test Segment" */, 12);
 
             //
             // Now load up the array.  This is where the serious inefficieny
@@ -237,7 +237,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DAFENA();
         }
 
-        _SpiceLib.CHKOUT(_text + 625432 /* "SGCTDF" */, 6);
+        _SpiceLib.CHKOUT(_text + 625456 /* "SGCTDF" */, 6);
         return;
     }
 

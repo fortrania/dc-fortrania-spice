@@ -101,21 +101,21 @@ public unsafe partial class TSpiceMain
 
         et = 0.0;
 
-        _TestUtil.TCASE(_text + 362544 /* "Check that we get reasonable unrecognized frame diagnostics subcase 1." */, 70);
+        _TestUtil.TCASE(_text + 362536 /* "Check that we get reasonable unrecognized frame diagnostics subcase 1." */, 70);
 
-        Assign(@ref, 32, _text + 362616 /* "TRANSGALCTIC" */, 12);
+        Assign(@ref, 32, _text + 362608 /* "TRANSGALCTIC" */, 12);
         _SpiceLib.SPKGEO(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 362632 /* "Check that we get reasonable unrecognized frame diagnostics subcase 2." */, 70);
+        _TestUtil.TCASE(_text + 362624 /* "Check that we get reasonable unrecognized frame diagnostics subcase 2." */, 70);
 
         Assign(@ref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.SPKGEO(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
-        _TestUtil.TCASE(_text + 362704 /* "Check that we get reasonable unrecognized frame diagnostics subcase 3." */, 70);
+        _TestUtil.TCASE(_text + 362696 /* "Check that we get reasonable unrecognized frame diagnostics subcase 3." */, 70);
 
-        Concat(@ref, 32).Add(_text + 362776 /* "MY" */, 2).Add(ToCharacter(9), 1).Add(_text + 98024 /* "FRAME" */, 5).Pad();
+        Assign(@ref, 32, _text + 362768 /* "MY\u0009FRAME" */, 8);
         _SpiceLib.SPKGEO(Arg(&_i1, -10), &et, @ref, 32, Arg(&_i2, 399), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 

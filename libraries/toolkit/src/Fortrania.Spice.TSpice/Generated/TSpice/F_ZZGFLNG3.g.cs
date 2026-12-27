@@ -37,19 +37,19 @@ public unsafe partial class TSpiceMain
         byte* _state = _stateMemory.Allocate(5461776);
         byte* cnam = _state + 200;
         byte* csys = _state + 488;
-        Assign(cnam, 32, _text + 516128 /* "Longitude" */, 9);
-        Assign(cnam + 32, 32, _text + 521488 /* "Right  ascension" */, 16);
+        Assign(cnam, 32, _text + 516152 /* "Longitude" */, 9);
+        Assign(cnam + 32, 32, _text + 521512 /* "Right  ascension" */, 16);
         for (var _k = 2; _k < 7; _k++)
         {
-            Assign(cnam + _k * 32, 32, _text + 516128 /* "Longitude" */, 9);
+            Assign(cnam + _k * 32, 32, _text + 516152 /* "Longitude" */, 9);
         }
-        Assign(csys, 32, _text + 513328 /* "Latitudinal" */, 11);
-        Assign(csys + 32, 32, _text + 521512 /* "Ra / Dec" */, 8);
-        Assign(csys + 64, 32, _text + 521528 /* "Cylindrical" */, 11);
-        Assign(csys + 96, 32, _text + 515936 /* "Geodetic" */, 8);
-        Assign(csys + 128, 32, _text + 521544 /* "Planetographic" */, 14);
-        Assign(csys + 160, 32, _text + 522384 /* "Planetographic_2" */, 16);
-        Assign(csys + 192, 32, _text + 521560 /* "Spherical" */, 9);
+        Assign(csys, 32, _text + 513352 /* "Latitudinal" */, 11);
+        Assign(csys + 32, 32, _text + 521536 /* "Ra / Dec" */, 8);
+        Assign(csys + 64, 32, _text + 521552 /* "Cylindrical" */, 11);
+        Assign(csys + 96, 32, _text + 515960 /* "Geodetic" */, 8);
+        Assign(csys + 128, 32, _text + 521568 /* "Planetographic" */, 14);
+        Assign(csys + 160, 32, _text + 522408 /* "Planetographic_2" */, 16);
+        Assign(csys + 192, 32, _text + 521584 /* "Spherical" */, 9);
         _state_F_ZZGFLNG3 = _state;
         return _state;
     }
@@ -378,7 +378,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *n = n_value;
         *si = si_value;
-        _TestUtil.TOPEN(_text + 522408 /* "F_ZZGFLNG3" */, 10);
+        _TestUtil.TOPEN(_text + 522432 /* "F_ZZGFLNG3" */, 10);
         adjust_value = *adjust;
         et0_value = *et0;
         finish_value = *finish;
@@ -445,12 +445,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 521344 /* PCK = "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 521368 /* PCK = "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 521360 /* SPK = "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 521384 /* SPK = "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
         *adjust = adjust_value;
         *refval = refval_value;
         *t1 = t1_value;
@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
         //     of the Alpha-gamma vector.
         //
         //
-        _SpiceLib.STR2ET(_text + 522424 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
+        _SpiceLib.STR2ET(_text + 522448 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
         et0_value = *et0;
         *adjust = adjust_value;
         *refval = refval_value;
@@ -563,13 +563,13 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
 
                 Assign(lonsns, 4, _text + 270736 /* "WEST" */, 4);
             }
-            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522384 /* "Planetographic_2" */, 16))
+            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522408 /* "Planetographic_2" */, 16))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
 
                 Assign(lonsns, 4, _text + 270520 /* "EAST" */, 4);
                 Assign(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14);
@@ -712,7 +712,7 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 200, _text + 522480 /* "Alpha-gamma maximum; #; #; ref val #" */, 36);
+                Assign(title, 200, _text + 522504 /* "Alpha-gamma maximum; #; #; ref val #" */, 36);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -976,7 +976,7 @@ public unsafe partial class TSpiceMain
 
                     // Check that START is equal to XTIME.
                     //
-                    Assign(qname, 200, _text + 522520 /* "START vs XTIME" */, 14);
+                    Assign(qname, 200, _text + 522544 /* "START vs XTIME" */, 14);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -1002,7 +1002,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Check that START and FINISH match.
                     //
-                    Assign(qname, 200, _text + 522536 /* "START vs FINISH" */, 15);
+                    Assign(qname, 200, _text + 522560 /* "START vs FINISH" */, 15);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -1074,7 +1074,7 @@ public unsafe partial class TSpiceMain
         //     longitude of the Alpha-gamma vector.
         //
         //
-        _SpiceLib.STR2ET(_text + 522424 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
+        _SpiceLib.STR2ET(_text + 522448 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
         et0_value = *et0;
         *adjust = adjust_value;
         *refval = refval_value;
@@ -1137,13 +1137,13 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
 
                 Assign(lonsns, 4, _text + 270736 /* "WEST" */, 4);
             }
-            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522384 /* "Planetographic_2" */, 16))
+            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522408 /* "Planetographic_2" */, 16))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
 
                 Assign(lonsns, 4, _text + 270520 /* "EAST" */, 4);
                 Assign(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14);
@@ -1321,7 +1321,7 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 200, _text + 522552 /* "Alpha-gamma adjusted maximum; #; #; max lon #; ADJUST = #" */, 57);
+                Assign(title, 200, _text + 522576 /* "Alpha-gamma adjusted maximum; #; #; max lon #; ADJUST = #" */, 57);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -1601,7 +1601,7 @@ public unsafe partial class TSpiceMain
 
                     // Check that START is equal to XTIME.
                     //
-                    Assign(qname, 200, _text + 522520 /* "START vs XTIME" */, 14);
+                    Assign(qname, 200, _text + 522544 /* "START vs XTIME" */, 14);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -1627,7 +1627,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Check that FINISH is equal to XTIME2.
                     //
-                    Assign(qname, 200, _text + 522616 /* "FINISH vs XTIME2" */, 16);
+                    Assign(qname, 200, _text + 522640 /* "FINISH vs XTIME2" */, 16);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -1699,7 +1699,7 @@ public unsafe partial class TSpiceMain
         //     of the Alpha-gamma vector.
         //
         //
-        _SpiceLib.STR2ET(_text + 522424 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
+        _SpiceLib.STR2ET(_text + 522448 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
         et0_value = *et0;
         *adjust = adjust_value;
         *refval = refval_value;
@@ -1760,13 +1760,13 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
 
                 Assign(lonsns, 4, _text + 270736 /* "WEST" */, 4);
             }
-            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522384 /* "Planetographic_2" */, 16))
+            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522408 /* "Planetographic_2" */, 16))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
 
                 Assign(lonsns, 4, _text + 270520 /* "EAST" */, 4);
                 Assign(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14);
@@ -1908,7 +1908,7 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 200, _text + 522640 /* "Alpha-gamma abs minimum; #; #; ref val #" */, 40);
+                Assign(title, 200, _text + 522664 /* "Alpha-gamma abs minimum; #; #; ref val #" */, 40);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -2171,7 +2171,7 @@ public unsafe partial class TSpiceMain
 
                     // Check that START is equal to XTIME.
                     //
-                    Assign(qname, 200, _text + 522520 /* "START vs XTIME" */, 14);
+                    Assign(qname, 200, _text + 522544 /* "START vs XTIME" */, 14);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -2197,7 +2197,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Check that START and FINISH match.
                     //
-                    Assign(qname, 200, _text + 522536 /* "START vs FINISH" */, 15);
+                    Assign(qname, 200, _text + 522560 /* "START vs FINISH" */, 15);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -2271,7 +2271,7 @@ public unsafe partial class TSpiceMain
         //     minima by 1 second.
         //
         //
-        _SpiceLib.STR2ET(_text + 522424 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
+        _SpiceLib.STR2ET(_text + 522448 /* "2000 JAN 1 18:00 TDB " */, 21, et0);
         et0_value = *et0;
         *adjust = adjust_value;
         *refval = refval_value;
@@ -2335,13 +2335,13 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.EQSTR(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270736 /* "WEST" */, 4);
 
                 Assign(lonsns, 4, _text + 270736 /* "WEST" */, 4);
             }
-            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522384 /* "Planetographic_2" */, 16))
+            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522408 /* "Planetographic_2" */, 16))
             {
-                _SpiceLib.PCPOOL(_text + 522448 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
+                _SpiceLib.PCPOOL(_text + 522472 /* "BODY1000_PGR_POSITIVE_LON" */, 25, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
 
                 Assign(lonsns, 4, _text + 270520 /* "EAST" */, 4);
                 Assign(crdsys, 32, _text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14);
@@ -2497,7 +2497,7 @@ public unsafe partial class TSpiceMain
                 //
                 // --- Case: ------------------------------------------------------
                 //
-                Assign(title, 200, _text + 522688 /* "Adjusted alpha-gamma minimum; #; #; #; min lon #" */, 48);
+                Assign(title, 200, _text + 522712 /* "Adjusted alpha-gamma minimum; #; #; #; min lon #" */, 48);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -2723,7 +2723,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Check that START is equal to XTIME.
                     //
-                    Assign(qname, 200, _text + 522520 /* "START vs XTIME" */, 14);
+                    Assign(qname, 200, _text + 522544 /* "START vs XTIME" */, 14);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -2749,7 +2749,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Check that FINISH is equal to XTIME2.
                     //
-                    Assign(qname, 200, _text + 522616 /* "FINISH vs XTIME2" */, 16);
+                    Assign(qname, 200, _text + 522640 /* "FINISH vs XTIME2" */, 16);
                     *adjust = adjust_value;
                     *refval = refval_value;
                     *t1 = t1_value;
@@ -2830,15 +2830,15 @@ public unsafe partial class TSpiceMain
         //     such a frame specification below and insert it into the
         //     kernel pool via LMPOOL.
         //
-        Assign(frmtxt, 200, _text + 522744 /* "FRAME_SUNJ2000             = 1400000" */, 36);
-        Assign(frmtxt + 1 * 200, 200, _text + 522784 /* "FRAME_1400000_NAME         = 'SUNJ2000' " */, 40);
-        Assign(frmtxt + 2 * 200, 200, _text + 522832 /* "FRAME_1400000_CLASS        = 4" */, 30);
-        Assign(frmtxt + 3 * 200, 200, _text + 522864 /* "FRAME_1400000_CLASS_ID     = 1400000" */, 36);
-        Assign(frmtxt + 4 * 200, 200, _text + 522904 /* "FRAME_1400000_CENTER       = 10" */, 31);
-        Assign(frmtxt + 5 * 200, 200, _text + 522936 /* "TKFRAME_1400000_RELATIVE   = 'J2000' " */, 37);
-        Assign(frmtxt + 6 * 200, 200, _text + 522976 /* "TKFRAME_1400000_SPEC       = 'MATRIX' " */, 38);
-        Assign(frmtxt + 7 * 200, 200, _text + 523016 /* "TKFRAME_1400000_MATRIX     = ( 1,0,0,0,1,0,0,0,1 )" */, 50);
-        Assign(frmtxt + 8 * 200, 200, _text + 523072 /* "OBJECT_SUN_FRAME           = 'SUNJ2000' " */, 40);
+        Assign(frmtxt, 200, _text + 522768 /* "FRAME_SUNJ2000             = 1400000" */, 36);
+        Assign(frmtxt + 1 * 200, 200, _text + 522808 /* "FRAME_1400000_NAME         = 'SUNJ2000' " */, 40);
+        Assign(frmtxt + 2 * 200, 200, _text + 522856 /* "FRAME_1400000_CLASS        = 4" */, 30);
+        Assign(frmtxt + 3 * 200, 200, _text + 522888 /* "FRAME_1400000_CLASS_ID     = 1400000" */, 36);
+        Assign(frmtxt + 4 * 200, 200, _text + 522928 /* "FRAME_1400000_CENTER       = 10" */, 31);
+        Assign(frmtxt + 5 * 200, 200, _text + 522960 /* "TKFRAME_1400000_RELATIVE   = 'J2000' " */, 37);
+        Assign(frmtxt + 6 * 200, 200, _text + 523000 /* "TKFRAME_1400000_SPEC       = 'MATRIX' " */, 38);
+        Assign(frmtxt + 7 * 200, 200, _text + 523040 /* "TKFRAME_1400000_MATRIX     = ( 1,0,0,0,1,0,0,0,1 )" */, 50);
+        Assign(frmtxt + 8 * 200, 200, _text + 523096 /* "OBJECT_SUN_FRAME           = 'SUNJ2000' " */, 40);
 
         *nlines = 9;
 
@@ -2987,7 +2987,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 200, _text + 523120 /* "Sun-Io local maximum #; #" */, 25);
+            Assign(title, 200, _text + 523144 /* "Sun-Io local maximum #; #" */, 25);
 
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -3020,7 +3020,7 @@ public unsafe partial class TSpiceMain
 
                 Assign(lonsns, 4, _text + 270736 /* "WEST" */, 4);
             }
-            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522384 /* "Planetographic_2" */, 16))
+            else if (_SpiceLib.EQSTR(crdsys, 32, _text + 522408 /* "Planetographic_2" */, 16))
             {
                 _SpiceLib.PCPOOL(_text + 270776 /* "BODY10_PGR_POSITIVE_LON" */, 23, Arg(&_i1, 1), _text + 270520 /* "EAST" */, 4);
 
@@ -3040,7 +3040,7 @@ public unsafe partial class TSpiceMain
             Assign(target, 36, _text + 181816 /* "IO" */, 2);
             Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
             Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-            Assign(@ref, 32, _text + 523152 /* "SUNJ2000" */, 8);
+            Assign(@ref, 32, _text + 523176 /* "SUNJ2000" */, 8);
 
             Assign(dref, 32, _text + 1072 /* " " */, 1);
             _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -3117,7 +3117,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *si = si_value;
-            _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 24), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 24), Arg(&_i2, 0), ok);
             adjust_value = *adjust;
             et0_value = *et0;
             finish_value = *finish;
@@ -3217,7 +3217,7 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 si_value = *si;
 
-                Assign(qname, 200, _text + 523168 /* "#: COORD vs COORD0" */, 18);
+                Assign(qname, 200, _text + 523192 /* "#: COORD vs COORD0" */, 18);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                 i_value = *i;
@@ -3271,7 +3271,7 @@ public unsafe partial class TSpiceMain
                     si_value = *si;
                 }
 
-                Assign(qname, 200, _text + 523192 /* "#: COORD2 vs COORD" */, 18);
+                Assign(qname, 200, _text + 523216 /* "#: COORD2 vs COORD" */, 18);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                 i_value = *i;
@@ -3333,7 +3333,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 200, _text + 523216 /* "Sun-Io local minimum #; #" */, 25);
+            Assign(title, 200, _text + 523240 /* "Sun-Io local minimum #; #" */, 25);
 
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -3368,7 +3368,7 @@ public unsafe partial class TSpiceMain
             Assign(target, 36, _text + 181816 /* "IO" */, 2);
             Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
             Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-            Assign(@ref, 32, _text + 523152 /* "SUNJ2000" */, 8);
+            Assign(@ref, 32, _text + 523176 /* "SUNJ2000" */, 8);
 
             Assign(dref, 32, _text + 1072 /* " " */, 1);
             _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -3445,7 +3445,7 @@ public unsafe partial class TSpiceMain
             *i = i_value;
             *n = n_value;
             *si = si_value;
-            _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 24), Arg(&_i2, 0), ok);
+            _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 24), Arg(&_i2, 0), ok);
             adjust_value = *adjust;
             et0_value = *et0;
             finish_value = *finish;
@@ -3545,7 +3545,7 @@ public unsafe partial class TSpiceMain
                 n_value = *n;
                 si_value = *si;
 
-                Assign(qname, 200, _text + 523168 /* "#: COORD vs COORD0" */, 18);
+                Assign(qname, 200, _text + 523192 /* "#: COORD vs COORD0" */, 18);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                 i_value = *i;
@@ -3599,7 +3599,7 @@ public unsafe partial class TSpiceMain
                     si_value = *si;
                 }
 
-                Assign(qname, 200, _text + 523192 /* "#: COORD2 vs COORD" */, 18);
+                Assign(qname, 200, _text + 523216 /* "#: COORD2 vs COORD" */, 18);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                 i_value = *i;
@@ -3740,7 +3740,7 @@ public unsafe partial class TSpiceMain
         n_value = *n;
         si_value = *si;
 
-        _SpiceLib.DELFIL(_text + 521360 /* SPK = "zzgflong.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 521384 /* SPK = "zzgflong.bsp" */, 12);
         *adjust = adjust_value;
         *refval = refval_value;
         *t1 = t1_value;

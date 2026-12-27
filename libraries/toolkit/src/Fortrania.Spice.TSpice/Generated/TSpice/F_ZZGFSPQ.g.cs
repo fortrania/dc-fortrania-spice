@@ -243,7 +243,7 @@ public unsafe partial class TSpiceMain
         *range2 = range2_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TOPEN(_text + 527880 /* "F_ZZGFSPQ" */, 9);
+        _TestUtil.TOPEN(_text + 527904 /* "F_ZZGFSPQ" */, 9);
         et0_value = *et0;
         r1_value = *r1;
         r2_value = *r2;
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
         *range2 = range2_value;
         *j = j_value;
         *k = k_value;
-        _TestUtil.TCASE(_text + 527896 /* "Negative body radius R1 and R2" */, 30);
+        _TestUtil.TCASE(_text + 527920 /* "Negative body radius R1 and R2" */, 30);
         et0_value = *et0;
         r1_value = *r1;
         r2_value = *r2;
@@ -797,7 +797,7 @@ public unsafe partial class TSpiceMain
                     r1_value = xr[k_value * 2 - 2];
                     r2_value = xr[k_value * 2 - 1];
 
-                    Assign(title, 80, _text + 527928 /* "ET = #1, R1 = #2, R2 = #3, CORR = #4" */, 36);
+                    Assign(title, 80, _text + 527952 /* "ET = #1, R1 = #2, R2 = #3, CORR = #4" */, 36);
                     _SpiceLib.REPMD(title, 80, _text + 227768 /* "#1" */, 2, et, Arg(&_i1, 6), title, 80);
                     *r1 = r1_value;
                     _SpiceLib.REPMD(title, 80, _text + 227776 /* "#2" */, 2, r1, Arg(&_i1, 6), title, 80);

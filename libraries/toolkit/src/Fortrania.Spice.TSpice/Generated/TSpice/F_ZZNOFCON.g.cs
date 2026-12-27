@@ -40,15 +40,15 @@ public unsafe partial class TSpiceMain
         Assign(bases, 32, _text /* "J2000" */, 5);
         for (var _k = 1; _k < 3; _k++)
         {
-            Assign(bases + _k * 32, 32, _text + 541112 /* "BOGUS_CK_-9999" */, 14);
+            Assign(bases + _k * 32, 32, _text + 541136 /* "BOGUS_CK_-9999" */, 14);
         }
-        Assign(bases + 96, 32, _text + 541128 /* "BOGUS_CK_-10000" */, 15);
+        Assign(bases + 96, 32, _text + 541152 /* "BOGUS_CK_-10000" */, 15);
         Assign(bases + 128, 32, _text /* "J2000" */, 5);
-        Assign(frames, 32, _text + 541144 /* "BOGUS_TK_1" */, 10);
-        Assign(frames + 32, 32, _text + 541160 /* "BOGUS_TK_2" */, 10);
-        Assign(frames + 64, 32, _text + 541112 /* "BOGUS_CK_-9999" */, 14);
-        Assign(frames + 96, 32, _text + 541128 /* "BOGUS_CK_-10000" */, 15);
-        Assign(frames + 128, 32, _text + 541176 /* "BOGUS_TK_3" */, 10);
+        Assign(frames, 32, _text + 541168 /* "BOGUS_TK_1" */, 10);
+        Assign(frames + 32, 32, _text + 541184 /* "BOGUS_TK_2" */, 10);
+        Assign(frames + 64, 32, _text + 541136 /* "BOGUS_CK_-9999" */, 14);
+        Assign(frames + 96, 32, _text + 541152 /* "BOGUS_CK_-10000" */, 15);
+        Assign(frames + 128, 32, _text + 541200 /* "BOGUS_TK_3" */, 10);
         _state_F_ZZNOFCON = _state;
         return _state;
     }
@@ -268,12 +268,12 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 541192 /* "F_ZZNOFCON" */, 10);
+        _TestUtil.TOPEN(_text + 541216 /* "F_ZZNOFCON" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 541208 /* "Load kernels and POOL data" */, 26);
+        _TestUtil.TCASE(_text + 541232 /* "Load kernels and POOL data" */, 26);
 
         //
         // Initialize ET.
@@ -288,88 +288,88 @@ public unsafe partial class TSpiceMain
         // and -9, which are used by TSTCK3. This CK frame never
         // has available pointing or SCLK data.
         //
-        Assign(kerbuf, 80, _text + 541240 /* "      FRAME_BOGUS_TK_1      =  1400000" */, 38);
-        Assign(kerbuf + 1 * 80, 80, _text + 541280 /* "      FRAME_1400000_NAME     = 'BOGUS_TK_1'" */, 43);
-        Assign(kerbuf + 2 * 80, 80, _text + 541328 /* "      FRAME_1400000_CLASS    =  4" */, 33);
-        Assign(kerbuf + 3 * 80, 80, _text + 541368 /* "      FRAME_1400000_CLASS_ID =  1400000" */, 39);
-        Assign(kerbuf + 4 * 80, 80, _text + 541408 /* "      FRAME_1400000_CENTER   =   400000" */, 39);
+        Assign(kerbuf, 80, _text + 541264 /* "      FRAME_BOGUS_TK_1      =  1400000" */, 38);
+        Assign(kerbuf + 1 * 80, 80, _text + 541304 /* "      FRAME_1400000_NAME     = 'BOGUS_TK_1'" */, 43);
+        Assign(kerbuf + 2 * 80, 80, _text + 541352 /* "      FRAME_1400000_CLASS    =  4" */, 33);
+        Assign(kerbuf + 3 * 80, 80, _text + 541392 /* "      FRAME_1400000_CLASS_ID =  1400000" */, 39);
+        Assign(kerbuf + 4 * 80, 80, _text + 541432 /* "      FRAME_1400000_CENTER   =   400000" */, 39);
         Assign(kerbuf + 5 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 6 * 80, 80, _text + 541448 /* "      OBJECT_400000_FRAME    = 'BOGUS_TK_1'" */, 43);
+        Assign(kerbuf + 6 * 80, 80, _text + 541472 /* "      OBJECT_400000_FRAME    = 'BOGUS_TK_1'" */, 43);
         Assign(kerbuf + 7 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 8 * 80, 80, _text + 541496 /* "      TKFRAME_BOGUS_TK_1_RELATIVE = 'BOGUS_CK_-9999'" */, 52);
-        Assign(kerbuf + 9 * 80, 80, _text + 541552 /* "      TKFRAME_BOGUS_TK_1_SPEC     = 'ANGLES'" */, 44);
-        Assign(kerbuf + 10 * 80, 80, _text + 541600 /* "      TKFRAME_BOGUS_TK_1_UNITS    = 'DEGREES'" */, 45);
-        Assign(kerbuf + 11 * 80, 80, _text + 541648 /* "      TKFRAME_BOGUS_TK_1_AXES     = ( 3, 2, 3 )" */, 47);
-        Assign(kerbuf + 12 * 80, 80, _text + 541696 /* "      TKFRAME_BOGUS_TK_1_ANGLES   = ( -243.126496675," */, 53);
-        Assign(kerbuf + 13 * 80, 80, _text + 541752 /* "                                        -54.657822839," */, 54);
-        Assign(kerbuf + 14 * 80, 80, _text + 541808 /* "                                        180.0 )" */, 47);
+        Assign(kerbuf + 8 * 80, 80, _text + 541520 /* "      TKFRAME_BOGUS_TK_1_RELATIVE = 'BOGUS_CK_-9999'" */, 52);
+        Assign(kerbuf + 9 * 80, 80, _text + 541576 /* "      TKFRAME_BOGUS_TK_1_SPEC     = 'ANGLES'" */, 44);
+        Assign(kerbuf + 10 * 80, 80, _text + 541624 /* "      TKFRAME_BOGUS_TK_1_UNITS    = 'DEGREES'" */, 45);
+        Assign(kerbuf + 11 * 80, 80, _text + 541672 /* "      TKFRAME_BOGUS_TK_1_AXES     = ( 3, 2, 3 )" */, 47);
+        Assign(kerbuf + 12 * 80, 80, _text + 541720 /* "      TKFRAME_BOGUS_TK_1_ANGLES   = ( -243.126496675," */, 53);
+        Assign(kerbuf + 13 * 80, 80, _text + 541776 /* "                                        -54.657822839," */, 54);
+        Assign(kerbuf + 14 * 80, 80, _text + 541832 /* "                                        180.0 )" */, 47);
         Assign(kerbuf + 15 * 80, 80, _text + 1072 /* " " */, 1);
         Assign(kerbuf + 16 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 17 * 80, 80, _text + 541856 /* "      FRAME_BOGUS_TK_2      =  1400001" */, 38);
-        Assign(kerbuf + 18 * 80, 80, _text + 541896 /* "      FRAME_1400001_NAME     = 'BOGUS_TK_2'" */, 43);
-        Assign(kerbuf + 19 * 80, 80, _text + 541944 /* "      FRAME_1400001_CLASS    =  4" */, 33);
-        Assign(kerbuf + 20 * 80, 80, _text + 541984 /* "      FRAME_1400001_CLASS_ID =  1400001" */, 39);
-        Assign(kerbuf + 21 * 80, 80, _text + 542024 /* "      FRAME_1400001_CENTER   =   400001" */, 39);
+        Assign(kerbuf + 17 * 80, 80, _text + 541880 /* "      FRAME_BOGUS_TK_2      =  1400001" */, 38);
+        Assign(kerbuf + 18 * 80, 80, _text + 541920 /* "      FRAME_1400001_NAME     = 'BOGUS_TK_2'" */, 43);
+        Assign(kerbuf + 19 * 80, 80, _text + 541968 /* "      FRAME_1400001_CLASS    =  4" */, 33);
+        Assign(kerbuf + 20 * 80, 80, _text + 542008 /* "      FRAME_1400001_CLASS_ID =  1400001" */, 39);
+        Assign(kerbuf + 21 * 80, 80, _text + 542048 /* "      FRAME_1400001_CENTER   =   400001" */, 39);
         Assign(kerbuf + 22 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 23 * 80, 80, _text + 542064 /* "      OBJECT_400001_FRAME    = 'BOGUS_TK_2'" */, 43);
+        Assign(kerbuf + 23 * 80, 80, _text + 542088 /* "      OBJECT_400001_FRAME    = 'BOGUS_TK_2'" */, 43);
         Assign(kerbuf + 24 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 25 * 80, 80, _text + 542112 /* "      TKFRAME_BOGUS_TK_2_RELATIVE = 'BOGUS_TK_1'" */, 48);
-        Assign(kerbuf + 26 * 80, 80, _text + 542168 /* "      TKFRAME_BOGUS_TK_2_SPEC     = 'ANGLES'" */, 44);
-        Assign(kerbuf + 27 * 80, 80, _text + 542216 /* "      TKFRAME_BOGUS_TK_2_UNITS    = 'DEGREES'" */, 45);
-        Assign(kerbuf + 28 * 80, 80, _text + 542264 /* "      TKFRAME_BOGUS_TK_2_AXES     = ( 3, 2, 3 )" */, 47);
-        Assign(kerbuf + 29 * 80, 80, _text + 542312 /* "      TKFRAME_BOGUS_TK_2_ANGLES   = ( -243.126496675," */, 53);
-        Assign(kerbuf + 30 * 80, 80, _text + 541752 /* "                                        -54.657822839," */, 54);
-        Assign(kerbuf + 31 * 80, 80, _text + 541808 /* "                                        180.0 )" */, 47);
+        Assign(kerbuf + 25 * 80, 80, _text + 542136 /* "      TKFRAME_BOGUS_TK_2_RELATIVE = 'BOGUS_TK_1'" */, 48);
+        Assign(kerbuf + 26 * 80, 80, _text + 542192 /* "      TKFRAME_BOGUS_TK_2_SPEC     = 'ANGLES'" */, 44);
+        Assign(kerbuf + 27 * 80, 80, _text + 542240 /* "      TKFRAME_BOGUS_TK_2_UNITS    = 'DEGREES'" */, 45);
+        Assign(kerbuf + 28 * 80, 80, _text + 542288 /* "      TKFRAME_BOGUS_TK_2_AXES     = ( 3, 2, 3 )" */, 47);
+        Assign(kerbuf + 29 * 80, 80, _text + 542336 /* "      TKFRAME_BOGUS_TK_2_ANGLES   = ( -243.126496675," */, 53);
+        Assign(kerbuf + 30 * 80, 80, _text + 541776 /* "                                        -54.657822839," */, 54);
+        Assign(kerbuf + 31 * 80, 80, _text + 541832 /* "                                        180.0 )" */, 47);
         Assign(kerbuf + 32 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 33 * 80, 80, _text + 542368 /* "      FRAME_BOGUS_CK_-9999        = -9999" */, 41);
-        Assign(kerbuf + 34 * 80, 80, _text + 542416 /* "      FRAME_-9999_NAME            = 'BOGUS_CK_-9999'" */, 52);
-        Assign(kerbuf + 35 * 80, 80, _text + 542472 /* "      FRAME_-9999_CLASS           =  3" */, 38);
-        Assign(kerbuf + 36 * 80, 80, _text + 542512 /* "      FRAME_-9999_CLASS_ID        = -9999" */, 41);
-        Assign(kerbuf + 37 * 80, 80, _text + 542560 /* "      FRAME_-9999_CENTER          = -9999" */, 41);
-        Assign(kerbuf + 38 * 80, 80, _text + 542608 /* "      CK_-9999_SCLK               = -9" */, 38);
-        Assign(kerbuf + 39 * 80, 80, _text + 542648 /* "      OBJECT_-9999_FRAME          = 'BOGUS_CK_-9999'" */, 52);
+        Assign(kerbuf + 33 * 80, 80, _text + 542392 /* "      FRAME_BOGUS_CK_-9999        = -9999" */, 41);
+        Assign(kerbuf + 34 * 80, 80, _text + 542440 /* "      FRAME_-9999_NAME            = 'BOGUS_CK_-9999'" */, 52);
+        Assign(kerbuf + 35 * 80, 80, _text + 542496 /* "      FRAME_-9999_CLASS           =  3" */, 38);
+        Assign(kerbuf + 36 * 80, 80, _text + 542536 /* "      FRAME_-9999_CLASS_ID        = -9999" */, 41);
+        Assign(kerbuf + 37 * 80, 80, _text + 542584 /* "      FRAME_-9999_CENTER          = -9999" */, 41);
+        Assign(kerbuf + 38 * 80, 80, _text + 542632 /* "      CK_-9999_SCLK               = -9" */, 38);
+        Assign(kerbuf + 39 * 80, 80, _text + 542672 /* "      OBJECT_-9999_FRAME          = 'BOGUS_CK_-9999'" */, 52);
         Assign(kerbuf + 40 * 80, 80, _text + 1072 /* " " */, 1);
         Assign(kerbuf + 41 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 42 * 80, 80, _text + 542704 /* "      FRAME_BOGUS_CK_-10000       = -10000" */, 42);
-        Assign(kerbuf + 43 * 80, 80, _text + 542752 /* "      FRAME_-10000_NAME           = 'BOGUS_CK_-10000'" */, 53);
-        Assign(kerbuf + 44 * 80, 80, _text + 542808 /* "      FRAME_-10000_CLASS          =  3" */, 38);
-        Assign(kerbuf + 45 * 80, 80, _text + 542848 /* "      FRAME_-10000_CLASS_ID       = -10" */, 39);
-        Assign(kerbuf + 46 * 80, 80, _text + 542888 /* "      FRAME_-10000_CENTER         = -10000" */, 42);
-        Assign(kerbuf + 47 * 80, 80, _text + 542936 /* "      CK_-10_SCLK                 = -1" */, 38);
-        Assign(kerbuf + 48 * 80, 80, _text + 542976 /* "      OBJECT_-10000_FRAME         = 'BOGUS_CK_-10000'" */, 53);
+        Assign(kerbuf + 42 * 80, 80, _text + 542728 /* "      FRAME_BOGUS_CK_-10000       = -10000" */, 42);
+        Assign(kerbuf + 43 * 80, 80, _text + 542776 /* "      FRAME_-10000_NAME           = 'BOGUS_CK_-10000'" */, 53);
+        Assign(kerbuf + 44 * 80, 80, _text + 542832 /* "      FRAME_-10000_CLASS          =  3" */, 38);
+        Assign(kerbuf + 45 * 80, 80, _text + 542872 /* "      FRAME_-10000_CLASS_ID       = -10" */, 39);
+        Assign(kerbuf + 46 * 80, 80, _text + 542912 /* "      FRAME_-10000_CENTER         = -10000" */, 42);
+        Assign(kerbuf + 47 * 80, 80, _text + 542960 /* "      CK_-10_SCLK                 = -1" */, 38);
+        Assign(kerbuf + 48 * 80, 80, _text + 543000 /* "      OBJECT_-10000_FRAME         = 'BOGUS_CK_-10000'" */, 53);
         Assign(kerbuf + 49 * 80, 80, _text + 1072 /* " " */, 1);
         Assign(kerbuf + 50 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 51 * 80, 80, _text + 543032 /* "      FRAME_BOGUS_TK_3      =  1400002" */, 38);
-        Assign(kerbuf + 52 * 80, 80, _text + 543072 /* "      FRAME_1400002_NAME     = 'BOGUS_TK_3'" */, 43);
-        Assign(kerbuf + 53 * 80, 80, _text + 543120 /* "      FRAME_1400002_CLASS    =  4" */, 33);
-        Assign(kerbuf + 54 * 80, 80, _text + 543160 /* "      FRAME_1400002_CLASS_ID =  1400002" */, 39);
-        Assign(kerbuf + 55 * 80, 80, _text + 543200 /* "      FRAME_1400002_CENTER   =   400002" */, 39);
+        Assign(kerbuf + 51 * 80, 80, _text + 543056 /* "      FRAME_BOGUS_TK_3      =  1400002" */, 38);
+        Assign(kerbuf + 52 * 80, 80, _text + 543096 /* "      FRAME_1400002_NAME     = 'BOGUS_TK_3'" */, 43);
+        Assign(kerbuf + 53 * 80, 80, _text + 543144 /* "      FRAME_1400002_CLASS    =  4" */, 33);
+        Assign(kerbuf + 54 * 80, 80, _text + 543184 /* "      FRAME_1400002_CLASS_ID =  1400002" */, 39);
+        Assign(kerbuf + 55 * 80, 80, _text + 543224 /* "      FRAME_1400002_CENTER   =   400002" */, 39);
         Assign(kerbuf + 56 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 57 * 80, 80, _text + 543240 /* "      OBJECT_400002_FRAME    = 'BOGUS_TK_3'" */, 43);
+        Assign(kerbuf + 57 * 80, 80, _text + 543264 /* "      OBJECT_400002_FRAME    = 'BOGUS_TK_3'" */, 43);
         Assign(kerbuf + 58 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 59 * 80, 80, _text + 543288 /* "      TKFRAME_BOGUS_TK_3_RELATIVE = 'J2000'" */, 43);
-        Assign(kerbuf + 60 * 80, 80, _text + 543336 /* "      TKFRAME_BOGUS_TK_3_SPEC     = 'ANGLES'" */, 44);
-        Assign(kerbuf + 61 * 80, 80, _text + 543384 /* "      TKFRAME_BOGUS_TK_3_UNITS    = 'DEGREES'" */, 45);
-        Assign(kerbuf + 62 * 80, 80, _text + 543432 /* "      TKFRAME_BOGUS_TK_3_AXES     = ( 3, 2, 3 )" */, 47);
-        Assign(kerbuf + 63 * 80, 80, _text + 543480 /* "      TKFRAME_BOGUS_TK_3_ANGLES   = ( -243.126496675," */, 53);
-        Assign(kerbuf + 64 * 80, 80, _text + 541752 /* "                                        -54.657822839," */, 54);
-        Assign(kerbuf + 65 * 80, 80, _text + 541808 /* "                                        180.0 )" */, 47);
+        Assign(kerbuf + 59 * 80, 80, _text + 543312 /* "      TKFRAME_BOGUS_TK_3_RELATIVE = 'J2000'" */, 43);
+        Assign(kerbuf + 60 * 80, 80, _text + 543360 /* "      TKFRAME_BOGUS_TK_3_SPEC     = 'ANGLES'" */, 44);
+        Assign(kerbuf + 61 * 80, 80, _text + 543408 /* "      TKFRAME_BOGUS_TK_3_UNITS    = 'DEGREES'" */, 45);
+        Assign(kerbuf + 62 * 80, 80, _text + 543456 /* "      TKFRAME_BOGUS_TK_3_AXES     = ( 3, 2, 3 )" */, 47);
+        Assign(kerbuf + 63 * 80, 80, _text + 543504 /* "      TKFRAME_BOGUS_TK_3_ANGLES   = ( -243.126496675," */, 53);
+        Assign(kerbuf + 64 * 80, 80, _text + 541776 /* "                                        -54.657822839," */, 54);
+        Assign(kerbuf + 65 * 80, 80, _text + 541832 /* "                                        180.0 )" */, 47);
         Assign(kerbuf + 66 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 67 * 80, 80, _text + 543536 /* "      FRAME_BOGUS_TK_4      =  1400003" */, 38);
-        Assign(kerbuf + 68 * 80, 80, _text + 543576 /* "      FRAME_1400003_NAME     = 'BOGUS_TK_4'" */, 43);
-        Assign(kerbuf + 69 * 80, 80, _text + 543624 /* "      FRAME_1400003_CLASS    =  4" */, 33);
-        Assign(kerbuf + 70 * 80, 80, _text + 543664 /* "      FRAME_1400003_CLASS_ID =  1400003" */, 39);
-        Assign(kerbuf + 71 * 80, 80, _text + 543704 /* "      FRAME_1400003_CENTER   =   400003" */, 39);
+        Assign(kerbuf + 67 * 80, 80, _text + 543560 /* "      FRAME_BOGUS_TK_4      =  1400003" */, 38);
+        Assign(kerbuf + 68 * 80, 80, _text + 543600 /* "      FRAME_1400003_NAME     = 'BOGUS_TK_4'" */, 43);
+        Assign(kerbuf + 69 * 80, 80, _text + 543648 /* "      FRAME_1400003_CLASS    =  4" */, 33);
+        Assign(kerbuf + 70 * 80, 80, _text + 543688 /* "      FRAME_1400003_CLASS_ID =  1400003" */, 39);
+        Assign(kerbuf + 71 * 80, 80, _text + 543728 /* "      FRAME_1400003_CENTER   =   400003" */, 39);
         Assign(kerbuf + 72 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 73 * 80, 80, _text + 543744 /* "      OBJECT_400003_FRAME    = 'BOGUS_TK_4'" */, 43);
+        Assign(kerbuf + 73 * 80, 80, _text + 543768 /* "      OBJECT_400003_FRAME    = 'BOGUS_TK_4'" */, 43);
         Assign(kerbuf + 74 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(kerbuf + 75 * 80, 80, _text + 543792 /* "      TKFRAME_BOGUS_TK_4_RELATIVE = 'J2000'" */, 43);
-        Assign(kerbuf + 76 * 80, 80, _text + 543840 /* "      TKFRAME_BOGUS_TK_4_SPEC     = 'ANGLES'" */, 44);
-        Assign(kerbuf + 77 * 80, 80, _text + 543888 /* "      TKFRAME_BOGUS_TK_4_UNITS    = 'DEGREES'" */, 45);
-        Assign(kerbuf + 78 * 80, 80, _text + 543936 /* "      TKFRAME_BOGUS_TK_4_AXES     = ( 3, 2, 3 )" */, 47);
-        Assign(kerbuf + 79 * 80, 80, _text + 543984 /* "      TKFRAME_BOGUS_TK_4_ANGLES   = ( -243.126496675," */, 53);
-        Assign(kerbuf + 80 * 80, 80, _text + 541752 /* "                                        -54.657822839," */, 54);
-        Assign(kerbuf + 81 * 80, 80, _text + 541808 /* "                                        180.0 )" */, 47);
+        Assign(kerbuf + 75 * 80, 80, _text + 543816 /* "      TKFRAME_BOGUS_TK_4_RELATIVE = 'J2000'" */, 43);
+        Assign(kerbuf + 76 * 80, 80, _text + 543864 /* "      TKFRAME_BOGUS_TK_4_SPEC     = 'ANGLES'" */, 44);
+        Assign(kerbuf + 77 * 80, 80, _text + 543912 /* "      TKFRAME_BOGUS_TK_4_UNITS    = 'DEGREES'" */, 45);
+        Assign(kerbuf + 78 * 80, 80, _text + 543960 /* "      TKFRAME_BOGUS_TK_4_AXES     = ( 3, 2, 3 )" */, 47);
+        Assign(kerbuf + 79 * 80, 80, _text + 544008 /* "      TKFRAME_BOGUS_TK_4_ANGLES   = ( -243.126496675," */, 53);
+        Assign(kerbuf + 80 * 80, 80, _text + 541776 /* "                                        -54.657822839," */, 54);
+        Assign(kerbuf + 81 * 80, 80, _text + 541832 /* "                                        180.0 )" */, 47);
 
         _SpiceLib.LMPOOL(kerbuf, 80, Arg(&_i1, bufsiz));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -378,7 +378,7 @@ public unsafe partial class TSpiceMain
         // Create CK and SCLK kernels. Don't load the kernels; keep
         // the SCLK kernel.
         //
-        _TestUtil._TSTCK3_core(_text + 544040 /* CKER = "zznofcon.bc" */, 11, _text + 544056 /* CLKKER = "zznofcon.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), &handle);
+        _TestUtil._TSTCK3_core(_text + 544064 /* CKER = "zznofcon.bc" */, 11, _text + 544080 /* CLKKER = "zznofcon.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), &handle);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -416,12 +416,12 @@ public unsafe partial class TSpiceMain
                     //
                     if (m == 2)
                     {
-                        _SpiceLib.FURNSH(_text + 544056 /* CLKKER = "zznofcon.tsc" */, 12);
+                        _SpiceLib.FURNSH(_text + 544080 /* CLKKER = "zznofcon.tsc" */, 12);
                         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
                     }
                     else
                     {
-                        _SpiceLib.UNLOAD(_text + 544056 /* CLKKER = "zznofcon.tsc" */, 12);
+                        _SpiceLib.UNLOAD(_text + 544080 /* CLKKER = "zznofcon.tsc" */, 12);
                         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
                         _SpiceLib.LMPOOL(kerbuf, 80, Arg(&_i1, bufsiz));
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
 
                     if (j != i)
                     {
-                        Assign(title, 600, _text + 544072 /* "Fr 1: #, Bs 1: #, Fr 2: #, Bs 2: #, SCLK:#" */, 42);
+                        Assign(title, 600, _text + 544096 /* "Fr 1: #, Bs 1: #, Fr 2: #, Bs 2: #, SCLK:#" */, 42);
 
                         _SpiceLib.REPMC(title, 600, _text + 1000 /* "#" */, 1, frames, 32, title, 600);
                         _SpiceLib.REPMC(title, 600, _text + 1000 /* "#" */, 1, bases, 32, title, 600);
@@ -467,7 +467,7 @@ public unsafe partial class TSpiceMain
                         // string is at the start of the message,
                         // subtract it from the message.
                         //
-                        Assign(timstr, 1840, _text + 544120 /* "At epoch # TDB (# TDB)," */, 23);
+                        Assign(timstr, 1840, _text + 544144 /* "At epoch # TDB (# TDB)," */, 23);
 
                         _SpiceLib.REPMD(timstr, 1840, _text + 1000 /* "#" */, 1, &et, Arg(&_i1, 14), timstr, 1840);
                         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -491,7 +491,7 @@ public unsafe partial class TSpiceMain
                         // string is at the start of the message,
                         // subtract it from the message.
                         //
-                        Assign(insuff, 1840, _text + 544144 /* " there is insufficient information available to transform from reference frame # (#) to reference frame # (#)." */, 110);
+                        Assign(insuff, 1840, _text + 544168 /* " there is insufficient information available to transform from reference frame # (#) to reference frame # (#)." */, 110);
 
                         _SpiceLib.REPMI(insuff, 1840, _text + 1000 /* "#" */, 1, &framid[0], insuff, 1840);
                         _SpiceLib.REPMC(insuff, 1840, _text + 1000 /* "#" */, 1, frames + (i - 1) * 32, 32, insuff, 1840);
@@ -518,7 +518,7 @@ public unsafe partial class TSpiceMain
                             _SpiceLib.FRINFO(&baseid[path - 1], &center, &@class, &clssid, &found);
                             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-                            _TestUtil._CHCKSL_core(_text + 544256 /* "FRINFO found" */, 12, &found, Arg(&_i1, 1), ok);
+                            _TestUtil._CHCKSL_core(_text + 544280 /* "FRINFO found" */, 12, &found, Arg(&_i1, 1), ok);
 
                             //
                             // Indicate we've got at least one CK base if the
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
                                 //
                                 // The path contains more than one node.
                                 //
-                                Assign(trans, 1840, _text + 544272 /* " Frame # could be transformed to frame # (#)." */, 45);
+                                Assign(trans, 1840, _text + 544296 /* " Frame # could be transformed to frame # (#)." */, 45);
 
                                 _SpiceLib.REPMC(trans, 1840, _text + 1000 /* "#" */, 1, frames + (k - 1) * 32, 32, trans, 1840);
                                 _SpiceLib.REPMI(trans, 1840, _text + 1000 /* "#" */, 1, &baseid[path - 1], trans, 1840);
@@ -573,7 +573,7 @@ public unsafe partial class TSpiceMain
                                     // the CK warning for this frame.
                                     //
 
-                                    Assign(ckwarn, 1840, _text + 544320 /* " The latter is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 191);
+                                    Assign(ckwarn, 1840, _text + 544344 /* " The latter is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 191);
 
                                     _SpiceLib.REPMI(ckwarn, 1840, _text + 1000 /* "#" */, 1, &clssid, ckwarn, 1840);
 
@@ -597,7 +597,7 @@ public unsafe partial class TSpiceMain
                                     // If the base frame is a CK frame, create
                                     // the CK warning for this frame.
                                     //
-                                    Assign(ckwarn, 1840, _text + 544512 /* " # is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 182);
+                                    Assign(ckwarn, 1840, _text + 544536 /* " # is a CK frame; a CK file containing data for instrument or structure # at the epoch shown above, as well as a corresponding SCLK kernel, must be loaded in order to use this frame." */, 182);
 
                                     _SpiceLib.REPMC(ckwarn, 1840, _text + 1000 /* "#" */, 1, bases + (k - 1) * 32, 32, ckwarn, 1840);
                                     _SpiceLib.REPMI(ckwarn, 1840, _text + 1000 /* "#" */, 1, &clssid, ckwarn, 1840);
@@ -635,7 +635,7 @@ public unsafe partial class TSpiceMain
                                     //
                                     nosclk = nosclk + 1;
 
-                                    Assign(scwarn, 1840, _text + 544696 /* " No SCLK kernel for instrument or structure #, with corresponding SCLK ID #, is currently loaded." */, 97);
+                                    Assign(scwarn, 1840, _text + 544720 /* " No SCLK kernel for instrument or structure #, with corresponding SCLK ID #, is currently loaded." */, 97);
 
                                     _SpiceLib.REPMI(scwarn, 1840, _text + 1000 /* "#" */, 1, &clssid, scwarn, 1840);
                                     _SpiceLib.REPMI(scwarn, 1840, _text + 1000 /* "#" */, 1, &clkid, scwarn, 1840);
@@ -664,14 +664,14 @@ public unsafe partial class TSpiceMain
                                 // We have at least one CK base frame
                                 // but no missing SCLK data.
                                 //
-                                Assign(closng, 1840, _text + 544800 /* " Failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 449);
+                                Assign(closng, 1840, _text + 544824 /* " Failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 449);
                             }
                             else
                             {
                                 //
                                 // We're missing one set of SCLK data.
                                 //
-                                Assign(closng, 1840, _text + 545256 /* " For a CK frame for which the corresponding SCLK kernel has been loaded, failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 521);
+                                Assign(closng, 1840, _text + 545280 /* " For a CK frame for which the corresponding SCLK kernel has been loaded, failure to find required CK data could be due to one or more CK files not having been loaded, or to the epoch shown above lying within a coverage gap or beyond the coverage bounds of the loaded CK files. It is also possible that no loaded CK file has required angular velocity data for the input epoch, even if a loaded CK does have attitude data for that epoch. You can use CKBRIEF with the -dump option to display coverage intervals of a CK file." */, 521);
                             }
 
                             //
@@ -689,7 +689,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Ok, here's the test. ERRMSG should be blank.
                         //
-                        _TestUtil._CHCKSC_core(_text + 545784 /* "ERRMSG post deletion" */, 20, errmsg, 1840, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
+                        _TestUtil._CHCKSC_core(_text + 545808 /* "ERRMSG post deletion" */, 20, errmsg, 1840, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
                     }
 
                     //

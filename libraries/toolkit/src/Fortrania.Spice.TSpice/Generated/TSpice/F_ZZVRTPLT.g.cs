@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TOPEN(_text + 624264 /* "F_ZZVRTPLT" */, 10);
+        _TestUtil.TOPEN(_text + 624288 /* "F_ZZVRTPLT" */, 10);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -289,7 +289,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 624280 /* "Create vertex-plate mapping for tessellated ellipsoid." */, 54);
+        _TestUtil.TCASE(_text + 624304 /* "Create vertex-plate mapping for tessellated ellipsoid." */, 54);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.CHCKSI(_text + 624336 /* "NLIST" */, 5, nlist, _text + 1192 /* "=" */, 1, Arg(&_i1, *nv + 3 * *np), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 624360 /* "NLIST" */, 5, nlist, _text + 1192 /* "=" */, 1, Arg(&_i1, *nv + 3 * *np), Arg(&_i2, 0), ok);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         int _last1 = *nv;
         for (i_value = 1; i_value <= _last1; i_value += 1)
         {
-            Assign(label, 40, _text + 624344 /* "VRTPTR(#)" */, 9);
+            Assign(label, 40, _text + 624368 /* "VRTPTR(#)" */, 9);
             *i = i_value;
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
             i_value = *i;
@@ -418,7 +418,7 @@ public unsafe partial class TSpiceMain
         for (i_value = 1; i_value <= _last2; i_value += 1)
         {
             n_value = pltlst[vrtptr[i_value - 1] - 1];
-            Assign(label, 40, _text + 624360 /* "Plate count(#)" */, 14);
+            Assign(label, 40, _text + 624384 /* "Plate count(#)" */, 14);
             *i = i_value;
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
             i_value = *i;
@@ -482,7 +482,7 @@ public unsafe partial class TSpiceMain
         i_value = *nv - 1;
 
         n_value = pltlst[vrtptr[i_value - 1] - 1];
-        Assign(label, 40, _text + 624360 /* "Plate count(#)" */, 14);
+        Assign(label, 40, _text + 624384 /* "Plate count(#)" */, 14);
         *i = i_value;
         _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
         i_value = *i;
@@ -525,7 +525,7 @@ public unsafe partial class TSpiceMain
         i_value = *nv;
 
         n_value = pltlst[vrtptr[i_value - 1] - 1];
-        Assign(label, 40, _text + 624360 /* "Plate count(#)" */, 14);
+        Assign(label, 40, _text + 624384 /* "Plate count(#)" */, 14);
         *i = i_value;
         _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
         i_value = *i;
@@ -601,7 +601,7 @@ public unsafe partial class TSpiceMain
                     found_value = (plt_value == i_value) ? 1 : 0;
                 }
 
-                Assign(label, 40, _text + 624376 /* "Entry for plate(#), vertex(#)" */, 29);
+                Assign(label, 40, _text + 624400 /* "Entry for plate(#), vertex(#)" */, 29);
 
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, i, label, 40);
@@ -793,7 +793,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 624408 /* "Cell array too small." */, 21);
+        _TestUtil.TCASE(_text + 624432 /* "Cell array too small." */, 21);
         i_value = *i;
         j_value = *j;
         k_value = *k;
@@ -837,7 +837,7 @@ public unsafe partial class TSpiceMain
         *plt = plt_value;
         *vtx = vtx_value;
         *found = found_value;
-        _TestUtil.TCASE(_text + 624432 /* "Plate list too small." */, 21);
+        _TestUtil.TCASE(_text + 624456 /* "Plate list too small." */, 21);
         i_value = *i;
         j_value = *j;
         k_value = *k;

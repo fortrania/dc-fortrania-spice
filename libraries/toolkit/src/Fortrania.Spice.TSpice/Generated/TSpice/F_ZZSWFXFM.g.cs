@@ -37,9 +37,9 @@ public unsafe partial class TSpiceMain
         byte* _state = _stateMemory.Allocate(381592);
         byte* ckfram = _state + 9728;
         byte* ckbase = _state + 9632;
-        Assign(ckfram, 32, _text + 595320 /* "CK_-9999" */, 8);
-        Assign(ckfram + 32, 32, _text + 595336 /* "CK_-10000" */, 9);
-        Assign(ckfram + 64, 32, _text + 595352 /* "CK_-10001" */, 9);
+        Assign(ckfram, 32, _text + 595344 /* "CK_-9999" */, 8);
+        Assign(ckfram + 32, 32, _text + 595360 /* "CK_-10000" */, 9);
+        Assign(ckfram + 64, 32, _text + 595376 /* "CK_-10001" */, 9);
         Assign(ckbase, 32, _text + 328 /* "GALACTIC" */, 8);
         Assign(ckbase + 32, 32, _text + 88 /* "FK4" */, 3);
         Assign(ckbase + 64, 32, _text /* "J2000" */, 5);
@@ -288,7 +288,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TOPEN(_text + 595368 /* "F_ZZSWFXFM" */, 10);
+        _TestUtil.TOPEN(_text + 595392 /* "F_ZZSWFXFM" */, 10);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -510,204 +510,204 @@ public unsafe partial class TSpiceMain
         //
         Assign(txtbuf, 80, _TestUtil.BEGDAT(_s1, 10), 10);
 
-        Assign(txtbuf + 1 * 80, 80, _text + 590224 /* "      FRAME_SWITCH0               =  1400000" */, 44);
-        Assign(txtbuf + 2 * 80, 80, _text + 590272 /* "      FRAME_1400000_NAME          =  'SWITCH0'" */, 46);
-        Assign(txtbuf + 3 * 80, 80, _text + 590320 /* "      FRAME_1400000_CLASS         =  6" */, 38);
+        Assign(txtbuf + 1 * 80, 80, _text + 590248 /* "      FRAME_SWITCH0               =  1400000" */, 44);
+        Assign(txtbuf + 2 * 80, 80, _text + 590296 /* "      FRAME_1400000_NAME          =  'SWITCH0'" */, 46);
+        Assign(txtbuf + 3 * 80, 80, _text + 590344 /* "      FRAME_1400000_CLASS         =  6" */, 38);
         Assign(txtbuf + 4 * 80, 80, _text + 290288 /* "      FRAME_1400000_CLASS_ID      =  1400000" */, 44);
-        Assign(txtbuf + 5 * 80, 80, _text + 590360 /* "      FRAME_1400000_CENTER        =  0" */, 38);
+        Assign(txtbuf + 5 * 80, 80, _text + 590384 /* "      FRAME_1400000_CENTER        =  0" */, 38);
         Assign(txtbuf + 6 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 7 * 80, 80, _text + 595384 /* "      FRAME_1400000_ALIGNED_WITH  =  ( 'GALACTIC'," */, 50);
-        Assign(txtbuf + 8 * 80, 80, _text + 590504 /* "                                       'B1950'," */, 47);
-        Assign(txtbuf + 9 * 80, 80, _text + 590448 /* "                                       'ECLIPJ2000'," */, 52);
-        Assign(txtbuf + 10 * 80, 80, _text + 595440 /* "                                       'J2000'," */, 47);
-        Assign(txtbuf + 11 * 80, 80, _text + 595488 /* "                                       'GALACTIC'," */, 50);
-        Assign(txtbuf + 12 * 80, 80, _text + 590504 /* "                                       'B1950'," */, 47);
-        Assign(txtbuf + 13 * 80, 80, _text + 590448 /* "                                       'ECLIPJ2000'," */, 52);
-        Assign(txtbuf + 14 * 80, 80, _text + 595544 /* "                                       'J2000'      )" */, 53);
+        Assign(txtbuf + 7 * 80, 80, _text + 595408 /* "      FRAME_1400000_ALIGNED_WITH  =  ( 'GALACTIC'," */, 50);
+        Assign(txtbuf + 8 * 80, 80, _text + 590528 /* "                                       'B1950'," */, 47);
+        Assign(txtbuf + 9 * 80, 80, _text + 590472 /* "                                       'ECLIPJ2000'," */, 52);
+        Assign(txtbuf + 10 * 80, 80, _text + 595464 /* "                                       'J2000'," */, 47);
+        Assign(txtbuf + 11 * 80, 80, _text + 595512 /* "                                       'GALACTIC'," */, 50);
+        Assign(txtbuf + 12 * 80, 80, _text + 590528 /* "                                       'B1950'," */, 47);
+        Assign(txtbuf + 13 * 80, 80, _text + 590472 /* "                                       'ECLIPJ2000'," */, 52);
+        Assign(txtbuf + 14 * 80, 80, _text + 595568 /* "                                       'J2000'      )" */, 53);
         Assign(txtbuf + 15 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 16 * 80, 80, _text + 595600 /* "      FRAME_1400000_START         = ( '2001 AUG 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 17 * 80, 80, _text + 595672 /* "                                      '2001 SEP 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 18 * 80, 80, _text + 595744 /* "                                      '2001 OCT 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 19 * 80, 80, _text + 595816 /* "                                      '2001 NOV 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 20 * 80, 80, _text + 590968 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 21 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 22 * 80, 80, _text + 590680 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 23 * 80, 80, _text + 595888 /* "                                      '2000 JAN 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 16 * 80, 80, _text + 595624 /* "      FRAME_1400000_START         = ( '2001 AUG 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 17 * 80, 80, _text + 595696 /* "                                      '2001 SEP 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 18 * 80, 80, _text + 595768 /* "                                      '2001 OCT 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 19 * 80, 80, _text + 595840 /* "                                      '2001 NOV 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 20 * 80, 80, _text + 590992 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 21 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 22 * 80, 80, _text + 590704 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 23 * 80, 80, _text + 595912 /* "                                      '2000 JAN 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 24 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 25 * 80, 80, _text + 595960 /* "      FRAME_1400000_STOP          = ( '2001 SEP 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 26 * 80, 80, _text + 595744 /* "                                      '2001 OCT 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 27 * 80, 80, _text + 595816 /* "                                      '2001 NOV 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 28 * 80, 80, _text + 596032 /* "                                      '2001 DEC 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 29 * 80, 80, _text + 596104 /* "                                      '2000 MAY 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 30 * 80, 80, _text + 590968 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 31 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 32 * 80, 80, _text + 596176 /* "                                      '2000 FEB 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 25 * 80, 80, _text + 595984 /* "      FRAME_1400000_STOP          = ( '2001 SEP 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 26 * 80, 80, _text + 595768 /* "                                      '2001 OCT 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 27 * 80, 80, _text + 595840 /* "                                      '2001 NOV 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 28 * 80, 80, _text + 596056 /* "                                      '2001 DEC 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 29 * 80, 80, _text + 596128 /* "                                      '2000 MAY 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 30 * 80, 80, _text + 590992 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 31 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 32 * 80, 80, _text + 596200 /* "                                      '2000 FEB 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 33 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 34 * 80, 80, _text + 591112 /* "      FRAME_SWITCH1               =  1400001" */, 44);
-        Assign(txtbuf + 35 * 80, 80, _text + 591160 /* "      FRAME_1400001_NAME          =  'SWITCH1'" */, 46);
-        Assign(txtbuf + 36 * 80, 80, _text + 591208 /* "      FRAME_1400001_CLASS         =  6" */, 38);
-        Assign(txtbuf + 37 * 80, 80, _text + 591248 /* "      FRAME_1400001_CLASS_ID      =  1400001" */, 44);
-        Assign(txtbuf + 38 * 80, 80, _text + 596248 /* "      FRAME_1400001_CENTER        =  0" */, 38);
+        Assign(txtbuf + 34 * 80, 80, _text + 591136 /* "      FRAME_SWITCH1               =  1400001" */, 44);
+        Assign(txtbuf + 35 * 80, 80, _text + 591184 /* "      FRAME_1400001_NAME          =  'SWITCH1'" */, 46);
+        Assign(txtbuf + 36 * 80, 80, _text + 591232 /* "      FRAME_1400001_CLASS         =  6" */, 38);
+        Assign(txtbuf + 37 * 80, 80, _text + 591272 /* "      FRAME_1400001_CLASS_ID      =  1400001" */, 44);
+        Assign(txtbuf + 38 * 80, 80, _text + 596272 /* "      FRAME_1400001_CENTER        =  0" */, 38);
         Assign(txtbuf + 39 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 40 * 80, 80, _text + 591336 /* "      FRAME_1400001_ALIGNED_WITH  =  ( 'J2000'," */, 47);
-        Assign(txtbuf + 41 * 80, 80, _text + 596288 /* "                                       'CK_-10001'," */, 51);
-        Assign(txtbuf + 42 * 80, 80, _text + 596344 /* "                                       'CK_-10000'," */, 51);
-        Assign(txtbuf + 43 * 80, 80, _text + 596400 /* "                                       'CK_-9999'," */, 50);
-        Assign(txtbuf + 44 * 80, 80, _text + 596288 /* "                                       'CK_-10001'," */, 51);
-        Assign(txtbuf + 45 * 80, 80, _text + 596344 /* "                                       'CK_-10000'," */, 51);
-        Assign(txtbuf + 46 * 80, 80, _text + 596456 /* "                                       'CK_-9999'  )" */, 52);
+        Assign(txtbuf + 40 * 80, 80, _text + 591360 /* "      FRAME_1400001_ALIGNED_WITH  =  ( 'J2000'," */, 47);
+        Assign(txtbuf + 41 * 80, 80, _text + 596312 /* "                                       'CK_-10001'," */, 51);
+        Assign(txtbuf + 42 * 80, 80, _text + 596368 /* "                                       'CK_-10000'," */, 51);
+        Assign(txtbuf + 43 * 80, 80, _text + 596424 /* "                                       'CK_-9999'," */, 50);
+        Assign(txtbuf + 44 * 80, 80, _text + 596312 /* "                                       'CK_-10001'," */, 51);
+        Assign(txtbuf + 45 * 80, 80, _text + 596368 /* "                                       'CK_-10000'," */, 51);
+        Assign(txtbuf + 46 * 80, 80, _text + 596480 /* "                                       'CK_-9999'  )" */, 52);
         Assign(txtbuf + 47 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 48 * 80, 80, _text + 596512 /* "      FRAME_1400001_START         = ( '1990 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 49 * 80, 80, _text + 596584 /* "                                      '2001 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 50 * 80, 80, _text + 596584 /* "                                      '2001 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 51 * 80, 80, _text + 596584 /* "                                      '2001 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 52 * 80, 80, _text + 596656 /* "                                      '2000 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 53 * 80, 80, _text + 596656 /* "                                      '2000 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 54 * 80, 80, _text + 595888 /* "                                      '2000 JAN 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 48 * 80, 80, _text + 596536 /* "      FRAME_1400001_START         = ( '1990 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 49 * 80, 80, _text + 596608 /* "                                      '2001 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 50 * 80, 80, _text + 596608 /* "                                      '2001 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 51 * 80, 80, _text + 596608 /* "                                      '2001 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 52 * 80, 80, _text + 596680 /* "                                      '2000 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 53 * 80, 80, _text + 596680 /* "                                      '2000 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 54 * 80, 80, _text + 595912 /* "                                      '2000 JAN 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 55 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 56 * 80, 80, _text + 596728 /* "      FRAME_1400001_STOP          = ( '2010 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 57 * 80, 80, _text + 596800 /* "                                      '2001 APR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 58 * 80, 80, _text + 596872 /* "                                      '2001 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 59 * 80, 80, _text + 596944 /* "                                      '2001 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 60 * 80, 80, _text + 590968 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 61 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 62 * 80, 80, _text + 596176 /* "                                      '2000 FEB 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 56 * 80, 80, _text + 596752 /* "      FRAME_1400001_STOP          = ( '2010 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 57 * 80, 80, _text + 596824 /* "                                      '2001 APR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 58 * 80, 80, _text + 596896 /* "                                      '2001 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 59 * 80, 80, _text + 596968 /* "                                      '2001 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 60 * 80, 80, _text + 590992 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 61 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 62 * 80, 80, _text + 596200 /* "                                      '2000 FEB 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 63 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 64 * 80, 80, _text + 591832 /* "      FRAME_SWITCH2               =  1400002" */, 44);
-        Assign(txtbuf + 65 * 80, 80, _text + 591880 /* "      FRAME_1400002_NAME          =  'SWITCH2'" */, 46);
-        Assign(txtbuf + 66 * 80, 80, _text + 591928 /* "      FRAME_1400002_CLASS         =  6" */, 38);
-        Assign(txtbuf + 67 * 80, 80, _text + 591968 /* "      FRAME_1400002_CLASS_ID      =  1400002" */, 44);
-        Assign(txtbuf + 68 * 80, 80, _text + 597016 /* "      FRAME_1400002_CENTER        =  0" */, 38);
-        Assign(txtbuf + 69 * 80, 80, _text + 597056 /* "      FRAME_1400002_ALIGNED_WITH  =  ( 'J2000'," */, 47);
-        Assign(txtbuf + 70 * 80, 80, _text + 596344 /* "                                       'CK_-10000'," */, 51);
-        Assign(txtbuf + 71 * 80, 80, _text + 596456 /* "                                       'CK_-9999'  )" */, 52);
+        Assign(txtbuf + 64 * 80, 80, _text + 591856 /* "      FRAME_SWITCH2               =  1400002" */, 44);
+        Assign(txtbuf + 65 * 80, 80, _text + 591904 /* "      FRAME_1400002_NAME          =  'SWITCH2'" */, 46);
+        Assign(txtbuf + 66 * 80, 80, _text + 591952 /* "      FRAME_1400002_CLASS         =  6" */, 38);
+        Assign(txtbuf + 67 * 80, 80, _text + 591992 /* "      FRAME_1400002_CLASS_ID      =  1400002" */, 44);
+        Assign(txtbuf + 68 * 80, 80, _text + 597040 /* "      FRAME_1400002_CENTER        =  0" */, 38);
+        Assign(txtbuf + 69 * 80, 80, _text + 597080 /* "      FRAME_1400002_ALIGNED_WITH  =  ( 'J2000'," */, 47);
+        Assign(txtbuf + 70 * 80, 80, _text + 596368 /* "                                       'CK_-10000'," */, 51);
+        Assign(txtbuf + 71 * 80, 80, _text + 596480 /* "                                       'CK_-9999'  )" */, 52);
         Assign(txtbuf + 72 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 73 * 80, 80, _text + 592472 /* "      FRAME_SWITCH3               =  1400003" */, 44);
-        Assign(txtbuf + 74 * 80, 80, _text + 592520 /* "      FRAME_1400003_NAME          =  'SWITCH3'" */, 46);
-        Assign(txtbuf + 75 * 80, 80, _text + 592568 /* "      FRAME_1400003_CLASS         =  6" */, 38);
-        Assign(txtbuf + 76 * 80, 80, _text + 592608 /* "      FRAME_1400003_CLASS_ID      =  1400003" */, 44);
-        Assign(txtbuf + 77 * 80, 80, _text + 597104 /* "      FRAME_1400003_CENTER        =  0" */, 38);
-        Assign(txtbuf + 78 * 80, 80, _text + 597144 /* "      FRAME_1400003_ALIGNED_WITH  =  ( 'SWITCH0' )" */, 50);
+        Assign(txtbuf + 73 * 80, 80, _text + 592496 /* "      FRAME_SWITCH3               =  1400003" */, 44);
+        Assign(txtbuf + 74 * 80, 80, _text + 592544 /* "      FRAME_1400003_NAME          =  'SWITCH3'" */, 46);
+        Assign(txtbuf + 75 * 80, 80, _text + 592592 /* "      FRAME_1400003_CLASS         =  6" */, 38);
+        Assign(txtbuf + 76 * 80, 80, _text + 592632 /* "      FRAME_1400003_CLASS_ID      =  1400003" */, 44);
+        Assign(txtbuf + 77 * 80, 80, _text + 597128 /* "      FRAME_1400003_CENTER        =  0" */, 38);
+        Assign(txtbuf + 78 * 80, 80, _text + 597168 /* "      FRAME_1400003_ALIGNED_WITH  =  ( 'SWITCH0' )" */, 50);
         Assign(txtbuf + 79 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 80 * 80, 80, _text + 597200 /* "      FRAME_SWITCH4               =  1400004" */, 44);
-        Assign(txtbuf + 81 * 80, 80, _text + 597248 /* "      FRAME_1400004_NAME          =  'SWITCH4'" */, 46);
-        Assign(txtbuf + 82 * 80, 80, _text + 597296 /* "      FRAME_1400004_CLASS         =  6" */, 38);
-        Assign(txtbuf + 83 * 80, 80, _text + 597336 /* "      FRAME_1400004_CLASS_ID      =  1400004" */, 44);
-        Assign(txtbuf + 84 * 80, 80, _text + 597384 /* "      FRAME_1400004_CENTER        =  0" */, 38);
-        Assign(txtbuf + 85 * 80, 80, _text + 597424 /* "      FRAME_1400004_ALIGNED_WITH  =  ( 'IAU_EARTH'," */, 51);
-        Assign(txtbuf + 86 * 80, 80, _text + 597480 /* "                                       'TK_0'," */, 46);
-        Assign(txtbuf + 87 * 80, 80, _text + 597528 /* "                                       'SWITCH2'," */, 49);
-        Assign(txtbuf + 88 * 80, 80, _text + 597584 /* "                                       'GSE_SWITCH_0' )" */, 55);
+        Assign(txtbuf + 80 * 80, 80, _text + 597224 /* "      FRAME_SWITCH4               =  1400004" */, 44);
+        Assign(txtbuf + 81 * 80, 80, _text + 597272 /* "      FRAME_1400004_NAME          =  'SWITCH4'" */, 46);
+        Assign(txtbuf + 82 * 80, 80, _text + 597320 /* "      FRAME_1400004_CLASS         =  6" */, 38);
+        Assign(txtbuf + 83 * 80, 80, _text + 597360 /* "      FRAME_1400004_CLASS_ID      =  1400004" */, 44);
+        Assign(txtbuf + 84 * 80, 80, _text + 597408 /* "      FRAME_1400004_CENTER        =  0" */, 38);
+        Assign(txtbuf + 85 * 80, 80, _text + 597448 /* "      FRAME_1400004_ALIGNED_WITH  =  ( 'IAU_EARTH'," */, 51);
+        Assign(txtbuf + 86 * 80, 80, _text + 597504 /* "                                       'TK_0'," */, 46);
+        Assign(txtbuf + 87 * 80, 80, _text + 597552 /* "                                       'SWITCH2'," */, 49);
+        Assign(txtbuf + 88 * 80, 80, _text + 597608 /* "                                       'GSE_SWITCH_0' )" */, 55);
         Assign(txtbuf + 89 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 90 * 80, 80, _text + 597640 /* "      FRAME_1400004_START         = ( '2000 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 91 * 80, 80, _text + 590680 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 92 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 93 * 80, 80, _text + 590824 /* "                                      '2000 APR 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 90 * 80, 80, _text + 597664 /* "      FRAME_1400004_START         = ( '2000 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 91 * 80, 80, _text + 590704 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 92 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 93 * 80, 80, _text + 590848 /* "                                      '2000 APR 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 94 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 95 * 80, 80, _text + 597712 /* "      FRAME_1400004_STOP          = ( '2000 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 96 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 97 * 80, 80, _text + 590968 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 98 * 80, 80, _text + 591040 /* "                                      '2000 MAY 1 00:00:00 TDB'  )" */, 66);
+        Assign(txtbuf + 95 * 80, 80, _text + 597736 /* "      FRAME_1400004_STOP          = ( '2000 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 96 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 97 * 80, 80, _text + 590992 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 98 * 80, 80, _text + 591064 /* "                                      '2000 MAY 1 00:00:00 TDB'  )" */, 66);
         Assign(txtbuf + 99 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 100 * 80, 80, _text + 597784 /* "      FRAME_GSE_SWITCH_0              =  1400005" */, 48);
-        Assign(txtbuf + 101 * 80, 80, _text + 597840 /* "      FRAME_1400005_NAME              =  'GSE_SWITCH_0'" */, 55);
-        Assign(txtbuf + 102 * 80, 80, _text + 597896 /* "      FRAME_1400005_CLASS             =  5" */, 42);
-        Assign(txtbuf + 103 * 80, 80, _text + 597944 /* "      FRAME_1400005_CLASS_ID          =  1400005" */, 48);
-        Assign(txtbuf + 104 * 80, 80, _text + 598000 /* "      FRAME_1400005_CENTER            =  'EARTH'" */, 48);
-        Assign(txtbuf + 105 * 80, 80, _text + 598056 /* "      FRAME_1400005_RELATIVE          =  'J2000'" */, 48);
-        Assign(txtbuf + 106 * 80, 80, _text + 598112 /* "      FRAME_1400005_DEF_STYLE         =  'PARAMETERIZED'" */, 56);
-        Assign(txtbuf + 107 * 80, 80, _text + 598176 /* "      FRAME_1400005_FAMILY            =  'TWO-VECTOR'" */, 53);
-        Assign(txtbuf + 108 * 80, 80, _text + 598232 /* "      FRAME_1400005_PRI_AXIS          =  'Z'" */, 44);
-        Assign(txtbuf + 109 * 80, 80, _text + 598280 /* "      FRAME_1400005_PRI_VECTOR_DEF    =  'CONSTANT'" */, 51);
-        Assign(txtbuf + 110 * 80, 80, _text + 598336 /* "      FRAME_1400005_PRI_FRAME         =  'MEAN_ECL_EQ_SWITCH_0'" */, 63);
-        Assign(txtbuf + 111 * 80, 80, _text + 598400 /* "      FRAME_1400005_PRI_SPEC          =  'RECTANGULAR'" */, 54);
-        Assign(txtbuf + 112 * 80, 80, _text + 598456 /* "      FRAME_1400005_PRI_VECTOR        =  ( 0.0 0.0 1.0 )" */, 56);
-        Assign(txtbuf + 113 * 80, 80, _text + 598520 /* "      FRAME_1400005_SEC_AXIS          =  'Y'" */, 44);
-        Assign(txtbuf + 114 * 80, 80, _text + 598568 /* "      FRAME_1400005_SEC_VECTOR_DEF    =  'OBSERVER_TARGET_VELOCITY'" */, 67);
-        Assign(txtbuf + 115 * 80, 80, _text + 598640 /* "      FRAME_1400005_SEC_OBSERVER      =  'EARTH'" */, 48);
-        Assign(txtbuf + 116 * 80, 80, _text + 598696 /* "      FRAME_1400005_SEC_TARGET        =  'SUN'" */, 46);
-        Assign(txtbuf + 117 * 80, 80, _text + 598744 /* "      FRAME_1400005_SEC_ABCORR        =  'NONE'" */, 47);
-        Assign(txtbuf + 118 * 80, 80, _text + 598792 /* "      FRAME_1400005_SEC_FRAME         =  'SWITCH0'" */, 50);
+        Assign(txtbuf + 100 * 80, 80, _text + 597808 /* "      FRAME_GSE_SWITCH_0              =  1400005" */, 48);
+        Assign(txtbuf + 101 * 80, 80, _text + 597864 /* "      FRAME_1400005_NAME              =  'GSE_SWITCH_0'" */, 55);
+        Assign(txtbuf + 102 * 80, 80, _text + 597920 /* "      FRAME_1400005_CLASS             =  5" */, 42);
+        Assign(txtbuf + 103 * 80, 80, _text + 597968 /* "      FRAME_1400005_CLASS_ID          =  1400005" */, 48);
+        Assign(txtbuf + 104 * 80, 80, _text + 598024 /* "      FRAME_1400005_CENTER            =  'EARTH'" */, 48);
+        Assign(txtbuf + 105 * 80, 80, _text + 598080 /* "      FRAME_1400005_RELATIVE          =  'J2000'" */, 48);
+        Assign(txtbuf + 106 * 80, 80, _text + 598136 /* "      FRAME_1400005_DEF_STYLE         =  'PARAMETERIZED'" */, 56);
+        Assign(txtbuf + 107 * 80, 80, _text + 598200 /* "      FRAME_1400005_FAMILY            =  'TWO-VECTOR'" */, 53);
+        Assign(txtbuf + 108 * 80, 80, _text + 598256 /* "      FRAME_1400005_PRI_AXIS          =  'Z'" */, 44);
+        Assign(txtbuf + 109 * 80, 80, _text + 598304 /* "      FRAME_1400005_PRI_VECTOR_DEF    =  'CONSTANT'" */, 51);
+        Assign(txtbuf + 110 * 80, 80, _text + 598360 /* "      FRAME_1400005_PRI_FRAME         =  'MEAN_ECL_EQ_SWITCH_0'" */, 63);
+        Assign(txtbuf + 111 * 80, 80, _text + 598424 /* "      FRAME_1400005_PRI_SPEC          =  'RECTANGULAR'" */, 54);
+        Assign(txtbuf + 112 * 80, 80, _text + 598480 /* "      FRAME_1400005_PRI_VECTOR        =  ( 0.0 0.0 1.0 )" */, 56);
+        Assign(txtbuf + 113 * 80, 80, _text + 598544 /* "      FRAME_1400005_SEC_AXIS          =  'Y'" */, 44);
+        Assign(txtbuf + 114 * 80, 80, _text + 598592 /* "      FRAME_1400005_SEC_VECTOR_DEF    =  'OBSERVER_TARGET_VELOCITY'" */, 67);
+        Assign(txtbuf + 115 * 80, 80, _text + 598664 /* "      FRAME_1400005_SEC_OBSERVER      =  'EARTH'" */, 48);
+        Assign(txtbuf + 116 * 80, 80, _text + 598720 /* "      FRAME_1400005_SEC_TARGET        =  'SUN'" */, 46);
+        Assign(txtbuf + 117 * 80, 80, _text + 598768 /* "      FRAME_1400005_SEC_ABCORR        =  'NONE'" */, 47);
+        Assign(txtbuf + 118 * 80, 80, _text + 598816 /* "      FRAME_1400005_SEC_FRAME         =  'SWITCH0'" */, 50);
         Assign(txtbuf + 119 * 80, 80, _text + 1072 /* " " */, 1);
         Assign(txtbuf + 120 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 121 * 80, 80, _text + 598848 /* "      FRAME_MEAN_ECL_EQ_SWITCH_0  = 1400006" */, 43);
-        Assign(txtbuf + 122 * 80, 80, _text + 598896 /* "      FRAME_1400006_NAME          = 'MEAN_ECL_EQ_SWITCH_0'" */, 58);
-        Assign(txtbuf + 123 * 80, 80, _text + 598960 /* "      FRAME_1400006_CLASS         = 5" */, 37);
-        Assign(txtbuf + 124 * 80, 80, _text + 599000 /* "      FRAME_1400006_CLASS_ID      = 1400006" */, 43);
-        Assign(txtbuf + 125 * 80, 80, _text + 599048 /* "      FRAME_1400006_CENTER        = 'EARTH'" */, 43);
-        Assign(txtbuf + 126 * 80, 80, _text + 599096 /* "      FRAME_1400006_RELATIVE      = 'SWITCH0'" */, 45);
-        Assign(txtbuf + 127 * 80, 80, _text + 599144 /* "      FRAME_1400006_DEF_STYLE     = 'PARAMETERIZED'" */, 51);
-        Assign(txtbuf + 128 * 80, 80, _text + 599200 /* "      FRAME_1400006_FAMILY        = 'MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE'" */, 71);
-        Assign(txtbuf + 129 * 80, 80, _text + 599272 /* "      FRAME_1400006_PREC_MODEL    = 'EARTH_IAU_1976'" */, 52);
-        Assign(txtbuf + 130 * 80, 80, _text + 599328 /* "      FRAME_1400006_OBLIQ_MODEL   = 'EARTH_IAU_1980'" */, 52);
-        Assign(txtbuf + 131 * 80, 80, _text + 599384 /* "      FRAME_1400006_ROTATION_STATE = 'ROTATING'" */, 47);
+        Assign(txtbuf + 121 * 80, 80, _text + 598872 /* "      FRAME_MEAN_ECL_EQ_SWITCH_0  = 1400006" */, 43);
+        Assign(txtbuf + 122 * 80, 80, _text + 598920 /* "      FRAME_1400006_NAME          = 'MEAN_ECL_EQ_SWITCH_0'" */, 58);
+        Assign(txtbuf + 123 * 80, 80, _text + 598984 /* "      FRAME_1400006_CLASS         = 5" */, 37);
+        Assign(txtbuf + 124 * 80, 80, _text + 599024 /* "      FRAME_1400006_CLASS_ID      = 1400006" */, 43);
+        Assign(txtbuf + 125 * 80, 80, _text + 599072 /* "      FRAME_1400006_CENTER        = 'EARTH'" */, 43);
+        Assign(txtbuf + 126 * 80, 80, _text + 599120 /* "      FRAME_1400006_RELATIVE      = 'SWITCH0'" */, 45);
+        Assign(txtbuf + 127 * 80, 80, _text + 599168 /* "      FRAME_1400006_DEF_STYLE     = 'PARAMETERIZED'" */, 51);
+        Assign(txtbuf + 128 * 80, 80, _text + 599224 /* "      FRAME_1400006_FAMILY        = 'MEAN_ECLIPTIC_AND_EQUINOX_OF_DATE'" */, 71);
+        Assign(txtbuf + 129 * 80, 80, _text + 599296 /* "      FRAME_1400006_PREC_MODEL    = 'EARTH_IAU_1976'" */, 52);
+        Assign(txtbuf + 130 * 80, 80, _text + 599352 /* "      FRAME_1400006_OBLIQ_MODEL   = 'EARTH_IAU_1980'" */, 52);
+        Assign(txtbuf + 131 * 80, 80, _text + 599408 /* "      FRAME_1400006_ROTATION_STATE = 'ROTATING'" */, 47);
         Assign(txtbuf + 132 * 80, 80, _text + 1072 /* " " */, 1);
         Assign(txtbuf + 133 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 134 * 80, 80, _text + 599432 /* "      FRAME_TK_0                  = 1400007" */, 43);
-        Assign(txtbuf + 135 * 80, 80, _text + 599480 /* "      FRAME_1400007_NAME          = 'TK_0'" */, 42);
-        Assign(txtbuf + 136 * 80, 80, _text + 599528 /* "      FRAME_1400007_CLASS         = 4" */, 37);
-        Assign(txtbuf + 137 * 80, 80, _text + 599568 /* "      FRAME_1400007_CLASS_ID      = 1400007" */, 43);
-        Assign(txtbuf + 138 * 80, 80, _text + 599616 /* "      FRAME_1400007_CENTER        = 499" */, 39);
-        Assign(txtbuf + 139 * 80, 80, _text + 599656 /* "      TKFRAME_1400007_RELATIVE    = 'SWITCH0'" */, 45);
-        Assign(txtbuf + 140 * 80, 80, _text + 599704 /* "      TKFRAME_1400007_SPEC        = 'MATRIX'" */, 44);
-        Assign(txtbuf + 141 * 80, 80, _text + 599752 /* "      TKFRAME_1400007_MATRIX      = ( -1.0   0.0   0.0" */, 54);
-        Assign(txtbuf + 142 * 80, 80, _text + 599808 /* "                                       0.0  -1.0   0.0" */, 54);
-        Assign(txtbuf + 143 * 80, 80, _text + 599864 /* "                                       0.0   0.0   1.0 )" */, 56);
+        Assign(txtbuf + 134 * 80, 80, _text + 599456 /* "      FRAME_TK_0                  = 1400007" */, 43);
+        Assign(txtbuf + 135 * 80, 80, _text + 599504 /* "      FRAME_1400007_NAME          = 'TK_0'" */, 42);
+        Assign(txtbuf + 136 * 80, 80, _text + 599552 /* "      FRAME_1400007_CLASS         = 4" */, 37);
+        Assign(txtbuf + 137 * 80, 80, _text + 599592 /* "      FRAME_1400007_CLASS_ID      = 1400007" */, 43);
+        Assign(txtbuf + 138 * 80, 80, _text + 599640 /* "      FRAME_1400007_CENTER        = 499" */, 39);
+        Assign(txtbuf + 139 * 80, 80, _text + 599680 /* "      TKFRAME_1400007_RELATIVE    = 'SWITCH0'" */, 45);
+        Assign(txtbuf + 140 * 80, 80, _text + 599728 /* "      TKFRAME_1400007_SPEC        = 'MATRIX'" */, 44);
+        Assign(txtbuf + 141 * 80, 80, _text + 599776 /* "      TKFRAME_1400007_MATRIX      = ( -1.0   0.0   0.0" */, 54);
+        Assign(txtbuf + 142 * 80, 80, _text + 599832 /* "                                       0.0  -1.0   0.0" */, 54);
+        Assign(txtbuf + 143 * 80, 80, _text + 599888 /* "                                       0.0   0.0   1.0 )" */, 56);
         Assign(txtbuf + 144 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 145 * 80, 80, _text + 599928 /* "      FRAME_BOGUS_INERTIAL        =  1400008" */, 44);
-        Assign(txtbuf + 146 * 80, 80, _text + 599976 /* "      FRAME_1400008_NAME          =  'BOGUS_INERTIAL'" */, 53);
-        Assign(txtbuf + 147 * 80, 80, _text + 600032 /* "      FRAME_1400008_CLASS         =  1" */, 38);
-        Assign(txtbuf + 148 * 80, 80, _text + 600072 /* "      FRAME_1400008_CLASS_ID      =  -77" */, 40);
-        Assign(txtbuf + 149 * 80, 80, _text + 600120 /* "      FRAME_1400008_CENTER        =  0" */, 38);
+        Assign(txtbuf + 145 * 80, 80, _text + 599952 /* "      FRAME_BOGUS_INERTIAL        =  1400008" */, 44);
+        Assign(txtbuf + 146 * 80, 80, _text + 600000 /* "      FRAME_1400008_NAME          =  'BOGUS_INERTIAL'" */, 53);
+        Assign(txtbuf + 147 * 80, 80, _text + 600056 /* "      FRAME_1400008_CLASS         =  1" */, 38);
+        Assign(txtbuf + 148 * 80, 80, _text + 600096 /* "      FRAME_1400008_CLASS_ID      =  -77" */, 40);
+        Assign(txtbuf + 149 * 80, 80, _text + 600144 /* "      FRAME_1400008_CENTER        =  0" */, 38);
         Assign(txtbuf + 150 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 151 * 80, 80, _text + 600160 /* "      FRAME_SWITCH_BOGUS_INERTIAL =  1400009" */, 44);
-        Assign(txtbuf + 152 * 80, 80, _text + 600208 /* "      FRAME_1400009_NAME          =  'SWITCH_BOGUS_INERTIAL'" */, 60);
-        Assign(txtbuf + 153 * 80, 80, _text + 600272 /* "      FRAME_1400009_CLASS         =  6" */, 38);
-        Assign(txtbuf + 154 * 80, 80, _text + 600312 /* "      FRAME_1400009_CLASS_ID      =  1400009" */, 44);
-        Assign(txtbuf + 155 * 80, 80, _text + 600360 /* "      FRAME_1400009_CENTER        =  0" */, 38);
-        Assign(txtbuf + 156 * 80, 80, _text + 600400 /* "      FRAME_1400009_ALIGNED_WITH  =  ( 1400008 )" */, 48);
+        Assign(txtbuf + 151 * 80, 80, _text + 600184 /* "      FRAME_SWITCH_BOGUS_INERTIAL =  1400009" */, 44);
+        Assign(txtbuf + 152 * 80, 80, _text + 600232 /* "      FRAME_1400009_NAME          =  'SWITCH_BOGUS_INERTIAL'" */, 60);
+        Assign(txtbuf + 153 * 80, 80, _text + 600296 /* "      FRAME_1400009_CLASS         =  6" */, 38);
+        Assign(txtbuf + 154 * 80, 80, _text + 600336 /* "      FRAME_1400009_CLASS_ID      =  1400009" */, 44);
+        Assign(txtbuf + 155 * 80, 80, _text + 600384 /* "      FRAME_1400009_CENTER        =  0" */, 38);
+        Assign(txtbuf + 156 * 80, 80, _text + 600424 /* "      FRAME_1400009_ALIGNED_WITH  =  ( 1400008 )" */, 48);
         Assign(txtbuf + 157 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 158 * 80, 80, _text + 600456 /* "      FRAME_SWITCH_SINGLE_BASE    =  1400050" */, 44);
-        Assign(txtbuf + 159 * 80, 80, _text + 600504 /* "      FRAME_1400050_NAME          =  'SWITCH_SINGLE_BASE'" */, 57);
-        Assign(txtbuf + 160 * 80, 80, _text + 600568 /* "      FRAME_1400050_CLASS         =  6" */, 38);
-        Assign(txtbuf + 161 * 80, 80, _text + 600608 /* "      FRAME_1400050_CLASS_ID      =  1400050" */, 44);
-        Assign(txtbuf + 162 * 80, 80, _text + 600656 /* "      FRAME_1400050_CENTER        =  -9" */, 39);
-        Assign(txtbuf + 163 * 80, 80, _text + 600696 /* "      FRAME_1400050_ALIGNED_WITH  =  ( 'CK_-9999' )" */, 51);
-        Assign(txtbuf + 164 * 80, 80, _text + 600752 /* "      FRAME_1400050_START         = '2000 JAN 1 00:00:00 TDB'" */, 61);
-        Assign(txtbuf + 165 * 80, 80, _text + 600816 /* "      FRAME_1400050_STOP          = '2000 JAN 2 00:00:00 TDB'" */, 61);
+        Assign(txtbuf + 158 * 80, 80, _text + 600480 /* "      FRAME_SWITCH_SINGLE_BASE    =  1400050" */, 44);
+        Assign(txtbuf + 159 * 80, 80, _text + 600528 /* "      FRAME_1400050_NAME          =  'SWITCH_SINGLE_BASE'" */, 57);
+        Assign(txtbuf + 160 * 80, 80, _text + 600592 /* "      FRAME_1400050_CLASS         =  6" */, 38);
+        Assign(txtbuf + 161 * 80, 80, _text + 600632 /* "      FRAME_1400050_CLASS_ID      =  1400050" */, 44);
+        Assign(txtbuf + 162 * 80, 80, _text + 600680 /* "      FRAME_1400050_CENTER        =  -9" */, 39);
+        Assign(txtbuf + 163 * 80, 80, _text + 600720 /* "      FRAME_1400050_ALIGNED_WITH  =  ( 'CK_-9999' )" */, 51);
+        Assign(txtbuf + 164 * 80, 80, _text + 600776 /* "      FRAME_1400050_START         = '2000 JAN 1 00:00:00 TDB'" */, 61);
+        Assign(txtbuf + 165 * 80, 80, _text + 600840 /* "      FRAME_1400050_STOP          = '2000 JAN 2 00:00:00 TDB'" */, 61);
         Assign(txtbuf + 166 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 167 * 80, 80, _text + 600880 /* "      FRAME_SWITCH_BINARY_GAP     =  1400051" */, 44);
-        Assign(txtbuf + 168 * 80, 80, _text + 600928 /* "      FRAME_1400051_NAME          =  'SWITCH_BINARY_GAP'" */, 56);
-        Assign(txtbuf + 169 * 80, 80, _text + 600992 /* "      FRAME_1400051_CLASS         =  6" */, 38);
-        Assign(txtbuf + 170 * 80, 80, _text + 601032 /* "      FRAME_1400051_CLASS_ID      =  1400051" */, 44);
-        Assign(txtbuf + 171 * 80, 80, _text + 601080 /* "      FRAME_1400051_CENTER        =  -9" */, 39);
-        Assign(txtbuf + 172 * 80, 80, _text + 601120 /* "      FRAME_1400051_ALIGNED_WITH  =  ( 'CK_-9999'," */, 50);
-        Assign(txtbuf + 173 * 80, 80, _text + 601176 /* "                                       'CK_-8888'     )" */, 55);
-        Assign(txtbuf + 174 * 80, 80, _text + 601232 /* "      FRAME_1400051_START         = ( '1980 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 175 * 80, 80, _text + 601304 /* "                                      '2011 SEP 9 01:46:40 TDB' )" */, 65);
-        Assign(txtbuf + 176 * 80, 80, _text + 601376 /* "      FRAME_1400051_STOP          = ( '2011 SEP 9 01:46:40 TDB'," */, 64);
-        Assign(txtbuf + 177 * 80, 80, _text + 601448 /* "                                      '2012 JAN 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 167 * 80, 80, _text + 600904 /* "      FRAME_SWITCH_BINARY_GAP     =  1400051" */, 44);
+        Assign(txtbuf + 168 * 80, 80, _text + 600952 /* "      FRAME_1400051_NAME          =  'SWITCH_BINARY_GAP'" */, 56);
+        Assign(txtbuf + 169 * 80, 80, _text + 601016 /* "      FRAME_1400051_CLASS         =  6" */, 38);
+        Assign(txtbuf + 170 * 80, 80, _text + 601056 /* "      FRAME_1400051_CLASS_ID      =  1400051" */, 44);
+        Assign(txtbuf + 171 * 80, 80, _text + 601104 /* "      FRAME_1400051_CENTER        =  -9" */, 39);
+        Assign(txtbuf + 172 * 80, 80, _text + 601144 /* "      FRAME_1400051_ALIGNED_WITH  =  ( 'CK_-9999'," */, 50);
+        Assign(txtbuf + 173 * 80, 80, _text + 601200 /* "                                       'CK_-8888'     )" */, 55);
+        Assign(txtbuf + 174 * 80, 80, _text + 601256 /* "      FRAME_1400051_START         = ( '1980 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 175 * 80, 80, _text + 601328 /* "                                      '2011 SEP 9 01:46:40 TDB' )" */, 65);
+        Assign(txtbuf + 176 * 80, 80, _text + 601400 /* "      FRAME_1400051_STOP          = ( '2011 SEP 9 01:46:40 TDB'," */, 64);
+        Assign(txtbuf + 177 * 80, 80, _text + 601472 /* "                                      '2012 JAN 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 178 * 80, 80, _text + 1072 /* " " */, 1);
 
-        Assign(txtbuf + 179 * 80, 80, _text + 601520 /* "      FRAME_CK_-8888              = -8888000" */, 44);
-        Assign(txtbuf + 180 * 80, 80, _text + 601568 /* "      FRAME_-8888000_NAME         = 'CK_-8888'" */, 46);
-        Assign(txtbuf + 181 * 80, 80, _text + 601616 /* "      FRAME_-8888000_CLASS        = 3" */, 37);
-        Assign(txtbuf + 182 * 80, 80, _text + 601656 /* "      FRAME_-8888000_CLASS_ID     = -8888" */, 41);
-        Assign(txtbuf + 183 * 80, 80, _text + 601704 /* "      FRAME_-8888000_CENTER       = -9" */, 38);
-        Assign(txtbuf + 184 * 80, 80, _text + 601744 /* "      CK_-8888_SCLK               = -9" */, 38);
+        Assign(txtbuf + 179 * 80, 80, _text + 601544 /* "      FRAME_CK_-8888              = -8888000" */, 44);
+        Assign(txtbuf + 180 * 80, 80, _text + 601592 /* "      FRAME_-8888000_NAME         = 'CK_-8888'" */, 46);
+        Assign(txtbuf + 181 * 80, 80, _text + 601640 /* "      FRAME_-8888000_CLASS        = 3" */, 37);
+        Assign(txtbuf + 182 * 80, 80, _text + 601680 /* "      FRAME_-8888000_CLASS_ID     = -8888" */, 41);
+        Assign(txtbuf + 183 * 80, 80, _text + 601728 /* "      FRAME_-8888000_CENTER       = -9" */, 38);
+        Assign(txtbuf + 184 * 80, 80, _text + 601768 /* "      CK_-8888_SCLK               = -9" */, 38);
 
         Assign(txtbuf + 185 * 80, 80, _TestUtil.BEGTXT(_s1, 10), 10);
         Assign(txtbuf + 186 * 80, 80, _text + 1072 /* " " */, 1);
 
-        if (_SpiceLib.EXISTS(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17))
+        if (_SpiceLib.EXISTS(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17))
         {
-            _TestUtil.KILFIL(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+            _TestUtil.KILFIL(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         }
 
         _SpiceLib.KCLEAR();
 
         *nlines = 187;
-        _TestUtil.TSTTXT(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTTXT(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 0), Arg(&_i2, 1));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -721,7 +721,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -735,12 +735,12 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        if (_SpiceLib.EXISTS(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18))
         {
-            _TestUtil.KILFIL(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
+            _TestUtil.KILFIL(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         }
 
-        _TestUtil._TSTPCK_core(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil._TSTPCK_core(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -754,7 +754,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -768,7 +768,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _TestUtil._TSTSPK_core(_text + 601832 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18, Arg(&_i1, 0), handle);
+        _TestUtil._TSTSPK_core(_text + 601856 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18, Arg(&_i1, 0), handle);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -781,7 +781,7 @@ public unsafe partial class TSpiceMain
         nbases_value = *nbases;
         ni_value = *ni;
         reps_value = *reps;
-        _SpiceLib.FURNSH(_text + 601832 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18);
+        _SpiceLib.FURNSH(_text + 601856 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -799,17 +799,17 @@ public unsafe partial class TSpiceMain
         // Create and load CK and SCLK kernel. The SCLK kernel includes
         // CK frame specifications.
         //
-        if (_SpiceLib.EXISTS(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17))
         {
-            _TestUtil.KILFIL(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
+            _TestUtil.KILFIL(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
         }
 
-        if (_SpiceLib.EXISTS(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18))
         {
-            _TestUtil.KILFIL(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
+            _TestUtil.KILFIL(_text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
         }
 
-        _TestUtil._TSTCK3_core(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17, _text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), ckhan);
+        _TestUtil._TSTCK3_core(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17, _text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), ckhan);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -823,7 +823,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
+        _SpiceLib.FURNSH(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -837,7 +837,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.FURNSH(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
+        _SpiceLib.FURNSH(_text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -872,12 +872,12 @@ public unsafe partial class TSpiceMain
         // Create and load CK with gaps. This CK uses the same SCLK
         // as CK0.
         //
-        if (_SpiceLib.EXISTS(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 601928 /* CK1 = "ZZSWFXFM_test1.bc" */, 17))
         {
-            _TestUtil.KILFIL(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17);
+            _TestUtil.KILFIL(_text + 601928 /* CK1 = "ZZSWFXFM_test1.bc" */, 17);
         }
 
-        _SpiceLib.CKOPN(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17, _text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17, Arg(&_i1, 0), ckhan1);
+        _SpiceLib.CKOPN(_text + 601928 /* CK1 = "ZZSWFXFM_test1.bc" */, 17, _text + 601928 /* CK1 = "ZZSWFXFM_test1.bc" */, 17, Arg(&_i1, 0), ckhan1);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -892,13 +892,13 @@ public unsafe partial class TSpiceMain
         reps_value = *reps;
 
         *ckid = -8888;
-        Assign(segid, 40, _text + 601928 /* "Type 3 segment with gap for -8888" */, 33);
+        Assign(segid, 40, _text + 601952 /* "Type 3 segment with gap for -8888" */, 33);
         *sclkid = -9;
 
         //
         // The start epoch is the end time of the segments of CK0.
         //
-        _SpiceLib.STR2ET(_text + 601968 /* "2011 JAN 01 01:46:40 TDB" */, 24, et0);
+        _SpiceLib.STR2ET(_text + 601992 /* "2011 JAN 01 01:46:40 TDB" */, 24, et0);
         et0_value = *et0;
         *et1 = et1_value;
         *j = j_value;
@@ -928,7 +928,7 @@ public unsafe partial class TSpiceMain
         reps_value = *reps;
 
         *et1 = et1_value;
-        _SpiceLib.STR2ET(_text + 602000 /* "2015 JAN 01 00:00:00 TDB" */, 24, et1);
+        _SpiceLib.STR2ET(_text + 602024 /* "2015 JAN 01 00:00:00 TDB" */, 24, et1);
         et1_value = *et1;
         *et1 = et1_value;
         *j = j_value;
@@ -1015,7 +1015,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 602032 /* "Perform state transformation lookups for each base frame of frame SWITCH0" */, 73);
+        _TestUtil.TCASE(_text + 602056 /* "Perform state transformation lookups for each base frame of frame SWITCH0" */, 73);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1026,7 +1026,7 @@ public unsafe partial class TSpiceMain
         ni_value = 8;
 
         *ni = ni_value;
-        _SpiceLib.GCPOOL(_text + 602112 /* "FRAME_1400000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), ni, n, basbuf, 32, found);
+        _SpiceLib.GCPOOL(_text + 602136 /* "FRAME_1400000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), ni, n, basbuf, 32, found);
         ni_value = *ni;
         *et1 = et1_value;
         *j = j_value;
@@ -1045,7 +1045,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602144 /* "BASBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 602168 /* "BASBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1054,7 +1054,7 @@ public unsafe partial class TSpiceMain
         reps_value = *reps;
 
         *ni = ni_value;
-        _SpiceLib.GCPOOL(_text + 602160 /* "FRAME_1400000_START" */, 19, Arg(&_i1, 1), ni, n, strbuf, 50, found);
+        _SpiceLib.GCPOOL(_text + 602184 /* "FRAME_1400000_START" */, 19, Arg(&_i1, 1), ni, n, strbuf, 50, found);
         ni_value = *ni;
         *et1 = et1_value;
         *j = j_value;
@@ -1073,7 +1073,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602184 /* "STRBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 602208 /* "STRBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1082,7 +1082,7 @@ public unsafe partial class TSpiceMain
         reps_value = *reps;
 
         *ni = ni_value;
-        _SpiceLib.GCPOOL(_text + 602200 /* "FRAME_1400000_STOP" */, 18, Arg(&_i1, 1), ni, n, stpbuf, 50, found);
+        _SpiceLib.GCPOOL(_text + 602224 /* "FRAME_1400000_STOP" */, 18, Arg(&_i1, 1), ni, n, stpbuf, 50, found);
         ni_value = *ni;
         *et1 = et1_value;
         *j = j_value;
@@ -1101,7 +1101,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602224 /* "STPBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 602248 /* "STPBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1154,7 +1154,7 @@ public unsafe partial class TSpiceMain
             //
             // First try a direct call to ZZSWFXFM, then call SXFORM.
             //
-            _SpiceLib.NAMFRM(_text + 602240 /* "SWITCH0" */, 7, framid);
+            _SpiceLib.NAMFRM(_text + 602264 /* "SWITCH0" */, 7, framid);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -1218,7 +1218,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1247,7 +1247,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 602248 /* "SWITCH0 to J2000" */, 16, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 602272 /* "SWITCH0 to J2000" */, 16, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1282,7 +1282,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 602248 /* "SWITCH0 to J2000" */, 16, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 602272 /* "SWITCH0 to J2000" */, 16, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1293,7 +1293,7 @@ public unsafe partial class TSpiceMain
             //
             // Verify that the switch frame is aligned with its base.
             //
-            _SpiceLib.SXFORM(_text + 602240 /* "SWITCH0" */, 7, basnam, 32, et, xform);
+            _SpiceLib.SXFORM(_text + 602264 /* "SWITCH0" */, 7, basnam, 32, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -1314,7 +1314,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(Concat(_s1, 43).Add(_text + 602272 /* "SWITCH0 to " */, 11).Add(basnam, 32).End(&_i1), _i1, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i2, 36), tol, ok);
+            _TestUtil._CHCKAD_core(Concat(_s1, 43).Add(_text + 602296 /* "SWITCH0 to " */, 11).Add(basnam, 32).End(&_i1), _i1, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i2, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1322,7 +1322,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(basnam, 32, _text + 602240 /* "SWITCH0" */, 7, et, xform);
+            _SpiceLib.SXFORM(basnam, 32, _text + 602264 /* "SWITCH0" */, 7, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -1341,7 +1341,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(Concat(_s1, 45).Add(_text + 602288 /* "SWITCH0 from " */, 13).Add(basnam, 32).End(&_i1), _i1, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i2, 36), tol, ok);
+            _TestUtil._CHCKAD_core(Concat(_s1, 45).Add(_text + 602312 /* "SWITCH0 from " */, 13).Add(basnam, 32).End(&_i1), _i1, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i2, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1358,7 +1358,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 602304 /* "Perform state transformation lookups for frame SWITCH0, using times outside of the coverage intervals." */, 102);
+        _TestUtil.TCASE(_text + 602328 /* "Perform state transformation lookups for frame SWITCH0, using times outside of the coverage intervals." */, 102);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1453,7 +1453,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 495128 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 495152 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1501,7 +1501,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602408 /* "FOUND (3)" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 602432 /* "FOUND (3)" */, 9, found, Arg(&_i1, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1517,7 +1517,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 602424 /* "Perform state transformation lookups for frame SWITCH0, using the exact interval time bounds as request times." */, 110);
+        _TestUtil.TCASE(_text + 602448 /* "Perform state transformation lookups for frame SWITCH0, using the exact interval time bounds as request times." */, 110);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1567,7 +1567,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.NAMFRM(_text + 602240 /* "SWITCH0" */, 7, framid);
+            _SpiceLib.NAMFRM(_text + 602264 /* "SWITCH0" */, 7, framid);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -1587,7 +1587,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKSC_core(_text + 602536 /* "(ET0) BASNAM" */, 12, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(_text + 602560 /* "(ET0) BASNAM" */, 12, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1608,7 +1608,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Get state transformation to J2000 at the left endpoint.
                 //
-                _SpiceLib.SXFORM(_text + 602240 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et0, xform);
+                _SpiceLib.SXFORM(_text + 602264 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et0, xform);
                 et0_value = *et0;
                 *et1 = et1_value;
                 *j = j_value;
@@ -1643,7 +1643,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = vtight;
 
-                Assign(label, 80, _text + 602552 /* "XFORM: SWITCH0 to J2000 (#)" */, 27);
+                Assign(label, 80, _text + 602576 /* "XFORM: SWITCH0 to J2000 (#)" */, 27);
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
                 *et1 = et1_value;
                 *j = j_value;
@@ -1674,7 +1674,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Repeat the tests for position transformations.
                 //
-                _SpiceLib.PXFORM(_text + 602240 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et0, rmat);
+                _SpiceLib.PXFORM(_text + 602264 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et0, rmat);
                 et0_value = *et0;
                 *et1 = et1_value;
                 *j = j_value;
@@ -1709,7 +1709,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = vtight;
 
-                Assign(label, 80, _text + 602584 /* "RMAT: SWITCH0 to J2000 (#)" */, 26);
+                Assign(label, 80, _text + 602608 /* "RMAT: SWITCH0 to J2000 (#)" */, 26);
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
                 *et1 = et1_value;
                 *j = j_value;
@@ -1749,7 +1749,7 @@ public unsafe partial class TSpiceMain
                 // Get state transformation to J2000 at the right endpoint.
                 //
                 *et1 = et1_value;
-                _SpiceLib.SXFORM(_text + 602240 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et1, xform);
+                _SpiceLib.SXFORM(_text + 602264 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et1, xform);
                 et1_value = *et1;
                 *et1 = et1_value;
                 *j = j_value;
@@ -1785,7 +1785,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = vtight;
 
-                Assign(label, 80, _text + 602552 /* "XFORM: SWITCH0 to J2000 (#)" */, 27);
+                Assign(label, 80, _text + 602576 /* "XFORM: SWITCH0 to J2000 (#)" */, 27);
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
                 *et1 = et1_value;
                 *j = j_value;
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
                 // Repeat the tests for position transformations.
                 //
                 *et1 = et1_value;
-                _SpiceLib.PXFORM(_text + 602240 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et1, rmat);
+                _SpiceLib.PXFORM(_text + 602264 /* "SWITCH0" */, 7, _text /* "J2000" */, 5, et1, rmat);
                 et1_value = *et1;
                 *et1 = et1_value;
                 *j = j_value;
@@ -1853,7 +1853,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = vtight;
 
-                Assign(label, 80, _text + 602584 /* "RMAT: SWITCH0 to J2000 (#)" */, 26);
+                Assign(label, 80, _text + 602608 /* "RMAT: SWITCH0 to J2000 (#)" */, 26);
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
                 *et1 = et1_value;
                 *j = j_value;
@@ -1891,7 +1891,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 602616 /* "Touch the kernel pool, then perform position transformation lookups for each base frame of frame SWITCH0." */, 105);
+        _TestUtil.TCASE(_text + 602640 /* "Touch the kernel pool, then perform position transformation lookups for each base frame of frame SWITCH0." */, 105);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -1946,7 +1946,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1954,7 +1954,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 602240 /* "SWITCH0" */, 7, basnam, 32, et, rmat);
+            _SpiceLib.PXFORM(_text + 602264 /* "SWITCH0" */, 7, basnam, 32, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -1973,7 +1973,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(Concat(_s1, 42).Add(_text + 602728 /* "SWITCH0 to" */, 10).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(Concat(_s1, 42).Add(_text + 602752 /* "SWITCH0 to" */, 10).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -1981,7 +1981,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(basnam, 32, _text + 602240 /* "SWITCH0" */, 7, et, rmat);
+            _SpiceLib.PXFORM(basnam, 32, _text + 602264 /* "SWITCH0" */, 7, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -2000,7 +2000,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(Concat(_s1, 44).Add(_text + 602744 /* "SWITCH0 from" */, 12).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(Concat(_s1, 44).Add(_text + 602768 /* "SWITCH0 from" */, 12).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -2030,7 +2030,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 602760 /* "Perform position transformation lookups for each base frame of frame SWITCH0" */, 76);
+        _TestUtil.TCASE(_text + 602784 /* "Perform position transformation lookups for each base frame of frame SWITCH0" */, 76);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2083,7 +2083,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
+            _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 75104 /* "!=" */, 2, _text + 1072 /* " " */, 1, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -2091,7 +2091,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 602240 /* "SWITCH0" */, 7, basnam, 32, et, rmat);
+            _SpiceLib.PXFORM(_text + 602264 /* "SWITCH0" */, 7, basnam, 32, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -2110,7 +2110,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(Concat(_s1, 42).Add(_text + 602728 /* "SWITCH0 to" */, 10).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(Concat(_s1, 42).Add(_text + 602752 /* "SWITCH0 to" */, 10).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -2118,7 +2118,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(basnam, 32, _text + 602240 /* "SWITCH0" */, 7, et, rmat);
+            _SpiceLib.PXFORM(basnam, 32, _text + 602264 /* "SWITCH0" */, 7, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -2137,7 +2137,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(Concat(_s1, 44).Add(_text + 602744 /* "SWITCH0 from" */, 12).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
+            _TestUtil._CHCKAD_core(Concat(_s1, 44).Add(_text + 602768 /* "SWITCH0 from" */, 12).Add(basnam, 32).End(&_i1), _i1, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i2, 9), Arg(&_d1, vtight), ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -2167,7 +2167,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 602840 /* "Perform state and position transformation lookups for each base frame of frame SWITCH1" */, 86);
+        _TestUtil.TCASE(_text + 602864 /* "Perform state and position transformation lookups for each base frame of frame SWITCH1" */, 86);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2177,7 +2177,7 @@ public unsafe partial class TSpiceMain
 
         *room = bufsiz;
 
-        _SpiceLib.GCPOOL(_text + 602928 /* "FRAME_1400001_ALIGNED_WITH" */, 26, Arg(&_i1, 1), room, n, basbuf, 32, found);
+        _SpiceLib.GCPOOL(_text + 602952 /* "FRAME_1400001_ALIGNED_WITH" */, 26, Arg(&_i1, 1), room, n, basbuf, 32, found);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2195,7 +2195,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602144 /* "BASBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 602168 /* "BASBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2208,7 +2208,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSI_core(_text + 602960 /* "N (number of bases)" */, 19, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 602984 /* "N (number of bases)" */, 19, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 7), Arg(&_i2, 0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2216,7 +2216,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.GCPOOL(_text + 602984 /* "FRAME_1400001_START" */, 19, Arg(&_i1, 1), room, n, strbuf, 50, found);
+        _SpiceLib.GCPOOL(_text + 603008 /* "FRAME_1400001_START" */, 19, Arg(&_i1, 1), room, n, strbuf, 50, found);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2234,7 +2234,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602184 /* "STRBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 602208 /* "STRBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2242,7 +2242,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.GCPOOL(_text + 603008 /* "FRAME_1400001_STOP" */, 18, Arg(&_i1, 1), room, n, stpbuf, 50, found);
+        _SpiceLib.GCPOOL(_text + 603032 /* "FRAME_1400001_STOP" */, 18, Arg(&_i1, 1), room, n, stpbuf, 50, found);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2260,7 +2260,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKSL_core(_text + 602224 /* "STPBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 602248 /* "STPBUF FOUND" */, 12, found, Arg(&_i1, 1), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2310,7 +2310,7 @@ public unsafe partial class TSpiceMain
         Assign(frname, 32, ckfram, 32);
         Assign(basnam, 32, ckbase, 32);
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2343,7 +2343,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603040 /* "(7) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603064 /* "(7) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2351,7 +2351,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2384,7 +2384,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603056 /* "(7) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603080 /* "(7) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2434,7 +2434,7 @@ public unsafe partial class TSpiceMain
         Assign(frname, 32, ckfram + 1 * 32, 32);
         Assign(basnam, 32, ckbase + 1 * 32, 32);
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2467,7 +2467,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603072 /* "(6) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603096 /* "(6) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2475,7 +2475,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2508,7 +2508,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603088 /* "(6) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603112 /* "(6) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2558,7 +2558,7 @@ public unsafe partial class TSpiceMain
         Assign(frname, 32, ckfram + 2 * 32, 32);
         Assign(basnam, 32, ckbase + 2 * 32, 32);
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2591,7 +2591,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603104 /* "(5) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603128 /* "(5) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2599,7 +2599,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2632,7 +2632,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603120 /* "(5) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603144 /* "(5) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2682,7 +2682,7 @@ public unsafe partial class TSpiceMain
         Assign(frname, 32, ckfram, 32);
         Assign(basnam, 32, ckbase, 32);
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2715,7 +2715,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603136 /* "(4) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603160 /* "(4) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2723,7 +2723,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2756,7 +2756,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603152 /* "(4) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603176 /* "(4) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2807,7 +2807,7 @@ public unsafe partial class TSpiceMain
         Assign(frname, 32, ckfram + 1 * 32, 32);
         Assign(basnam, 32, ckbase + 1 * 32, 32);
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2840,7 +2840,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603168 /* "(3) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603192 /* "(3) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2848,7 +2848,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2881,7 +2881,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603184 /* "(3) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603208 /* "(3) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2932,7 +2932,7 @@ public unsafe partial class TSpiceMain
         Assign(frname, 32, ckfram + 2 * 32, 32);
         Assign(basnam, 32, ckbase + 2 * 32, 32);
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -2965,7 +2965,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603200 /* "(2) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603224 /* "(2) XFORM" */, 9, xform, _text + 1192 /* "=" */, 1, xxform, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -2973,7 +2973,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, basnam, 32, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3006,7 +3006,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603216 /* "(2) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603240 /* "(2) RMAT" */, 8, rmat, _text + 1192 /* "=" */, 1, xrmat, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3054,7 +3054,7 @@ public unsafe partial class TSpiceMain
         //
         // The first base is J2000.
         //
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3073,7 +3073,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603232 /* "(1A) XFORM" */, 10, xform, _text + 1192 /* "=" */, 1, idnt66, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603256 /* "(1A) XFORM" */, 10, xform, _text + 1192 /* "=" */, 1, idnt66, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3081,7 +3081,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3100,7 +3100,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603248 /* "(1A) RMAT" */, 9, rmat, _text + 1192 /* "=" */, 1, idnt33, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603272 /* "(1A) RMAT" */, 9, rmat, _text + 1192 /* "=" */, 1, idnt33, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3146,7 +3146,7 @@ public unsafe partial class TSpiceMain
 
         *et = (et0_value + et1_value) / 2;
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3165,7 +3165,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603264 /* "(1B) XFORM" */, 10, xform, _text + 1192 /* "=" */, 1, idnt66, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603288 /* "(1B) XFORM" */, 10, xform, _text + 1192 /* "=" */, 1, idnt66, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3173,7 +3173,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3192,7 +3192,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603280 /* "(1B) RMAT" */, 9, rmat, _text + 1192 /* "=" */, 1, idnt33, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603304 /* "(1B) RMAT" */, 9, rmat, _text + 1192 /* "=" */, 1, idnt33, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3212,7 +3212,7 @@ public unsafe partial class TSpiceMain
 
         *et = (et0_value + et1_value) / 2;
 
-        _SpiceLib.SXFORM(_text + 603032 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 603056 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3231,7 +3231,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603296 /* "(1C) XFORM" */, 10, xform, _text + 1192 /* "=" */, 1, idnt66, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603320 /* "(1C) XFORM" */, 10, xform, _text + 1192 /* "=" */, 1, idnt66, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3239,7 +3239,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 603032 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, rmat);
+        _SpiceLib.PXFORM(_text + 603056 /* "SWITCH1" */, 7, _text /* "J2000" */, 5, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3258,7 +3258,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKAD_core(_text + 603312 /* "(1C) RMAT" */, 9, rmat, _text + 1192 /* "=" */, 1, idnt33, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 603336 /* "(1C) RMAT" */, 9, rmat, _text + 1192 /* "=" */, 1, idnt33, Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3274,7 +3274,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 603328 /* "Perform state and position transformation lookups for a switch frame that doesn't have time intervals associated with its bases." */, 128);
+        _TestUtil.TCASE(_text + 603352 /* "Perform state and position transformation lookups for a switch frame that doesn't have time intervals associated with its bases." */, 128);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3293,7 +3293,7 @@ public unsafe partial class TSpiceMain
             //
             *et = 0.0;
 
-            _SpiceLib.SXFORM(_text + 603464 /* "SWITCH2" */, 7, _text + 328 /* "GALACTIC" */, 8, et, xform);
+            _SpiceLib.SXFORM(_text + 603488 /* "SWITCH2" */, 7, _text + 328 /* "GALACTIC" */, 8, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3307,7 +3307,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
+            _SpiceLib.SXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3327,7 +3327,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603232 /* "(1A) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603256 /* "(1A) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3335,7 +3335,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603464 /* "SWITCH2" */, 7, _text + 328 /* "GALACTIC" */, 8, et, rmat);
+            _SpiceLib.PXFORM(_text + 603488 /* "SWITCH2" */, 7, _text + 328 /* "GALACTIC" */, 8, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3349,7 +3349,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
+            _SpiceLib.PXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3368,7 +3368,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603248 /* "(1A) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603272 /* "(1A) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3379,7 +3379,7 @@ public unsafe partial class TSpiceMain
             //
             // Set ET to a value not covered by a CK.
             //
-            _SpiceLib.STR2ET(_text + 603472 /* "2050 JAN 1" */, 10, et);
+            _SpiceLib.STR2ET(_text + 603496 /* "2050 JAN 1" */, 10, et);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3393,7 +3393,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 603464 /* "SWITCH2" */, 7, _text /* "J2000" */, 5, et, xform);
+            _SpiceLib.SXFORM(_text + 603488 /* "SWITCH2" */, 7, _text /* "J2000" */, 5, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3413,7 +3413,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603264 /* "(1B) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603288 /* "(1B) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3421,7 +3421,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603464 /* "SWITCH2" */, 7, _text /* "J2000" */, 5, et, rmat);
+            _SpiceLib.PXFORM(_text + 603488 /* "SWITCH2" */, 7, _text /* "J2000" */, 5, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3440,7 +3440,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603280 /* "(1B) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603304 /* "(1B) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3453,7 +3453,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3477,7 +3477,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 603488 /* "Perform state and position transformation lookups for a switch frame that has a switch frame as its base. This frame has no associated time intervals." */, 150);
+        _TestUtil.TCASE(_text + 603512 /* "Perform state and position transformation lookups for a switch frame that has a switch frame as its base. This frame has no associated time intervals." */, 150);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3496,7 +3496,7 @@ public unsafe partial class TSpiceMain
             //
             *et = 0.0;
 
-            _SpiceLib.SXFORM(_text + 603640 /* "SWITCH3" */, 7, _text + 602240 /* "SWITCH0" */, 7, et, xform);
+            _SpiceLib.SXFORM(_text + 603664 /* "SWITCH3" */, 7, _text + 602264 /* "SWITCH0" */, 7, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3516,7 +3516,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603232 /* "(1A) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603256 /* "(1A) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3524,7 +3524,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603640 /* "SWITCH3" */, 7, _text + 602240 /* "SWITCH0" */, 7, et, rmat);
+            _SpiceLib.PXFORM(_text + 603664 /* "SWITCH3" */, 7, _text + 602264 /* "SWITCH0" */, 7, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3543,7 +3543,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603248 /* "(1A) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603272 /* "(1A) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3556,7 +3556,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3580,7 +3580,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 603648 /* "Perform state and position transformation lookups for a switch frame that has as its bases a PCK frame, a TK frame, a switch frame, and a dynamic frame. This frame has associated time intervals." */, 194);
+        _TestUtil.TCASE(_text + 603672 /* "Perform state and position transformation lookups for a switch frame that has as its bases a PCK frame, a TK frame, a switch frame, and a dynamic frame. This frame has associated time intervals." */, 194);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -3594,7 +3594,7 @@ public unsafe partial class TSpiceMain
         // Set ET to a value covered by the first base frame, which is a
         // PCK frame.
         //
-        _SpiceLib.STR2ET(_text + 603848 /* "2000 JAN 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 603872 /* "2000 JAN 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3611,7 +3611,7 @@ public unsafe partial class TSpiceMain
         int _last8 = *nrep;
         for (*i = 1; *i <= _last8; *i += 1)
         {
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, xform);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3645,7 +3645,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603880 /* "(A) XFORM" */, 9, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603904 /* "(A) XFORM" */, 9, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3653,7 +3653,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603872 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, rmat);
+            _SpiceLib.PXFORM(_text + 603896 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3686,7 +3686,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603896 /* "(A) RMAT" */, 8, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603920 /* "(A) RMAT" */, 8, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3699,7 +3699,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3719,7 +3719,7 @@ public unsafe partial class TSpiceMain
         // Set ET to a value covered by the second base frame, which is a
         // TK frame.
         //
-        _SpiceLib.STR2ET(_text + 603912 /* "2000 FEB 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 603936 /* "2000 FEB 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3736,7 +3736,7 @@ public unsafe partial class TSpiceMain
         int _last9 = *nrep;
         for (*i = 1; *i <= _last9; *i += 1)
         {
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, xform);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3750,7 +3750,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 603936 /* "TK_0" */, 4, _text /* "J2000" */, 5, et, xxform);
+            _SpiceLib.SXFORM(_text + 603960 /* "TK_0" */, 4, _text /* "J2000" */, 5, et, xxform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3770,7 +3770,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603944 /* "(B) XFORM" */, 9, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603968 /* "(B) XFORM" */, 9, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3778,7 +3778,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603872 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, rmat);
+            _SpiceLib.PXFORM(_text + 603896 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3792,7 +3792,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603936 /* "TK_0" */, 4, _text /* "J2000" */, 5, et, xrmat);
+            _SpiceLib.PXFORM(_text + 603960 /* "TK_0" */, 4, _text /* "J2000" */, 5, et, xrmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3811,7 +3811,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603960 /* "(B) RMAT" */, 8, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603984 /* "(B) RMAT" */, 8, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3824,7 +3824,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -3844,7 +3844,7 @@ public unsafe partial class TSpiceMain
         // Set ET to a value covered by the third base frame, which is a
         // switch frame.
         //
-        _SpiceLib.STR2ET(_text + 603976 /* "2000 MAR 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 604000 /* "2000 MAR 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -3861,7 +3861,7 @@ public unsafe partial class TSpiceMain
         int _last10 = *nrep;
         for (*i = 1; *i <= _last10; *i += 1)
         {
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 603464 /* "SWITCH2" */, 7, et, xform);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 603488 /* "SWITCH2" */, 7, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3881,7 +3881,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603296 /* "(1C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603320 /* "(1C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3889,7 +3889,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 328 /* "GALACTIC" */, 8, et, xform);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 328 /* "GALACTIC" */, 8, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3903,34 +3903,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
-            *et1 = et1_value;
-            *j = j_value;
-            *nbases = nbases_value;
-            *ni = ni_value;
-            *reps = reps_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            et0_value = *et0;
-            et1_value = *et1;
-            j_value = *j;
-            nbases_value = *nbases;
-            ni_value = *ni;
-            reps_value = *reps;
-
-            *et1 = et1_value;
-            *j = j_value;
-            *nbases = nbases_value;
-            *ni = ni_value;
-            *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 604000 /* "(2C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
-            et0_value = *et0;
-            et1_value = *et1;
-            j_value = *j;
-            nbases_value = *nbases;
-            ni_value = *ni;
-            reps_value = *reps;
-
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 603464 /* "SWITCH2" */, 7, et, xform);
+            _SpiceLib.SXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3949,7 +3922,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 604016 /* "(3C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 604024 /* "(2C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3957,7 +3930,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 603464 /* "SWITCH2" */, 7, et, rmat);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 603488 /* "SWITCH2" */, 7, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -3976,7 +3949,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603312 /* "(1C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 604040 /* "(3C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -3984,21 +3957,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 328 /* "GALACTIC" */, 8, et, rmat);
-            *et1 = et1_value;
-            *j = j_value;
-            *nbases = nbases_value;
-            *ni = ni_value;
-            *reps = reps_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            et0_value = *et0;
-            et1_value = *et1;
-            j_value = *j;
-            nbases_value = *nbases;
-            ni_value = *ni;
-            reps_value = *reps;
-
-            _SpiceLib.PXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
+            _SpiceLib.PXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 603488 /* "SWITCH2" */, 7, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4017,7 +3976,48 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 604032 /* "(2C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603336 /* "(1C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
+            et0_value = *et0;
+            et1_value = *et1;
+            j_value = *j;
+            nbases_value = *nbases;
+            ni_value = *ni;
+            reps_value = *reps;
+
+            _SpiceLib.PXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 328 /* "GALACTIC" */, 8, et, rmat);
+            *et1 = et1_value;
+            *j = j_value;
+            *nbases = nbases_value;
+            *ni = ni_value;
+            *reps = reps_value;
+            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            et0_value = *et0;
+            et1_value = *et1;
+            j_value = *j;
+            nbases_value = *nbases;
+            ni_value = *ni;
+            reps_value = *reps;
+
+            _SpiceLib.PXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
+            *et1 = et1_value;
+            *j = j_value;
+            *nbases = nbases_value;
+            *ni = ni_value;
+            *reps = reps_value;
+            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            et0_value = *et0;
+            et1_value = *et1;
+            j_value = *j;
+            nbases_value = *nbases;
+            ni_value = *ni;
+            reps_value = *reps;
+
+            *et1 = et1_value;
+            *j = j_value;
+            *nbases = nbases_value;
+            *ni = ni_value;
+            *reps = reps_value;
+            _TestUtil._CHCKAD_core(_text + 604056 /* "(2C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -4030,7 +4030,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -4050,7 +4050,7 @@ public unsafe partial class TSpiceMain
         // Set ET to a value covered by the fourth base frame, which is a
         // dynamic frame.
         //
-        _SpiceLib.STR2ET(_text + 593184 /* "2000 APR 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 593208 /* "2000 APR 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -4067,7 +4067,7 @@ public unsafe partial class TSpiceMain
         int _last11 = *nrep;
         for (*i = 1; *i <= _last11; *i += 1)
         {
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 604048 /* "GSE_SWITCH_0" */, 12, et, xform);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 604072 /* "GSE_SWITCH_0" */, 12, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4087,7 +4087,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603296 /* "(1C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603320 /* "(1C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -4095,7 +4095,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 603872 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, xform);
+            _SpiceLib.SXFORM(_text + 603896 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, xform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4109,34 +4109,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 604048 /* "GSE_SWITCH_0" */, 12, _text /* "J2000" */, 5, et, xxform);
-            *et1 = et1_value;
-            *j = j_value;
-            *nbases = nbases_value;
-            *ni = ni_value;
-            *reps = reps_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            et0_value = *et0;
-            et1_value = *et1;
-            j_value = *j;
-            nbases_value = *nbases;
-            ni_value = *ni;
-            reps_value = *reps;
-
-            *et1 = et1_value;
-            *j = j_value;
-            *nbases = nbases_value;
-            *ni = ni_value;
-            *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 604000 /* "(2C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
-            et0_value = *et0;
-            et1_value = *et1;
-            j_value = *j;
-            nbases_value = *nbases;
-            ni_value = *ni;
-            reps_value = *reps;
-
-            _SpiceLib.PXFORM(_text + 603872 /* "SWITCH4" */, 7, _text + 604048 /* "GSE_SWITCH_0" */, 12, et, rmat);
+            _SpiceLib.SXFORM(_text + 604072 /* "GSE_SWITCH_0" */, 12, _text /* "J2000" */, 5, et, xxform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4155,7 +4128,7 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 603312 /* "(1C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 604024 /* "(2C) XFORM" */, 10, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -4163,21 +4136,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 603872 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, rmat);
-            *et1 = et1_value;
-            *j = j_value;
-            *nbases = nbases_value;
-            *ni = ni_value;
-            *reps = reps_value;
-            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            et0_value = *et0;
-            et1_value = *et1;
-            j_value = *j;
-            nbases_value = *nbases;
-            ni_value = *ni;
-            reps_value = *reps;
-
-            _SpiceLib.PXFORM(_text + 604048 /* "GSE_SWITCH_0" */, 12, _text /* "J2000" */, 5, et, xrmat);
+            _SpiceLib.PXFORM(_text + 603896 /* "SWITCH4" */, 7, _text + 604072 /* "GSE_SWITCH_0" */, 12, et, rmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4196,7 +4155,48 @@ public unsafe partial class TSpiceMain
             *nbases = nbases_value;
             *ni = ni_value;
             *reps = reps_value;
-            _TestUtil._CHCKAD_core(_text + 604032 /* "(2C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
+            _TestUtil._CHCKAD_core(_text + 603336 /* "(1C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, idnt33, Arg(&_i1, 9), tol, ok);
+            et0_value = *et0;
+            et1_value = *et1;
+            j_value = *j;
+            nbases_value = *nbases;
+            ni_value = *ni;
+            reps_value = *reps;
+
+            _SpiceLib.PXFORM(_text + 603896 /* "SWITCH4" */, 7, _text /* "J2000" */, 5, et, rmat);
+            *et1 = et1_value;
+            *j = j_value;
+            *nbases = nbases_value;
+            *ni = ni_value;
+            *reps = reps_value;
+            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            et0_value = *et0;
+            et1_value = *et1;
+            j_value = *j;
+            nbases_value = *nbases;
+            ni_value = *ni;
+            reps_value = *reps;
+
+            _SpiceLib.PXFORM(_text + 604072 /* "GSE_SWITCH_0" */, 12, _text /* "J2000" */, 5, et, xrmat);
+            *et1 = et1_value;
+            *j = j_value;
+            *nbases = nbases_value;
+            *ni = ni_value;
+            *reps = reps_value;
+            _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+            et0_value = *et0;
+            et1_value = *et1;
+            j_value = *j;
+            nbases_value = *nbases;
+            ni_value = *ni;
+            reps_value = *reps;
+
+            *et1 = et1_value;
+            *j = j_value;
+            *nbases = nbases_value;
+            *ni = ni_value;
+            *reps = reps_value;
+            _TestUtil._CHCKAD_core(_text + 604056 /* "(2C) RMAT" */, 9, rmat, _text + 3432 /* "~" */, 1, xrmat, Arg(&_i1, 9), tol, ok);
             et0_value = *et0;
             et1_value = *et1;
             j_value = *j;
@@ -4209,7 +4209,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Touch the kernel pool by re-loading FK0.
                 //
-                _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+                _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
                 *et1 = et1_value;
                 *j = j_value;
                 *nbases = nbases_value;
@@ -4233,7 +4233,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 604064 /* "Create a switch frame having the maximum number of base frame intervals." */, 72);
+        _TestUtil.TCASE(_text + 604088 /* "Create a switch frame having the maximum number of base frame intervals." */, 72);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -4247,11 +4247,11 @@ public unsafe partial class TSpiceMain
         //
         nbases_value = 15000;
 
-        _SpiceLib.PIPOOL(_text + 593336 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400010));
-        _SpiceLib.PCPOOL(_text + 593360 /* "FRAME_1400010_NAME" */, 18, Arg(&_i1, 1), _text + 593384 /* "SWITCH_MAXBASE" */, 14);
-        _SpiceLib.PIPOOL(_text + 593400 /* "FRAME_1400010_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 593424 /* "FRAME_1400010_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400010));
-        _SpiceLib.PIPOOL(_text + 593448 /* "FRAME_1400010_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593360 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400010));
+        _SpiceLib.PCPOOL(_text + 593384 /* "FRAME_1400010_NAME" */, 18, Arg(&_i1, 1), _text + 593408 /* "SWITCH_MAXBASE" */, 14);
+        _SpiceLib.PIPOOL(_text + 593424 /* "FRAME_1400010_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 593448 /* "FRAME_1400010_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400010));
+        _SpiceLib.PIPOOL(_text + 593472 /* "FRAME_1400010_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -4273,7 +4273,7 @@ public unsafe partial class TSpiceMain
         nbases_value = *nbases;
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 593472 /* "FRAME_1400010_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 593496 /* "FRAME_1400010_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -4299,10 +4299,10 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 593504 /* "FRAME_1400010_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 593528 /* "FRAME_1400010_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 593528 /* "FRAME_1400010_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 593552 /* "FRAME_1400010_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -4374,7 +4374,7 @@ public unsafe partial class TSpiceMain
                         *et = dstpbf[*i - 1];
                     }
 
-                    _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 593384 /* "SWITCH_MAXBASE" */, 14, et, xform);
+                    _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 593408 /* "SWITCH_MAXBASE" */, 14, et, xform);
                     *et1 = et1_value;
                     *j = j_value;
                     *nbases = nbases_value;
@@ -4412,7 +4412,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 604144 /* "Fill the system with the maximum number of switch frames." */, 57);
+        _TestUtil.TCASE(_text + 604168 /* "Fill the system with the maximum number of switch frames." */, 57);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -4429,7 +4429,7 @@ public unsafe partial class TSpiceMain
         int _last16 = *nframs;
         for (*i = 1; *i <= _last16; *i += 1)
         {
-            Assign(frname, 32, _text + 604208 /* "SWITCH_MAXFRM_#" */, 15);
+            Assign(frname, 32, _text + 604232 /* "SWITCH_MAXFRM_#" */, 15);
             _SpiceLib.REPMI(frname, 32, _text + 1000 /* "#" */, 1, i, frname, 32);
             *et1 = et1_value;
             *j = j_value;
@@ -4446,7 +4446,7 @@ public unsafe partial class TSpiceMain
 
             *framid = 1500000 + *i;
 
-            _SpiceLib.PIPOOL(Concat(_s1, 38).Add(_text + 604224 /* "FRAME_" */, 6).Add(frname, 32).End(&_i1), _i1, Arg(&_i2, 1), framid);
+            _SpiceLib.PIPOOL(Concat(_s1, 38).Add(_text + 604248 /* "FRAME_" */, 6).Add(frname, 32).End(&_i1), _i1, Arg(&_i2, 1), framid);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4460,7 +4460,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517640 /* "FRAME_#_NAME" */, 12);
+            Assign(kvname, 32, _text + 517664 /* "FRAME_#_NAME" */, 12);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), frname, 32);
             *et1 = et1_value;
@@ -4476,7 +4476,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517656 /* "FRAME_#_CLASS" */, 13);
+            Assign(kvname, 32, _text + 517680 /* "FRAME_#_CLASS" */, 13);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 6));
             *et1 = et1_value;
@@ -4492,7 +4492,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517672 /* "FRAME_#_CLASS_ID" */, 16);
+            Assign(kvname, 32, _text + 517696 /* "FRAME_#_CLASS_ID" */, 16);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), framid);
             *et1 = et1_value;
@@ -4508,7 +4508,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517696 /* "FRAME_#_CENTER" */, 14);
+            Assign(kvname, 32, _text + 517720 /* "FRAME_#_CENTER" */, 14);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 0));
             *et1 = et1_value;
@@ -4524,9 +4524,9 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 604232 /* "FRAME_#_ALIGNED_WITH" */, 20);
+            Assign(kvname, 32, _text + 604256 /* "FRAME_#_ALIGNED_WITH" */, 20);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
-            _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 595320 /* "CK_-9999" */, 8);
+            _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 595344 /* "CK_-9999" */, 8);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4604,7 +4604,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
+            _SpiceLib.SXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4671,7 +4671,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
+            _SpiceLib.PXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4708,7 +4708,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 604256 /* "Create more than the maximum number of switch frames that can be buffered. It should still be possible to access all of these frames." */, 133);
+        _TestUtil.TCASE(_text + 604280 /* "Create more than the maximum number of switch frames that can be buffered. It should still be possible to access all of these frames." */, 133);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -4725,7 +4725,7 @@ public unsafe partial class TSpiceMain
         int _last18 = *nframs;
         for (*i = 1; *i <= _last18; *i += 1)
         {
-            Assign(frname, 32, _text + 604208 /* "SWITCH_MAXFRM_#" */, 15);
+            Assign(frname, 32, _text + 604232 /* "SWITCH_MAXFRM_#" */, 15);
             _SpiceLib.REPMI(frname, 32, _text + 1000 /* "#" */, 1, i, frname, 32);
             *et1 = et1_value;
             *j = j_value;
@@ -4742,7 +4742,7 @@ public unsafe partial class TSpiceMain
 
             *framid = 1600000 + *i;
 
-            _SpiceLib.PIPOOL(Concat(_s1, 38).Add(_text + 604224 /* "FRAME_" */, 6).Add(frname, 32).End(&_i1), _i1, Arg(&_i2, 1), framid);
+            _SpiceLib.PIPOOL(Concat(_s1, 38).Add(_text + 604248 /* "FRAME_" */, 6).Add(frname, 32).End(&_i1), _i1, Arg(&_i2, 1), framid);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4756,7 +4756,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517640 /* "FRAME_#_NAME" */, 12);
+            Assign(kvname, 32, _text + 517664 /* "FRAME_#_NAME" */, 12);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), frname, 32);
             *et1 = et1_value;
@@ -4772,7 +4772,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517656 /* "FRAME_#_CLASS" */, 13);
+            Assign(kvname, 32, _text + 517680 /* "FRAME_#_CLASS" */, 13);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 6));
             *et1 = et1_value;
@@ -4788,7 +4788,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517672 /* "FRAME_#_CLASS_ID" */, 16);
+            Assign(kvname, 32, _text + 517696 /* "FRAME_#_CLASS_ID" */, 16);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), framid);
             *et1 = et1_value;
@@ -4804,7 +4804,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 517696 /* "FRAME_#_CENTER" */, 14);
+            Assign(kvname, 32, _text + 517720 /* "FRAME_#_CENTER" */, 14);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
             _SpiceLib.PIPOOL(kvname, 32, Arg(&_i1, 1), Arg(&_i2, 0));
             *et1 = et1_value;
@@ -4820,9 +4820,9 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            Assign(kvname, 32, _text + 604232 /* "FRAME_#_ALIGNED_WITH" */, 20);
+            Assign(kvname, 32, _text + 604256 /* "FRAME_#_ALIGNED_WITH" */, 20);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, framid, kvname, 32);
-            _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 595320 /* "CK_-9999" */, 8);
+            _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 595344 /* "CK_-9999" */, 8);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4900,7 +4900,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.SXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
+            _SpiceLib.SXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xxform);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -4967,7 +4967,7 @@ public unsafe partial class TSpiceMain
             ni_value = *ni;
             reps_value = *reps;
 
-            _SpiceLib.PXFORM(_text + 595320 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
+            _SpiceLib.PXFORM(_text + 595344 /* "CK_-9999" */, 8, _text + 328 /* "GALACTIC" */, 8, et, xrmat);
             *et1 = et1_value;
             *j = j_value;
             *nbases = nbases_value;
@@ -5004,7 +5004,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 604392 /* "Binary search test: create sequence of intervals with increasing start times and singleton overlap. Odd-indexed intervals map to J2000 and even-indexed intervals map to the frame GALACTIC." */, 188);
+        _TestUtil.TCASE(_text + 604416 /* "Binary search test: create sequence of intervals with increasing start times and singleton overlap. Odd-indexed intervals map to J2000 and even-indexed intervals map to the frame GALACTIC." */, 188);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5017,7 +5017,7 @@ public unsafe partial class TSpiceMain
         // these frames, so our new specification doesn't start at node 1.
         // Use of the frames must follow kernel pool updates.
         //
-        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5031,11 +5031,11 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PIPOOL(_text + 604584 /* "FRAME_SWITCH_BINARY" */, 19, Arg(&_i1, 1), Arg(&_i2, 1700000));
-        _SpiceLib.PCPOOL(_text + 604608 /* "FRAME_1700000_NAME" */, 18, Arg(&_i1, 1), _text + 604632 /* "SWITCH_BINARY" */, 13);
-        _SpiceLib.PIPOOL(_text + 604648 /* "FRAME_1700000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 604672 /* "FRAME_1700000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1700000));
-        _SpiceLib.PIPOOL(_text + 604696 /* "FRAME_1700000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 604608 /* "FRAME_SWITCH_BINARY" */, 19, Arg(&_i1, 1), Arg(&_i2, 1700000));
+        _SpiceLib.PCPOOL(_text + 604632 /* "FRAME_1700000_NAME" */, 18, Arg(&_i1, 1), _text + 604656 /* "SWITCH_BINARY" */, 13);
+        _SpiceLib.PIPOOL(_text + 604672 /* "FRAME_1700000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 604696 /* "FRAME_1700000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1700000));
+        _SpiceLib.PIPOOL(_text + 604720 /* "FRAME_1700000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5065,7 +5065,7 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 604720 /* "FRAME_1700000_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 604744 /* "FRAME_1700000_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5091,10 +5091,10 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 604752 /* "FRAME_1700000_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 604776 /* "FRAME_1700000_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 604776 /* "FRAME_1700000_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 604800 /* "FRAME_1700000_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5113,7 +5113,7 @@ public unsafe partial class TSpiceMain
         // Use other switch frames. This will populate the switch frame
         // database of ZZSWFXFM.
         //
-        _SpiceLib.SXFORM(_text + 602240 /* "SWITCH0" */, 7, _text + 603032 /* "SWITCH1" */, 7, Arg(&_d1, 0.0), xform);
+        _SpiceLib.SXFORM(_text + 602264 /* "SWITCH0" */, 7, _text + 603056 /* "SWITCH1" */, 7, Arg(&_d1, 0.0), xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5127,7 +5127,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 603464 /* "SWITCH2" */, 7, _text + 603872 /* "SWITCH4" */, 7, Arg(&_d1, 0.0), xform);
+        _SpiceLib.SXFORM(_text + 603488 /* "SWITCH2" */, 7, _text + 603896 /* "SWITCH4" */, 7, Arg(&_d1, 0.0), xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5141,7 +5141,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 603464 /* "SWITCH2" */, 7, _text + 604048 /* "GSE_SWITCH_0" */, 12, Arg(&_d1, 0.0), xform);
+        _SpiceLib.SXFORM(_text + 603488 /* "SWITCH2" */, 7, _text + 604072 /* "GSE_SWITCH_0" */, 12, Arg(&_d1, 0.0), xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5185,7 +5185,7 @@ public unsafe partial class TSpiceMain
                         *et = dstpbf[*i - 1];
                     }
 
-                    _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 604632 /* "SWITCH_BINARY" */, 13, et, xform);
+                    _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 604656 /* "SWITCH_BINARY" */, 13, et, xform);
                     *et1 = et1_value;
                     *j = j_value;
                     *nbases = nbases_value;
@@ -5224,7 +5224,7 @@ public unsafe partial class TSpiceMain
                         *nbases = nbases_value;
                         *ni = ni_value;
                         *reps = reps_value;
-                        _TestUtil._CHCKAD_core(_text + 604800 /* "a XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+                        _TestUtil._CHCKAD_core(_text + 604824 /* "a XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
                         et0_value = *et0;
                         et1_value = *et1;
                         j_value = *j;
@@ -5262,7 +5262,7 @@ public unsafe partial class TSpiceMain
                                 *nbases = nbases_value;
                                 *ni = ni_value;
                                 *reps = reps_value;
-                                _TestUtil._CHCKAD_core(_text + 604800 /* "a XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+                                _TestUtil._CHCKAD_core(_text + 604824 /* "a XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
                                 et0_value = *et0;
                                 et1_value = *et1;
                                 j_value = *j;
@@ -5277,7 +5277,7 @@ public unsafe partial class TSpiceMain
                                 *nbases = nbases_value;
                                 *ni = ni_value;
                                 *reps = reps_value;
-                                _TestUtil._CHCKAD_core(_text + 604808 /* "b XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+                                _TestUtil._CHCKAD_core(_text + 604832 /* "b XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
                                 et0_value = *et0;
                                 et1_value = *et1;
                                 j_value = *j;
@@ -5295,7 +5295,7 @@ public unsafe partial class TSpiceMain
                                 *nbases = nbases_value;
                                 *ni = ni_value;
                                 *reps = reps_value;
-                                _TestUtil._CHCKAD_core(_text + 604816 /* "c XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
+                                _TestUtil._CHCKAD_core(_text + 604840 /* "c XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, idnt66, Arg(&_i1, 36), tol, ok);
                                 et0_value = *et0;
                                 et1_value = *et1;
                                 j_value = *j;
@@ -5324,7 +5324,7 @@ public unsafe partial class TSpiceMain
                                 *nbases = nbases_value;
                                 *ni = ni_value;
                                 *reps = reps_value;
-                                _TestUtil._CHCKAD_core(_text + 604824 /* "d XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+                                _TestUtil._CHCKAD_core(_text + 604848 /* "d XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
                                 et0_value = *et0;
                                 et1_value = *et1;
                                 j_value = *j;
@@ -5383,7 +5383,7 @@ public unsafe partial class TSpiceMain
         //
         *et = dstrbf[0] - 1.0;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 604632 /* "SWITCH_BINARY" */, 13, et, xform);
+        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 604656 /* "SWITCH_BINARY" */, 13, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5399,7 +5399,7 @@ public unsafe partial class TSpiceMain
 
         *et = dstpbf[nbases_value - 1] + 1.0;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 604632 /* "SWITCH_BINARY" */, 13, et, xform);
+        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 604656 /* "SWITCH_BINARY" */, 13, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5421,7 +5421,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 604832 /* "Binary search test: create sequence of disjoint intervals with increasing start times. Odd-indexed intervals map to CK_-10000 and even-indexed intervals map to the frame CK_-9999." */, 179);
+        _TestUtil.TCASE(_text + 604856 /* "Binary search test: create sequence of disjoint intervals with increasing start times. Odd-indexed intervals map to CK_-10000 and even-indexed intervals map to the frame CK_-9999." */, 179);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5434,7 +5434,7 @@ public unsafe partial class TSpiceMain
         // these frames, so our new specification doesn't start at node 1.
         // Use of the frames must follow kernel pool updates.
         //
-        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5448,11 +5448,11 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PIPOOL(_text + 605016 /* "FRAME_SWITCH_BINARY2" */, 20, Arg(&_i1, 1), Arg(&_i2, 1800000));
-        _SpiceLib.PCPOOL(_text + 605040 /* "FRAME_1800000_NAME" */, 18, Arg(&_i1, 1), _text + 605064 /* "SWITCH_BINARY2" */, 14);
-        _SpiceLib.PIPOOL(_text + 605080 /* "FRAME_1800000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 605104 /* "FRAME_1800000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1800000));
-        _SpiceLib.PIPOOL(_text + 605128 /* "FRAME_1800000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 605040 /* "FRAME_SWITCH_BINARY2" */, 20, Arg(&_i1, 1), Arg(&_i2, 1800000));
+        _SpiceLib.PCPOOL(_text + 605064 /* "FRAME_1800000_NAME" */, 18, Arg(&_i1, 1), _text + 605088 /* "SWITCH_BINARY2" */, 14);
+        _SpiceLib.PIPOOL(_text + 605104 /* "FRAME_1800000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 605128 /* "FRAME_1800000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1800000));
+        _SpiceLib.PIPOOL(_text + 605152 /* "FRAME_1800000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5482,7 +5482,7 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 605152 /* "FRAME_1800000_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 605176 /* "FRAME_1800000_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5508,10 +5508,10 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605184 /* "FRAME_1800000_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 605208 /* "FRAME_1800000_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605208 /* "FRAME_1800000_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 605232 /* "FRAME_1800000_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5530,7 +5530,7 @@ public unsafe partial class TSpiceMain
         // Use other switch frames. This will populate the switch frame
         // database of ZZSWFXFM.
         //
-        _SpiceLib.SXFORM(_text + 602240 /* "SWITCH0" */, 7, _text + 603032 /* "SWITCH1" */, 7, Arg(&_d1, 0.0), xform);
+        _SpiceLib.SXFORM(_text + 602264 /* "SWITCH0" */, 7, _text + 603056 /* "SWITCH1" */, 7, Arg(&_d1, 0.0), xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5544,7 +5544,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 603464 /* "SWITCH2" */, 7, _text + 603872 /* "SWITCH4" */, 7, Arg(&_d1, 0.0), xform);
+        _SpiceLib.SXFORM(_text + 603488 /* "SWITCH2" */, 7, _text + 603896 /* "SWITCH4" */, 7, Arg(&_d1, 0.0), xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5558,7 +5558,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 603464 /* "SWITCH2" */, 7, _text + 604048 /* "GSE_SWITCH_0" */, 12, Arg(&_d1, 0.0), xform);
+        _SpiceLib.SXFORM(_text + 603488 /* "SWITCH2" */, 7, _text + 604072 /* "GSE_SWITCH_0" */, 12, Arg(&_d1, 0.0), xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5607,7 +5607,7 @@ public unsafe partial class TSpiceMain
                         *et = dstrbf[*i - 1] - 0.5;
                     }
 
-                    _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 605064 /* "SWITCH_BINARY2" */, 14, et, xform);
+                    _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 605088 /* "SWITCH_BINARY2" */, 14, et, xform);
 
                     if (j_value == 4)
                     {
@@ -5641,7 +5641,7 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.ODD(i))
                         {
-                            _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 595336 /* "CK_-10000" */, 9, et, xxform);
+                            _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 595360 /* "CK_-10000" */, 9, et, xxform);
                             *et1 = et1_value;
                             *j = j_value;
                             *nbases = nbases_value;
@@ -5660,7 +5660,7 @@ public unsafe partial class TSpiceMain
                             *nbases = nbases_value;
                             *ni = ni_value;
                             *reps = reps_value;
-                            _TestUtil._CHCKAD_core(_text + 604800 /* "a XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+                            _TestUtil._CHCKAD_core(_text + 604824 /* "a XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
                             et0_value = *et0;
                             et1_value = *et1;
                             j_value = *j;
@@ -5670,7 +5670,7 @@ public unsafe partial class TSpiceMain
                         }
                         else
                         {
-                            _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 595320 /* "CK_-9999" */, 8, et, xxform);
+                            _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 595344 /* "CK_-9999" */, 8, et, xxform);
                             *et1 = et1_value;
                             *j = j_value;
                             *nbases = nbases_value;
@@ -5689,7 +5689,7 @@ public unsafe partial class TSpiceMain
                             *nbases = nbases_value;
                             *ni = ni_value;
                             *reps = reps_value;
-                            _TestUtil._CHCKAD_core(_text + 604808 /* "b XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
+                            _TestUtil._CHCKAD_core(_text + 604832 /* "b XFORM" */, 7, xform, _text + 3432 /* "~" */, 1, xxform, Arg(&_i1, 36), tol, ok);
                             et0_value = *et0;
                             et1_value = *et1;
                             j_value = *j;
@@ -5739,7 +5739,7 @@ public unsafe partial class TSpiceMain
         //
         *et = dstpbf[nbases_value - 1] + 1.0;
 
-        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 605064 /* "SWITCH_BINARY2" */, 14, et, xform);
+        _SpiceLib.SXFORM(_text /* "J2000" */, 5, _text + 605088 /* "SWITCH_BINARY2" */, 14, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5761,7 +5761,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 605232 /* "Error case: try to load frame that has too many bases to be buffered." */, 69);
+        _TestUtil.TCASE(_text + 605256 /* "Error case: try to load frame that has too many bases to be buffered." */, 69);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5769,11 +5769,11 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PIPOOL(_text + 605304 /* "FRAME_TOOBIG1" */, 13, Arg(&_i1, 1), Arg(&_i2, 1400011));
-        _SpiceLib.PCPOOL(_text + 593664 /* "FRAME_1400011_NAME" */, 18, Arg(&_i1, 1), _text + 605320 /* "TOOBIG1" */, 7);
-        _SpiceLib.PIPOOL(_text + 593688 /* "FRAME_1400011_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 593712 /* "FRAME_1400011_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400011));
-        _SpiceLib.PIPOOL(_text + 593736 /* "FRAME_1400011_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 605328 /* "FRAME_TOOBIG1" */, 13, Arg(&_i1, 1), Arg(&_i2, 1400011));
+        _SpiceLib.PCPOOL(_text + 593688 /* "FRAME_1400011_NAME" */, 18, Arg(&_i1, 1), _text + 605344 /* "TOOBIG1" */, 7);
+        _SpiceLib.PIPOOL(_text + 593712 /* "FRAME_1400011_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 593736 /* "FRAME_1400011_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400011));
+        _SpiceLib.PIPOOL(_text + 593760 /* "FRAME_1400011_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5794,7 +5794,7 @@ public unsafe partial class TSpiceMain
         nbases_value = *nbases;
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 593760 /* "FRAME_1400011_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 593784 /* "FRAME_1400011_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5809,13 +5809,13 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 605320 /* "TOOBIG1" */, 7, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 605344 /* "TOOBIG1" */, 7, _text /* "J2000" */, 5, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605328 /* "SPICE(TOOMANYBASEFRAMES)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605352 /* "SPICE(TOOMANYBASEFRAMES)" */, 24, ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5831,7 +5831,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 605360 /* "Error case: bad dimension" */, 25);
+        _TestUtil.TCASE(_text + 605384 /* "Error case: bad dimension" */, 25);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5845,7 +5845,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605392 /* "SPICE(BADDIMENSION)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605416 /* "SPICE(BADDIMENSION)" */, 19, ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5861,7 +5861,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 605416 /* "Error case: first stop time of BADSTOP1 is invalid" */, 50);
+        _TestUtil.TCASE(_text + 605440 /* "Error case: first stop time of BADSTOP1 is invalid" */, 50);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5869,11 +5869,11 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PIPOOL(_text + 605472 /* "FRAME_BADSTOP1" */, 14, Arg(&_i1, 1), Arg(&_i2, 1400012));
-        _SpiceLib.PCPOOL(_text + 605488 /* "FRAME_1400012_NAME" */, 18, Arg(&_i1, 1), _text + 605512 /* "BADSTOP1" */, 8);
-        _SpiceLib.PIPOOL(_text + 605528 /* "FRAME_1400012_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 605552 /* "FRAME_1400012_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400012));
-        _SpiceLib.PIPOOL(_text + 605576 /* "FRAME_1400012_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 605496 /* "FRAME_BADSTOP1" */, 14, Arg(&_i1, 1), Arg(&_i2, 1400012));
+        _SpiceLib.PCPOOL(_text + 605512 /* "FRAME_1400012_NAME" */, 18, Arg(&_i1, 1), _text + 605536 /* "BADSTOP1" */, 8);
+        _SpiceLib.PIPOOL(_text + 605552 /* "FRAME_1400012_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 605576 /* "FRAME_1400012_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400012));
+        _SpiceLib.PIPOOL(_text + 605600 /* "FRAME_1400012_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -5894,7 +5894,7 @@ public unsafe partial class TSpiceMain
         nbases_value = *nbases;
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 605600 /* "FRAME_1400012_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 605624 /* "FRAME_1400012_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5919,10 +5919,10 @@ public unsafe partial class TSpiceMain
         dstpbf[0] = dstrbf[0];
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605632 /* "FRAME_1400012_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 605656 /* "FRAME_1400012_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605656 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 605680 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -5943,7 +5943,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605680 /* "SPICE(BADTIMEBOUNDS)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605704 /* "SPICE(BADTIMEBOUNDS)" */, 20, ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -5970,7 +5970,7 @@ public unsafe partial class TSpiceMain
         //
         dstpbf[0] = dstrbf[0] + 1.0;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605656 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 605680 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6032,7 +6032,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 605704 /* "Error case: stop time of BADSTOP1 at index 200 is invalid." */, 58);
+        _TestUtil.TCASE(_text + 605728 /* "Error case: stop time of BADSTOP1 at index 200 is invalid." */, 58);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6040,11 +6040,11 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PIPOOL(_text + 605472 /* "FRAME_BADSTOP1" */, 14, Arg(&_i1, 1), Arg(&_i2, 1400012));
-        _SpiceLib.PCPOOL(_text + 605488 /* "FRAME_1400012_NAME" */, 18, Arg(&_i1, 1), _text + 605512 /* "BADSTOP1" */, 8);
-        _SpiceLib.PIPOOL(_text + 605528 /* "FRAME_1400012_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 605552 /* "FRAME_1400012_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400012));
-        _SpiceLib.PIPOOL(_text + 605576 /* "FRAME_1400012_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 605496 /* "FRAME_BADSTOP1" */, 14, Arg(&_i1, 1), Arg(&_i2, 1400012));
+        _SpiceLib.PCPOOL(_text + 605512 /* "FRAME_1400012_NAME" */, 18, Arg(&_i1, 1), _text + 605536 /* "BADSTOP1" */, 8);
+        _SpiceLib.PIPOOL(_text + 605552 /* "FRAME_1400012_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 605576 /* "FRAME_1400012_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400012));
+        _SpiceLib.PIPOOL(_text + 605600 /* "FRAME_1400012_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6065,7 +6065,7 @@ public unsafe partial class TSpiceMain
         nbases_value = *nbases;
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 605600 /* "FRAME_1400012_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 605624 /* "FRAME_1400012_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6090,10 +6090,10 @@ public unsafe partial class TSpiceMain
         dstpbf[nbases_value - 1] = dstrbf[nbases_value - 1];
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605632 /* "FRAME_1400012_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 605656 /* "FRAME_1400012_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605656 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 605680 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6114,7 +6114,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605680 /* "SPICE(BADTIMEBOUNDS)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 605704 /* "SPICE(BADTIMEBOUNDS)" */, 20, ok);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6141,7 +6141,7 @@ public unsafe partial class TSpiceMain
         //
         dstpbf[nbases_value - 1] = dstrbf[nbases_value - 1] + 1.0;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 605656 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 605680 /* "FRAME_1400012_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6203,7 +6203,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 605768 /* "Error case: first base frame has incomplete specification: center is missing." */, 77);
+        _TestUtil.TCASE(_text + 605792 /* "Error case: first base frame has incomplete specification: center is missing." */, 77);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6211,11 +6211,11 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PIPOOL(_text + 605848 /* "FRAME_BADBASE1" */, 14, Arg(&_i1, 1), Arg(&_i2, 1400013));
-        _SpiceLib.PCPOOL(_text + 605864 /* "FRAME_1400013_NAME" */, 18, Arg(&_i1, 1), _text + 605888 /* "BADBASE1" */, 8);
-        _SpiceLib.PIPOOL(_text + 605904 /* "FRAME_1400013_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 605928 /* "FRAME_1400013_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400013));
-        _SpiceLib.PIPOOL(_text + 605952 /* "FRAME_1400013_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 605872 /* "FRAME_BADBASE1" */, 14, Arg(&_i1, 1), Arg(&_i2, 1400013));
+        _SpiceLib.PCPOOL(_text + 605888 /* "FRAME_1400013_NAME" */, 18, Arg(&_i1, 1), _text + 605912 /* "BADBASE1" */, 8);
+        _SpiceLib.PIPOOL(_text + 605928 /* "FRAME_1400013_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 605952 /* "FRAME_1400013_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400013));
+        _SpiceLib.PIPOOL(_text + 605976 /* "FRAME_1400013_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6238,7 +6238,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.FILLI(Arg(&_i1, 17), Arg(&_i2, nbases_value - 1), &ibasbf[1]);
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 605976 /* "FRAME_1400013_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 606000 /* "FRAME_1400013_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6261,10 +6261,10 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 606008 /* "FRAME_1400013_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 606032 /* "FRAME_1400013_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 606032 /* "FRAME_1400013_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 606056 /* "FRAME_1400013_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6282,7 +6282,7 @@ public unsafe partial class TSpiceMain
         //
         // Remove the center from SWITCH0.
         //
-        _SpiceLib.DVPOOL(_text + 606056 /* "FRAME_1400000_CENTER" */, 20);
+        _SpiceLib.DVPOOL(_text + 606080 /* "FRAME_1400000_CENTER" */, 20);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6326,7 +6326,7 @@ public unsafe partial class TSpiceMain
         //
         // Make sure the system recovers after the center is restored.
         //
-        _SpiceLib.PIPOOL(_text + 606056 /* "FRAME_1400000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 606080 /* "FRAME_1400000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6387,7 +6387,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606080 /* "Error case: base frame has incomplete specification at index 200: center is missing." */, 84);
+        _TestUtil.TCASE(_text + 606104 /* "Error case: base frame has incomplete specification at index 200: center is missing." */, 84);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6404,7 +6404,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.FILLI(Arg(&_i1, 17), Arg(&_i2, nbases_value - 1), ibasbf);
 
         *nbases = nbases_value;
-        _SpiceLib.PIPOOL(_text + 605976 /* "FRAME_1400013_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 606000 /* "FRAME_1400013_ALIGNED_WITH" */, 26, nbases, ibasbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6427,10 +6427,10 @@ public unsafe partial class TSpiceMain
         }
 
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 606008 /* "FRAME_1400013_START" */, 19, nbases, dstrbf);
+        _SpiceLib.PDPOOL(_text + 606032 /* "FRAME_1400013_START" */, 19, nbases, dstrbf);
         nbases_value = *nbases;
         *nbases = nbases_value;
-        _SpiceLib.PDPOOL(_text + 606032 /* "FRAME_1400013_STOP" */, 18, nbases, dstpbf);
+        _SpiceLib.PDPOOL(_text + 606056 /* "FRAME_1400013_STOP" */, 18, nbases, dstpbf);
         nbases_value = *nbases;
         *et1 = et1_value;
         *j = j_value;
@@ -6448,7 +6448,7 @@ public unsafe partial class TSpiceMain
         //
         // Remove the center from SWITCH0.
         //
-        _SpiceLib.DVPOOL(_text + 606056 /* "FRAME_1400000_CENTER" */, 20);
+        _SpiceLib.DVPOOL(_text + 606080 /* "FRAME_1400000_CENTER" */, 20);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6492,7 +6492,7 @@ public unsafe partial class TSpiceMain
         //
         // Make sure the system recovers after the center is restored.
         //
-        _SpiceLib.PIPOOL(_text + 606056 /* "FRAME_1400000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 606080 /* "FRAME_1400000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6557,7 +6557,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 595288 /* "Error case: return on entry" */, 27);
+        _TestUtil.TCASE(_text + 595312 /* "Error case: return on entry" */, 27);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6594,7 +6594,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606168 /* "Error case: CKFXFM failure" */, 26);
+        _TestUtil.TCASE(_text + 606192 /* "Error case: CKFXFM failure" */, 26);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6633,7 +6633,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606200 /* "Error case: CKFROT failure" */, 26);
+        _TestUtil.TCASE(_text + 606224 /* "Error case: CKFROT failure" */, 26);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6672,7 +6672,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606232 /* "Error case: TISBOD failure" */, 26);
+        _TestUtil.TCASE(_text + 606256 /* "Error case: TISBOD failure" */, 26);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6691,7 +6691,7 @@ public unsafe partial class TSpiceMain
         // a request time that will cause the frame subsystem to attempt
         // to compute the orientation of this frame.
         //
-        _SpiceLib.STR2ET(_text + 603848 /* "2000 JAN 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 603872 /* "2000 JAN 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6705,7 +6705,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.DVPOOL(_text + 606264 /* "BODY399_POLE_RA" */, 15);
+        _SpiceLib.DVPOOL(_text + 606288 /* "BODY399_POLE_RA" */, 15);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6737,7 +6737,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the PCK data.
         //
-        _SpiceLib.FURNSH(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6759,7 +6759,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606280 /* "Error case: TIPBOD failure" */, 26);
+        _TestUtil.TCASE(_text + 606304 /* "Error case: TIPBOD failure" */, 26);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6771,7 +6771,7 @@ public unsafe partial class TSpiceMain
         // Use the same technique as was used for TISBOD to generate the
         // desired error.
         //
-        _SpiceLib.STR2ET(_text + 603848 /* "2000 JAN 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 603872 /* "2000 JAN 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6785,7 +6785,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.DVPOOL(_text + 606264 /* "BODY399_POLE_RA" */, 15);
+        _SpiceLib.DVPOOL(_text + 606288 /* "BODY399_POLE_RA" */, 15);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6817,7 +6817,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the PCK data.
         //
-        _SpiceLib.FURNSH(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6839,7 +6839,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606312 /* "Error case: TKFRAM failure" */, 26);
+        _TestUtil.TCASE(_text + 606336 /* "Error case: TKFRAM failure" */, 26);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6850,7 +6850,7 @@ public unsafe partial class TSpiceMain
         //
         // Again we'll delete data needed by frame SWITCH4.
         //
-        _SpiceLib.STR2ET(_text + 603912 /* "2000 FEB 2 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 603936 /* "2000 FEB 2 00:00:00 TDB" */, 23, et);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6867,7 +6867,7 @@ public unsafe partial class TSpiceMain
         //
         // The frame ID 1400007 is that of frame TK_0.
         //
-        _SpiceLib.DVPOOL(_text + 606344 /* "TKFRAME_1400007_RELATIVE" */, 24);
+        _SpiceLib.DVPOOL(_text + 606368 /* "TKFRAME_1400007_RELATIVE" */, 24);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6899,7 +6899,7 @@ public unsafe partial class TSpiceMain
         //
         // Restore the frame data.
         //
-        _SpiceLib.FURNSH(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+        _SpiceLib.FURNSH(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -6921,7 +6921,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606376 /* "Error case: IRFROT failure" */, 26);
+        _TestUtil.TCASE(_text + 606400 /* "Error case: IRFROT failure" */, 26);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6957,7 +6957,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606408 /* "Non-error exception case: in binary search mode, CKFXFM cannot find data." */, 73);
+        _TestUtil.TCASE(_text + 606432 /* "Non-error exception case: in binary search mode, CKFXFM cannot find data." */, 73);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -6971,7 +6971,7 @@ public unsafe partial class TSpiceMain
         // no CK data available
         //
         *framid = 1400051;
-        _SpiceLib.STR2ET(_text + 606488 /* "2012 JAN 1 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 606512 /* "2012 JAN 1 00:00:00 TDB" */, 23, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 6), xform, outfrm, found);
         *et1 = et1_value;
@@ -7000,7 +7000,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 606512 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 606536 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -7022,7 +7022,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606536 /* "Non-error exception case: in binary search mode, CKFROT cannot find data." */, 73);
+        _TestUtil.TCASE(_text + 606560 /* "Non-error exception case: in binary search mode, CKFROT cannot find data." */, 73);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7034,7 +7034,7 @@ public unsafe partial class TSpiceMain
         // Use the frame SWITCH_BINARY_GAP.
         //
         *framid = 1400051;
-        _SpiceLib.STR2ET(_text + 606488 /* "2012 JAN 1 00:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 606512 /* "2012 JAN 1 00:00:00 TDB" */, 23, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 3), xform, outfrm, found);
         *et1 = et1_value;
@@ -7063,7 +7063,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 606512 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, rmat);
+        _SpiceLib.PXFORM(_text + 606536 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -7085,7 +7085,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606616 /* "Non-error exception case: in binary search mode, CKFXFM cannot find data at start time of interval, but data for the preceding interval with common endpoint are available." */, 171);
+        _TestUtil.TCASE(_text + 606640 /* "Non-error exception case: in binary search mode, CKFXFM cannot find data at start time of interval, but data for the preceding interval with common endpoint are available." */, 171);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7101,7 +7101,7 @@ public unsafe partial class TSpiceMain
         //
         // The request time is the stop time of the first interval.
         //
-        _SpiceLib.STR2ET(_text + 606792 /* "2011 SEP 9 01:46:40 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 606816 /* "2011 SEP 9 01:46:40 TDB" */, 23, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 6), xform, outfrm, found);
         *et1 = et1_value;
@@ -7146,7 +7146,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.SXFORM(_text + 606512 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 606536 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, xform);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -7200,7 +7200,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606816 /* "Non-error exception case: in binary search mode, CKFFOT cannot find data at stop time of interval, but data for the next interval with common endpoint are available." */, 165);
+        _TestUtil.TCASE(_text + 606840 /* "Non-error exception case: in binary search mode, CKFFOT cannot find data at stop time of interval, but data for the next interval with common endpoint are available." */, 165);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7216,7 +7216,7 @@ public unsafe partial class TSpiceMain
         //
         // The request time is the stop time of the first interval.
         //
-        _SpiceLib.STR2ET(_text + 606792 /* "2011 SEP 9 01:46:40 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 606816 /* "2011 SEP 9 01:46:40 TDB" */, 23, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 3), rmat, outfrm, found);
         *et1 = et1_value;
@@ -7261,7 +7261,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.PXFORM(_text + 606512 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, rmat);
+        _SpiceLib.PXFORM(_text + 606536 /* "SWITCH_BINARY_GAP" */, 17, _text /* "J2000" */, 5, et, rmat);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -7315,7 +7315,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 606984 /* "Non-error exception case: binary search on a single interval, result found, 6x6 case." */, 85);
+        _TestUtil.TCASE(_text + 607008 /* "Non-error exception case: binary search on a single interval, result found, 6x6 case." */, 85);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7328,7 +7328,7 @@ public unsafe partial class TSpiceMain
         //
         *framid = 1400050;
 
-        _SpiceLib.STR2ET(_text + 522056 /* "2000 JAN 1 18:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 522080 /* "2000 JAN 1 18:00:00 TDB" */, 23, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 6), xform, outfrm, found);
         *et1 = et1_value;
@@ -7365,7 +7365,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 607072 /* "Non-error exception case: binary search on a single interval, result not found, 6x6 case." */, 89);
+        _TestUtil.TCASE(_text + 607096 /* "Non-error exception case: binary search on a single interval, result not found, 6x6 case." */, 89);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7378,7 +7378,7 @@ public unsafe partial class TSpiceMain
         //
         *framid = 1400050;
 
-        _SpiceLib.STR2ET(_text + 607168 /* "2000 JAN 2 00:00:00.001 TDB" */, 27, et);
+        _SpiceLib.STR2ET(_text + 607192 /* "2000 JAN 2 00:00:00.001 TDB" */, 27, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 6), xform, outfrm, found);
         *et1 = et1_value;
@@ -7407,7 +7407,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.STR2ET(_text + 607200 /* "1999 DEC 31 23:59:59.999 TDB" */, 28, et);
+        _SpiceLib.STR2ET(_text + 607224 /* "1999 DEC 31 23:59:59.999 TDB" */, 28, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 6), xform, outfrm, found);
         *et1 = et1_value;
@@ -7444,7 +7444,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 607232 /* "Non-error exception case: binary search on a single interval, result found, 3x3 case." */, 85);
+        _TestUtil.TCASE(_text + 607256 /* "Non-error exception case: binary search on a single interval, result found, 3x3 case." */, 85);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7457,7 +7457,7 @@ public unsafe partial class TSpiceMain
         //
         *framid = 1400050;
 
-        _SpiceLib.STR2ET(_text + 522056 /* "2000 JAN 1 18:00:00 TDB" */, 23, et);
+        _SpiceLib.STR2ET(_text + 522080 /* "2000 JAN 1 18:00:00 TDB" */, 23, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 3), rmat, outfrm, found);
         *et1 = et1_value;
@@ -7494,7 +7494,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 607320 /* "Non-error exception case: binary search on a single interval, result not found, 3x3 case." */, 89);
+        _TestUtil.TCASE(_text + 607344 /* "Non-error exception case: binary search on a single interval, result not found, 3x3 case." */, 89);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7507,7 +7507,7 @@ public unsafe partial class TSpiceMain
         //
         *framid = 1400050;
 
-        _SpiceLib.STR2ET(_text + 607168 /* "2000 JAN 2 00:00:00.001 TDB" */, 27, et);
+        _SpiceLib.STR2ET(_text + 607192 /* "2000 JAN 2 00:00:00.001 TDB" */, 27, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 3), rmat, outfrm, found);
         *et1 = et1_value;
@@ -7536,7 +7536,7 @@ public unsafe partial class TSpiceMain
         ni_value = *ni;
         reps_value = *reps;
 
-        _SpiceLib.STR2ET(_text + 607200 /* "1999 DEC 31 23:59:59.999 TDB" */, 28, et);
+        _SpiceLib.STR2ET(_text + 607224 /* "1999 DEC 31 23:59:59.999 TDB" */, 28, et);
 
         _SpiceLib.ZZSWFXFM(framid, et, Arg(&_i1, 3), xform, outfrm, found);
         *et1 = et1_value;
@@ -7573,7 +7573,7 @@ public unsafe partial class TSpiceMain
         *nbases = nbases_value;
         *ni = ni_value;
         *reps = reps_value;
-        _TestUtil.TCASE(_text + 607416 /* "ZZSWFINI Error case: return on entry" */, 36);
+        _TestUtil.TCASE(_text + 607440 /* "ZZSWFINI Error case: return on entry" */, 36);
         et0_value = *et0;
         et1_value = *et1;
         j_value = *j;
@@ -7616,12 +7616,12 @@ public unsafe partial class TSpiceMain
         reps_value = *reps;
 
         _SpiceLib.KCLEAR();
-        _TestUtil.KILFIL(_text + 601784 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
-        _TestUtil.KILFIL(_text + 601856 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
-        _TestUtil.KILFIL(_text + 601904 /* CK1 = "ZZSWFXFM_test1.bc" */, 17);
-        _TestUtil.KILFIL(_text + 601808 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
-        _TestUtil.KILFIL(_text + 601880 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
-        _TestUtil.KILFIL(_text + 601832 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18);
+        _TestUtil.KILFIL(_text + 601808 /* FK0 = "ZZSWFXFM_test0.tf" */, 17);
+        _TestUtil.KILFIL(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17);
+        _TestUtil.KILFIL(_text + 601928 /* CK1 = "ZZSWFXFM_test1.bc" */, 17);
+        _TestUtil.KILFIL(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
+        _TestUtil.KILFIL(_text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
+        _TestUtil.KILFIL(_text + 601856 /* SPK0 = "ZZSWFXFM_test0.bsp" */, 18);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;

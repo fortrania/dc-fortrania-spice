@@ -318,7 +318,7 @@ public unsafe partial class TSpiceMain
         *usecn = usecn_value;
         *uselt = uselt_value;
         *usestl = usestl_value;
-        _TestUtil.TOPEN(_text + 530816 /* "F_ZZILUSTA" */, 10);
+        _TestUtil.TOPEN(_text + 530840 /* "F_ZZILUSTA" */, 10);
         demssn_value = *demssn;
         dincdn_value = *dincdn;
         dlt_value = *dlt;
@@ -496,7 +496,7 @@ public unsafe partial class TSpiceMain
         *usecn = usecn_value;
         *uselt = uselt_value;
         *usestl = usestl_value;
-        _TestUtil.TCASE(_text + 530832 /* "Invalid METHOD." */, 15);
+        _TestUtil.TCASE(_text + 530856 /* "Invalid METHOD." */, 15);
         demssn_value = *demssn;
         dincdn_value = *dincdn;
         dlt_value = *dlt;
@@ -537,7 +537,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         usestl_value = *usestl;
 
-        Assign(method, 80, _text + 530848 /* "Elipsoid" */, 8);
+        Assign(method, 80, _text + 530872 /* "Elipsoid" */, 8);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(illum, 36, _text + 138264 /* "SUN" */, 3);
         Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
@@ -1077,7 +1077,7 @@ public unsafe partial class TSpiceMain
         *usecn = usecn_value;
         *uselt = uselt_value;
         *usestl = usestl_value;
-        _TestUtil.TCASE(_text + 530864 /* "Aberration correction is for transmission." */, 42);
+        _TestUtil.TCASE(_text + 530888 /* "Aberration correction is for transmission." */, 42);
         demssn_value = *demssn;
         dincdn_value = *dincdn;
         dlt_value = *dlt;
@@ -1639,10 +1639,10 @@ public unsafe partial class TSpiceMain
                 et_value = et0_value + (epidx_value - 1) * step_value;
 
                 *et = et_value;
-                _SpiceLib.TIMOUT(et, _text + 530912 /* "YYYY MON DD HR:MN:SC.######::TDB TDB" */, 36, timstr, 50);
+                _SpiceLib.TIMOUT(et, _text + 530936 /* "YYYY MON DD HR:MN:SC.######::TDB TDB" */, 36, timstr, 50);
                 et_value = *et;
 
-                Assign(title, 800, _text + 530952 /* "ZZILUSTA test: ABCORR = #; observer = #; target = #; illum source = #; FIXREF = #; SPOINT = ( # # # ); ET = # (#); EPIDX = #." */, 125);
+                Assign(title, 800, _text + 530976 /* "ZZILUSTA test: ABCORR = #; observer = #; target = #; illum source = #; FIXREF = #; SPOINT = ( # # # ); ET = # (#); EPIDX = #." */, 125);
 
                 _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, abcorr, 5, title, 800);
                 _SpiceLib.REPMC(title, 800, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 800);
@@ -1815,7 +1815,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531080 /* "SOLAR" */, 5, solsta, _text + 3440 /* "~/" */, 2, solar, Arg(&_d1, angtol), ok);
+                _TestUtil.CHCKSD(_text + 531104 /* "SOLAR" */, 5, solsta, _text + 3440 /* "~/" */, 2, solar, Arg(&_d1, angtol), ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -1843,7 +1843,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531088 /* "EMISTA" */, 6, emista, _text + 3440 /* "~/" */, 2, emissn, Arg(&_d1, angtol), ok);
+                _TestUtil.CHCKSD(_text + 531112 /* "EMISTA" */, 6, emista, _text + 3440 /* "~/" */, 2, emissn, Arg(&_d1, angtol), ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -1916,7 +1916,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531096 /* "PHASE (2)" */, 9, phssta, _text + 3432 /* "~" */, 1, phase, tol, ok);
+                _TestUtil.CHCKSD(_text + 531120 /* "PHASE (2)" */, 9, phssta, _text + 3432 /* "~" */, 1, phase, tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -1944,7 +1944,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531112 /* "SOLAR (2)" */, 9, solsta, _text + 3432 /* "~" */, 1, solar, tol, ok);
+                _TestUtil.CHCKSD(_text + 531136 /* "SOLAR (2)" */, 9, solsta, _text + 3432 /* "~" */, 1, solar, tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -1972,7 +1972,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531128 /* "EMISTA (2)" */, 10, emista, _text + 3432 /* "~" */, 1, emissn, tol, ok);
+                _TestUtil.CHCKSD(_text + 531152 /* "EMISTA (2)" */, 10, emista, _text + 3432 /* "~" */, 1, emissn, tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2112,7 +2112,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531144 /* "d PHASE/dt" */, 10, &phssta[1], _text + 3440 /* "~/" */, 2, &dfdt[0], tol, ok);
+                _TestUtil.CHCKSD(_text + 531168 /* "d PHASE/dt" */, 10, &phssta[1], _text + 3440 /* "~/" */, 2, &dfdt[0], tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2142,7 +2142,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531160 /* "d SOLAR/dt" */, 10, &solsta[1], _text + 3440 /* "~/" */, 2, &dfdt[1], tol, ok);
+                _TestUtil.CHCKSD(_text + 531184 /* "d SOLAR/dt" */, 10, &solsta[1], _text + 3440 /* "~/" */, 2, &dfdt[1], tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2172,7 +2172,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531176 /* "d EMISSN/dt" */, 11, &emista[1], _text + 3440 /* "~/" */, 2, &dfdt[2], tol, ok);
+                _TestUtil.CHCKSD(_text + 531200 /* "d EMISSN/dt" */, 11, &emista[1], _text + 3440 /* "~/" */, 2, &dfdt[2], tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2274,7 +2274,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSL(_text + 531192 /* "OBSID FOUND" */, 11, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 531216 /* "OBSID FOUND" */, 11, found, Arg(&_i1, 1), ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2390,7 +2390,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531208 /* "d PHASE/dt (2)" */, 14, &phssta[1], _text + 3440 /* "~/" */, 2, xdphas, Arg(&_d1, alttol), ok);
+                _TestUtil.CHCKSD(_text + 531232 /* "d PHASE/dt (2)" */, 14, &phssta[1], _text + 3440 /* "~/" */, 2, xdphas, Arg(&_d1, alttol), ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2444,7 +2444,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531224 /* "d EMISSN/dt (2)" */, 15, &emista[1], _text + 3440 /* "~/" */, 2, xdemit, Arg(&_d1, alttol), ok);
+                _TestUtil.CHCKSD(_text + 531248 /* "d EMISSN/dt (2)" */, 15, &emista[1], _text + 3440 /* "~/" */, 2, xdemit, Arg(&_d1, alttol), ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2498,7 +2498,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531240 /* "d SOLAR/dt (2)" */, 14, &solsta[1], _text + 3440 /* "~/" */, 2, xdsolr, Arg(&_d1, alttol), ok);
+                _TestUtil.CHCKSD(_text + 531264 /* "d SOLAR/dt (2)" */, 14, &solsta[1], _text + 3440 /* "~/" */, 2, xdsolr, Arg(&_d1, alttol), ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2717,7 +2717,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531256 /* "d PHASE/dt (3)" */, 14, &phssta[1], _text + 3440 /* "~/" */, 2, xdphas, tol, ok);
+                _TestUtil.CHCKSD(_text + 531280 /* "d PHASE/dt (3)" */, 14, &phssta[1], _text + 3440 /* "~/" */, 2, xdphas, tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2771,7 +2771,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531272 /* "d EMISSN/dt (3)" */, 15, &emista[1], _text + 3440 /* "~/" */, 2, xdemit, tol, ok);
+                _TestUtil.CHCKSD(_text + 531296 /* "d EMISSN/dt (3)" */, 15, &emista[1], _text + 3440 /* "~/" */, 2, xdemit, tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;
@@ -2825,7 +2825,7 @@ public unsafe partial class TSpiceMain
                 *usecn = usecn_value;
                 *uselt = uselt_value;
                 *usestl = usestl_value;
-                _TestUtil.CHCKSD(_text + 531288 /* "d SOLAR/dt (3)" */, 14, &solsta[1], _text + 3440 /* "~/" */, 2, xdsolr, tol, ok);
+                _TestUtil.CHCKSD(_text + 531312 /* "d SOLAR/dt (3)" */, 14, &solsta[1], _text + 3440 /* "~/" */, 2, xdsolr, tol, ok);
                 demssn_value = *demssn;
                 dincdn_value = *dincdn;
                 dlt_value = *dlt;

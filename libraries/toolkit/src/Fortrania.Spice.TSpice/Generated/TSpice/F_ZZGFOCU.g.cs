@@ -212,7 +212,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 523248 /* "F_ZZGFOCU" */, 9);
+        _TestUtil.TOPEN(_text + 523272 /* "F_ZZGFOCU" */, 9);
 
         //
         // ---- Case -------------------------------------------------------------
@@ -237,32 +237,32 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523264 /* "ZZGFOCU: bogus entry" */, 20);
+        _TestUtil.TCASE(_text + 523288 /* "ZZGFOCU: bogus entry" */, 20);
 
         *et = 0.0;
 
-        _SpiceLib.ZZGFOCU(_text + 223624 /* "Any" */, 3, _text + 523288 /* "ALPHAx" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2, et, ocstat);
+        _SpiceLib.ZZGFOCU(_text + 223624 /* "Any" */, 3, _text + 523312 /* "ALPHAx" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2, et, ocstat);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 752 /* "SPICE(BOGUSENTRY)" */, 17, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523296 /* "ZZGFOCIN: Unrecognized targets or observer" */, 42);
+        _TestUtil.TCASE(_text + 523320 /* "ZZGFOCIN: Unrecognized targets or observer" */, 42);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 523288 /* "ALPHAx" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
+        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 523312 /* "ALPHAx" */, 6, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 523344 /* "BETAx" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
+        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 523368 /* "BETAx" */, 5, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 523352 /* "SUNx" */, 4, _text + 141624 /* "LT" */, 2);
+        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 523376 /* "SUNx" */, 4, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5448 /* "SPICE(IDCODENOTFOUND)" */, 21, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523360 /* "ZZGFOCIN: non-positive radii for back target" */, 44);
+        _TestUtil.TCASE(_text + 523384 /* "ZZGFOCIN: non-positive radii for back target" */, 44);
 
         _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -301,7 +301,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523408 /* "ZZGFOCIN: non-positive radii for front target" */, 45);
+        _TestUtil.TCASE(_text + 523432 /* "ZZGFOCIN: non-positive radii for front target" */, 45);
 
         _SpiceLib.BODVRD(_text + 179448 /* "BETA" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -340,7 +340,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523456 /* "ZZGFOCIN: bad radius count for back target" */, 42);
+        _TestUtil.TCASE(_text + 523480 /* "ZZGFOCIN: bad radius count for back target" */, 42);
 
         _SpiceLib.BODVRD(_text + 219176 /* "ALPHA" */, 5, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523504 /* "ZZGFOCIN: bad radius count for front target" */, 43);
+        _TestUtil.TCASE(_text + 523528 /* "ZZGFOCIN: bad radius count for front target" */, 43);
 
         _SpiceLib.BODVRD(_text + 179448 /* "BETA" */, 4, _text + 11824 /* "RADII" */, 5, Arg(&_i1, 3), n, radii);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523552 /* "ZZGFOCIN: blank frames for ellipsoidal targets" */, 46);
+        _TestUtil.TCASE(_text + 523576 /* "ZZGFOCIN: blank frames for ellipsoidal targets" */, 46);
 
         _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 1072 /* " " */, 1, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
@@ -396,7 +396,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 523600 /* "ZZGFOCIN: bad frame centers for ellipsoidal targets" */, 51);
+        _TestUtil.TCASE(_text + 523624 /* "ZZGFOCIN: bad frame centers for ellipsoidal targets" */, 51);
 
         _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 179448 /* "BETA" */, 4, _text + 179920 /* "ellipsoid" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 5648 /* "SPICE(INVALIDFRAME)" */, 19, ok);
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523656 /* "ZZGFOCIN: bad shape combination" */, 31);
+        _TestUtil.TCASE(_text + 523680 /* "ZZGFOCIN: bad shape combination" */, 31);
 
         _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 223448 /* "point" */, 5, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223712 /* "SPICE(INVALIDSHAPECOMBO)" */, 24, ok);
@@ -416,19 +416,19 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523688 /* "ZZGFOCIN: bad target shape" */, 26);
+        _TestUtil.TCASE(_text + 523712 /* "ZZGFOCIN: bad target shape" */, 26);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 523720 /* "sphere" */, 6, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
+        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 523744 /* "sphere" */, 6, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
 
-        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 523720 /* "sphere" */, 6, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
+        _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 219176 /* "ALPHA" */, 5, _text + 523744 /* "sphere" */, 6, _text + 223632 /* "ALPHAFIXED" */, 10, _text + 138264 /* "SUN" */, 3, _text + 141624 /* "LT" */, 2);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 223384 /* "SPICE(BADMETHODSYNTAX)" */, 22, ok);
 
         //
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523728 /* "ZZGFIIOC: ellipsoid case: participants coincide" */, 47);
+        _TestUtil.TCASE(_text + 523752 /* "ZZGFIIOC: ellipsoid case: participants coincide" */, 47);
 
         //
         // Front ellipsoid target is observer.
@@ -470,7 +470,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523776 /* "ZZGFIIOC: point target case: participants coincide" */, 50);
+        _TestUtil.TCASE(_text + 523800 /* "ZZGFIIOC: point target case: participants coincide" */, 50);
 
         //
         // Front point target is observer.
@@ -500,7 +500,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
 
-        _TestUtil.TCASE(_text + 523832 /* "Bad aberration correction values." */, 33);
+        _TestUtil.TCASE(_text + 523856 /* "Bad aberration correction values." */, 33);
 
         _SpiceLib.ZZGFOCIN(_text + 223624 /* "Any" */, 3, _text + 219176 /* "ALPHA" */, 5, _text + 223448 /* "point" */, 5, _text + 217728 /* "NULL" */, 4, _text + 179448 /* "BETA" */, 4, _text + 5024 /* "ELLIPSOID" */, 9, _text + 178760 /* "BETAFIXED" */, 9, _text + 138264 /* "SUN" */, 3, _text + 141688 /* "S" */, 1);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);

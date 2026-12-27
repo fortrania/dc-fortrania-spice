@@ -40,15 +40,15 @@ public unsafe partial class TSpiceMain
         byte* target = _state + 48;
         byte* illumn = _state + 264;
         byte* obsrvr = _state + 480;
-        Assign(rcorr, 5, _text + 523872 /* "nOne" */, 4);
+        Assign(rcorr, 5, _text + 523896 /* "nOne" */, 4);
         Assign(rcorr + 5, 5, _text + 251392 /* "lT" */, 2);
         Assign(rcorr + 10, 5, _text + 236128 /* "Cn" */, 2);
         Assign(rcorr + 15, 5, _text + 235792 /* "Lt+s" */, 4);
-        Assign(rcorr + 20, 5, _text + 523880 /* "cN+S" */, 4);
-        Assign(xcorr, 5, _text + 523888 /* "xlT" */, 3);
-        Assign(xcorr + 5, 5, _text + 521456 /* "xCn" */, 3);
-        Assign(xcorr + 10, 5, _text + 523896 /* "XLt+s" */, 5);
-        Assign(xcorr + 15, 5, _text + 523904 /* "XcN+S" */, 5);
+        Assign(rcorr + 20, 5, _text + 523904 /* "cN+S" */, 4);
+        Assign(xcorr, 5, _text + 523912 /* "xlT" */, 3);
+        Assign(xcorr + 5, 5, _text + 521480 /* "xCn" */, 3);
+        Assign(xcorr + 10, 5, _text + 523920 /* "XLt+s" */, 5);
+        Assign(xcorr + 15, 5, _text + 523928 /* "XcN+S" */, 5);
         for (var _k = 0; _k < 2; _k++)
         {
             Assign(target + _k * 36, 36, _text + 219176 /* "ALPHA" */, 5);
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 523912 /* "F_ZZGFPAU" */, 9);
+        _TestUtil.TOPEN(_text + 523936 /* "F_ZZGFPAU" */, 9);
 
         //
         // Case 1: Create test kernels.
@@ -389,7 +389,7 @@ public unsafe partial class TSpiceMain
             xablk[j - 1] = 0;
         }
 
-        Assign(txt, 160, _text + 523928 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
+        Assign(txt, 160, _text + 523952 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, illum, 36, txt, 160);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
@@ -401,18 +401,18 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZGFPAX(&xtarg, &xillum, xabcor, 5, &xobs, xablk);
 
-        _TestUtil._CHCKSI_core(_text + 524024 /* "TARG X vs Y" */, 11, &xtarg, _text + 1192 /* "=" */, 1, &ytarg, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 524040 /* "ILLUM X vs Y" */, 12, &xillum, _text + 1192 /* "=" */, 1, &yillum, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 524056 /* "OBS X vs Y" */, 10, &xobs, _text + 1192 /* "=" */, 1, &yobs, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 524048 /* "TARG X vs Y" */, 11, &xtarg, _text + 1192 /* "=" */, 1, &ytarg, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 524064 /* "ILLUM X vs Y" */, 12, &xillum, _text + 1192 /* "=" */, 1, &yillum, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 524080 /* "OBS X vs Y" */, 10, &xobs, _text + 1192 /* "=" */, 1, &yobs, Arg(&_i1, 0), ok);
 
         _SpiceLib.UCASE(abcorr, 5, abcorr, 5);
-        _TestUtil._CHCKSC_core(_text + 524072 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
+        _TestUtil._CHCKSC_core(_text + 524096 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
 
         _SpiceLib.ZZVALCOR(abcorr, 5, ablk);
 
         for (j = 1; j <= abatsz; j += 1)
         {
-            _TestUtil._CHCKSL_core(_text + 524096 /* "ABLK" */, 4, &xablk[j - 1], &ablk[j - 1], ok);
+            _TestUtil._CHCKSL_core(_text + 524120 /* "ABLK" */, 4, &xablk[j - 1], &ablk[j - 1], ok);
         }
 
         //
@@ -427,7 +427,7 @@ public unsafe partial class TSpiceMain
                 xablk[j - 1] = 0;
             }
 
-            Assign(txt, 160, _text + 523928 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
+            Assign(txt, 160, _text + 523952 /* "Initialize then check saved values in ZZGFPAIN. TARG = #, ILLUM = #, OBS = #, ABCORR = #." */, 89);
             _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
             _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, illum, 36, txt, 160);
             _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ZZGFPAX(&xtarg, &xillum, xabcor, 5, &xobs, xablk);
 
             _SpiceLib.UCASE(abcorr, 5, abcorr, 5);
-            _TestUtil._CHCKSC_core(_text + 524104 /* "ABCORR vs Y" */, 11, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
+            _TestUtil._CHCKSC_core(_text + 524128 /* "ABCORR vs Y" */, 11, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
 
             for (j = 1; j <= abatsz; j += 1)
             {
@@ -477,7 +477,7 @@ public unsafe partial class TSpiceMain
         {
             Assign(abcorr, 5, rcorr + (i - 1) * 5, 5);
 
-            Assign(txt, 160, _text + 524120 /* "Phase angle decreasing prior and increasing post occultaion. ABCORR = #." */, 72);
+            Assign(txt, 160, _text + 524144 /* "Phase angle decreasing prior and increasing post occultaion. ABCORR = #." */, 72);
             _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
 
             _TestUtil.TCASE(txt, 160);

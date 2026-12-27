@@ -424,10 +424,10 @@ public unsafe partial class TSpiceMain
 
         if (axmag == 0.0)
         {
-            _SpiceLib.CHKIN(_text + 632968 /* "T_INCNSG" */, 8);
-            _SpiceLib.SETMSG(_text + 632984 /* "The cone's axis vector must be non-zero but sadly, it failed to meet this criterion." */, 84);
+            _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SETMSG(_text + 633008 /* "The cone's axis vector must be non-zero but sadly, it failed to meet this criterion." */, 84);
             _SpiceLib.SIGERR(_text + 167424 /* "SPICE(ZEROVECTOR)" */, 17);
-            _SpiceLib.CHKOUT(_text + 632968 /* "T_INCNSG" */, 8);
+            _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
             *nxpts = nxpts_value;
             return;
         }
@@ -437,12 +437,12 @@ public unsafe partial class TSpiceMain
         //
         if (angle_value < 0.0)
         {
-            _SpiceLib.CHKIN(_text + 632968 /* "T_INCNSG" */, 8);
-            _SpiceLib.SETMSG(_text + 633072 /* "The cone's angular radius must be  non-negative but was # (radians)." */, 68);
+            _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SETMSG(_text + 633096 /* "The cone's angular radius must be  non-negative but was # (radians)." */, 68);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, angle);
             angle_value = *angle;
             _SpiceLib.SIGERR(_text + 237632 /* "SPICE(INVALIDANGLE)" */, 19);
-            _SpiceLib.CHKOUT(_text + 632968 /* "T_INCNSG" */, 8);
+            _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
             *nxpts = nxpts_value;
             return;
         }
@@ -457,13 +457,13 @@ public unsafe partial class TSpiceMain
 
         if (dmag == 0.0)
         {
-            _SpiceLib.CHKIN(_text + 632968 /* "T_INCNSG" */, 8);
-            _SpiceLib.SETMSG(_text + 633144 /* "The distance between the segment's endpoints was zero. First endpoint: (# # #)." */, 79);
+            _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
+            _SpiceLib.SETMSG(_text + 633168 /* "The distance between the segment's endpoints was zero. First endpoint: (# # #)." */, 79);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &endpt1[0]);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &endpt1[1]);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &endpt1[2]);
             _SpiceLib.SIGERR(_text + 237688 /* "SPICE(ENDPOINTSMATCH)" */, 21);
-            _SpiceLib.CHKOUT(_text + 632968 /* "T_INCNSG" */, 8);
+            _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
             *nxpts = nxpts_value;
             return;
         }
@@ -623,7 +623,7 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.CHKIN(_text + 632968 /* "T_INCNSG" */, 8);
+                _SpiceLib.CHKIN(_text + 632992 /* "T_INCNSG" */, 8);
 
                 //
                 // Both endpoints are outside the cone. We could have zero to
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 632968 /* "T_INCNSG" */, 8);
+                    _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
                     *nxpts = nxpts_value;
                     return;
                 }
@@ -736,7 +736,7 @@ public unsafe partial class TSpiceMain
                     //
                 }
 
-                _SpiceLib.CHKOUT(_text + 632968 /* "T_INCNSG" */, 8);
+                _SpiceLib.CHKOUT(_text + 632992 /* "T_INCNSG" */, 8);
             }
 
             //

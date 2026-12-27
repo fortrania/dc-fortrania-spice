@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 560392 /* "F_ZZPTPL02" */, 10);
+        _TestUtil.TOPEN(_text + 560416 /* "F_ZZPTPL02" */, 10);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -244,7 +244,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 503488 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
+        _TestUtil.TCASE(_text + 503512 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -258,7 +258,7 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and discard generic test PCK.
         //
-        _TestUtil.TSTPCK(_text + 560408 /* PCK0 = "zzptpl02.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 560432 /* PCK0 = "zzptpl02.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -280,9 +280,9 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
             *margin = margin_value;
             *scale = scale_value;
             *i = i_value;
@@ -294,7 +294,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -318,7 +318,7 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560440 /* "Mars segment: map plate centroids to plates." */, 44);
+        _TestUtil.TCASE(_text + 560464 /* "Mars segment: map plate centroids to plates." */, 44);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
         //
         // Get DLA descriptor.
         //
-        _SpiceLib.DASOPR(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14, handle);
+        _SpiceLib.DASOPR(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14, handle);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;
@@ -474,7 +474,7 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560488 /* "centroid PLID #." */, 16);
+            Assign(label, 80, _text + 560512 /* "centroid PLID #." */, 16);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -501,7 +501,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560512 /* "plate PLID #." */, 13);
+            Assign(label, 80, _text + 560536 /* "plate PLID #." */, 13);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560528 /* "vertices PLID #." */, 16);
+            Assign(label, 80, _text + 560552 /* "vertices PLID #." */, 16);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560552 /* "Mars segment: map off-plate points near plate centroids to plates." */, 66);
+        _TestUtil.TCASE(_text + 560576 /* "Mars segment: map off-plate points near plate centroids to plates." */, 66);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the offst centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560624 /* "(up) offset centroid PLID #." */, 28);
+            Assign(label, 80, _text + 560648 /* "(up) offset centroid PLID #." */, 28);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -684,7 +684,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560656 /* "(up) plate PLID #." */, 18);
+            Assign(label, 80, _text + 560680 /* "(up) plate PLID #." */, 18);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560680 /* "(up) vertices PLID #." */, 21);
+            Assign(label, 80, _text + 560704 /* "(up) vertices PLID #." */, 21);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -780,7 +780,7 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the offset centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560704 /* "(down) offset centroid PLID #." */, 30);
+            Assign(label, 80, _text + 560728 /* "(down) offset centroid PLID #." */, 30);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -807,7 +807,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560736 /* "(down) plate PLID #." */, 20);
+            Assign(label, 80, _text + 560760 /* "(down) plate PLID #." */, 20);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560760 /* "(down) vertices PLID #." */, 23);
+            Assign(label, 80, _text + 560784 /* "(down) vertices PLID #." */, 23);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -866,7 +866,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560784 /* "Mars segment: attempt to map off-plate points near centroids to plates, using offsets that are too large. No matches should be found." */, 133);
+        _TestUtil.TCASE(_text + 560808 /* "Mars segment: attempt to map off-plate points near centroids to plates, using offsets that are too large. No matches should be found." */, 133);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1025,7 +1025,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 560920 /* "Mars: map plate interior points near vertices to plates." */, 56);
+        _TestUtil.TCASE(_text + 560944 /* "Mars: map plate interior points near vertices to plates." */, 56);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1125,7 +1125,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure the vertex was found on the correct plate.
                 //
-                Assign(label, 80, _text + 560984 /* "vertex # PLID #." */, 16);
+                Assign(label, 80, _text + 561008 /* "vertex # PLID #." */, 16);
                 *j = j_value;
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
@@ -1155,7 +1155,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned plate.
                 //
-                Assign(label, 80, _text + 561008 /* "vertex # plate PLID #." */, 22);
+                Assign(label, 80, _text + 561032 /* "vertex # plate PLID #." */, 22);
                 *j = j_value;
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
@@ -1185,7 +1185,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned vertices. We expect an exact match.
                 //
-                Assign(label, 80, _text + 561032 /* "vertex # vertices PLID #." */, 25);
+                Assign(label, 80, _text + 561056 /* "vertex # vertices PLID #." */, 25);
                 *j = j_value;
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
@@ -1221,7 +1221,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 561064 /* "Mars: map plate interior points near vertices to plates. Turn off default plate expansion and use a very small shrinkage factor." */, 128);
+        _TestUtil.TCASE(_text + 561088 /* "Mars: map plate interior points near vertices to plates. Turn off default plate expansion and use a very small shrinkage factor." */, 128);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1334,7 +1334,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure the vertex was found on the correct plate.
                 //
-                Assign(label, 80, _text + 560984 /* "vertex # PLID #." */, 16);
+                Assign(label, 80, _text + 561008 /* "vertex # PLID #." */, 16);
                 *j = j_value;
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
@@ -1364,7 +1364,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned plate.
                 //
-                Assign(label, 80, _text + 561008 /* "vertex # plate PLID #." */, 22);
+                Assign(label, 80, _text + 561032 /* "vertex # plate PLID #." */, 22);
                 *j = j_value;
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
@@ -1394,7 +1394,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the returned vertices. We expect an exact match.
                 //
-                Assign(label, 80, _text + 561032 /* "vertex # vertices PLID #." */, 25);
+                Assign(label, 80, _text + 561056 /* "vertex # vertices PLID #." */, 25);
                 *j = j_value;
                 _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                 j_value = *j;
@@ -1444,7 +1444,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 561200 /* "Phobos segment: map plate centroids to plates." */, 46);
+        _TestUtil.TCASE(_text + 561224 /* "Phobos segment: map plate centroids to plates." */, 46);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1573,7 +1573,7 @@ public unsafe partial class TSpiceMain
             //
             // Make sure the centroid was found on the correct plate.
             //
-            Assign(label, 80, _text + 560488 /* "centroid PLID #." */, 16);
+            Assign(label, 80, _text + 560512 /* "centroid PLID #." */, 16);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -1600,7 +1600,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned plate.
             //
-            Assign(label, 80, _text + 560512 /* "plate PLID #." */, 13);
+            Assign(label, 80, _text + 560536 /* "plate PLID #." */, 13);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -1627,7 +1627,7 @@ public unsafe partial class TSpiceMain
             //
             // Check the returned vertices. We expect an exact match.
             //
-            Assign(label, 80, _text + 560528 /* "vertices PLID #." */, 16);
+            Assign(label, 80, _text + 560552 /* "vertices PLID #." */, 16);
             *i = i_value;
             _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
             i_value = *i;
@@ -1665,7 +1665,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 561248 /* "Error case setup: get valid descriptors." */, 40);
+        _TestUtil.TCASE(_text + 561272 /* "Error case setup: get valid descriptors." */, 40);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1721,7 +1721,7 @@ public unsafe partial class TSpiceMain
         *scale = scale_value;
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 503688 /* "Invalid file handle" */, 19);
+        _TestUtil.TCASE(_text + 503712 /* "Invalid file handle" */, 19);
         margin_value = *margin;
         scale_value = *scale;
         i_value = *i;
@@ -1796,7 +1796,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 560424 /* DSK0 = "zzptpl02_0.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 560448 /* DSK0 = "zzptpl02_0.bds" */, 14);
         *margin = margin_value;
         *scale = scale_value;
         *i = i_value;

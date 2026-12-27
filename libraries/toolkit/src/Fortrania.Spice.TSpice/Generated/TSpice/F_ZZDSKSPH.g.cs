@@ -270,7 +270,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 503736 /* "F_ZZDSKSPH" */, 10);
+        _TestUtil.TOPEN(_text + 503760 /* "F_ZZDSKSPH" */, 10);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 503752 /* "Setup: create topocentric frame kernels and supporting kernels." */, 63);
+        _TestUtil.TCASE(_text + 503776 /* "Setup: create topocentric frame kernels and supporting kernels." */, 63);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -313,9 +313,9 @@ public unsafe partial class TSpiceMain
         //
         // Create and load the PCK; keep the file.
         //
-        if (_SpiceLib.EXISTS(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 503840 /* PCK0 = "zzdsksph_test0.tpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
+            _SpiceLib.DELFIL(_text + 503840 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -339,7 +339,7 @@ public unsafe partial class TSpiceMain
         //
         // We'll use FURNSH to perform the load; this'll save grief later.
         //
-        _TestUtil.TSTPCK(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 503840 /* PCK0 = "zzdsksph_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -359,7 +359,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
+        _SpiceLib.FURNSH(_text + 503840 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -415,7 +415,7 @@ public unsafe partial class TSpiceMain
         {
             sitids[*i - 1] = 499000 + *i;
 
-            Assign(sitnms + (*i - 1) * 32, 32, _text + 503840 /* "MARS_SURFACE_SITE_#" */, 19);
+            Assign(sitnms + (*i - 1) * 32, 32, _text + 503864 /* "MARS_SURFACE_SITE_#" */, 19);
             _SpiceLib.REPMI(sitnms + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, sitnms + (*i - 1) * 32, 32);
             *a = a_value;
             *c = c_value;
@@ -436,7 +436,7 @@ public unsafe partial class TSpiceMain
             xminr_value = *xminr;
             j_value = *j;
 
-            Assign(sitfnm + (*i - 1) * 32, 32, _text + 503864 /* "MARS_TOPO_#" */, 11);
+            Assign(sitfnm + (*i - 1) * 32, 32, _text + 503888 /* "MARS_TOPO_#" */, 11);
             _SpiceLib.REPMI(sitfnm + (*i - 1) * 32, 32, _text + 1000 /* "#" */, 1, i, sitfnm + (*i - 1) * 32, 32);
             *a = a_value;
             *c = c_value;
@@ -513,7 +513,7 @@ public unsafe partial class TSpiceMain
                 //
                 // This is the backstop case.
                 //
-                _SpiceLib.SIGERR(_text + 503880 /* "TEST BUG" */, 8);
+                _SpiceLib.SIGERR(_text + 503904 /* "TEST BUG" */, 8);
                 *a = a_value;
                 *c = c_value;
                 *lat = lat_value;
@@ -551,9 +551,9 @@ public unsafe partial class TSpiceMain
         // separate kernels for the different target bodies.
         //
 
-        if (_SpiceLib.EXISTS(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16))
+        if (_SpiceLib.EXISTS(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16))
         {
-            _SpiceLib.DELFIL(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
+            _SpiceLib.DELFIL(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -574,9 +574,9 @@ public unsafe partial class TSpiceMain
             j_value = *j;
         }
 
-        if (_SpiceLib.EXISTS(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17))
+        if (_SpiceLib.EXISTS(_text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
+            _SpiceLib.DELFIL(_text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -597,7 +597,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
         }
 
-        _TestUtil.T_TOPKER(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16, _text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17, target, 32, frames, 32, Arg(&_i1, nsites), sitids, sitnms, 32, sitpos, sitfnm, 32, sitfid, first, last, axes, angles);
+        _TestUtil.T_TOPKER(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16, _text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17, target, 32, frames, 32, Arg(&_i1, nsites), sitids, sitnms, 32, sitpos, sitfnm, 32, sitfid, first, last, axes, angles);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -620,7 +620,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the kernels.
         //
-        _SpiceLib.FURNSH(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.FURNSH(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.FURNSH(_text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -670,7 +670,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 503944 /* "Create Mars DSK containing segments that use each coordinate system." */, 68);
+        _TestUtil.TCASE(_text + 503968 /* "Create Mars DSK containing segments that use each coordinate system." */, 68);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -682,9 +682,9 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        if (_SpiceLib.EXISTS(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18))
+        if (_SpiceLib.EXISTS(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+            _SpiceLib.DELFIL(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -830,7 +830,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -863,7 +863,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504040 /* "Add to Mars DSK three segments having frames with offset centers." */, 65);
+        _TestUtil.TCASE(_text + 504064 /* "Add to Mars DSK three segments having frames with offset centers." */, 65);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -942,7 +942,7 @@ public unsafe partial class TSpiceMain
 
         *makvtl = 0;
 
-        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
 
         //
         // The fifth segment of the file will be centered at a point
@@ -1005,7 +1005,7 @@ public unsafe partial class TSpiceMain
 
         *makvtl = 0;
 
-        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
 
         //
         // The sixth segment of the file will be centered at a point
@@ -1067,7 +1067,7 @@ public unsafe partial class TSpiceMain
 
         *makvtl = 0;
 
-        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _TestUtil.T_WRTPLT(bodyid, surfid, topref, 32, first, last, corsys, corpar, bounds, nv, np, vrtces, plates, makvtl, _text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
 
         //
         // --- Case: ------------------------------------------------------
@@ -1079,7 +1079,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504112 /* "Create Saturn DSK containing segments that use each coordinate system." */, 70);
+        _TestUtil.TCASE(_text + 504136 /* "Create Saturn DSK containing segments that use each coordinate system." */, 70);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1091,9 +1091,9 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        if (_SpiceLib.EXISTS(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18))
+        if (_SpiceLib.EXISTS(_text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
+            _SpiceLib.DELFIL(_text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18);
             *a = a_value;
             *c = c_value;
             *lat = lat_value;
@@ -1147,7 +1147,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -1187,7 +1187,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, c, c, a, nlon, nlat, makvtl, _text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, c, c, a, nlon, nlat, makvtl, _text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -1223,7 +1223,7 @@ public unsafe partial class TSpiceMain
 
         *a = a_value;
         *c = c_value;
-        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
+        _TestUtil.T_ELDSK2(bodyid, surfid, fixref, 32, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, _text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         a_value = *a;
         c_value = *c;
         *a = a_value;
@@ -1261,7 +1261,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504208 /* "Find bounding radii for Mars latitudinal segment." */, 49);
+        _TestUtil.TCASE(_text + 504232 /* "Find bounding radii for Mars latitudinal segment." */, 49);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -1340,7 +1340,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1356,7 +1356,7 @@ public unsafe partial class TSpiceMain
         // The minimum radius should match the bound in the dscriptor.
         //
 
-        _SpiceLib.DASOPR(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18, handle);
+        _SpiceLib.DASOPR(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18, handle);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -1403,7 +1403,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 504272 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 504296 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1446,7 +1446,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504288 /* "(1) MINRAD" */, 10, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504312 /* "(1) MINRAD" */, 10, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1555,7 +1555,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504304 /* "(2) MINRAD" */, 10, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504328 /* "(2) MINRAD" */, 10, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1577,7 +1577,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504320 /* "Repeat Mars latitudinal case; re-use segment list." */, 50);
+        _TestUtil.TCASE(_text + 504344 /* "Repeat Mars latitudinal case; re-use segment list." */, 50);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1616,7 +1616,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1634,7 +1634,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1656,7 +1656,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504384 /* "Find bounding radii for Mars planetodetic segment." */, 50);
+        _TestUtil.TCASE(_text + 504408 /* "Find bounding radii for Mars planetodetic segment." */, 50);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1698,7 +1698,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 504272 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 504296 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1771,7 +1771,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1798,7 +1798,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1825,7 +1825,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504440 /* "Repeat Mars planetodetic case; re-use segment list." */, 51);
+        _TestUtil.TCASE(_text + 504464 /* "Repeat Mars planetodetic case; re-use segment list." */, 51);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1864,7 +1864,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1882,7 +1882,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1904,7 +1904,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504496 /* "Find bounding radii for Mars rectangular segment." */, 49);
+        _TestUtil.TCASE(_text + 504520 /* "Find bounding radii for Mars rectangular segment." */, 49);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1946,7 +1946,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 504272 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 504296 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -1999,7 +1999,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2026,7 +2026,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2048,7 +2048,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504552 /* "Repeat Mars rectangular case; re-use segment list." */, 50);
+        _TestUtil.TCASE(_text + 504576 /* "Repeat Mars rectangular case; re-use segment list." */, 50);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2087,7 +2087,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2156,7 +2156,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504608 /* "Find bounding radii for Saturn latitudinal segment." */, 51);
+        _TestUtil.TCASE(_text + 504632 /* "Find bounding radii for Saturn latitudinal segment." */, 51);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2171,7 +2171,7 @@ public unsafe partial class TSpiceMain
         //
         // Load Saturn DSK; leave Mars DSK loaded.
         //
-        _SpiceLib.FURNSH(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -2238,7 +2238,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2254,7 +2254,7 @@ public unsafe partial class TSpiceMain
         // The minimum radius should match the bound in the dscriptor.
         //
 
-        _SpiceLib.DASOPR(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18, handle);
+        _SpiceLib.DASOPR(_text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18, handle);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -2301,7 +2301,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 504272 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 504296 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2344,7 +2344,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504288 /* "(1) MINRAD" */, 10, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504312 /* "(1) MINRAD" */, 10, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2453,7 +2453,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504304 /* "(2) MINRAD" */, 10, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504328 /* "(2) MINRAD" */, 10, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2475,7 +2475,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504664 /* "Repeat Saturn latitudinal case; re-use segment list." */, 52);
+        _TestUtil.TCASE(_text + 504688 /* "Repeat Saturn latitudinal case; re-use segment list." */, 52);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2514,7 +2514,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2532,7 +2532,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2554,7 +2554,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504720 /* "Find bounding radii for Saturn planetodetic segment." */, 52);
+        _TestUtil.TCASE(_text + 504744 /* "Find bounding radii for Saturn planetodetic segment." */, 52);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2596,7 +2596,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 504272 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 504296 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2674,7 +2674,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2725,7 +2725,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2747,7 +2747,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504776 /* "Repeat Saturn planetodetic case; re-use segment list." */, 53);
+        _TestUtil.TCASE(_text + 504800 /* "Repeat Saturn planetodetic case; re-use segment list." */, 53);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2786,7 +2786,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2804,7 +2804,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2826,7 +2826,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504832 /* "Find bounding radii for Saturn rectangular segment." */, 51);
+        _TestUtil.TCASE(_text + 504856 /* "Find bounding radii for Saturn rectangular segment." */, 51);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2868,7 +2868,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 504272 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 504296 /* "DLA FOUND" */, 9, found, Arg(&_i1, 1), ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2921,7 +2921,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2948,7 +2948,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -2970,7 +2970,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504888 /* "Repeat Saturn rectangular case; re-use segment list." */, 52);
+        _TestUtil.TCASE(_text + 504912 /* "Repeat Saturn rectangular case; re-use segment list." */, 52);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3009,7 +3009,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3027,7 +3027,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3053,7 +3053,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 504944 /* "Unload Mars DSK and repeat Saturn rectangular case again; re-use segment list." */, 78);
+        _TestUtil.TCASE(_text + 504968 /* "Unload Mars DSK and repeat Saturn rectangular case again; re-use segment list." */, 78);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3065,7 +3065,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.UNLOAD(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -3112,7 +3112,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3130,7 +3130,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3180,7 +3180,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505024 /* "Find bounding radii for Mars segment having its frame center near Mars' surface. For this case, the minimum radius is the maximum segment radius minus the frame offset." */, 168);
+        _TestUtil.TCASE(_text + 505048 /* "Find bounding radii for Mars segment having its frame center near Mars' surface. For this case, the minimum radius is the maximum segment radius minus the frame offset." */, 168);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3192,7 +3192,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -3265,7 +3265,7 @@ public unsafe partial class TSpiceMain
 
         *offmag = _SpiceLib.VNORM(offset);
 
-        _SpiceLib.DASOPR(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18, handle);
+        _SpiceLib.DASOPR(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18, handle);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -3398,7 +3398,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3428,7 +3428,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3450,7 +3450,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505200 /* "Find bounding radii for Mars segment having its frame center near Mars' center. For this case, the minimum radius is the minimum segment radius minus the frame offset." */, 167);
+        _TestUtil.TCASE(_text + 505224 /* "Find bounding radii for Mars segment having its frame center near Mars' center. For this case, the minimum radius is the minimum segment radius minus the frame offset." */, 167);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3586,7 +3586,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3616,7 +3616,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3638,7 +3638,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505368 /* "Find bounding radii for Mars segment having its frame center slightly below Mars' surface. For this case, the minimum radius is zero." */, 133);
+        _TestUtil.TCASE(_text + 505392 /* "Find bounding radii for Mars segment having its frame center slightly below Mars' surface. For this case, the minimum radius is zero." */, 133);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3774,7 +3774,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3802,7 +3802,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3847,7 +3847,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505504 /* "Find Mars radius bounds using empty surface list." */, 49);
+        _TestUtil.TCASE(_text + 505528 /* "Find Mars radius bounds using empty surface list." */, 49);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3927,7 +3927,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3945,7 +3945,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 1192 /* "=" */, 1, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 1192 /* "=" */, 1, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3973,7 +3973,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505560 /* "Error: try to find bounds for body having no loaded DSK segments." */, 65);
+        _TestUtil.TCASE(_text + 505584 /* "Error: try to find bounds for body having no loaded DSK segments." */, 65);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -3998,7 +3998,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500048 /* "SPICE(DSKDATANOTFOUND)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500072 /* "SPICE(DSKDATANOTFOUND)" */, 22, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4020,7 +4020,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505632 /* "Error: find bounds for Mars. Unload Mars DSK. Try again to find bounds for Mars." */, 80);
+        _TestUtil.TCASE(_text + 505656 /* "Error: find bounds for Mars. Unload Mars DSK. Try again to find bounds for Mars." */, 80);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4055,7 +4055,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.UNLOAD(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4083,7 +4083,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500048 /* "SPICE(DSKDATANOTFOUND)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500072 /* "SPICE(DSKDATANOTFOUND)" */, 22, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4105,7 +4105,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505720 /* "Reload Mars DSK. Unload Mars SPK. Try again to find bounds for Mars." */, 68);
+        _TestUtil.TCASE(_text + 505744 /* "Reload Mars DSK. Unload Mars SPK. Try again to find bounds for Mars." */, 68);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4117,7 +4117,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.FURNSH(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4137,7 +4137,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.UNLOAD(_text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4187,7 +4187,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505792 /* "Reload Mars SPK. Unload Mars FK. Try again to find bounds for Mars." */, 67);
+        _TestUtil.TCASE(_text + 505816 /* "Reload Mars SPK. Unload Mars FK. Try again to find bounds for Mars." */, 67);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4199,7 +4199,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.FURNSH(_text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4219,7 +4219,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.UNLOAD(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.UNLOAD(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4247,7 +4247,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 505864 /* "SPICE(NOFRAMEDATA)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 505888 /* "SPICE(NOFRAMEDATA)" */, 18, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4269,7 +4269,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505888 /* "Reload FK.  Try again to find bounds for Mars. This is a non-error case." */, 72);
+        _TestUtil.TCASE(_text + 505912 /* "Reload FK.  Try again to find bounds for Mars. This is a non-error case." */, 72);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4281,7 +4281,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.FURNSH(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.FURNSH(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4364,7 +4364,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4382,7 +4382,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 1192 /* "=" */, 1, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 1192 /* "=" */, 1, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4404,7 +4404,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 505968 /* "Repeat previous case, minus the kernel loads." */, 45);
+        _TestUtil.TCASE(_text + 505992 /* "Repeat previous case, minus the kernel loads." */, 45);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4479,7 +4479,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 1192 /* "=" */, 1, xminr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4497,7 +4497,7 @@ public unsafe partial class TSpiceMain
         *xmaxr = xmaxr_value;
         *xminr = xminr_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 1192 /* "=" */, 1, xmaxr, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 1192 /* "=" */, 1, xmaxr, tol, ok);
         a_value = *a;
         c_value = *c;
         dist_value = *dist;
@@ -4557,7 +4557,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 503816 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
+        _SpiceLib.DELFIL(_text + 503840 /* PCK0 = "zzdsksph_test0.tpc" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4577,7 +4577,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 503896 /* TOPFK = "zzdsksph_topo.tf" */, 16);
+        _SpiceLib.DELFIL(_text + 503920 /* TOPFK = "zzdsksph_topo.tf" */, 16);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4597,7 +4597,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 503920 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
+        _SpiceLib.DELFIL(_text + 503944 /* TOPSPK = "zzdsksph_topo.bsp" */, 17);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4617,7 +4617,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 504016 /* DSK0 = "zzdsksph_test0.bds" */, 18);
+        _SpiceLib.DELFIL(_text + 504040 /* DSK0 = "zzdsksph_test0.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;
@@ -4637,7 +4637,7 @@ public unsafe partial class TSpiceMain
         xminr_value = *xminr;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 504184 /* DSK1 = "zzdsksph_test1.bds" */, 18);
+        _SpiceLib.DELFIL(_text + 504208 /* DSK1 = "zzdsksph_test1.bds" */, 18);
         *a = a_value;
         *c = c_value;
         *lat = lat_value;

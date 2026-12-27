@@ -106,7 +106,7 @@ public unsafe partial class TSpiceMain
         int handle = 0;
         int i = 0;
         int _i1 = 0;
-        _SpiceLib.CHKIN(_text + 631696 /* "T_CRDAF" */, 7);
+        _SpiceLib.CHKIN(_text + 631720 /* "T_CRDAF" */, 7);
 
         _SpiceLib.LJUST(type, type_len, loctyp, 3);
         _SpiceLib.UCASE(loctyp, 3, loctyp, 3);
@@ -135,7 +135,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DAFCLS(&handle);
 
-        _SpiceLib.CHKOUT(_text + 631696 /* "T_CRDAF" */, 7);
+        _SpiceLib.CHKOUT(_text + 631720 /* "T_CRDAF" */, 7);
     }
 
     private void _T_CRDAF_with_arena(byte* type, int type_len, byte* name, int name_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)

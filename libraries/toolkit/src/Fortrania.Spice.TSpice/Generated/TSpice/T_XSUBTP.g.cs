@@ -165,7 +165,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 637656 /* "SUBTYP was #." */, 13);
+            _SpiceLib.SETMSG(_text + 637680 /* "SUBTYP was #." */, 13);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, subtyp);
             subtyp_value = *subtyp;
             _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);

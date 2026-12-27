@@ -611,14 +611,14 @@ public unsafe partial class TSpiceMain
         //
         if ((type_value < @char) || (type_value > @int))
         {
-            _SpiceLib.CHKIN(_text + 632648 /* "T_DASA2L" */, 8);
+            _SpiceLib.CHKIN(_text + 632672 /* "T_DASA2L" */, 8);
             _SpiceLib.DASHLU(handle, unit);
-            _SpiceLib.SETMSG(_text + 632664 /* "Invalid data type: #.  File was #" */, 33);
+            _SpiceLib.SETMSG(_text + 632688 /* "Invalid data type: #.  File was #" */, 33);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
             type_value = *type;
             _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
             _SpiceLib.SIGERR(_text + 109536 /* "SPICE(DASINVALIDTYPE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 632648 /* "T_DASA2L" */, 8);
+            _SpiceLib.CHKOUT(_text + 632672 /* "T_DASA2L" */, 8);
             *clbase = clbase_value;
             *clsize = clsize_value;
             *curtyp = curtyp_value;
@@ -677,9 +677,9 @@ public unsafe partial class TSpiceMain
             //
             if ((addrss_value < 1) || (addrss_value > mxaddr_value))
             {
-                _SpiceLib.CHKIN(_text + 632648 /* "T_DASA2L" */, 8);
+                _SpiceLib.CHKIN(_text + 632672 /* "T_DASA2L" */, 8);
                 _SpiceLib.DASHLU(handle, unit);
-                _SpiceLib.SETMSG(_text + 625168 /* "ADDRSS was #; valid range for type # is # to #.  File was #" */, 59);
+                _SpiceLib.SETMSG(_text + 625192 /* "ADDRSS was #; valid range for type # is # to #.  File was #" */, 59);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
                 addrss_value = *addrss;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
@@ -690,7 +690,7 @@ public unsafe partial class TSpiceMain
                 mxaddr_value = *mxaddr;
                 _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
                 _SpiceLib.SIGERR(_text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23);
-                _SpiceLib.CHKOUT(_text + 632648 /* "T_DASA2L" */, 8);
+                _SpiceLib.CHKOUT(_text + 632672 /* "T_DASA2L" */, 8);
                 *clbase = clbase_value;
                 *clsize = clsize_value;
                 *curtyp = curtyp_value;
@@ -751,9 +751,9 @@ public unsafe partial class TSpiceMain
                         //
                         if ((addrss_value < 1) || (addrss_value > mxaddr_value))
                         {
-                            _SpiceLib.CHKIN(_text + 632648 /* "T_DASA2L" */, 8);
+                            _SpiceLib.CHKIN(_text + 632672 /* "T_DASA2L" */, 8);
                             _SpiceLib.DASHLU(handle, unit);
-                            _SpiceLib.SETMSG(_text + 632704 /* "ADDRSS was #; valid range for  type # is # to #.  File was #" */, 60);
+                            _SpiceLib.SETMSG(_text + 632728 /* "ADDRSS was #; valid range for  type # is # to #.  File was #" */, 60);
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
                             addrss_value = *addrss;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
@@ -764,7 +764,7 @@ public unsafe partial class TSpiceMain
                             mxaddr_value = *mxaddr;
                             _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
                             _SpiceLib.SIGERR(_text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23);
-                            _SpiceLib.CHKOUT(_text + 632648 /* "T_DASA2L" */, 8);
+                            _SpiceLib.CHKOUT(_text + 632672 /* "T_DASA2L" */, 8);
                             *clbase = clbase_value;
                             *clsize = clsize_value;
                             *curtyp = curtyp_value;
@@ -877,9 +877,9 @@ public unsafe partial class TSpiceMain
                 //
                 if ((addrss_value < 1) || (addrss_value > mxaddr_value))
                 {
-                    _SpiceLib.CHKIN(_text + 632648 /* "T_DASA2L" */, 8);
+                    _SpiceLib.CHKIN(_text + 632672 /* "T_DASA2L" */, 8);
                     _SpiceLib.DASHLU(handle, unit);
-                    _SpiceLib.SETMSG(_text + 632704 /* "ADDRSS was #; valid range for  type # is # to #.  File was #" */, 60);
+                    _SpiceLib.SETMSG(_text + 632728 /* "ADDRSS was #; valid range for  type # is # to #.  File was #" */, 60);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
                     addrss_value = *addrss;
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
@@ -890,7 +890,7 @@ public unsafe partial class TSpiceMain
                     mxaddr_value = *mxaddr;
                     _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
                     _SpiceLib.SIGERR(_text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23);
-                    _SpiceLib.CHKOUT(_text + 632648 /* "T_DASA2L" */, 8);
+                    _SpiceLib.CHKOUT(_text + 632672 /* "T_DASA2L" */, 8);
                     *clbase = clbase_value;
                     *clsize = clsize_value;
                     *curtyp = curtyp_value;

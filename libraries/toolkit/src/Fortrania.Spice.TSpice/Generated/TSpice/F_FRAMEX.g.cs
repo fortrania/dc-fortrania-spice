@@ -293,27 +293,27 @@ public unsafe partial class TSpiceMain
         _TestUtil.KILFIL(_text + 180816 /* "framedat.cnk" */, 12);
         _SpiceLib.TXTOPN(_text + 180816 /* "framedat.cnk" */, 12, &sunit);
 
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_TestUtil.BEGDAT(_s1, 16), 16);
-        _io.Require(_io.EndWrite());
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_text + 180832 /* "FRAME_20000_CLASS    = 2 " */, 25);
-        _io.Require(_io.EndWrite());
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_text + 180864 /* "FRAME_20000_CENTER   = -399 " */, 28);
-        _io.Require(_io.EndWrite());
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_text + 180896 /* "FRAME_20000_CLASS_ID = -499 " */, 28);
-        _io.Require(_io.EndWrite());
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_text + 180928 /* "FRAME_20000_NAME     = 'TESTFRAME' " */, 35);
-        _io.Require(_io.EndWrite());
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_text + 180968 /* "FRAME_TESTFRAME      = 20000 " */, 29);
-        _io.Require(_io.EndWrite());
-        _io.WriteList(ProgramUnits.F_FRAMEX.Value, sunit);
-        _io.Write(_text + 1072 /* " " */, 1);
-        _io.Require(_io.EndWrite());
+        var _writer1 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer1.Write(_TestUtil.BEGDAT(_s1, 16), 16);
+        _io.Require(_writer1.End());
+        var _writer2 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer2.Write(_text + 180832 /* "FRAME_20000_CLASS    = 2 " */, 25);
+        _io.Require(_writer2.End());
+        var _writer3 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer3.Write(_text + 180864 /* "FRAME_20000_CENTER   = -399 " */, 28);
+        _io.Require(_writer3.End());
+        var _writer4 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer4.Write(_text + 180896 /* "FRAME_20000_CLASS_ID = -499 " */, 28);
+        _io.Require(_writer4.End());
+        var _writer5 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer5.Write(_text + 180928 /* "FRAME_20000_NAME     = 'TESTFRAME' " */, 35);
+        _io.Require(_writer5.End());
+        var _writer6 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer6.Write(_text + 180968 /* "FRAME_TESTFRAME      = 20000 " */, 29);
+        _io.Require(_writer6.End());
+        var _writer7 = _io.BeginListWrite(ProgramUnits.F_FRAMEX.Value, sunit);
+        _writer7.Write(_text + 1072 /* " " */, 1);
+        _io.Require(_writer7.End());
 
         _io.Require(_io.Close(ProgramUnits.F_FRAMEX.Value, sunit));
 

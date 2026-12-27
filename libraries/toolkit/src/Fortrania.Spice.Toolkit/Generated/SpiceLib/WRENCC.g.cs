@@ -797,9 +797,9 @@ public unsafe partial class SpiceLib
                 // list directed read statement rather than the format
                 // specifier FMT = '(A)'.
                 //
-                _io.WriteFormatted(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
-                _io.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(encchr, 64).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-                iostat = _io.EndWrite();
+                var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
+                _writer1.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(encchr, 64).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+                iostat = _writer1.End();
 
                 if (iostat != 0)
                 {
@@ -864,9 +864,9 @@ public unsafe partial class SpiceLib
             // list directed read statement rather than the format
             // specifier FMT = '(A)'.
             //
-            _io.WriteFormatted(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
-            _io.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(encchr, 64).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-            iostat = _io.EndWrite();
+            var _writer2 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, "(A)"u8);
+            _writer2.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(encchr, 64).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+            iostat = _writer2.End();
 
             if (iostat != 0)
             {

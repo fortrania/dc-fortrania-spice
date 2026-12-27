@@ -444,9 +444,9 @@ public unsafe partial class TestUtil
         for (i = 1; i <= nlines; i += 1)
         {
             r = _SpiceLib.RTRIM(sclkbf + (i - 1) * 80, 80);
-            _io.WriteList(ProgramUnits.TSTCKN.Value, unit);
-            _io.Write(sclkbf + (i - 1) * 80, r);
-            _io.Require(_io.EndWrite());
+            var _writer1 = _io.BeginListWrite(ProgramUnits.TSTCKN.Value, unit);
+            _writer1.Write(sclkbf + (i - 1) * 80, r);
+            _io.Require(_writer1.End());
         }
 
         _io.Require(_io.Close(ProgramUnits.TSTCKN.Value, unit));

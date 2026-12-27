@@ -488,9 +488,9 @@ public unsafe partial class SpiceLib
         // NeXT/Absoft Fortran
         // PC Linux/Fort77
         //
-        _io.WriteFormatted(ProgramUnits.PROMPT.Value, 6, "(A,$)"u8);
-        _io.Write(dspmsg, dspmsg_len);
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.PROMPT.Value, 6, "(A,$)"u8);
+        _writer1.Write(dspmsg, dspmsg_len);
+        iostat = _writer1.End();
 
         //
         // If none of the write statements above works on a particular
@@ -522,9 +522,9 @@ public unsafe partial class SpiceLib
         // Now that we've written out the prompt and there was no error, we
         // can read in the response.
         //
-        _io.ReadFormatted(ProgramUnits.PROMPT.Value, 5, "(A)"u8);
-        _io.Read(buffer, buffer_len);
-        iostat = _io.EndRead();
+        var _reader2 = _io.BeginFormattedRead(ProgramUnits.PROMPT.Value, 5, "(A)"u8);
+        _reader2.Read(buffer, buffer_len);
+        iostat = _reader2.End();
 
         if (iostat != 0)
         {

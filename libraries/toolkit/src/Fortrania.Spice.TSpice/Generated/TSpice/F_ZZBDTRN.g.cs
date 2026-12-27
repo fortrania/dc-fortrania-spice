@@ -245,12 +245,12 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
 
-        _TestUtil.TOPEN(_text + 474400 /* "F_ZZBDTRN" */, 9);
+        _TestUtil.TOPEN(_text + 474424 /* "F_ZZBDTRN" */, 9);
 
         //
         // CASE 1
         //
-        _TestUtil.TCASE(_text + 474416 /* "Checking to make sure FOUND comes back FALSE for a bogus name. " */, 63);
+        _TestUtil.TCASE(_text + 474440 /* "Checking to make sure FOUND comes back FALSE for a bogus name. " */, 63);
 
         _SpiceLib.BODN2C(_text + 82304 /* "SPUD" */, 4, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -259,7 +259,7 @@ public unsafe partial class TSpiceMain
         //
         // CASE 2
         //
-        _TestUtil.TCASE(_text + 474480 /* "Checking to make sure that FOUND comes back FALSE for a bogus ID code." */, 70);
+        _TestUtil.TCASE(_text + 474504 /* "Checking to make sure that FOUND comes back FALSE for a bogus ID code." */, 70);
 
         _SpiceLib.BODC2N(Arg(&_i1, 22), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -268,13 +268,13 @@ public unsafe partial class TSpiceMain
         //
         // CASE 3
         //
-        _TestUtil.TCASE(_text + 474552 /* "Checking to make sure we can load a kernel and add new ID/NAME pairs. " */, 70);
+        _TestUtil.TCASE(_text + 474576 /* "Checking to make sure we can load a kernel and add new ID/NAME pairs. " */, 70);
 
         Assign(text, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(text + 1 * 80, 80, _text + 474624 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
-        Assign(text + 2 * 80, 80, _text + 474664 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON', 'CURLEY', 'SHEMP' )" */, 56);
+        Assign(text + 1 * 80, 80, _text + 474648 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
+        Assign(text + 2 * 80, 80, _text + 474688 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON', 'CURLEY', 'SHEMP' )" */, 56);
 
-        _TestUtil.TSTTXT(_text + 474728 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.TSTTXT(_text + 474752 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
 
         _SpiceLib.BODN2C(_text + 82304 /* "SPUD" */, 4, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -284,7 +284,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, 24), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 474744 /* "CURLEY" */, 6, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 474768 /* "CURLEY" */, 6, ok);
 
         //
         // CASE 4
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         // Test to check we can override a name-ID assignment from the
         // default list with an external kernel assignment.
         //
-        _TestUtil.TCASE(_text + 474752 /* "Checking to make sure we can override an existing NAME/ID pair. " */, 64);
+        _TestUtil.TCASE(_text + 474776 /* "Checking to make sure we can override an existing NAME/ID pair. " */, 64);
 
         _SpiceLib.BODN2C(_text + 5056 /* "MOON" */, 4, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -304,23 +304,23 @@ public unsafe partial class TSpiceMain
         //
         // Test on external name-ID assignments.
         //
-        _TestUtil.TCASE(_text + 474824 /* "Check to ensure case insensitivity in N2C." */, 42);
+        _TestUtil.TCASE(_text + 474848 /* "Check to ensure case insensitivity in N2C." */, 42);
 
         Assign(text, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(text + 1 * 80, 80, _text + 474872 /* "NAIF_BODY_CODE =  ( -170101, -170102 )" */, 38);
-        Assign(text + 2 * 80, 80, _text + 474912 /* "NAIF_BODY_NAME =  ( '1701-A', '   1701-b' )" */, 43);
+        Assign(text + 1 * 80, 80, _text + 474896 /* "NAIF_BODY_CODE =  ( -170101, -170102 )" */, 38);
+        Assign(text + 2 * 80, 80, _text + 474936 /* "NAIF_BODY_NAME =  ( '1701-A', '   1701-b' )" */, 43);
         Assign(text + 3 * 80, 80, _text + 1072 /* " " */, 1);
 
         _TestUtil.KILFIL(_text + 277552 /* "testdata.ker" */, 12);
         _TestUtil.TSTTXT(_text + 277552 /* "testdata.ker" */, 12, text, 80, Arg(&_i1, 4), Arg(&_i2, 0), Arg(&_i3, 1));
         _SpiceLib.LDPOOL(_text + 277552 /* "testdata.ker" */, 12);
 
-        _SpiceLib.BODN2C(_text + 474960 /* "1701-a" */, 6, &code, &found);
+        _SpiceLib.BODN2C(_text + 474984 /* "1701-a" */, 6, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -170101), Arg(&_i2, 0), ok);
 
-        _SpiceLib.BODN2C(_text + 474968 /* " 1701-B " */, 8, &code, &found);
+        _SpiceLib.BODN2C(_text + 474992 /* " 1701-B " */, 8, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -170102), Arg(&_i2, 0), ok);
@@ -328,18 +328,18 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, -170102), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 474984 /* "   1701-b" */, 9, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475008 /* "   1701-b" */, 9, ok);
 
         //
         // CASE 6
         //
-        _TestUtil.TCASE(_text + 475000 /* "Checking that we cannot override an existing kernel based NAME/ID pair." */, 71);
+        _TestUtil.TCASE(_text + 475024 /* "Checking that we cannot override an existing kernel based NAME/ID pair." */, 71);
 
         Assign(text, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(text + 1 * 80, 80, _text + 474872 /* "NAIF_BODY_CODE =  ( -170101, -170102 )" */, 38);
-        Assign(text + 2 * 80, 80, _text + 475072 /* "NAIF_BODY_NAME =  ( '1701-A', '1701-b' )" */, 40);
-        Assign(text + 3 * 80, 80, _text + 475120 /* "NAIF_BODY_CODE += ( -170105 )" */, 29);
-        Assign(text + 4 * 80, 80, _text + 475152 /* "NAIF_BODY_NAME += ( '1701-a' )" */, 30);
+        Assign(text + 1 * 80, 80, _text + 474896 /* "NAIF_BODY_CODE =  ( -170101, -170102 )" */, 38);
+        Assign(text + 2 * 80, 80, _text + 475096 /* "NAIF_BODY_NAME =  ( '1701-A', '1701-b' )" */, 40);
+        Assign(text + 3 * 80, 80, _text + 475144 /* "NAIF_BODY_CODE += ( -170105 )" */, 29);
+        Assign(text + 4 * 80, 80, _text + 475176 /* "NAIF_BODY_NAME += ( '1701-a' )" */, 30);
         Assign(text + 5 * 80, 80, _text + 1072 /* " " */, 1);
 
         _TestUtil.KILFIL(_text + 277552 /* "testdata.ker" */, 12);
@@ -350,30 +350,30 @@ public unsafe partial class TSpiceMain
         //
         // Test of BODDEF.
         //
-        _TestUtil.TCASE(_text + 475184 /* "Check BODDEF functionality." */, 27);
+        _TestUtil.TCASE(_text + 475208 /* "Check BODDEF functionality." */, 27);
 
-        _SpiceLib.BODDEF(_text + 475216 /* "Woof" */, 4, Arg(&_i1, -10009));
+        _SpiceLib.BODDEF(_text + 475240 /* "Woof" */, 4, Arg(&_i1, -10009));
 
         _SpiceLib.BODC2N(Arg(&_i1, -10009), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475216 /* "Woof" */, 4, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475240 /* "Woof" */, 4, ok);
 
         //
         // Assign a member of the equivalence class to the ID code.
         // As last on the stack, a C2N lookup should return the
         // same member string.
         //
-        _SpiceLib.BODDEF(_text + 475224 /* "woof" */, 4, Arg(&_i1, -10009));
+        _SpiceLib.BODDEF(_text + 475248 /* "woof" */, 4, Arg(&_i1, -10009));
         _SpiceLib.BODC2N(Arg(&_i1, -10009), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475224 /* "woof" */, 4, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475248 /* "woof" */, 4, ok);
 
         //
         // Case and space insensitiviy
         //
-        _SpiceLib.BODN2C(_text + 475232 /* " WOOF " */, 6, &code, &found);
+        _SpiceLib.BODN2C(_text + 475256 /* " WOOF " */, 6, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -10009), Arg(&_i2, 0), ok);
@@ -382,13 +382,13 @@ public unsafe partial class TSpiceMain
         // Functionality unaffected by the previous test's error state?
         // Try a BODDEF.
         //
-        _SpiceLib.BODDEF(_text + 475240 /* " WOof " */, 6, Arg(&_i1, -10009));
+        _SpiceLib.BODDEF(_text + 475264 /* " WOof " */, 6, Arg(&_i1, -10009));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Now perform a post error case and space insensitiviy test.
         //
-        _SpiceLib.BODN2C(_text + 475248 /* "   wOOf " */, 8, &code, &found);
+        _SpiceLib.BODN2C(_text + 475272 /* "   wOOf " */, 8, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -10009), Arg(&_i2, 0), ok);
@@ -404,17 +404,17 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.CLPOOL();
 
-        _TestUtil.TCASE(_text + 475264 /* "Check precedence functionality. BODDEF 1" */, 40);
+        _TestUtil.TCASE(_text + 475288 /* "Check precedence functionality. BODDEF 1" */, 40);
 
-        _SpiceLib.BODDEF(_text + 475312 /* "TestBODEF1" */, 10, Arg(&_i1, -30001));
+        _SpiceLib.BODDEF(_text + 475336 /* "TestBODEF1" */, 10, Arg(&_i1, -30001));
 
         Assign(get, 36, _text + 1072 /* " " */, 1);
         _SpiceLib.BODC2N(Arg(&_i1, -30001), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475312 /* "TestBODEF1" */, 10, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475336 /* "TestBODEF1" */, 10, ok);
 
-        _SpiceLib.BODN2C(_text + 475312 /* "TestBODEF1" */, 10, &code, &found);
+        _SpiceLib.BODN2C(_text + 475336 /* "TestBODEF1" */, 10, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -30001), Arg(&_i2, 0), ok);
@@ -425,10 +425,10 @@ public unsafe partial class TSpiceMain
         // Load a new mapping to the kernel pool using the previous ID value.
         // This mapping should override BODDEF.
         //
-        _TestUtil.TCASE(_text + 475328 /* "Check precedence functionality. TestKer 1" */, 41);
+        _TestUtil.TCASE(_text + 475352 /* "Check precedence functionality. TestKer 1" */, 41);
 
-        Assign(text, 80, _text + 475376 /* "      NAIF_BODY_NAME += 'TestKer1'" */, 34);
-        Assign(text + 1 * 80, 80, _text + 475416 /* "      NAIF_BODY_CODE += -30001" */, 30);
+        Assign(text, 80, _text + 475400 /* "      NAIF_BODY_NAME += 'TestKer1'" */, 34);
+        Assign(text + 1 * 80, 80, _text + 475440 /* "      NAIF_BODY_CODE += -30001" */, 30);
 
         _SpiceLib.LMPOOL(text, 80, Arg(&_i1, 2));
 
@@ -436,9 +436,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, -30001), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475448 /* "TestKer1" */, 8, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475472 /* "TestKer1" */, 8, ok);
 
-        _SpiceLib.BODN2C(_text + 475448 /* "TestKer1" */, 8, &code, &found);
+        _SpiceLib.BODN2C(_text + 475472 /* "TestKer1" */, 8, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -30001), Arg(&_i2, 0), ok);
@@ -449,10 +449,10 @@ public unsafe partial class TSpiceMain
         // Assign another name to the previous ID code. This mapping
         // should override all others.
         //
-        _TestUtil.TCASE(_text + 475464 /* "Check precedence functionality. TestKer 2" */, 41);
+        _TestUtil.TCASE(_text + 475488 /* "Check precedence functionality. TestKer 2" */, 41);
 
-        Assign(text, 80, _text + 475512 /* "      NAIF_BODY_NAME += 'TestKer2'" */, 34);
-        Assign(text + 1 * 80, 80, _text + 475416 /* "      NAIF_BODY_CODE += -30001" */, 30);
+        Assign(text, 80, _text + 475536 /* "      NAIF_BODY_NAME += 'TestKer2'" */, 34);
+        Assign(text + 1 * 80, 80, _text + 475440 /* "      NAIF_BODY_CODE += -30001" */, 30);
 
         _SpiceLib.LMPOOL(text, 80, Arg(&_i1, 2));
 
@@ -460,9 +460,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, -30001), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475552 /* "TestKer2" */, 8, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475576 /* "TestKer2" */, 8, ok);
 
-        _SpiceLib.BODN2C(_text + 475552 /* "TestKer2" */, 8, &code, &found);
+        _SpiceLib.BODN2C(_text + 475576 /* "TestKer2" */, 8, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -30001), Arg(&_i2, 0), ok);
@@ -473,7 +473,7 @@ public unsafe partial class TSpiceMain
         // Clear the kernel pool, test for BODDEF's first mapping for the
         // test ID.
         //
-        _TestUtil.TCASE(_text + 475568 /* "Check precedence functionality. BODDEF 1 retest." */, 48);
+        _TestUtil.TCASE(_text + 475592 /* "Check precedence functionality. BODDEF 1 retest." */, 48);
 
         _SpiceLib.CLPOOL();
 
@@ -481,9 +481,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, -30001), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475312 /* "TestBODEF1" */, 10, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475336 /* "TestBODEF1" */, 10, ok);
 
-        _SpiceLib.BODN2C(_text + 475312 /* "TestBODEF1" */, 10, &code, &found);
+        _SpiceLib.BODN2C(_text + 475336 /* "TestBODEF1" */, 10, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -30001), Arg(&_i2, 0), ok);
@@ -494,17 +494,17 @@ public unsafe partial class TSpiceMain
         // Assign another mapping via BODDEF to override the first
         // BODDEF mapping.
         //
-        _TestUtil.TCASE(_text + 475624 /* "Check precedence functionality. BODDEF 2." */, 41);
+        _TestUtil.TCASE(_text + 475648 /* "Check precedence functionality. BODDEF 2." */, 41);
 
-        _SpiceLib.BODDEF(_text + 475672 /* "TestBODEF2" */, 10, Arg(&_i1, -30001));
+        _SpiceLib.BODDEF(_text + 475696 /* "TestBODEF2" */, 10, Arg(&_i1, -30001));
 
         Assign(get, 36, _text + 1072 /* " " */, 1);
         _SpiceLib.BODC2N(Arg(&_i1, -30001), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475672 /* "TestBODEF2" */, 10, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475696 /* "TestBODEF2" */, 10, ok);
 
-        _SpiceLib.BODN2C(_text + 475672 /* "TestBODEF2" */, 10, &code, &found);
+        _SpiceLib.BODN2C(_text + 475696 /* "TestBODEF2" */, 10, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -30001), Arg(&_i2, 0), ok);
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
         //
         // CASE 13
         //
-        _TestUtil.TCASE(_text + 475688 /* "Check precedence functionality. Masking." */, 40);
+        _TestUtil.TCASE(_text + 475712 /* "Check precedence functionality. Masking." */, 40);
 
         _SpiceLib.CLPOOL();
 
@@ -520,13 +520,13 @@ public unsafe partial class TSpiceMain
         // Assign a mapping via BODDEF, then remap the name to a new
         // number.
         //
-        _SpiceLib.BODDEF(_text + 475736 /* "TestName" */, 8, Arg(&_i1, 20000));
-        Assign(text, 80, _text + 475752 /* "      NAIF_BODY_NAME = 'TestName'" */, 33);
-        Assign(text + 1 * 80, 80, _text + 475792 /* "      NAIF_BODY_CODE = -20000" */, 29);
+        _SpiceLib.BODDEF(_text + 475760 /* "TestName" */, 8, Arg(&_i1, 20000));
+        Assign(text, 80, _text + 475776 /* "      NAIF_BODY_NAME = 'TestName'" */, 33);
+        Assign(text + 1 * 80, 80, _text + 475816 /* "      NAIF_BODY_CODE = -20000" */, 29);
 
         _SpiceLib.LMPOOL(text, 80, Arg(&_i1, 2));
 
-        _SpiceLib.BODN2C(_text + 475736 /* "TestName" */, 8, &code, &found);
+        _SpiceLib.BODN2C(_text + 475760 /* "TestName" */, 8, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -20000), Arg(&_i2, 0), ok);
@@ -535,7 +535,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, -20000), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475736 /* "TestName" */, 8, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475760 /* "TestName" */, 8, ok);
 
         //
         // CASE 14
@@ -544,7 +544,7 @@ public unsafe partial class TSpiceMain
         // The kernel pool assignment should mask the BODDEF assignment
         // so a request for the name of body 20000 ought to fail.
         //
-        _TestUtil.TCASE(_text + 475824 /* "Check precedence functionality. De-masking." */, 43);
+        _TestUtil.TCASE(_text + 475848 /* "Check precedence functionality. De-masking." */, 43);
 
         Assign(get, 36, _text + 1072 /* " " */, 1);
         _SpiceLib.BODC2N(Arg(&_i1, 20000), get, 36, &found);
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, 20000), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475736 /* "TestName" */, 8, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475760 /* "TestName" */, 8, ok);
 
         //
         // CASE 15
@@ -569,13 +569,13 @@ public unsafe partial class TSpiceMain
         // previous tests. This should remask the BODDEF assignment.
         //
 
-        _TestUtil.TCASE(_text + 475872 /* "Check precedence functionality. Re-masking." */, 43);
+        _TestUtil.TCASE(_text + 475896 /* "Check precedence functionality. Re-masking." */, 43);
 
-        Assign(text, 80, _text + 475752 /* "      NAIF_BODY_NAME = 'TestName'" */, 33);
-        Assign(text + 1 * 80, 80, _text + 475920 /* "      NAIF_BODY_CODE = -30000" */, 29);
+        Assign(text, 80, _text + 475776 /* "      NAIF_BODY_NAME = 'TestName'" */, 33);
+        Assign(text + 1 * 80, 80, _text + 475944 /* "      NAIF_BODY_CODE = -30000" */, 29);
         _SpiceLib.LMPOOL(text, 80, Arg(&_i1, 2));
 
-        _SpiceLib.BODN2C(_text + 475736 /* "TestName" */, 8, &code, &found);
+        _SpiceLib.BODN2C(_text + 475760 /* "TestName" */, 8, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
         _TestUtil._CHCKSI_core(_text + 9448 /* "CODE" */, 4, &code, _text + 1192 /* "=" */, 1, Arg(&_i1, -30000), Arg(&_i2, 0), ok);
@@ -584,7 +584,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODC2N(Arg(&_i1, -30000), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475736 /* "TestName" */, 8, ok);
+        _TestUtil._CHCKSC_core(_text + 439112 /* "GET" */, 3, get, 36, _text + 1192 /* "=" */, 1, _text + 475760 /* "TestName" */, 8, ok);
 
         //
         // CASE 16
@@ -594,16 +594,16 @@ public unsafe partial class TSpiceMain
         // Make the call twice to ensure correct handling of the
         // error.
         //
-        _TestUtil.TCASE(_text + 475952 /* "ZZBODN2C: test CVPOOL handling for bad mapping " */, 47);
+        _TestUtil.TCASE(_text + 475976 /* "ZZBODN2C: test CVPOOL handling for bad mapping " */, 47);
 
         _SpiceLib.CLPOOL();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         Assign(text, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(text + 1 * 80, 80, _text + 474624 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
-        Assign(text + 2 * 80, 80, _text + 476000 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON',  'CURLEY' )" */, 48);
+        Assign(text + 1 * 80, 80, _text + 474648 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
+        Assign(text + 2 * 80, 80, _text + 476024 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON',  'CURLEY' )" */, 48);
 
-        _TestUtil.TSTTXT(_text + 474728 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.TSTTXT(_text + 474752 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
 
         _SpiceLib.ZZBODN2C(_text + 5056 /* "MOON" */, 4, &code, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
@@ -621,16 +621,16 @@ public unsafe partial class TSpiceMain
         // Make the call twice to ensure correct handling of the
         // error.
         //
-        _TestUtil.TCASE(_text + 476056 /* "ZZBODC2N: test CVPOOL handling for bad mapping " */, 47);
+        _TestUtil.TCASE(_text + 476080 /* "ZZBODC2N: test CVPOOL handling for bad mapping " */, 47);
 
         _SpiceLib.CLPOOL();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         Assign(text, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(text + 1 * 80, 80, _text + 474624 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
-        Assign(text + 2 * 80, 80, _text + 476104 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON', 'CURLEY' )" */, 47);
+        Assign(text + 1 * 80, 80, _text + 474648 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
+        Assign(text + 2 * 80, 80, _text + 476128 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON', 'CURLEY' )" */, 47);
 
-        _TestUtil.TSTTXT(_text + 474728 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.TSTTXT(_text + 474752 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
 
         _SpiceLib.ZZBODC2N(Arg(&_i1, 23), get, 36, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);
@@ -652,16 +652,16 @@ public unsafe partial class TSpiceMain
         // Run the sequence of calls twice to ensure correct handling of the
         // error.
         //
-        _TestUtil.TCASE(_text + 476152 /* "ZZBODKIK: test CVPOOL handling for bad mapping " */, 47);
+        _TestUtil.TCASE(_text + 476176 /* "ZZBODKIK: test CVPOOL handling for bad mapping " */, 47);
 
         _SpiceLib.CLPOOL();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         Assign(text, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(text + 1 * 80, 80, _text + 474624 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
-        Assign(text + 2 * 80, 80, _text + 476104 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON', 'CURLEY' )" */, 47);
+        Assign(text + 1 * 80, 80, _text + 474648 /* " NAIF_BODY_CODE  = ( 22, 23, 24, 25 )" */, 37);
+        Assign(text + 2 * 80, 80, _text + 476128 /* " NAIF_BODY_NAME  = ( 'SPUD', 'MOON', 'CURLEY' )" */, 47);
 
-        _TestUtil.TSTTXT(_text + 474728 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
+        _TestUtil.TSTTXT(_text + 474752 /* "sample.nam" */, 10, text, 80, Arg(&_i1, 3), Arg(&_i2, 1), Arg(&_i3, 0));
 
         _SpiceLib.ZZBODKIK();
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 9576 /* "SPICE(BADDIMENSIONS)" */, 20, ok);

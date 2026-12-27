@@ -52,7 +52,7 @@ public unsafe partial class TSpiceMain
         Assign(crdnms + 160, 32, _text + 159352 /* "LATITUDE" */, 8);
         Assign(crdnms + 192, 32, _text + 3424 /* "RANGE" */, 5);
         Assign(crdnms + 224, 32, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(crdnms + 256, 32, _text + 512504 /* "DECLINATION" */, 11);
+        Assign(crdnms + 256, 32, _text + 512528 /* "DECLINATION" */, 11);
         Assign(crdnms + 288, 32, _text + 102360 /* "RADIUS" */, 6);
         Assign(crdnms + 320, 32, _text + 221248 /* "COLATITUDE" */, 10);
         Assign(crdnms + 352, 32, _text + 159368 /* "LONGITUDE" */, 9);
@@ -322,7 +322,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TOPEN(_text + 514440 /* "F_ZZGFCPRX" */, 10);
+        _TestUtil.TOPEN(_text + 514464 /* "F_ZZGFCPRX" */, 10);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -357,7 +357,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514456 /* "Setup: create and load PCK file." */, 32);
+        _TestUtil.TCASE(_text + 514480 /* "Setup: create and load PCK file." */, 32);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -377,7 +377,7 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 514496 /* PCK = "zzgfcprx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 514520 /* PCK = "zzgfcprx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         *deltla = deltla_value;
         *deltlo = deltlo_value;
         *dlat = dlat_value;
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512568 /* "Bad coordinate system" */, 21);
+        _TestUtil.TCASE(_text + 512592 /* "Bad coordinate system" */, 21);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -460,7 +460,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.FILLD(Arg(&_d1, 1.0), Arg(&_i1, 6), state);
 
-        _SpiceLib.ZZGFCPRX(state, _text + 512608 /* "GAUSSIAN" */, 8, re, f, sense, cdsign);
+        _SpiceLib.ZZGFCPRX(state, _text + 512632 /* "GAUSSIAN" */, 8, re, f, sense, cdsign);
 
         *deltla = deltla_value;
         *deltlo = deltlo_value;
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514512 /* "Bad longitude sense" */, 19);
+        _TestUtil.TCASE(_text + 514536 /* "Bad longitude sense" */, 19);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -590,7 +590,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514536 /* "Bad equatorial radius" */, 21);
+        _TestUtil.TCASE(_text + 514560 /* "Bad equatorial radius" */, 21);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -702,7 +702,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514560 /* "Bad flattening coefficient" */, 26);
+        _TestUtil.TCASE(_text + 514584 /* "Bad flattening coefficient" */, 26);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -820,7 +820,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514592 /* "Input velocity is zero; position is off Z-axis." */, 47);
+        _TestUtil.TCASE(_text + 514616 /* "Input velocity is zero; position is off Z-axis." */, 47);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -845,7 +845,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 200, _text + 514640 /* "Zero velocity; system is #" */, 26);
+            Assign(title, 200, _text + 514664 /* "Zero velocity; system is #" */, 26);
 
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32, title, 200);
 
@@ -916,9 +916,9 @@ public unsafe partial class TSpiceMain
 
             for (*ci = 1; *ci <= 3; *ci += 1)
             {
-                Assign(qname, 200, _text + 514672 /* "sign of d(" */, 10);
+                Assign(qname, 200, _text + 514696 /* "sign of d(" */, 10);
                 _SpiceLib.SUFFIX(crdnms + (*ci + si_value * 3 - 4) * 32, 32, Arg(&_i1, 0), qname, 200);
-                _SpiceLib.SUFFIX(_text + 514688 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
+                _SpiceLib.SUFFIX(_text + 514712 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
 
                 *deltla = deltla_value;
                 *deltlo = deltlo_value;
@@ -971,7 +971,7 @@ public unsafe partial class TSpiceMain
         *nlat = nlat_value;
         *nlon = nlon_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514696 /* "Input velocity is zero; position is on Z-axis." */, 46);
+        _TestUtil.TCASE(_text + 514720 /* "Input velocity is zero; position is on Z-axis." */, 46);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         dlat_value = *dlat;
@@ -996,7 +996,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 200, _text + 514640 /* "Zero velocity; system is #" */, 26);
+            Assign(title, 200, _text + 514664 /* "Zero velocity; system is #" */, 26);
 
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32, title, 200);
 
@@ -1067,9 +1067,9 @@ public unsafe partial class TSpiceMain
 
             for (*ci = 1; *ci <= 3; *ci += 1)
             {
-                Assign(qname, 200, _text + 514672 /* "sign of d(" */, 10);
+                Assign(qname, 200, _text + 514696 /* "sign of d(" */, 10);
                 _SpiceLib.SUFFIX(crdnms + (*ci + si_value * 3 - 4) * 32, 32, Arg(&_i1, 0), qname, 200);
-                _SpiceLib.SUFFIX(_text + 514688 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
+                _SpiceLib.SUFFIX(_text + 514712 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
 
                 *deltla = deltla_value;
                 *deltlo = deltlo_value;
@@ -1112,7 +1112,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        Assign(title, 200, _text + 514744 /* "velocity orthogonal to Z; system is #" */, 37);
+        Assign(title, 200, _text + 514768 /* "velocity orthogonal to Z; system is #" */, 37);
 
         _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, _text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11, title, 200);
 
@@ -1189,9 +1189,9 @@ public unsafe partial class TSpiceMain
             //
             // Note: the index of the cylindrical system is 5.
             //
-            Assign(qname, 200, _text + 514672 /* "sign of d(" */, 10);
+            Assign(qname, 200, _text + 514696 /* "sign of d(" */, 10);
             _SpiceLib.SUFFIX(crdnms + (*ci + 11) * 32, 32, Arg(&_i1, 0), qname, 200);
-            _SpiceLib.SUFFIX(_text + 514688 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
+            _SpiceLib.SUFFIX(_text + 514712 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
 
             *deltla = deltla_value;
             *deltlo = deltlo_value;
@@ -1240,7 +1240,7 @@ public unsafe partial class TSpiceMain
             //
             Assign(crdsys, 32, sysnms + (si_value - 1) * 32, 32);
 
-            Assign(title, 200, _text + 514744 /* "velocity orthogonal to Z; system is #" */, 37);
+            Assign(title, 200, _text + 514768 /* "velocity orthogonal to Z; system is #" */, 37);
 
             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
 
@@ -1342,7 +1342,7 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 514784 /* "Unexpected system: #" */, 20);
+                _SpiceLib.SETMSG(_text + 514808 /* "Unexpected system: #" */, 20);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
                 _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
                 *deltla = deltla_value;
@@ -1378,9 +1378,9 @@ public unsafe partial class TSpiceMain
                 si_value = *si;
             }
 
-            Assign(qname, 200, _text + 514672 /* "sign of d(" */, 10);
+            Assign(qname, 200, _text + 514696 /* "sign of d(" */, 10);
             _SpiceLib.SUFFIX(crdnms + (*ci + si_value * 3 - 4) * 32, 32, Arg(&_i1, 0), qname, 200);
-            _SpiceLib.SUFFIX(_text + 514688 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
+            _SpiceLib.SUFFIX(_text + 514712 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
 
             *deltla = deltla_value;
             *deltlo = deltlo_value;
@@ -1464,7 +1464,7 @@ public unsafe partial class TSpiceMain
                     //
                     // ---- Case -------------------------------------------------------------
                     //
-                    Assign(title, 200, _text + 514808 /* "#; Z #; dlat #(deg); dlon #(deg)" */, 32);
+                    Assign(title, 200, _text + 514832 /* "#; Z #; dlat #(deg); dlon #(deg)" */, 32);
 
                     _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32, title, 200);
                     _SpiceLib.REPMD(title, 200, _text + 1000 /* "#" */, 1, &state[2], Arg(&_i1, 3), title, 200);
@@ -1548,7 +1548,7 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 514168 /* "Bad coordinate system #" */, 23);
+                        _SpiceLib.SETMSG(_text + 514192 /* "Bad coordinate system #" */, 23);
                         _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32);
                         _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
                         *deltla = deltla_value;
@@ -1595,9 +1595,9 @@ public unsafe partial class TSpiceMain
 
                     for (*ci = 1; *ci <= 3; *ci += 1)
                     {
-                        Assign(qname, 200, _text + 514672 /* "sign of d(" */, 10);
+                        Assign(qname, 200, _text + 514696 /* "sign of d(" */, 10);
                         _SpiceLib.SUFFIX(crdnms + (*ci + si_value * 3 - 4) * 32, 32, Arg(&_i1, 0), qname, 200);
-                        _SpiceLib.SUFFIX(_text + 514688 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
+                        _SpiceLib.SUFFIX(_text + 514712 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
 
                         if (xvel[*ci - 1] > 0.0)
                         {
@@ -1759,7 +1759,7 @@ public unsafe partial class TSpiceMain
                     //
                     // ---- Case -------------------------------------------------------------
                     //
-                    Assign(title, 200, _text + 514848 /* "Velocity (# # #)" */, 16);
+                    Assign(title, 200, _text + 514872 /* "Velocity (# # #)" */, 16);
 
                     _SpiceLib.REPMD(title, 200, _text + 1000 /* "#" */, 1, &state[3], Arg(&_i1, 3), title, 200);
                     _SpiceLib.REPMD(title, 200, _text + 1000 /* "#" */, 1, &state[4], Arg(&_i1, 3), title, 200);
@@ -1849,7 +1849,7 @@ public unsafe partial class TSpiceMain
                     *nlat = nlat_value;
                     *nlon = nlon_value;
                     *si = si_value;
-                    _TestUtil.CHCKSI(_text + 514872 /* "X vel sign" */, 10, &cdsign[0], _text + 1192 /* "=" */, 1, Arg(&_i1, (int)state[3]), Arg(&_i2, 0), ok);
+                    _TestUtil.CHCKSI(_text + 514896 /* "X vel sign" */, 10, &cdsign[0], _text + 1192 /* "=" */, 1, Arg(&_i1, (int)state[3]), Arg(&_i2, 0), ok);
                     deltla_value = *deltla;
                     deltlo_value = *deltlo;
                     dlat_value = *dlat;
@@ -1945,7 +1945,7 @@ public unsafe partial class TSpiceMain
                             //
                             // ---- Case -------------------------------------------------------------
                             //
-                            Assign(title, 200, _text + 514888 /* "#; lat #(deg); lon #(deg); dlat #(deg); dlon #(deg)" */, 51);
+                            Assign(title, 200, _text + 514912 /* "#; lat #(deg); lon #(deg); dlat #(deg); dlon #(deg)" */, 51);
 
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32, title, 200);
                             _SpiceLib.REPMD(title, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPR() * lat_value), Arg(&_i1, 3), title, 200);
@@ -2212,7 +2212,7 @@ public unsafe partial class TSpiceMain
                             }
                             else
                             {
-                                _SpiceLib.SETMSG(_text + 514168 /* "Bad coordinate system #" */, 23);
+                                _SpiceLib.SETMSG(_text + 514192 /* "Bad coordinate system #" */, 23);
                                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32);
                                 _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
                                 *deltla = deltla_value;
@@ -2285,9 +2285,9 @@ public unsafe partial class TSpiceMain
 
                             for (*ci = 1; *ci <= 3; *ci += 1)
                             {
-                                Assign(qname, 200, _text + 514672 /* "sign of d(" */, 10);
+                                Assign(qname, 200, _text + 514696 /* "sign of d(" */, 10);
                                 _SpiceLib.SUFFIX(crdnms + (*ci + si_value * 3 - 4) * 32, 32, Arg(&_i1, 0), qname, 200);
-                                _SpiceLib.SUFFIX(_text + 514688 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
+                                _SpiceLib.SUFFIX(_text + 514712 /* ")/dt" */, 4, Arg(&_i1, 0), qname, 200);
 
                                 if (xvel[*ci - 1] > 0.0)
                                 {

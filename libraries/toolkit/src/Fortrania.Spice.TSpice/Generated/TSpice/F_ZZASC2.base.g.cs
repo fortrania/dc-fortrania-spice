@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 470136 /* "F_ZZASC2" */, 8);
+        _TestUtil.TOPEN(_text + 470144 /* "F_ZZASC2" */, 8);
 
         //
         // Define the data to write to test files. ID the file as an LSK
@@ -300,9 +300,9 @@ public unsafe partial class TSpiceMain
         // kernel pool variable assignments. The third line contains the
         // data to write.
         //
-        Assign(line, 64, _text + 470152 /* "KPL/LSK                                                         " */, 64);
-        Assign(line + 1 * 64, 64, _text + 470224 /* "\\begintext                                                      " */, 64);
-        Assign(line + 2 * 64, 64, _text + 470296 /* "1234567890123456789012345678901234567890123456789012345678901234" */, 64);
+        Assign(line, 64, _text + 470160 /* "KPL/LSK                                                         " */, 64);
+        Assign(line + 1 * 64, 64, _text + 470232 /* "\\begintext                                                      " */, 64);
+        Assign(line + 2 * 64, 64, _text + 470304 /* "1234567890123456789012345678901234567890123456789012345678901234" */, 64);
 
         //
         // Initialize the file names. The first three files will be smaller
@@ -311,25 +311,25 @@ public unsafe partial class TSpiceMain
         // be larger than the buffer. The last three will be larger than the
         // buffer but will contain mixed terminators.
         //
-        Assign(files, 12, _text + 470368 /* "macs.ker" */, 8);
-        Assign(files + 1 * 12, 12, _text + 470384 /* "unxs.ker" */, 8);
-        Assign(files + 2 * 12, 12, _text + 470400 /* "doss.ker" */, 8);
-        Assign(files + 3 * 12, 12, _text + 470416 /* "macm.ker" */, 8);
-        Assign(files + 4 * 12, 12, _text + 470432 /* "unxm.ker" */, 8);
-        Assign(files + 5 * 12, 12, _text + 470448 /* "dosm.ker" */, 8);
-        Assign(files + 6 * 12, 12, _text + 470464 /* "macl.ker" */, 8);
-        Assign(files + 7 * 12, 12, _text + 470480 /* "unxl.ker" */, 8);
-        Assign(files + 8 * 12, 12, _text + 470496 /* "dosl.ker" */, 8);
-        Assign(files + 9 * 12, 12, _text + 470512 /* "mxd1.ker" */, 8);
-        Assign(files + 10 * 12, 12, _text + 470528 /* "mxd2.ker" */, 8);
-        Assign(files + 11 * 12, 12, _text + 470544 /* "mxd3.ker" */, 8);
+        Assign(files, 12, _text + 470376 /* "macs.ker" */, 8);
+        Assign(files + 1 * 12, 12, _text + 470392 /* "unxs.ker" */, 8);
+        Assign(files + 2 * 12, 12, _text + 470408 /* "doss.ker" */, 8);
+        Assign(files + 3 * 12, 12, _text + 470424 /* "macm.ker" */, 8);
+        Assign(files + 4 * 12, 12, _text + 470440 /* "unxm.ker" */, 8);
+        Assign(files + 5 * 12, 12, _text + 470456 /* "dosm.ker" */, 8);
+        Assign(files + 6 * 12, 12, _text + 470472 /* "macl.ker" */, 8);
+        Assign(files + 7 * 12, 12, _text + 470488 /* "unxl.ker" */, 8);
+        Assign(files + 8 * 12, 12, _text + 470504 /* "dosl.ker" */, 8);
+        Assign(files + 9 * 12, 12, _text + 470520 /* "mxd1.ker" */, 8);
+        Assign(files + 10 * 12, 12, _text + 470536 /* "mxd2.ker" */, 8);
+        Assign(files + 11 * 12, 12, _text + 470552 /* "mxd3.ker" */, 8);
 
         //
         // Initialize terminators and tags.
         //
-        Concat(termin, 2).Add(ToCharacter(13), 1).Add(_text + 1072 /* " " */, 1).Pad();
-        Concat(termin + 1 * 2, 2).Add(ToCharacter(10), 1).Add(_text + 1072 /* " " */, 1).Pad();
-        Concat(termin + 2 * 2, 2).Add(ToCharacter(13), 1).Add(ToCharacter(10), 1).Pad();
+        Assign(termin, 2, _text + 470568 /* "\u000d " */, 2);
+        Assign(termin + 1 * 2, 2, _text + 470576 /* "\u000a " */, 2);
+        Assign(termin + 2 * 2, 2, _text + 469792 /* "\u000d\u000a" */, 2);
 
         //
         // Generate test files. The first loop ("I" loop) controls how many
@@ -380,9 +380,9 @@ public unsafe partial class TSpiceMain
                     {
                         Assign(hline, 64, line + (rec - 1) * 64, 64);
                         Assign(hline + 62, 2, termin + (j - 1) * 2, 2);
-                        _io.WriteUnformatted(ProgramUnits.F_ZZASC2.Value, number, record: rec);
-                        _io.Put(hline, 64, 1);
-                        _io.Require(_io.EndWrite());
+                        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC2.Value, number, record: rec);
+                        _writer1.Write(hline, 64, 1);
+                        _io.Require(_writer1.End());
                     }
                     else
                     {
@@ -399,9 +399,9 @@ public unsafe partial class TSpiceMain
                         {
                             Assign(hline + 62, 2, termin, 2);
                         }
-                        _io.WriteUnformatted(ProgramUnits.F_ZZASC2.Value, number, record: 1);
-                        _io.Put(hline, 64, 1);
-                        _io.Require(_io.EndWrite());
+                        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZASC2.Value, number, record: 1);
+                        _writer2.Write(hline, 64, 1);
+                        _io.Require(_writer2.End());
                     }
                 }
 
@@ -417,16 +417,16 @@ public unsafe partial class TSpiceMain
         // character threshold.
         //
 
-        _TestUtil.TCASE(_text + 470560 /* "Check for error when using tiny buffer." */, 39);
+        _TestUtil.TCASE(_text + 470584 /* "Check for error when using tiny buffer." */, 39);
         _SpiceLib.ZZASCII(files, 12, xshrtl, 2, Arg(&_i1, 0), outtrm, 5);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 470112 /* "SPICE(STRINGTOOSHORT)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 470120 /* "SPICE(STRINGTOOSHORT)" */, 21, ok);
 
         //
         // Ensure ZZASCII signals an error for a file that cannot be opened.
         //
 
-        _TestUtil.TCASE(_text + 470600 /* "Check for error when cannot open the file." */, 42);
-        _SpiceLib.ZZASCII(_text + 470648 /* "hakuna-matata" */, 13, wrklin, 128, Arg(&_i1, 0), outtrm, 5);
+        _TestUtil.TCASE(_text + 470624 /* "Check for error when cannot open the file." */, 42);
+        _SpiceLib.ZZASCII(_text + 470672 /* "hakuna-matata" */, 13, wrklin, 128, Arg(&_i1, 0), outtrm, 5);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 119920 /* "SPICE(FILEOPENFAIL)" */, 19, ok);
 
         //
@@ -449,12 +449,12 @@ public unsafe partial class TSpiceMain
         Assign(myterm, 5, _text + 8008 /* "?" */, 1);
         Assign(myterm + 1 * 5, 5, _text + 8008 /* "?" */, 1);
         Assign(myterm + 2 * 5, 5, _text + 8008 /* "?" */, 1);
-        Assign(myterm + 3 * 5, 5, _text + 469792 /* "CR" */, 2);
-        Assign(myterm + 4 * 5, 5, _text + 469800 /* "LF" */, 2);
-        Assign(myterm + 5 * 5, 5, _text + 469808 /* "CR-LF" */, 5);
-        Assign(myterm + 6 * 5, 5, _text + 469792 /* "CR" */, 2);
-        Assign(myterm + 7 * 5, 5, _text + 469800 /* "LF" */, 2);
-        Assign(myterm + 8 * 5, 5, _text + 469808 /* "CR-LF" */, 5);
+        Assign(myterm + 3 * 5, 5, _text + 469800 /* "CR" */, 2);
+        Assign(myterm + 4 * 5, 5, _text + 469808 /* "LF" */, 2);
+        Assign(myterm + 5 * 5, 5, _text + 469816 /* "CR-LF" */, 5);
+        Assign(myterm + 6 * 5, 5, _text + 469800 /* "CR" */, 2);
+        Assign(myterm + 7 * 5, 5, _text + 469808 /* "LF" */, 2);
+        Assign(myterm + 8 * 5, 5, _text + 469816 /* "CR-LF" */, 5);
         Assign(myterm + 9 * 5, 5, _text + 8008 /* "?" */, 1);
         Assign(myterm + 10 * 5, 5, _text + 8008 /* "?" */, 1);
         Assign(myterm + 11 * 5, 5, _text + 8008 /* "?" */, 1);
@@ -465,9 +465,9 @@ public unsafe partial class TSpiceMain
         // therefore, proceed and detect terminators in short files.
         //
 
-        Assign(myterm, 5, _text + 469792 /* "CR" */, 2);
-        Assign(myterm + 1 * 5, 5, _text + 469800 /* "LF" */, 2);
-        Assign(myterm + 2 * 5, 5, _text + 469808 /* "CR-LF" */, 5);
+        Assign(myterm, 5, _text + 469800 /* "CR" */, 2);
+        Assign(myterm + 1 * 5, 5, _text + 469808 /* "LF" */, 2);
+        Assign(myterm + 2 * 5, 5, _text + 469816 /* "CR-LF" */, 5);
 
         //
         // Set FURNSH exception flag, exception message and loaded flag for
@@ -491,12 +491,12 @@ public unsafe partial class TSpiceMain
         myfnef[5] = 1;
         myfnef[6] = 1;
         myfnef[8] = 1;
-        Assign(myfnem, 32, _text + 470040 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
-        Assign(myfnem + 2 * 32, 32, _text + 470040 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
-        Assign(myfnem + 3 * 32, 32, _text + 470040 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
-        Assign(myfnem + 5 * 32, 32, _text + 470040 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
-        Assign(myfnem + 6 * 32, 32, _text + 470040 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
-        Assign(myfnem + 8 * 32, 32, _text + 470040 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+        Assign(myfnem, 32, _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+        Assign(myfnem + 2 * 32, 32, _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+        Assign(myfnem + 3 * 32, 32, _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+        Assign(myfnem + 5 * 32, 32, _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+        Assign(myfnem + 6 * 32, 32, _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
+        Assign(myfnem + 8 * 32, 32, _text + 470048 /* "SPICE(INCOMPATIBLEEOL)" */, 22);
 
         //
         // Now go over the files and call ZZASCII and FURNSH on each of them.
@@ -506,15 +506,15 @@ public unsafe partial class TSpiceMain
             //
             // Direct check by calling ZZASCII.
             //
-            _TestUtil.TCASE(Concat(_s1, 40).Add(_text + 470664 /* "Check for EOL terminator in " */, 28).Add(files + (i - 1) * 12, 12).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(_s1, 40).Add(_text + 470688 /* "Check for EOL terminator in " */, 28).Add(files + (i - 1) * 12, 12).End(&_i1), _i1);
             _SpiceLib.ZZASCII(files + (i - 1) * 12, 12, wrklin, 128, Arg(&_i1, 0), outtrm, 5);
             _TestUtil._CHCKXC_core(&myzzef[i - 1], myzzem + (i - 1) * 32, 32, ok);
-            _TestUtil._CHCKSC_core(_text + 469848 /* "Terminator" */, 10, outtrm, 5, _text + 1192 /* "=" */, 1, myterm + (i - 1) * 5, 5, ok);
+            _TestUtil._CHCKSC_core(_text + 469856 /* "Terminator" */, 10, outtrm, 5, _text + 1192 /* "=" */, 1, myterm + (i - 1) * 5, 5, ok);
 
             //
             // Indirect check by calling FURNSH.
             //
-            _TestUtil.TCASE(Concat(_s1, 40).Add(_text + 470696 /* "Check what FURNSH does with " */, 28).Add(files + (i - 1) * 12, 12).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(_s1, 40).Add(_text + 470720 /* "Check what FURNSH does with " */, 28).Add(files + (i - 1) * 12, 12).End(&_i1), _i1);
 
             _SpiceLib.FURNSH(files + (i - 1) * 12, 12);
             _TestUtil._CHCKXC_core(&myfnef[i - 1], myfnem + (i - 1) * 32, 32, ok);

@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TOPEN(_text + 608792 /* "F_ZZTANUTL" */, 10);
+        _TestUtil.TOPEN(_text + 608816 /* "F_ZZTANUTL" */, 10);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -315,7 +315,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 487248 /* "Set-up: create PCK." */, 19);
+        _TestUtil.TCASE(_text + 487272 /* "Set-up: create PCK." */, 19);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -323,9 +323,9 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        if (_SpiceLib.EXISTS(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 608832 /* PCK0 = "zztanutl.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12);
+            _SpiceLib.DELFIL(_text + 608832 /* PCK0 = "zztanutl.tpc" */, 12);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
             *sdir = sdir_value;
@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
             n_value = *n;
         }
 
-        _TestUtil.T_PCK08(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 608832 /* PCK0 = "zztanutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -385,12 +385,12 @@ public unsafe partial class TSpiceMain
         *nlon = 220;
         *nlat = 110;
 
-        if (_SpiceLib.EXISTS(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
         //
         // Load main Mars DSK.
         //
-        _SpiceLib.FURNSH(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -431,15 +431,15 @@ public unsafe partial class TSpiceMain
         *nlon = 190;
         *nlat = 95;
 
-        if (_SpiceLib.EXISTS(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         }
 
         //
         // Create and load the second DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -479,15 +479,15 @@ public unsafe partial class TSpiceMain
         *nlon = 200;
         *nlat = 100;
 
-        if (_SpiceLib.EXISTS(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         }
 
         //
         // Create and load the first Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -502,7 +502,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -527,15 +527,15 @@ public unsafe partial class TSpiceMain
         *nlon = 80;
         *nlat = 40;
 
-        if (_SpiceLib.EXISTS(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
         }
 
         //
         // Create and load the second Phobos DSK.
         //
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -550,7 +550,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -644,7 +644,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 608888 /* "Call ZZTANUTL directly." */, 23);
+        _TestUtil.TCASE(_text + 608912 /* "Call ZZTANUTL directly." */, 23);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -683,7 +683,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 608912 /* "ZZTANINI: Zero axis vector." */, 27);
+        _TestUtil.TCASE(_text + 608936 /* "ZZTANINI: Zero axis vector." */, 27);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -747,7 +747,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 608944 /* "ZZTANINI: Zero half-plane reference vector." */, 43);
+        _TestUtil.TCASE(_text + 608968 /* "ZZTANINI: Zero half-plane reference vector." */, 43);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -811,7 +811,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 608992 /* "ZZTANINI: invalid curve type." */, 29);
+        _TestUtil.TCASE(_text + 609016 /* "ZZTANINI: invalid curve type." */, 29);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -856,7 +856,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609024 /* "SPICE(BADCURVETYPE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609048 /* "SPICE(BADCURVETYPE)" */, 19, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -873,7 +873,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609048 /* "ZZTANINI: invalid source radius" */, 31);
+        _TestUtil.TCASE(_text + 609072 /* "ZZTANINI: invalid source radius" */, 31);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609080 /* "SPICE(BADSOURCERADIUS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609104 /* "SPICE(BADSOURCERADIUS)" */, 22, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -935,7 +935,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609104 /* "ZZTANINI: axis and reference vector are linearly dependent." */, 59);
+        _TestUtil.TCASE(_text + 609128 /* "ZZTANINI: axis and reference vector are linearly dependent." */, 59);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -998,7 +998,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609168 /* "ZZTANINI: invalid target shape." */, 31);
+        _TestUtil.TCASE(_text + 609192 /* "ZZTANINI: invalid target shape." */, 31);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1043,7 +1043,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609200 /* "SPICE(BADSHAPE)" */, 15, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609224 /* "SPICE(BADSHAPE)" */, 15, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1060,7 +1060,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609216 /* "ZZTANINI: missing PCK data." */, 27);
+        _TestUtil.TCASE(_text + 609240 /* "ZZTANINI: missing PCK data." */, 27);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1115,7 +1115,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12);
+        _SpiceLib.FURNSH(_text + 608832 /* PCK0 = "zztanutl.tpc" */, 12);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1145,7 +1145,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609248 /* "ZZTANSTA: no DSKs loaded." */, 25);
+        _TestUtil.TCASE(_text + 609272 /* "ZZTANSTA: no DSKs loaded." */, 25);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1198,7 +1198,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1212,7 +1212,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.UNLOAD(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1226,7 +1226,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.UNLOAD(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1240,7 +1240,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.UNLOAD(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1279,7 +1279,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609280 /* "ZZTANSTA: no DSK data for target" */, 32);
+        _TestUtil.TCASE(_text + 609304 /* "ZZTANSTA: no DSK data for target" */, 32);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1332,7 +1332,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -1362,7 +1362,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609320 /* "ZZTANGNT: Zero axis vector." */, 27);
+        _TestUtil.TCASE(_text + 609344 /* "ZZTANGNT: Zero axis vector." */, 27);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1444,7 +1444,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609352 /* "ZZTANGNT: Zero plane reference vector." */, 38);
+        _TestUtil.TCASE(_text + 609376 /* "ZZTANGNT: Zero plane reference vector." */, 38);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1499,7 +1499,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609392 /* "ZZTANGNT: Bad curve type." */, 25);
+        _TestUtil.TCASE(_text + 609416 /* "ZZTANGNT: Bad curve type." */, 25);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1537,7 +1537,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609024 /* "SPICE(BADCURVETYPE)" */, 19, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609048 /* "SPICE(BADCURVETYPE)" */, 19, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1554,7 +1554,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609424 /* "ZZTANGNT: Bad source radius." */, 28);
+        _TestUtil.TCASE(_text + 609448 /* "ZZTANGNT: Bad source radius." */, 28);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1617,7 +1617,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609080 /* "SPICE(BADSOURCERADIUS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609104 /* "SPICE(BADSOURCERADIUS)" */, 22, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1634,7 +1634,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609456 /* "ZZTANGNT: Axis and plane reference vector are linearly dependent." */, 65);
+        _TestUtil.TCASE(_text + 609480 /* "ZZTANGNT: Axis and plane reference vector are linearly dependent." */, 65);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1715,7 +1715,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609528 /* "ZZTANGNT: Bad target shape." */, 27);
+        _TestUtil.TCASE(_text + 609552 /* "ZZTANGNT: Bad target shape." */, 27);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1778,7 +1778,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609080 /* "SPICE(BADSOURCERADIUS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 609104 /* "SPICE(BADSOURCERADIUS)" */, 22, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609560 /* "Initialize limb computation using ellipsoidal target shape. (Mars)" */, 66);
+        _TestUtil.TCASE(_text + 609584 /* "Initialize limb computation using ellipsoidal target shape. (Mars)" */, 66);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -1879,7 +1879,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609632 /* "Check state of ray near limb point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 103);
+        _TestUtil.TCASE(_text + 609656 /* "Check state of ray near limb point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 103);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2013,7 +2013,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2030,7 +2030,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609744 /* "Check state of ray near limb point in cutting half-plane of previous case. Occultation case. (Mars)" */, 99);
+        _TestUtil.TCASE(_text + 609768 /* "Check state of ray near limb point in cutting half-plane of previous case. Occultation case. (Mars)" */, 99);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2075,7 +2075,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2146,7 +2146,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2167,7 +2167,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2222,7 +2222,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2239,7 +2239,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609888 /* "ZZTANGNT test: create limb point matching that from the previous case. (Mars)" */, 77);
+        _TestUtil.TCASE(_text + 609912 /* "ZZTANGNT test: create limb point matching that from the previous case. (Mars)" */, 77);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2324,7 +2324,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609968 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, lpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609992 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, lpoint, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2360,7 +2360,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609968 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, npt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609992 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, npt, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2395,7 +2395,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2416,7 +2416,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2471,7 +2471,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2488,7 +2488,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 609976 /* "Repeat the test with a different ellipsoidal target. Initialize the system for Phobos." */, 86);
+        _TestUtil.TCASE(_text + 610000 /* "Repeat the test with a different ellipsoidal target. Initialize the system for Phobos." */, 86);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2550,7 +2550,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610064 /* "Check state of ray near limb point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 105);
+        _TestUtil.TCASE(_text + 610088 /* "Check state of ray near limb point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 105);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2676,7 +2676,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2693,7 +2693,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610176 /* "Check state of ray near limb point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 101);
+        _TestUtil.TCASE(_text + 610200 /* "Check state of ray near limb point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 101);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2734,7 +2734,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2805,7 +2805,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2826,7 +2826,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2881,7 +2881,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2898,7 +2898,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610280 /* "ZZTANGNT test: create limb point matching that from the previous case. (Phobos)" */, 79);
+        _TestUtil.TCASE(_text + 610304 /* "ZZTANGNT test: create limb point matching that from the previous case. (Phobos)" */, 79);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -2983,7 +2983,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609968 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, lpoint, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609992 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, lpoint, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3019,7 +3019,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609968 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, npt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609992 /* "TANPNT" */, 6, tanpnt, _text + 252000 /* "~~" */, 2, npt, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3054,7 +3054,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3075,7 +3075,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3130,7 +3130,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3151,7 +3151,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610360 /* "Initialize umbral terminator computation using ellipsoidal target shape. (Mars)" */, 79);
+        _TestUtil.TCASE(_text + 610384 /* "Initialize umbral terminator computation using ellipsoidal target shape. (Mars)" */, 79);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3250,7 +3250,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610440 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 116);
+        _TestUtil.TCASE(_text + 610464 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 116);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3484,7 +3484,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3501,7 +3501,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610560 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Occultation case. (Mars)" */, 112);
+        _TestUtil.TCASE(_text + 610584 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Occultation case. (Mars)" */, 112);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3630,7 +3630,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3701,7 +3701,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3722,7 +3722,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3777,7 +3777,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3800,7 +3800,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610680 /* "Initialize umbral terminator computation using ellipsoidal target shape. (Phobos)" */, 81);
+        _TestUtil.TCASE(_text + 610704 /* "Initialize umbral terminator computation using ellipsoidal target shape. (Phobos)" */, 81);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -3899,7 +3899,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610768 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 118);
+        _TestUtil.TCASE(_text + 610792 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 118);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4133,7 +4133,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4150,7 +4150,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 610888 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 114);
+        _TestUtil.TCASE(_text + 610912 /* "Check state of ray near umbral terminator point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 114);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4279,7 +4279,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4350,7 +4350,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4371,7 +4371,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4426,7 +4426,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4447,7 +4447,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611008 /* "Initialize penumbral terminator computation using ellipsoidal target shape. (Mars)" */, 82);
+        _TestUtil.TCASE(_text + 611032 /* "Initialize penumbral terminator computation using ellipsoidal target shape. (Mars)" */, 82);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4546,7 +4546,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611096 /* "Check state of ray near penumbral terminator point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 119);
+        _TestUtil.TCASE(_text + 611120 /* "Check state of ray near penumbral terminator point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 119);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4784,7 +4784,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4801,7 +4801,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611216 /* "Check state of ray near penumbral terminator  point in cutting half-plane of previous case. Occultation case. (Mars)" */, 116);
+        _TestUtil.TCASE(_text + 611240 /* "Check state of ray near penumbral terminator  point in cutting half-plane of previous case. Occultation case. (Mars)" */, 116);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -4934,7 +4934,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5005,7 +5005,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5026,7 +5026,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5081,7 +5081,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5104,7 +5104,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611336 /* "Initialize penumbral terminator computation using ellipsoidal target shape. (Phobos)" */, 84);
+        _TestUtil.TCASE(_text + 611360 /* "Initialize penumbral terminator computation using ellipsoidal target shape. (Phobos)" */, 84);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5203,7 +5203,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611424 /* "Check state of ray near penumbral terminator point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 121);
+        _TestUtil.TCASE(_text + 611448 /* "Check state of ray near penumbral terminator point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 121);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5441,7 +5441,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5458,7 +5458,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611552 /* "Check state of ray near penumbral terminator  point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 118);
+        _TestUtil.TCASE(_text + 611576 /* "Check state of ray near penumbral terminator  point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 118);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5591,7 +5591,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5662,7 +5662,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5683,7 +5683,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5738,7 +5738,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5765,7 +5765,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611672 /* "Initialize limb computation using DSK target shape. Empty surface list. (Mars)" */, 78);
+        _TestUtil.TCASE(_text + 611696 /* "Initialize limb computation using DSK target shape. Empty surface list. (Mars)" */, 78);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5776,7 +5776,7 @@ public unsafe partial class TSpiceMain
         //
         // Load DSKs.
         //
-        _SpiceLib.FURNSH(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5791,7 +5791,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5806,7 +5806,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5821,7 +5821,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -5894,7 +5894,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611752 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 107);
+        _TestUtil.TCASE(_text + 611776 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. (Mars)" */, 107);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -5995,7 +5995,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6012,7 +6012,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611864 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case. (Mars)" */, 103);
+        _TestUtil.TCASE(_text + 611888 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case. (Mars)" */, 103);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6057,7 +6057,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6145,7 +6145,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6166,7 +6166,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6221,7 +6221,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6238,7 +6238,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 611968 /* "Initialize limb computation using DSK target shape. Specify both surfaces in surface list. (Mars)" */, 97);
+        _TestUtil.TCASE(_text + 611992 /* "Initialize limb computation using DSK target shape. Specify both surfaces in surface list. (Mars)" */, 97);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6305,7 +6305,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612072 /* "ZZTANGNT test: compare DSK limb point to that found in previous case. (Mars)" */, 76);
+        _TestUtil.TCASE(_text + 612096 /* "ZZTANGNT test: compare DSK limb point to that found in previous case. (Mars)" */, 76);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6380,7 +6380,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 612152 /* "LPOINT" */, 6, lpoint, _text + 3584 /* "~~/" */, 3, tanpnt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 612176 /* "LPOINT" */, 6, lpoint, _text + 3584 /* "~~/" */, 3, tanpnt, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6397,7 +6397,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612160 /* "Initialize limb computation using DSK target shape. Use surface 2. (Mars)" */, 73);
+        _TestUtil.TCASE(_text + 612184 /* "Initialize limb computation using DSK target shape. Use surface 2. (Mars)" */, 73);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6463,7 +6463,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612240 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Mars)" */, 122);
+        _TestUtil.TCASE(_text + 612264 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Mars)" */, 122);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6564,7 +6564,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6581,7 +6581,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612368 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case.  Use surface 2. (Mars)" */, 119);
+        _TestUtil.TCASE(_text + 612392 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case.  Use surface 2. (Mars)" */, 119);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6626,7 +6626,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6714,7 +6714,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6735,7 +6735,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6790,7 +6790,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6812,7 +6812,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612488 /* "Initialize limb computation using DSK target shape. Empty surface list. (Phobos)" */, 80);
+        _TestUtil.TCASE(_text + 612512 /* "Initialize limb computation using DSK target shape. Empty surface list. (Phobos)" */, 80);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6879,7 +6879,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612576 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 109);
+        _TestUtil.TCASE(_text + 612600 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. (Phobos)" */, 109);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6980,7 +6980,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -6997,7 +6997,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612688 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 105);
+        _TestUtil.TCASE(_text + 612712 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case. (Phobos)" */, 105);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7042,7 +7042,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7130,7 +7130,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7151,7 +7151,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7206,7 +7206,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7223,7 +7223,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612800 /* "Initialize limb computation using DSK target shape. Specify both surfaces in surface list. (Phobos)" */, 99);
+        _TestUtil.TCASE(_text + 612824 /* "Initialize limb computation using DSK target shape. Specify both surfaces in surface list. (Phobos)" */, 99);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7290,7 +7290,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612904 /* "ZZTANGNT test: compare DSK limb point to that found in previous case. (Phobos)" */, 78);
+        _TestUtil.TCASE(_text + 612928 /* "ZZTANGNT test: compare DSK limb point to that found in previous case. (Phobos)" */, 78);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7365,7 +7365,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 612152 /* "LPOINT" */, 6, lpoint, _text + 3584 /* "~~/" */, 3, tanpnt, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 612176 /* "LPOINT" */, 6, lpoint, _text + 3584 /* "~~/" */, 3, tanpnt, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7382,7 +7382,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 612984 /* "Initialize limb computation using DSK target shape. Use surface 2. (Phobos)" */, 75);
+        _TestUtil.TCASE(_text + 613008 /* "Initialize limb computation using DSK target shape. Use surface 2. (Phobos)" */, 75);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7449,7 +7449,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613064 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Phobos)" */, 124);
+        _TestUtil.TCASE(_text + 613088 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Phobos)" */, 124);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7550,7 +7550,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7567,7 +7567,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613192 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case.  Use surface 2. (Phobos)" */, 121);
+        _TestUtil.TCASE(_text + 613216 /* "Check state of ray near DSK limb point in cutting half-plane of previous case. Occultation case.  Use surface 2. (Phobos)" */, 121);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7612,7 +7612,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7700,7 +7700,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 252000 /* "~~" */, 2, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7721,7 +7721,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7776,7 +7776,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7803,7 +7803,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613320 /* "Initialize umbral terminator computation using DSK target shape. Use empty surface list. (Mars)" */, 95);
+        _TestUtil.TCASE(_text + 613344 /* "Initialize umbral terminator computation using DSK target shape. Use empty surface list. (Mars)" */, 95);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -7903,7 +7903,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613416 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Mars)" */, 140);
+        _TestUtil.TCASE(_text + 613440 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Mars)" */, 140);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8137,7 +8137,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8154,7 +8154,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613560 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Mars)" */, 136);
+        _TestUtil.TCASE(_text + 613584 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Mars)" */, 136);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8286,7 +8286,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8374,7 +8374,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8395,7 +8395,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8450,7 +8450,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8467,7 +8467,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613704 /* "Initialize umbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Mars)" */, 110);
+        _TestUtil.TCASE(_text + 613728 /* "Initialize umbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Mars)" */, 110);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8535,7 +8535,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613816 /* "ZZTANGNT test: compare DSK umbral terminator point to that found in previous case. (Mars)" */, 89);
+        _TestUtil.TCASE(_text + 613840 /* "ZZTANGNT test: compare DSK umbral terminator point to that found in previous case. (Mars)" */, 89);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8627,7 +8627,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 613912 /* "Initialize umbral terminator computation using DSK target shape. Use surface 2. (Mars)" */, 86);
+        _TestUtil.TCASE(_text + 613936 /* "Initialize umbral terminator computation using DSK target shape. Use surface 2. (Mars)" */, 86);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8693,7 +8693,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614000 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Mars)" */, 135);
+        _TestUtil.TCASE(_text + 614024 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Mars)" */, 135);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8927,7 +8927,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -8944,7 +8944,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614136 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Mars)" */, 131);
+        _TestUtil.TCASE(_text + 614160 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Mars)" */, 131);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9076,7 +9076,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9164,7 +9164,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9185,7 +9185,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9240,7 +9240,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9263,7 +9263,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614272 /* "Initialize umbral terminator computation using DSK target shape. Use empty surface list. (Phobos)" */, 97);
+        _TestUtil.TCASE(_text + 614296 /* "Initialize umbral terminator computation using DSK target shape. Use empty surface list. (Phobos)" */, 97);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9363,7 +9363,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614376 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Phobos)" */, 142);
+        _TestUtil.TCASE(_text + 614400 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Phobos)" */, 142);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9597,7 +9597,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9614,7 +9614,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614520 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Phobos)" */, 138);
+        _TestUtil.TCASE(_text + 614544 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Phobos)" */, 138);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9746,7 +9746,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9834,7 +9834,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9855,7 +9855,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9910,7 +9910,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9927,7 +9927,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614664 /* "Initialize umbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Phobos)" */, 112);
+        _TestUtil.TCASE(_text + 614688 /* "Initialize umbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Phobos)" */, 112);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -9995,7 +9995,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614784 /* "ZZTANGNT test: compare DSK umbral terminator point to that found in previous case. (Phobos)" */, 91);
+        _TestUtil.TCASE(_text + 614808 /* "ZZTANGNT test: compare DSK umbral terminator point to that found in previous case. (Phobos)" */, 91);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10087,7 +10087,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614880 /* "Initialize umbral terminator computation using DSK target shape. Use surface 2. (Phobos)" */, 88);
+        _TestUtil.TCASE(_text + 614904 /* "Initialize umbral terminator computation using DSK target shape. Use surface 2. (Phobos)" */, 88);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10153,7 +10153,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 614976 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Phobos)" */, 137);
+        _TestUtil.TCASE(_text + 615000 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Phobos)" */, 137);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10387,7 +10387,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10404,7 +10404,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615120 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Phobos)" */, 133);
+        _TestUtil.TCASE(_text + 615144 /* "Check state of ray near DSK umbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Phobos)" */, 133);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10536,7 +10536,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10624,7 +10624,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10645,7 +10645,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10700,7 +10700,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10728,7 +10728,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615256 /* "Initialize penumbral terminator computation using DSK target shape. Use empty surface list. (Mars)" */, 98);
+        _TestUtil.TCASE(_text + 615280 /* "Initialize penumbral terminator computation using DSK target shape. Use empty surface list. (Mars)" */, 98);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -10828,7 +10828,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615360 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Mars)" */, 143);
+        _TestUtil.TCASE(_text + 615384 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Mars)" */, 143);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11063,7 +11063,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11080,7 +11080,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615504 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Mars)" */, 139);
+        _TestUtil.TCASE(_text + 615528 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Mars)" */, 139);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11213,7 +11213,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11301,7 +11301,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11322,7 +11322,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11377,7 +11377,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11394,7 +11394,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615648 /* "Initialize penumbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Mars)" */, 113);
+        _TestUtil.TCASE(_text + 615672 /* "Initialize penumbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Mars)" */, 113);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11462,7 +11462,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615768 /* "ZZTANGNT test: compare DSK penumbral terminator point to that found in previous case. (Mars)" */, 92);
+        _TestUtil.TCASE(_text + 615792 /* "ZZTANGNT test: compare DSK penumbral terminator point to that found in previous case. (Mars)" */, 92);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11554,7 +11554,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615864 /* "Initialize penumbral terminator computation using DSK target shape. Use surface 2. (Mars)" */, 89);
+        _TestUtil.TCASE(_text + 615888 /* "Initialize penumbral terminator computation using DSK target shape. Use surface 2. (Mars)" */, 89);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11620,7 +11620,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 615960 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Mars)" */, 138);
+        _TestUtil.TCASE(_text + 615984 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Mars)" */, 138);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11855,7 +11855,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -11872,7 +11872,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616104 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Mars)" */, 134);
+        _TestUtil.TCASE(_text + 616128 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Mars)" */, 134);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12005,7 +12005,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12093,7 +12093,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12114,7 +12114,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12169,7 +12169,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12192,7 +12192,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616240 /* "Initialize penumbral terminator computation using DSK target shape. Use empty surface list. (Phobos)" */, 100);
+        _TestUtil.TCASE(_text + 616264 /* "Initialize penumbral terminator computation using DSK target shape. Use empty surface list. (Phobos)" */, 100);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12292,7 +12292,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616344 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Phobos)" */, 145);
+        _TestUtil.TCASE(_text + 616368 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Empty surface list. (Phobos)" */, 145);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12527,7 +12527,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12544,7 +12544,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616496 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Phobos)" */, 141);
+        _TestUtil.TCASE(_text + 616520 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Empty surface list. (Phobos)" */, 141);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12677,7 +12677,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12765,7 +12765,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12786,7 +12786,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12841,7 +12841,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12858,7 +12858,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616640 /* "Initialize penumbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Phobos)" */, 115);
+        _TestUtil.TCASE(_text + 616664 /* "Initialize penumbral terminator computation using DSK target shape. Specify both surfaces in surface list. (Phobos)" */, 115);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -12926,7 +12926,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616760 /* "ZZTANGNT test: compare DSK penumbral terminator point to that found in previous case. (Phobos)" */, 94);
+        _TestUtil.TCASE(_text + 616784 /* "ZZTANGNT test: compare DSK penumbral terminator point to that found in previous case. (Phobos)" */, 94);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13018,7 +13018,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616856 /* "Initialize penumbral terminator computation using DSK target shape. Use surface 2. (Phobos)" */, 91);
+        _TestUtil.TCASE(_text + 616880 /* "Initialize penumbral terminator computation using DSK target shape. Use surface 2. (Phobos)" */, 91);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13084,7 +13084,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 616952 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Phobos)" */, 140);
+        _TestUtil.TCASE(_text + 616976 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Non-occultation case. Use surface 2. (Phobos)" */, 140);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13319,7 +13319,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13336,7 +13336,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 617096 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Phobos)" */, 136);
+        _TestUtil.TCASE(_text + 617120 /* "Check state of ray near DSK penumbral terminator point in cutting half-plane of previous case. Occultation case. Use surface 2. (Phobos)" */, 136);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13469,7 +13469,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSL(_text + 609736 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 609760 /* "OCULTD" */, 6, ocultd, Arg(&_i1, 1), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13557,7 +13557,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKAD(_text + 609848 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 609872 /* "PROJ" */, 4, proj, _text + 3584 /* "~~/" */, 3, point, Arg(&_i1, 3), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13578,7 +13578,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609856 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609880 /* "YVEC dot" */, 8, dp, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13633,7 +13633,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSD(_text + 609872 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 609896 /* "AXIS dot" */, 8, d, _text + 7344 /* ">" */, 1, Arg(&_d1, 0.0), tol, ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13737,9 +13737,9 @@ public unsafe partial class TSpiceMain
         // Create DSK containing three nested tori. The object is
         // centered at body Alpha.
         //
-        if (_SpiceLib.EXISTS(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
         }
 
         Assign(fixref, 32, _text + 219656 /* "ALPHA_VIEW_XY" */, 13);
@@ -13764,7 +13764,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.CHCKSI(_text + 617256 /* "FIXFID" */, 6, fixfid, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 617280 /* "FIXFID" */, 6, fixfid, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13785,7 +13785,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13818,7 +13818,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13851,7 +13851,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        _TestUtil.T_TORUS(Arg(&_i1, alpha), surfid, fixref, 32, Arg(&_i2, npolyv), Arg(&_i3, ncross), r, rcross, center, normal, _text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -13872,7 +13872,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.FURNSH(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -13902,7 +13902,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 617264 /* "Limb computation using nestedtorus target shape. Use empty surface list. (ALPHA)" */, 80);
+        _TestUtil.TCASE(_text + 617288 /* "Limb computation using nestedtorus target shape. Use empty surface list. (ALPHA)" */, 80);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -14007,7 +14007,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 617352 /* "Nested torus limb test: THETA (deg) = #." */, 40);
+            Assign(title, 240, _text + 617376 /* "Nested torus limb test: THETA (deg) = #." */, 40);
             _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, Arg(&_d1, theta_value * _SpiceLib.DPR()), Arg(&_i1, 14), title, 240);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
@@ -14192,7 +14192,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617400 /* "TANPNT #" */, 8);
+                Assign(label, 32, _text + 617424 /* "TANPNT #" */, 8);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14258,7 +14258,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = med;
 
-                Assign(label, 32, _text + 617416 /* "PROJ #" */, 6);
+                Assign(label, 32, _text + 617440 /* "PROJ #" */, 6);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14295,7 +14295,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617424 /* "YVEC dot #" */, 10);
+                Assign(label, 32, _text + 617448 /* "YVEC dot #" */, 10);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14351,7 +14351,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617440 /* "PNEAR #" */, 7);
+                Assign(label, 32, _text + 617464 /* "PNEAR #" */, 7);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14389,7 +14389,7 @@ public unsafe partial class TSpiceMain
 
                 *dp = _SpiceLib.VDOT(offset, raydir);
 
-                Assign(label, 32, _text + 617448 /* "AXIS dot #" */, 10);
+                Assign(label, 32, _text + 617472 /* "AXIS dot #" */, 10);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14429,7 +14429,7 @@ public unsafe partial class TSpiceMain
                 // WRITE (*,*) 'ANGLE  = ', ANGLE
                 // WRITE (*,*) 'RESULT = ', RESULT(J)
 
-                Assign(label, 32, _text + 617464 /* "RESULT(#)" */, 9);
+                Assign(label, 32, _text + 617488 /* "RESULT(#)" */, 9);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14478,7 +14478,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 617480 /* "Umbral terminator computation using nestedtorus target shape. Use empty surface list. (ALPHA)" */, 93);
+        _TestUtil.TCASE(_text + 617504 /* "Umbral terminator computation using nestedtorus target shape. Use empty surface list. (ALPHA)" */, 93);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -14583,7 +14583,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 617576 /* "Nested torus umbral terminator test: THETA (deg) = #." */, 53);
+            Assign(title, 240, _text + 617600 /* "Nested torus umbral terminator test: THETA (deg) = #." */, 53);
             _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, Arg(&_d1, theta_value * _SpiceLib.DPR()), Arg(&_i1, 14), title, 240);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
@@ -14769,7 +14769,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617400 /* "TANPNT #" */, 8);
+                Assign(label, 32, _text + 617424 /* "TANPNT #" */, 8);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14835,7 +14835,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = med;
 
-                Assign(label, 32, _text + 617416 /* "PROJ #" */, 6);
+                Assign(label, 32, _text + 617440 /* "PROJ #" */, 6);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14872,7 +14872,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617424 /* "YVEC dot #" */, 10);
+                Assign(label, 32, _text + 617448 /* "YVEC dot #" */, 10);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -14995,7 +14995,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617440 /* "PNEAR #" */, 7);
+                Assign(label, 32, _text + 617464 /* "PNEAR #" */, 7);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15033,7 +15033,7 @@ public unsafe partial class TSpiceMain
 
                 *dp = _SpiceLib.VDOT(offset, raydir);
 
-                Assign(label, 32, _text + 617448 /* "AXIS dot #" */, 10);
+                Assign(label, 32, _text + 617472 /* "AXIS dot #" */, 10);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15081,7 +15081,7 @@ public unsafe partial class TSpiceMain
                 // WRITE (*,*) 'ANGLE  = ', ANGLE
                 // WRITE (*,*) 'RESULT = ', RESULT(J)
 
-                Assign(label, 32, _text + 617464 /* "RESULT(#)" */, 9);
+                Assign(label, 32, _text + 617488 /* "RESULT(#)" */, 9);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15130,7 +15130,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *i = i_value;
         *n = n_value;
-        _TestUtil.TCASE(_text + 617632 /* "Penumbral terminator computation using nestedtorus target shape. Use empty surface list. (ALPHA)" */, 96);
+        _TestUtil.TCASE(_text + 617656 /* "Penumbral terminator computation using nestedtorus target shape. Use empty surface list. (ALPHA)" */, 96);
         cdir_value = *cdir;
         dtheta_value = *dtheta;
         sdir_value = *sdir;
@@ -15235,7 +15235,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case: ------------------------------------------------------
             //
-            Assign(title, 240, _text + 617736 /* "Nested torus penumbral terminator test: THETA (deg) = #." */, 56);
+            Assign(title, 240, _text + 617760 /* "Nested torus penumbral terminator test: THETA (deg) = #." */, 56);
             _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, Arg(&_d1, theta_value * _SpiceLib.DPR()), Arg(&_i1, 14), title, 240);
             *cdir = cdir_value;
             *dtheta = dtheta_value;
@@ -15421,7 +15421,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617400 /* "TANPNT #" */, 8);
+                Assign(label, 32, _text + 617424 /* "TANPNT #" */, 8);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15487,7 +15487,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = med;
 
-                Assign(label, 32, _text + 617416 /* "PROJ #" */, 6);
+                Assign(label, 32, _text + 617440 /* "PROJ #" */, 6);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15524,7 +15524,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617424 /* "YVEC dot #" */, 10);
+                Assign(label, 32, _text + 617448 /* "YVEC dot #" */, 10);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15648,7 +15648,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 32, _text + 617440 /* "PNEAR #" */, 7);
+                Assign(label, 32, _text + 617464 /* "PNEAR #" */, 7);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15686,7 +15686,7 @@ public unsafe partial class TSpiceMain
 
                 *dp = _SpiceLib.VDOT(offset, raydir);
 
-                Assign(label, 32, _text + 617448 /* "AXIS dot #" */, 10);
+                Assign(label, 32, _text + 617472 /* "AXIS dot #" */, 10);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15730,7 +15730,7 @@ public unsafe partial class TSpiceMain
 
                 *angle = Math.Atan2(sdir_value, cdir_value);
 
-                Assign(label, 32, _text + 617464 /* "RESULT(#)" */, 9);
+                Assign(label, 32, _text + 617488 /* "RESULT(#)" */, 9);
                 _SpiceLib.REPMI(label, 32, _text + 1000 /* "#" */, 1, j, label, 32);
                 *cdir = cdir_value;
                 *dtheta = dtheta_value;
@@ -15784,7 +15784,7 @@ public unsafe partial class TSpiceMain
         //
         // Clean up.
         //
-        _SpiceLib.DELFIL(_text + 608808 /* PCK0 = "zztanutl.tpc" */, 12);
+        _SpiceLib.DELFIL(_text + 608832 /* PCK0 = "zztanutl.tpc" */, 12);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15843,7 +15843,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15857,36 +15857,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 608824 /* DSK0 = "zztanutl_0.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-
-        _SpiceLib.UNLOAD(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-        _SpiceLib.DELFIL(_text + 608840 /* DSK1 = "zztanutl_1.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 608848 /* DSK0 = "zztanutl_0.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15901,7 +15872,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15915,36 +15886,7 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 608856 /* DSK2 = "zztanutl_2.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-
-        _SpiceLib.UNLOAD(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
-        *cdir = cdir_value;
-        *dtheta = dtheta_value;
-        *sdir = sdir_value;
-        *theta = theta_value;
-        *i = i_value;
-        *n = n_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        cdir_value = *cdir;
-        dtheta_value = *dtheta;
-        sdir_value = *sdir;
-        theta_value = *theta;
-        i_value = *i;
-        n_value = *n;
-        _SpiceLib.DELFIL(_text + 608872 /* DSK3 = "zztanutl_3.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 608864 /* DSK1 = "zztanutl_1.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15959,7 +15901,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         n_value = *n;
 
-        _SpiceLib.UNLOAD(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;
@@ -15973,7 +15915,65 @@ public unsafe partial class TSpiceMain
         theta_value = *theta;
         i_value = *i;
         n_value = *n;
-        _SpiceLib.DELFIL(_text + 617240 /* DSK4 = "zztanutl_4.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 608880 /* DSK2 = "zztanutl_2.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+
+        _SpiceLib.UNLOAD(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+        _SpiceLib.DELFIL(_text + 608896 /* DSK3 = "zztanutl_3.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+
+        _SpiceLib.UNLOAD(_text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
+        *cdir = cdir_value;
+        *dtheta = dtheta_value;
+        *sdir = sdir_value;
+        *theta = theta_value;
+        *i = i_value;
+        *n = n_value;
+        _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
+        cdir_value = *cdir;
+        dtheta_value = *dtheta;
+        sdir_value = *sdir;
+        theta_value = *theta;
+        i_value = *i;
+        n_value = *n;
+        _SpiceLib.DELFIL(_text + 617264 /* DSK4 = "zztanutl_4.bds" */, 14);
         *cdir = cdir_value;
         *dtheta = dtheta_value;
         *sdir = sdir_value;

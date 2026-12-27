@@ -240,9 +240,9 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            _io.WriteUnformatted(ProgramUnits.DAFWCR.Value, unit, record: *recno);
-            _io.Put(crec, crec_len, 1);
-            iostat = _io.EndWrite();
+            var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFWCR.Value, unit, record: *recno);
+            _writer1.Write(crec, crec_len, 1);
+            iostat = _writer1.End();
 
             if (iostat != 0)
             {

@@ -178,7 +178,7 @@ public unsafe partial class TSpiceMain
         {
             level = (Pow(xax[i * 3 - 3], 2) / (scla * scla)) + (Pow(xax[i * 3 - 2], 2) / (sclb * sclb));
 
-            Assign(title, 240, _text + 633304 /* "Level of point #" */, 16);
+            Assign(title, 240, _text + 633328 /* "Level of point #" */, 16);
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
             _TestUtil._CHCKSD_core(title, 240, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
             ok_value = *ok;
@@ -204,7 +204,7 @@ public unsafe partial class TSpiceMain
         {
             pc = _SpiceLib.VDOT(&sclx[i * 3 - 3], normal);
 
-            Assign(title, 240, _text + 633328 /* "Plane constant of point #" */, 25);
+            Assign(title, 240, _text + 633352 /* "Plane constant of point #" */, 25);
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, &i, title, 240);
 
             _TestUtil._CHCKSD_core(title, 240, &pc, _text + 3440 /* "~/" */, 2, &@const, Arg(&_d1, plntol), ok);

@@ -185,7 +185,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 503152 /* "F_ZZDSKSGR" */, 10);
+        _TestUtil.TOPEN(_text + 503176 /* "F_ZZDSKSGR" */, 10);
 
         //
         // ZZDSKSGR error cases:
@@ -194,7 +194,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503168 /* "Error case: unrecognized coordinate system code." */, 48);
+        _TestUtil.TCASE(_text + 503192 /* "Error case: unrecognized coordinate system code." */, 48);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -207,7 +207,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503224 /* "Error case: bad flattening coefficient." */, 39);
+        _TestUtil.TCASE(_text + 503248 /* "Error case: bad flattening coefficient." */, 39);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -225,7 +225,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503264 /* "Error case: negative equatorial radius." */, 39);
+        _TestUtil.TCASE(_text + 503288 /* "Error case: negative equatorial radius." */, 39);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -243,7 +243,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503304 /* "Error case: negative minimum radius." */, 36);
+        _TestUtil.TCASE(_text + 503328 /* "Error case: negative minimum radius." */, 36);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -263,7 +263,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503344 /* "Find radius for rectangular boundary." */, 37);
+        _TestUtil.TCASE(_text + 503368 /* "Find radius for rectangular boundary." */, 37);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -316,7 +316,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503384 /* "Find radius for latitudinal boundary." */, 37);
+        _TestUtil.TCASE(_text + 503408 /* "Find radius for latitudinal boundary." */, 37);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -342,7 +342,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503424 /* "Find radius for oblate planetodetic boundary." */, 45);
+        _TestUtil.TCASE(_text + 503448 /* "Find radius for oblate planetodetic boundary." */, 45);
 
         _SpiceLib.CLEARD(Arg(&_i1, dskdsz), dskdsc);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

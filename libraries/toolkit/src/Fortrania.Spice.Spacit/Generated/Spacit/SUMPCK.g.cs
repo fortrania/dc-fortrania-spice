@@ -414,13 +414,13 @@ public unsafe partial class SpacitMain
                     while (tryagn_value != 0)
                     {
                         error_value = 0;
-                        _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                        _io.Require(_io.EndWrite());
-                        _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                        _io.Write(_text + 7096 /* "Enter the desired NAIF body ID code." */, 36);
-                        _io.Require(_io.EndWrite());
-                        _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                        _io.Require(_io.EndWrite());
+                        var _writer1 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                        _io.Require(_writer1.End());
+                        var _writer2 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                        _writer2.Write(_text + 7096 /* "Enter the desired NAIF body ID code." */, 36);
+                        _io.Require(_writer2.End());
+                        var _writer3 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                        _io.Require(_writer3.End());
                         *bodyid = bodyid_value;
                         *error = error_value;
                         *haveit = haveit_value;
@@ -432,24 +432,24 @@ public unsafe partial class SpacitMain
                         {
                             if (error_value != 0)
                             {
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Require(_io.EndWrite());
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                _io.Require(_io.EndWrite());
+                                var _writer4 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _io.Require(_writer4.End());
+                                var _writer5 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _writer5.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                _io.Require(_writer5.End());
                             }
                             if (!(haveit_value != 0))
                             {
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Require(_io.EndWrite());
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Write(_text + 7152 /* "A NAIF body ID code must be entered for this option." */, 52);
-                                _io.Require(_io.EndWrite());
+                                var _writer6 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _io.Require(_writer6.End());
+                                var _writer7 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _writer7.Write(_text + 7152 /* "A NAIF body ID code must be entered for this option." */, 52);
+                                _io.Require(_writer7.End());
                             }
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Require(_io.EndWrite());
+                                var _writer8 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _io.Require(_writer8.End());
                                 *tryagn = tryagn_value;
                                 _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;
@@ -492,13 +492,13 @@ public unsafe partial class SpacitMain
                     while (tryagn_value != 0)
                     {
                         error_value = 0;
-                        _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                        _io.Require(_io.EndWrite());
-                        _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                        _io.Write(_text + 5824 /* "Enter the desired beginning UTC time." */, 37);
-                        _io.Require(_io.EndWrite());
-                        _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                        _io.Require(_io.EndWrite());
+                        var _writer9 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                        _io.Require(_writer9.End());
+                        var _writer10 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                        _writer10.Write(_text + 5824 /* "Enter the desired beginning UTC time." */, 37);
+                        _io.Require(_writer10.End());
+                        var _writer11 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                        _io.Require(_writer11.End());
                         *error = error_value;
                         *haveit = haveit_value;
                         GETCHR(_text + 5864 /* UTCPRM = "UTC time? " */, 10, begutc, 32, haveit, error, errmsg, 320);
@@ -508,19 +508,19 @@ public unsafe partial class SpacitMain
                         {
                             if (error_value != 0)
                             {
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Require(_io.EndWrite());
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                _io.Require(_io.EndWrite());
+                                var _writer12 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _io.Require(_writer12.End());
+                                var _writer13 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _writer13.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                _io.Require(_writer13.End());
                             }
                             if (!(haveit_value != 0))
                             {
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Require(_io.EndWrite());
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Write(_text + 5880 /* "A beginning UTC time string must be entered for this option." */, 60);
-                                _io.Require(_io.EndWrite());
+                                var _writer14 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _io.Require(_writer14.End());
+                                var _writer15 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _writer15.Write(_text + 5880 /* "A beginning UTC time string must be entered for this option." */, 60);
+                                _io.Require(_writer15.End());
                             }
                         }
                         else
@@ -558,8 +558,8 @@ public unsafe partial class SpacitMain
                         //
                         if ((!(haveit_value != 0)) || error_value != 0)
                         {
-                            _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                            _io.Require(_io.EndWrite());
+                            var _writer16 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                            _io.Require(_writer16.End());
                             *tryagn = tryagn_value;
                             _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                             tryagn_value = *tryagn;
@@ -582,13 +582,13 @@ public unsafe partial class SpacitMain
                         while (tryagn_value != 0)
                         {
                             error_value = 0;
-                            _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                            _io.Require(_io.EndWrite());
-                            _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                            _io.Write(_text + 5944 /* "Enter the desired ending UTC time." */, 34);
-                            _io.Require(_io.EndWrite());
-                            _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                            _io.Require(_io.EndWrite());
+                            var _writer17 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                            _io.Require(_writer17.End());
+                            var _writer18 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                            _writer18.Write(_text + 5944 /* "Enter the desired ending UTC time." */, 34);
+                            _io.Require(_writer18.End());
+                            var _writer19 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                            _io.Require(_writer19.End());
                             *error = error_value;
                             *haveit = haveit_value;
                             GETCHR(_text + 5864 /* UTCPRM = "UTC time? " */, 10, endutc, 32, haveit, error, errmsg, 320);
@@ -598,19 +598,19 @@ public unsafe partial class SpacitMain
                             {
                                 if (error_value != 0)
                                 {
-                                    _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                    _io.Require(_io.EndWrite());
-                                    _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                    _io.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
-                                    _io.Require(_io.EndWrite());
+                                    var _writer20 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                    _io.Require(_writer20.End());
+                                    var _writer21 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                    _writer21.Write(errmsg, _SpiceLib.RTRIM(errmsg, 320));
+                                    _io.Require(_writer21.End());
                                 }
                                 if (!(haveit_value != 0))
                                 {
-                                    _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                    _io.Require(_io.EndWrite());
-                                    _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                    _io.Write(_text + 5984 /* "An ending UTC time string must be entered for this option." */, 58);
-                                    _io.Require(_io.EndWrite());
+                                    var _writer22 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                    _io.Require(_writer22.End());
+                                    var _writer23 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                    _writer23.Write(_text + 5984 /* "An ending UTC time string must be entered for this option." */, 58);
+                                    _io.Require(_writer23.End());
                                 }
                             }
                             else
@@ -648,8 +648,8 @@ public unsafe partial class SpacitMain
                             //
                             if ((!(haveit_value != 0)) || error_value != 0)
                             {
-                                _io.WriteList(ProgramUnits.SUMPCK.Value, 6);
-                                _io.Require(_io.EndWrite());
+                                var _writer24 = _io.BeginListWrite(ProgramUnits.SUMPCK.Value, 6);
+                                _io.Require(_writer24.End());
                                 *tryagn = tryagn_value;
                                 _Support.CNFIRM(_text + 5776 /* "Try Again? (Yes/No) " */, 20, tryagn);
                                 tryagn_value = *tryagn;

@@ -214,12 +214,12 @@ public unsafe partial class TSpiceMain
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 493896 /* "F_ZZDGSR" */, 8);
+        _TestUtil.TOPEN(_text + 493920 /* "F_ZZDGSR" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493912 /* "F_ZZDGSR Initialization" */, 23);
+        _TestUtil.TCASE(_text + 493936 /* "F_ZZDGSR Initialization" */, 23);
 
         //
         // Retrieve the native format and other related information.
@@ -229,15 +229,15 @@ public unsafe partial class TSpiceMain
         //
         // Setup the filename template.
         //
-        Assign(fnmtmp, 255, _text + 493592 /* "daf#.daf" */, 8);
+        Assign(fnmtmp, 255, _text + 493616 /* "daf#.daf" */, 8);
 
         //
         // Construct the contents of the DAF to create.  These values
         // are just to satisfy the arguments of T_DAFWFR, as we are only
         // creating a test file to exercise ZZDAFGSR.
         //
-        Assign(idword, 8, _text + 493608 /* "DAF/TEST" */, 8);
-        Assign(ifname, 60, _text + 493624 /* "TSPICE Test DAF" */, 15);
+        Assign(idword, 8, _text + 493632 /* "DAF/TEST" */, 8);
+        Assign(ifname, 60, _text + 493648 /* "TSPICE Test DAF" */, 15);
         fward = 2;
         bward = 2;
         free = 128 * 125 + 1;
@@ -271,7 +271,7 @@ public unsafe partial class TSpiceMain
                     // Declare a new test case, since we are constructing them
                     // dynamically.
                     //
-                    Assign(casenm, 80, _text + 493936 /* "# reading # data. ND = #, NI = #." */, 33);
+                    Assign(casenm, 80, _text + 493960 /* "# reading # data. ND = #, NI = #." */, 33);
                     _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (natbff - 1) * 8, 8, casenm, 80);
                     _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (supbff[i - 1] - 1) * 8, 8, casenm, 80);
                     _SpiceLib.REPMI(casenm, 80, _text + 1000 /* "#" */, 1, &j, casenm, 80);
@@ -406,8 +406,8 @@ public unsafe partial class TSpiceMain
                         // and NSUM.
                         //
                         _TestUtil._CHCKSD_core(_text + 372096 /* "NEXT" */, 4, &data[0], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)next), Arg(&_d2, 0.0), ok);
-                        _TestUtil._CHCKSD_core(_text + 493976 /* "PREV" */, 4, &data[1], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)prev), Arg(&_d2, 0.0), ok);
-                        _TestUtil._CHCKSD_core(_text + 493984 /* "NSUM" */, 4, &data[2], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)l), Arg(&_d2, 0.0), ok);
+                        _TestUtil._CHCKSD_core(_text + 494000 /* "PREV" */, 4, &data[1], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)prev), Arg(&_d2, 0.0), ok);
+                        _TestUtil._CHCKSD_core(_text + 494008 /* "NSUM" */, 4, &data[2], _text + 1192 /* "=" */, 1, Arg(&_d1, (double)l), Arg(&_d2, 0.0), ok);
 
                         //
                         // Now verify the contents of each summary.
@@ -429,7 +429,7 @@ public unsafe partial class TSpiceMain
                             //
                             // Compare the contents of the summaries.
                             //
-                            _TestUtil._CHCKAD_core(_text + 493992 /* "DC" */, 2, tdc, _text + 1192 /* "=" */, 1, dc, &j, Arg(&_d1, 0.0), ok);
+                            _TestUtil._CHCKAD_core(_text + 494016 /* "DC" */, 2, tdc, _text + 1192 /* "=" */, 1, dc, &j, Arg(&_d1, 0.0), ok);
                             _TestUtil._CHCKAI_core(_text + 138040 /* "IC" */, 2, tic, _text + 1192 /* "=" */, 1, ic, &k, ok);
                         }
                     }
@@ -450,7 +450,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493672 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
+        _TestUtil.TCASE(_text + 493696 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
 
         //
         // Setup outputs and expected values.
@@ -469,7 +469,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of the exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493704 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493728 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
 
         //
         // Check outputs. FOUND should be FALSE, and RDREC should be
@@ -477,7 +477,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
 
-        _TestUtil._CHCKAD_core(_text + 493664 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 493688 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
 
         //
         // Close out the test family.

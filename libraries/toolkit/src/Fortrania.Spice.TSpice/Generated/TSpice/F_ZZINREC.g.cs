@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TOPEN(_text + 535264 /* "F_ZZINREC" */, 9);
+        _TestUtil.TOPEN(_text + 535288 /* "F_ZZINREC" */, 9);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -223,7 +223,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535280 /* "Interior case. Exclude none. Zero MARGIN." */, 41);
+        _TestUtil.TCASE(_text + 535304 /* "Interior case. Exclude none. Zero MARGIN." */, 41);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -274,7 +274,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -293,7 +293,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535328 /* "Interior case. Exclude none. Zero MARGIN. Test points are near corners." */, 71);
+        _TestUtil.TCASE(_text + 535352 /* "Interior case. Exclude none. Zero MARGIN. Test points are near corners." */, 71);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -366,7 +366,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                    _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                     delta_value = *delta;
                     l_value = *l;
                     margin_value = *margin;
@@ -388,7 +388,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535400 /* "Interior case. Exclude none. MARGIN > 0." */, 40);
+        _TestUtil.TCASE(_text + 535424 /* "Interior case. Exclude none. MARGIN > 0." */, 40);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *k = k_value;
                     *m = m_value;
-                    _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                    _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                     delta_value = *delta;
                     l_value = *l;
                     margin_value = *margin;
@@ -485,7 +485,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535448 /* "Exterior case. Exclude none. MARGIN > 0." */, 40);
+        _TestUtil.TCASE(_text + 535472 /* "Exterior case. Exclude none. MARGIN > 0." */, 40);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                 delta_value = *delta;
                 l_value = *l;
                 margin_value = *margin;
@@ -577,7 +577,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535496 /* "RECSYS: interior case. Exclude a coordinate; the excluded coordinate is out of range. MARGIN > 0." */, 97);
+        _TestUtil.TCASE(_text + 535520 /* "RECSYS: interior case. Exclude a coordinate; the excluded coordinate is out of range. MARGIN > 0." */, 97);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -649,7 +649,7 @@ public unsafe partial class TSpiceMain
                 *j = j_value;
                 *k = k_value;
                 *m = m_value;
-                _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                 delta_value = *delta;
                 l_value = *l;
                 margin_value = *margin;
@@ -676,7 +676,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535600 /* "Error: Negative margin." */, 23);
+        _TestUtil.TCASE(_text + 535624 /* "Error: Negative margin." */, 23);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -728,7 +728,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535624 /* "Error: Invalid exclude index." */, 29);
+        _TestUtil.TCASE(_text + 535648 /* "Error: Invalid exclude index." */, 29);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;
@@ -801,7 +801,7 @@ public unsafe partial class TSpiceMain
         *j = j_value;
         *k = k_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 535656 /* "Error: invalid rectangular coordinate bounds." */, 45);
+        _TestUtil.TCASE(_text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
         delta_value = *delta;
         l_value = *l;
         margin_value = *margin;

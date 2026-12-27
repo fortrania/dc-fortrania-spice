@@ -308,7 +308,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 635368 /* "T_SPKS19" */, 8);
+        _SpiceLib.CHKIN(_text + 635392 /* "T_SPKS19" */, 8);
 
         //
         // Step 1: create an SPK file containing the specified
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
             nread_value = *nread;
             remain_value = *remain;
 
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -391,7 +391,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             nread_value = *nread;
             remain_value = *remain;
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -438,7 +438,7 @@ public unsafe partial class TSpiceMain
             nread_value = *nread;
             remain_value = *remain;
 
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -472,7 +472,7 @@ public unsafe partial class TSpiceMain
             nread_value = *nread;
             remain_value = *remain;
 
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
             nread_value = *nread;
             remain_value = *remain;
 
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -554,7 +554,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             nread_value = *nread;
             remain_value = *remain;
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
 
             *i = i_value;
             *nread = nread_value;
@@ -596,14 +596,14 @@ public unsafe partial class TSpiceMain
                 nread_value = *nread;
                 remain_value = *remain;
 
-                _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+                _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
                 *i = i_value;
                 *nread = nread_value;
                 *remain = remain_value;
                 return;
             }
 
-            Assign(title, 80, _text + 635384 /* "FOUND flag for segment #." */, 25);
+            Assign(title, 80, _text + 635408 /* "FOUND flag for segment #." */, 25);
             *i = i_value;
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, i, title, 80);
             i_value = *i;
@@ -639,7 +639,7 @@ public unsafe partial class TSpiceMain
                 nread_value = *nread;
                 remain_value = *remain;
 
-                _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+                _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
                 *i = i_value;
                 *nread = nread_value;
                 *remain = remain_value;
@@ -678,7 +678,7 @@ public unsafe partial class TSpiceMain
                 nread_value = *nread;
                 remain_value = *remain;
 
-                _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+                _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
                 *i = i_value;
                 *nread = nread_value;
                 *remain = remain_value;
@@ -720,7 +720,7 @@ public unsafe partial class TSpiceMain
                 nread_value = *nread;
                 remain_value = *remain;
 
-                _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+                _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
                 *i = i_value;
                 *nread = nread_value;
                 *remain = remain_value;
@@ -735,7 +735,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKAD(_text + 493992 /* "DC" */, 2, &dc[0], _text + 1192 /* "=" */, 1, &dc[2], Arg(&_i1, 2), Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 494016 /* "DC" */, 2, &dc[0], _text + 1192 /* "=" */, 1, &dc[2], Arg(&_i1, 2), Arg(&_d1, 0.0), ok);
         ok_value = *ok;
         i_value = *i;
         nread_value = *nread;
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.CHCKSI(_text + 635416 /* "Segment size" */, 12, &size[0], _text + 1192 /* "=" */, 1, &size[1], Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(_text + 635440 /* "Segment size" */, 12, &size[0], _text + 1192 /* "=" */, 1, &size[1], Arg(&_i1, 0), ok);
         ok_value = *ok;
         i_value = *i;
         nread_value = *nread;
@@ -799,7 +799,7 @@ public unsafe partial class TSpiceMain
             nread_value = *nread;
             remain_value = *remain;
 
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -860,7 +860,7 @@ public unsafe partial class TSpiceMain
                     nread_value = *nread;
                     remain_value = *remain;
 
-                    _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+                    _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
                     *i = i_value;
                     *nread = nread_value;
                     *remain = remain_value;
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
             // Use 1-based indices relative to the segment start
             // addresses to identify the address ranges.
             //
-            Assign(title, 80, _text + 635432 /* "Relative range #:#" */, 18);
+            Assign(title, 80, _text + 635456 /* "Relative range #:#" */, 18);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, bufbas[0] - ic[4] + 2), title, 80);
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, bufbas[0] - ic[4] + 1 + nread_value), title, 80);
@@ -893,7 +893,7 @@ public unsafe partial class TSpiceMain
 
             if (!(ok_value != 0))
             {
-                _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+                _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
                 *i = i_value;
                 *nread = nread_value;
                 *remain = remain_value;
@@ -951,7 +951,7 @@ public unsafe partial class TSpiceMain
                 remain_value = *remain;
             }
 
-            _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+            _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
             *i = i_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -971,7 +971,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _SpiceLib.CHKOUT(_text + 635368 /* "T_SPKS19" */, 8);
+        _SpiceLib.CHKOUT(_text + 635392 /* "T_SPKS19" */, 8);
         *i = i_value;
         *nread = nread_value;
         *remain = remain_value;

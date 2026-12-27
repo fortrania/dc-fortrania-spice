@@ -192,12 +192,12 @@ public unsafe partial class TSpiceMain
 
         byte* _text = _textBlock;
         double t_ilufun = 0;
-        _SpiceLib.CHKIN(_text + 632888 /* "T_ILUFUN" */, 8);
+        _SpiceLib.CHKIN(_text + 632912 /* "T_ILUFUN" */, 8);
 
         t_ilufun = 0.0;
 
         _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 632888 /* "T_ILUFUN" */, 8);
+        _SpiceLib.CHKOUT(_text + 632912 /* "T_ILUFUN" */, 8);
         return t_ilufun;
     }
 
@@ -393,7 +393,7 @@ public unsafe partial class TSpiceMain
             return t_iluini;
         }
 
-        _SpiceLib.CHKIN(_text + 632904 /* "T_ILUINI" */, 8);
+        _SpiceLib.CHKIN(_text + 632928 /* "T_ILUINI" */, 8);
 
         Assign(svmeth, 50, method, method_len);
         Assign(svtarg, 36, target, target_len);
@@ -405,7 +405,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VEQU(spoint, svpnt);
         _SpiceLib.VEQU(normal, svnrml);
 
-        _SpiceLib.CHKOUT(_text + 632904 /* "T_ILUINI" */, 8);
+        _SpiceLib.CHKOUT(_text + 632928 /* "T_ILUINI" */, 8);
         return t_iluini;
     }
 
@@ -567,13 +567,13 @@ public unsafe partial class TSpiceMain
             return t_iluphs;
         }
 
-        _SpiceLib.CHKIN(_text + 632920 /* "T_ILUPHS" */, 8);
+        _SpiceLib.CHKIN(_text + 632944 /* "T_ILUPHS" */, 8);
 
         _SpiceLib.ZZILUSTA(svmeth, 50, svtarg, 36, svilum, 36, et, svref, 32, svcorr, 10, svobs, 36, svpnt, svnrml, locphs, locinc, locemi);
 
         t_iluphs = locphs[0];
 
-        _SpiceLib.CHKOUT(_text + 632920 /* "T_ILUPHS" */, 8);
+        _SpiceLib.CHKOUT(_text + 632944 /* "T_ILUPHS" */, 8);
         return t_iluphs;
     }
 
@@ -749,13 +749,13 @@ public unsafe partial class TSpiceMain
             return t_iluinc;
         }
 
-        _SpiceLib.CHKIN(_text + 632936 /* "T_ILUINC" */, 8);
+        _SpiceLib.CHKIN(_text + 632960 /* "T_ILUINC" */, 8);
 
         _SpiceLib.ZZILUSTA(svmeth, 50, svtarg, 36, svilum, 36, et, svref, 32, svcorr, 10, svobs, 36, svpnt, svnrml, locphs, locinc, locemi);
 
         t_iluinc = locinc[0];
 
-        _SpiceLib.CHKOUT(_text + 632936 /* "T_ILUINC" */, 8);
+        _SpiceLib.CHKOUT(_text + 632960 /* "T_ILUINC" */, 8);
         return t_iluinc;
     }
 
@@ -931,13 +931,13 @@ public unsafe partial class TSpiceMain
             return t_iluemi;
         }
 
-        _SpiceLib.CHKIN(_text + 632952 /* "T_ILUEMI" */, 8);
+        _SpiceLib.CHKIN(_text + 632976 /* "T_ILUEMI" */, 8);
 
         _SpiceLib.ZZILUSTA(svmeth, 50, svtarg, 36, svilum, 36, et, svref, 32, svcorr, 10, svobs, 36, svpnt, svnrml, locphs, locinc, locemi);
 
         t_iluemi = locemi[0];
 
-        _SpiceLib.CHKOUT(_text + 632952 /* "T_ILUEMI" */, 8);
+        _SpiceLib.CHKOUT(_text + 632976 /* "T_ILUEMI" */, 8);
         return t_iluemi;
     }
 

@@ -229,7 +229,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 590184 /* "F_ZZSWFFET" */, 10);
+        _TestUtil.TOPEN(_text + 590208 /* "F_ZZSWFFET" */, 10);
 
         // ***********************************************************************
         //
@@ -240,7 +240,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 590200 /* "Create and load FK0." */, 20);
+        _TestUtil.TCASE(_text + 590224 /* "Create and load FK0." */, 20);
 
         //
         // Create a text kernel containing the following frame
@@ -321,84 +321,84 @@ public unsafe partial class TSpiceMain
         //
 
         Assign(txtbuf, 80, _TestUtil.BEGDAT(_s1, 10), 10);
-        Assign(txtbuf + 1 * 80, 80, _text + 590224 /* "      FRAME_SWITCH0               =  1400000" */, 44);
-        Assign(txtbuf + 2 * 80, 80, _text + 590272 /* "      FRAME_1400000_NAME          =  'SWITCH0'" */, 46);
-        Assign(txtbuf + 3 * 80, 80, _text + 590320 /* "      FRAME_1400000_CLASS         =  6" */, 38);
+        Assign(txtbuf + 1 * 80, 80, _text + 590248 /* "      FRAME_SWITCH0               =  1400000" */, 44);
+        Assign(txtbuf + 2 * 80, 80, _text + 590296 /* "      FRAME_1400000_NAME          =  'SWITCH0'" */, 46);
+        Assign(txtbuf + 3 * 80, 80, _text + 590344 /* "      FRAME_1400000_CLASS         =  6" */, 38);
         Assign(txtbuf + 4 * 80, 80, _text + 290288 /* "      FRAME_1400000_CLASS_ID      =  1400000" */, 44);
-        Assign(txtbuf + 5 * 80, 80, _text + 590360 /* "      FRAME_1400000_CENTER        =  0" */, 38);
-        Assign(txtbuf + 6 * 80, 80, _text + 590400 /* "      FRAME_1400000_ALIGNED_WITH  =  ( 'J2000'," */, 47);
-        Assign(txtbuf + 7 * 80, 80, _text + 590448 /* "                                       'ECLIPJ2000'," */, 52);
-        Assign(txtbuf + 8 * 80, 80, _text + 590504 /* "                                       'B1950'," */, 47);
-        Assign(txtbuf + 9 * 80, 80, _text + 590552 /* "                                       'GALACTIC' )" */, 51);
+        Assign(txtbuf + 5 * 80, 80, _text + 590384 /* "      FRAME_1400000_CENTER        =  0" */, 38);
+        Assign(txtbuf + 6 * 80, 80, _text + 590424 /* "      FRAME_1400000_ALIGNED_WITH  =  ( 'J2000'," */, 47);
+        Assign(txtbuf + 7 * 80, 80, _text + 590472 /* "                                       'ECLIPJ2000'," */, 52);
+        Assign(txtbuf + 8 * 80, 80, _text + 590528 /* "                                       'B1950'," */, 47);
+        Assign(txtbuf + 9 * 80, 80, _text + 590576 /* "                                       'GALACTIC' )" */, 51);
         Assign(txtbuf + 10 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 11 * 80, 80, _text + 590608 /* "      FRAME_1400000_START         = ( '2000 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 12 * 80, 80, _text + 590680 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 13 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 14 * 80, 80, _text + 590824 /* "                                      '2000 APR 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 11 * 80, 80, _text + 590632 /* "      FRAME_1400000_START         = ( '2000 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 12 * 80, 80, _text + 590704 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 13 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 14 * 80, 80, _text + 590848 /* "                                      '2000 APR 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 15 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 16 * 80, 80, _text + 590896 /* "      FRAME_1400000_STOP          = ( '2000 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 17 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 18 * 80, 80, _text + 590968 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 19 * 80, 80, _text + 591040 /* "                                      '2000 MAY 1 00:00:00 TDB'  )" */, 66);
+        Assign(txtbuf + 16 * 80, 80, _text + 590920 /* "      FRAME_1400000_STOP          = ( '2000 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 17 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 18 * 80, 80, _text + 590992 /* "                                      '2000 APR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 19 * 80, 80, _text + 591064 /* "                                      '2000 MAY 1 00:00:00 TDB'  )" */, 66);
         Assign(txtbuf + 20 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 21 * 80, 80, _text + 591112 /* "      FRAME_SWITCH1               =  1400001" */, 44);
-        Assign(txtbuf + 22 * 80, 80, _text + 591160 /* "      FRAME_1400001_NAME          =  'SWITCH1'" */, 46);
-        Assign(txtbuf + 23 * 80, 80, _text + 591208 /* "      FRAME_1400001_CLASS         =  6" */, 38);
-        Assign(txtbuf + 24 * 80, 80, _text + 591248 /* "      FRAME_1400001_CLASS_ID      =  1400001" */, 44);
-        Assign(txtbuf + 25 * 80, 80, _text + 591296 /* "      FRAME_SWITCH1_CENTER        =  0" */, 38);
-        Assign(txtbuf + 26 * 80, 80, _text + 591336 /* "      FRAME_1400001_ALIGNED_WITH  =  ( 'J2000'," */, 47);
-        Assign(txtbuf + 27 * 80, 80, _text + 590448 /* "                                       'ECLIPJ2000'," */, 52);
-        Assign(txtbuf + 28 * 80, 80, _text + 590504 /* "                                       'B1950'," */, 47);
-        Assign(txtbuf + 29 * 80, 80, _text + 590552 /* "                                       'GALACTIC' )" */, 51);
+        Assign(txtbuf + 21 * 80, 80, _text + 591136 /* "      FRAME_SWITCH1               =  1400001" */, 44);
+        Assign(txtbuf + 22 * 80, 80, _text + 591184 /* "      FRAME_1400001_NAME          =  'SWITCH1'" */, 46);
+        Assign(txtbuf + 23 * 80, 80, _text + 591232 /* "      FRAME_1400001_CLASS         =  6" */, 38);
+        Assign(txtbuf + 24 * 80, 80, _text + 591272 /* "      FRAME_1400001_CLASS_ID      =  1400001" */, 44);
+        Assign(txtbuf + 25 * 80, 80, _text + 591320 /* "      FRAME_SWITCH1_CENTER        =  0" */, 38);
+        Assign(txtbuf + 26 * 80, 80, _text + 591360 /* "      FRAME_1400001_ALIGNED_WITH  =  ( 'J2000'," */, 47);
+        Assign(txtbuf + 27 * 80, 80, _text + 590472 /* "                                       'ECLIPJ2000'," */, 52);
+        Assign(txtbuf + 28 * 80, 80, _text + 590528 /* "                                       'B1950'," */, 47);
+        Assign(txtbuf + 29 * 80, 80, _text + 590576 /* "                                       'GALACTIC' )" */, 51);
         Assign(txtbuf + 30 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 31 * 80, 80, _text + 591384 /* "      FRAME_1400001_START         = ( @2000-JAN-1/00:00:00," */, 59);
-        Assign(txtbuf + 32 * 80, 80, _text + 591448 /* "                                      @2000-FEB-1/00:00:00," */, 59);
-        Assign(txtbuf + 33 * 80, 80, _text + 591512 /* "                                      @2000-MAR-1/00:00:00," */, 59);
-        Assign(txtbuf + 34 * 80, 80, _text + 591576 /* "                                      @2000-APR-1/00:00:00  )" */, 61);
+        Assign(txtbuf + 31 * 80, 80, _text + 591408 /* "      FRAME_1400001_START         = ( @2000-JAN-1/00:00:00," */, 59);
+        Assign(txtbuf + 32 * 80, 80, _text + 591472 /* "                                      @2000-FEB-1/00:00:00," */, 59);
+        Assign(txtbuf + 33 * 80, 80, _text + 591536 /* "                                      @2000-MAR-1/00:00:00," */, 59);
+        Assign(txtbuf + 34 * 80, 80, _text + 591600 /* "                                      @2000-APR-1/00:00:00  )" */, 61);
         Assign(txtbuf + 35 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 36 * 80, 80, _text + 591640 /* "      FRAME_1400001_STOP          = ( @2000-FEB-1/00:00:00," */, 59);
-        Assign(txtbuf + 37 * 80, 80, _text + 591512 /* "                                      @2000-MAR-1/00:00:00," */, 59);
-        Assign(txtbuf + 38 * 80, 80, _text + 591704 /* "                                      @2000-APR-1/00:00:00," */, 59);
-        Assign(txtbuf + 39 * 80, 80, _text + 591768 /* "                                      @2000-MAY-1/00:00:00  )" */, 61);
+        Assign(txtbuf + 36 * 80, 80, _text + 591664 /* "      FRAME_1400001_STOP          = ( @2000-FEB-1/00:00:00," */, 59);
+        Assign(txtbuf + 37 * 80, 80, _text + 591536 /* "                                      @2000-MAR-1/00:00:00," */, 59);
+        Assign(txtbuf + 38 * 80, 80, _text + 591728 /* "                                      @2000-APR-1/00:00:00," */, 59);
+        Assign(txtbuf + 39 * 80, 80, _text + 591792 /* "                                      @2000-MAY-1/00:00:00  )" */, 61);
         Assign(txtbuf + 40 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 41 * 80, 80, _text + 591832 /* "      FRAME_SWITCH2               =  1400002" */, 44);
-        Assign(txtbuf + 42 * 80, 80, _text + 591880 /* "      FRAME_1400002_NAME          =  'SWITCH2'" */, 46);
-        Assign(txtbuf + 43 * 80, 80, _text + 591928 /* "      FRAME_1400002_CLASS         =  6" */, 38);
-        Assign(txtbuf + 44 * 80, 80, _text + 591968 /* "      FRAME_1400002_CLASS_ID      =  1400002" */, 44);
-        Assign(txtbuf + 45 * 80, 80, _text + 592016 /* "      FRAME_1400002_CENTER        =  'SOLAR SYSTEM BARYCENTER'" */, 62);
-        Assign(txtbuf + 46 * 80, 80, _text + 592080 /* "      FRAME_1400002_ALIGNED_WITH  =  ( 1," */, 41);
-        Assign(txtbuf + 47 * 80, 80, _text + 592128 /* "                                       17," */, 42);
-        Assign(txtbuf + 48 * 80, 80, _text + 592176 /* "                                       2," */, 41);
-        Assign(txtbuf + 49 * 80, 80, _text + 592224 /* "                                       13 )" */, 43);
+        Assign(txtbuf + 41 * 80, 80, _text + 591856 /* "      FRAME_SWITCH2               =  1400002" */, 44);
+        Assign(txtbuf + 42 * 80, 80, _text + 591904 /* "      FRAME_1400002_NAME          =  'SWITCH2'" */, 46);
+        Assign(txtbuf + 43 * 80, 80, _text + 591952 /* "      FRAME_1400002_CLASS         =  6" */, 38);
+        Assign(txtbuf + 44 * 80, 80, _text + 591992 /* "      FRAME_1400002_CLASS_ID      =  1400002" */, 44);
+        Assign(txtbuf + 45 * 80, 80, _text + 592040 /* "      FRAME_1400002_CENTER        =  'SOLAR SYSTEM BARYCENTER'" */, 62);
+        Assign(txtbuf + 46 * 80, 80, _text + 592104 /* "      FRAME_1400002_ALIGNED_WITH  =  ( 1," */, 41);
+        Assign(txtbuf + 47 * 80, 80, _text + 592152 /* "                                       17," */, 42);
+        Assign(txtbuf + 48 * 80, 80, _text + 592200 /* "                                       2," */, 41);
+        Assign(txtbuf + 49 * 80, 80, _text + 592248 /* "                                       13 )" */, 43);
         Assign(txtbuf + 50 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 51 * 80, 80, _text + 592272 /* "      FRAME_1400002_START         = ( '2000 JAN 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 52 * 80, 80, _text + 590680 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 53 * 80, 80, _text + 590752 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
-        Assign(txtbuf + 54 * 80, 80, _text + 590824 /* "                                      '2000 APR 1 00:00:00 TDB' )" */, 65);
+        Assign(txtbuf + 51 * 80, 80, _text + 592296 /* "      FRAME_1400002_START         = ( '2000 JAN 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 52 * 80, 80, _text + 590704 /* "                                      '2000 FEB 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 53 * 80, 80, _text + 590776 /* "                                      '2000 MAR 1 00:00:00 TDB'," */, 64);
+        Assign(txtbuf + 54 * 80, 80, _text + 590848 /* "                                      '2000 APR 1 00:00:00 TDB' )" */, 65);
         Assign(txtbuf + 55 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 56 * 80, 80, _text + 592344 /* "      FRAME_1400002_STOP          = ( @2000-FEB-1/00:00:00," */, 59);
-        Assign(txtbuf + 57 * 80, 80, _text + 591512 /* "                                      @2000-MAR-1/00:00:00," */, 59);
-        Assign(txtbuf + 58 * 80, 80, _text + 592408 /* "                                      @2000-APR-2/00:00:00," */, 59);
-        Assign(txtbuf + 59 * 80, 80, _text + 591768 /* "                                      @2000-MAY-1/00:00:00  )" */, 61);
+        Assign(txtbuf + 56 * 80, 80, _text + 592368 /* "      FRAME_1400002_STOP          = ( @2000-FEB-1/00:00:00," */, 59);
+        Assign(txtbuf + 57 * 80, 80, _text + 591536 /* "                                      @2000-MAR-1/00:00:00," */, 59);
+        Assign(txtbuf + 58 * 80, 80, _text + 592432 /* "                                      @2000-APR-2/00:00:00," */, 59);
+        Assign(txtbuf + 59 * 80, 80, _text + 591792 /* "                                      @2000-MAY-1/00:00:00  )" */, 61);
         Assign(txtbuf + 60 * 80, 80, _text + 1072 /* " " */, 1);
-        Assign(txtbuf + 61 * 80, 80, _text + 592472 /* "      FRAME_SWITCH3               =  1400003" */, 44);
-        Assign(txtbuf + 62 * 80, 80, _text + 592520 /* "      FRAME_1400003_NAME          =  'SWITCH3'" */, 46);
-        Assign(txtbuf + 63 * 80, 80, _text + 592568 /* "      FRAME_1400003_CLASS         =  6" */, 38);
-        Assign(txtbuf + 64 * 80, 80, _text + 592608 /* "      FRAME_1400003_CLASS_ID      =  1400003" */, 44);
-        Assign(txtbuf + 65 * 80, 80, _text + 592656 /* "      FRAME_1400003_CENTER        =  'SOLAR SYSTEM BARYCENTER'" */, 62);
-        Assign(txtbuf + 66 * 80, 80, _text + 592720 /* "      FRAME_1400003_ALIGNED_WITH  =  ( 1," */, 41);
-        Assign(txtbuf + 67 * 80, 80, _text + 592128 /* "                                       17," */, 42);
-        Assign(txtbuf + 68 * 80, 80, _text + 592176 /* "                                       2," */, 41);
-        Assign(txtbuf + 69 * 80, 80, _text + 592224 /* "                                       13 )" */, 43);
+        Assign(txtbuf + 61 * 80, 80, _text + 592496 /* "      FRAME_SWITCH3               =  1400003" */, 44);
+        Assign(txtbuf + 62 * 80, 80, _text + 592544 /* "      FRAME_1400003_NAME          =  'SWITCH3'" */, 46);
+        Assign(txtbuf + 63 * 80, 80, _text + 592592 /* "      FRAME_1400003_CLASS         =  6" */, 38);
+        Assign(txtbuf + 64 * 80, 80, _text + 592632 /* "      FRAME_1400003_CLASS_ID      =  1400003" */, 44);
+        Assign(txtbuf + 65 * 80, 80, _text + 592680 /* "      FRAME_1400003_CENTER        =  'SOLAR SYSTEM BARYCENTER'" */, 62);
+        Assign(txtbuf + 66 * 80, 80, _text + 592744 /* "      FRAME_1400003_ALIGNED_WITH  =  ( 1," */, 41);
+        Assign(txtbuf + 67 * 80, 80, _text + 592152 /* "                                       17," */, 42);
+        Assign(txtbuf + 68 * 80, 80, _text + 592200 /* "                                       2," */, 41);
+        Assign(txtbuf + 69 * 80, 80, _text + 592248 /* "                                       13 )" */, 43);
         Assign(txtbuf + 70 * 80, 80, _TestUtil.BEGTXT(_s1, 10), 10);
 
-        if (_SpiceLib.EXISTS(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17))
+        if (_SpiceLib.EXISTS(_text + 592792 /* FK0 = "zzswffet_test0.tf" */, 17))
         {
-            _TestUtil.KILFIL(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17);
+            _TestUtil.KILFIL(_text + 592792 /* FK0 = "zzswffet_test0.tf" */, 17);
         }
 
         *nlines = 71;
-        _TestUtil.TSTTXT(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTTXT(_text + 592792 /* FK0 = "zzswffet_test0.tf" */, 17, txtbuf, 80, nlines, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 592792 /* "Fetch data for frame SWITCH0 in FK0, using free = 1." */, 52);
+        _TestUtil.TCASE(_text + 592816 /* "Fetch data for frame SWITCH0 in FK0, using free = 1." */, 52);
 
         Assign(xbase, 32, _text /* "J2000" */, 5);
         Assign(xbase + 1 * 32, 32, _text + 456 /* "ECLIPJ2000" */, 10);
@@ -426,16 +426,16 @@ public unsafe partial class TSpiceMain
         xclsid[2] = 2;
         xclsid[3] = 13;
 
-        _SpiceLib.STR2ET(_text + 592848 /* "2000 JAN 1 00:00:00 TDB" */, 23, &xstart[0]);
-        _SpiceLib.STR2ET(_text + 592872 /* "2000 FEB 1 00:00:00 TDB" */, 23, &xstart[1]);
-        _SpiceLib.STR2ET(_text + 592896 /* "2000 MAR 1 00:00:00 TDB" */, 23, &xstart[2]);
-        _SpiceLib.STR2ET(_text + 592920 /* "2000 APR 1 00:00:00 TDB" */, 23, &xstart[3]);
+        _SpiceLib.STR2ET(_text + 592872 /* "2000 JAN 1 00:00:00 TDB" */, 23, &xstart[0]);
+        _SpiceLib.STR2ET(_text + 592896 /* "2000 FEB 1 00:00:00 TDB" */, 23, &xstart[1]);
+        _SpiceLib.STR2ET(_text + 592920 /* "2000 MAR 1 00:00:00 TDB" */, 23, &xstart[2]);
+        _SpiceLib.STR2ET(_text + 592944 /* "2000 APR 1 00:00:00 TDB" */, 23, &xstart[3]);
 
         xstop[0] = xstart[1];
         xstop[1] = xstart[2];
         xstop[2] = xstart[3];
 
-        _SpiceLib.STR2ET(_text + 592944 /* "2000 MAY 1 00:00:00 TDB" */, 23, &xstop[3]);
+        _SpiceLib.STR2ET(_text + 592968 /* "2000 MAY 1 00:00:00 TDB" */, 23, &xstop[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         *framid = 1400000;
@@ -452,17 +452,17 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
             *nbases = bascnt[*framat - 1];
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
 
             int _last1 = *nbases;
             for (*i = 1; *i <= _last1; *i += 1)
@@ -471,18 +471,18 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.FRMNAM(&baslst[*j - 1], basnam, 32);
 
-                _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593024 /* "Fetch data for frame SWITCH0 in FK0, using a value of FREE greater than 1." */, 74);
+        _TestUtil.TCASE(_text + 593048 /* "Fetch data for frame SWITCH0 in FK0, using a value of FREE greater than 1." */, 74);
 
         *framid = 1400000;
 
@@ -498,17 +498,17 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
             *nbases = bascnt[*framat - 1];
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
 
             int _last2 = *nbases;
             for (*i = 1; *i <= _last2; *i += 1)
@@ -517,21 +517,21 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.FRMNAM(&baslst[*j - 1], basnam, 32);
 
-                _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
+                _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
 
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
 
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
 
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593104 /* "Fetch data for frame SWITCH1 in FK0." */, 36);
+        _TestUtil.TCASE(_text + 593128 /* "Fetch data for frame SWITCH1 in FK0." */, 36);
 
         //
         // Frame SWITCH1 differs from SWITCH0 only in the time interval
@@ -543,17 +543,17 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
             *nbases = bascnt[*framat - 1];
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
 
             int _last3 = *nbases;
             for (*i = 1; *i <= _last3; *i += 1)
@@ -562,27 +562,27 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.FRMNAM(&baslst[*j - 1], basnam, 32);
 
-                _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593144 /* "Fetch data for frame SWITCH2 in FK0." */, 36);
+        _TestUtil.TCASE(_text + 593168 /* "Fetch data for frame SWITCH2 in FK0." */, 36);
 
         //
         // Frame SWITCH2 differs from SWITCH0 only in the base frame
         // data type and base frame stop times.
         //
-        _SpiceLib.STR2ET(_text + 592872 /* "2000 FEB 1 00:00:00 TDB" */, 23, &xstop[0]);
-        _SpiceLib.STR2ET(_text + 592896 /* "2000 MAR 1 00:00:00 TDB" */, 23, &xstop[1]);
-        _SpiceLib.STR2ET(_text + 593184 /* "2000 APR 2 00:00:00 TDB" */, 23, &xstop[2]);
-        _SpiceLib.STR2ET(_text + 592944 /* "2000 MAY 1 00:00:00 TDB" */, 23, &xstop[3]);
+        _SpiceLib.STR2ET(_text + 592896 /* "2000 FEB 1 00:00:00 TDB" */, 23, &xstop[0]);
+        _SpiceLib.STR2ET(_text + 592920 /* "2000 MAR 1 00:00:00 TDB" */, 23, &xstop[1]);
+        _SpiceLib.STR2ET(_text + 593208 /* "2000 APR 2 00:00:00 TDB" */, 23, &xstop[2]);
+        _SpiceLib.STR2ET(_text + 592968 /* "2000 MAY 1 00:00:00 TDB" */, 23, &xstop[3]);
 
         *framid = 1400002;
 
@@ -590,18 +590,18 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 0), ok);
 
             *nbases = bascnt[*framat - 1];
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
 
             int _last4 = *nbases;
             for (*i = 1; *i <= _last4; *i += 1)
@@ -610,18 +610,18 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.FRMNAM(&baslst[*j - 1], basnam, 32);
 
-                _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593208 /* "Fetch data for frame SWITCH3 in FK0." */, 36);
+        _TestUtil.TCASE(_text + 593232 /* "Fetch data for frame SWITCH3 in FK0." */, 36);
 
         //
         // Frame SWITCH3 has no time intervals.
@@ -632,17 +632,17 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 0), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 0), ok);
 
             *nbases = bascnt[*framat - 1];
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, nbases, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
 
             int _last5 = *nbases;
             for (*i = 1; *i <= _last5; *i += 1)
@@ -651,16 +651,16 @@ public unsafe partial class TSpiceMain
 
                 _SpiceLib.FRMNAM(&baslst[*j - 1], basnam, 32);
 
-                _TestUtil._CHCKSC_core(_text + 593000 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSC_core(_text + 593024 /* "BASNAM" */, 6, basnam, 32, _text + 1192 /* "=" */, 1, xbase + (*i - 1) * 32, 32, ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593248 /* "Create and use a switch frame having half the maximum number of base frame intervals." */, 85);
+        _TestUtil.TCASE(_text + 593272 /* "Create and use a switch frame having half the maximum number of base frame intervals." */, 85);
 
         //
         // Don't clear the kernel pool: force the switch frame subsystem
@@ -668,18 +668,18 @@ public unsafe partial class TSpiceMain
         //
         *nbases = maxbas / 2;
 
-        _SpiceLib.PIPOOL(_text + 593336 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400010));
-        _SpiceLib.PCPOOL(_text + 593360 /* "FRAME_1400010_NAME" */, 18, Arg(&_i1, 1), _text + 593384 /* "SWITCH_MAXBASE" */, 14);
-        _SpiceLib.PIPOOL(_text + 593400 /* "FRAME_1400010_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 593424 /* "FRAME_1400010_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400010));
-        _SpiceLib.PIPOOL(_text + 593448 /* "FRAME_1400010_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593360 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400010));
+        _SpiceLib.PCPOOL(_text + 593384 /* "FRAME_1400010_NAME" */, 18, Arg(&_i1, 1), _text + 593408 /* "SWITCH_MAXBASE" */, 14);
+        _SpiceLib.PIPOOL(_text + 593424 /* "FRAME_1400010_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 593448 /* "FRAME_1400010_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400010));
+        _SpiceLib.PIPOOL(_text + 593472 /* "FRAME_1400010_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // 17 is the ID code of ECLIPJ2000.
         //
         _SpiceLib.FILLI(Arg(&_i1, 17), nbases, ibasbf);
-        _SpiceLib.PIPOOL(_text + 593472 /* "FRAME_1400010_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 593496 /* "FRAME_1400010_ALIGNED_WITH" */, 26, nbases, ibasbf);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.FILLI(Arg(&_i1, inertl), nbases, xclass);
@@ -695,15 +695,15 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = xstart[*i - 1] + 0.9;
         }
 
-        _SpiceLib.PDPOOL(_text + 593504 /* "FRAME_1400010_START" */, 19, nbases, xstart);
-        _SpiceLib.PDPOOL(_text + 593528 /* "FRAME_1400010_STOP" */, 18, nbases, xstop);
+        _SpiceLib.PDPOOL(_text + 593528 /* "FRAME_1400010_START" */, 19, nbases, xstart);
+        _SpiceLib.PDPOOL(_text + 593552 /* "FRAME_1400010_STOP" */, 18, nbases, xstop);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Do a frame transformation to populate the switch frame database.
         //
         *et = xstart[*nbases / 2 - 1] + 0.5;
-        _SpiceLib.SXFORM(_text + 593384 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 593408 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -720,40 +720,40 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, free, _text + 1192 /* "=" */, 1, Arg(&_i1, 7616), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             //
             // This test depends on the previous test cases.
             //
-            _TestUtil._CHCKSI_core(_text + 593552 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 116), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593576 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 116), Arg(&_i2, 0), ok);
 
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
 
             int _last7 = *nbases;
             for (*i = 1; *i <= _last7; *i += 1)
             {
                 *j = basbeg[*framat - 1] - 1 + *i;
 
-                _TestUtil._CHCKSI_core(_text + 593568 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593592 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593576 /* "Create and use a switch frame having the maximum number of base frame intervals." */, 80);
+        _TestUtil.TCASE(_text + 593600 /* "Create and use a switch frame having the maximum number of base frame intervals." */, 80);
 
         //
         // Don't clear the kernel pool: force the switch frame subsystem
@@ -761,18 +761,18 @@ public unsafe partial class TSpiceMain
         //
         *nbases = maxbas;
 
-        _SpiceLib.PIPOOL(_text + 593336 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400011));
-        _SpiceLib.PCPOOL(_text + 593664 /* "FRAME_1400011_NAME" */, 18, Arg(&_i1, 1), _text + 593384 /* "SWITCH_MAXBASE" */, 14);
-        _SpiceLib.PIPOOL(_text + 593688 /* "FRAME_1400011_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 593712 /* "FRAME_1400011_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400011));
-        _SpiceLib.PIPOOL(_text + 593736 /* "FRAME_1400011_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593360 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400011));
+        _SpiceLib.PCPOOL(_text + 593688 /* "FRAME_1400011_NAME" */, 18, Arg(&_i1, 1), _text + 593408 /* "SWITCH_MAXBASE" */, 14);
+        _SpiceLib.PIPOOL(_text + 593712 /* "FRAME_1400011_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 593736 /* "FRAME_1400011_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400011));
+        _SpiceLib.PIPOOL(_text + 593760 /* "FRAME_1400011_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // 17 is the ID code of ECLIPJ2000.
         //
         _SpiceLib.FILLI(Arg(&_i1, 17), nbases, ibasbf);
-        _SpiceLib.PIPOOL(_text + 593760 /* "FRAME_1400011_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 593784 /* "FRAME_1400011_ALIGNED_WITH" */, 26, nbases, ibasbf);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.FILLI(Arg(&_i1, inertl), nbases, xclass);
@@ -788,15 +788,15 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = xstart[*i - 1] + 0.9;
         }
 
-        _SpiceLib.PDPOOL(_text + 593792 /* "FRAME_1400011_START" */, 19, nbases, xstart);
-        _SpiceLib.PDPOOL(_text + 593816 /* "FRAME_1400011_STOP" */, 18, nbases, xstop);
+        _SpiceLib.PDPOOL(_text + 593816 /* "FRAME_1400011_START" */, 19, nbases, xstart);
+        _SpiceLib.PDPOOL(_text + 593840 /* "FRAME_1400011_STOP" */, 18, nbases, xstop);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Do a frame transformation to populate the switch frame database.
         //
         *et = xstart[*nbases / 2 - 1] + 0.5;
-        _SpiceLib.SXFORM(_text + 593384 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 593408 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -812,40 +812,40 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, free, _text + 1192 /* "=" */, 1, Arg(&_i1, maxbas + 1), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             //
             // This test depends on the previous test cases.
             //
-            _TestUtil._CHCKSI_core(_text + 593552 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593576 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
 
             int _last9 = *nbases;
             for (*i = 1; *i <= _last9; *i += 1)
             {
                 *j = basbeg[*framat - 1] - 1 + *i;
 
-                _TestUtil._CHCKSI_core(_text + 593568 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593592 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593840 /* "Look up a frame that doesn't exist." */, 35);
+        _TestUtil.TCASE(_text + 593864 /* "Look up a frame that doesn't exist." */, 35);
 
         //
         // Prepare initialized data structures to compare against.
@@ -858,113 +858,113 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593880 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593904 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 593928 /* "Missing switch frame name" */, 25);
+        _TestUtil.TCASE(_text + 593952 /* "Missing switch frame name" */, 25);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
 
         //
         // Don't set the frame name.
         //
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593880 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593904 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594088 /* "Missing switch frame ID" */, 23);
+        _TestUtil.TCASE(_text + 594112 /* "Missing switch frame ID" */, 23);
 
         *framid = 1500000;
 
         //
         // Don't set the frame ID in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18);
+        _SpiceLib.DVPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18);
 
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593880 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593904 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594152 /* "Switch frame ID triggers GIPOOL error" */, 37);
+        _TestUtil.TCASE(_text + 594176 /* "Switch frame ID triggers GIPOOL error" */, 37);
 
         *framid = 1500000;
 
-        _SpiceLib.PDPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), Arg(&_d1, 1E+20));
+        _SpiceLib.PDPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), Arg(&_d1, 1E+20));
 
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 163792 /* "SPICE(INTOUTOFRANGE)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594192 /* "Frame class ID triggers GIPOOL error" */, 36);
+        _TestUtil.TCASE(_text + 594216 /* "Frame class ID triggers GIPOOL error" */, 36);
 
         *framid = 1500000;
 
         //
         // Don't set the frame class ID in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22);
+        _SpiceLib.DVPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22);
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
-        _SpiceLib.PDPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_d1, 1E+20));
+        _SpiceLib.PDPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_d1, 1E+20));
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -972,113 +972,113 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 163792 /* "SPICE(INTOUTOFRANGE)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594232 /* "Mismatched switch frame ID: ID associated with name doesn't match ID in associated frame specification kernel variables." */, 120);
+        _TestUtil.TCASE(_text + 594256 /* "Mismatched switch frame ID: ID associated with name doesn't match ID in associated frame specification kernel variables." */, 120);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), Arg(&_i2, 1499999));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), Arg(&_i2, 1499999));
 
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 442104 /* "SPICE(BADFRAMESPEC)" */, 19, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594360 /* "Missing frame class" */, 19);
+        _TestUtil.TCASE(_text + 594384 /* "Missing frame class" */, 19);
 
         *framid = 1500000;
 
         //
         // Don't set the frame class in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19);
+        _SpiceLib.DVPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19);
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593880 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593904 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594384 /* "Missing frame class ID" */, 22);
+        _TestUtil.TCASE(_text + 594408 /* "Missing frame class ID" */, 22);
 
         *framid = 1500000;
 
         //
         // Don't set the frame class ID in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22);
+        _SpiceLib.DVPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22);
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593880 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593904 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594192 /* "Frame class ID triggers GIPOOL error" */, 36);
+        _TestUtil.TCASE(_text + 594216 /* "Frame class ID triggers GIPOOL error" */, 36);
 
         *framid = 1500000;
 
         //
         // Don't set the frame class ID in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22);
+        _SpiceLib.DVPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22);
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
-        _SpiceLib.PDPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_d1, 1E+20));
+        _SpiceLib.PDPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_d1, 1E+20));
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
@@ -1086,16 +1086,16 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 163792 /* "SPICE(INTOUTOFRANGE)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594408 /* "Missing frame center" */, 20);
+        _TestUtil.TCASE(_text + 594432 /* "Missing frame center" */, 20);
 
         *framid = 1500000;
 
@@ -1109,198 +1109,198 @@ public unsafe partial class TSpiceMain
         //
         // Don't set the frame center in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20);
+        _SpiceLib.DVPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20);
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5752 /* "SPICE(KERNELVARNOTFOUND)" */, 24, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594432 /* "Missing base frame list" */, 23);
+        _TestUtil.TCASE(_text + 594456 /* "Missing base frame list" */, 23);
 
         *framid = 1500000;
 
         //
         // Don't set the base frame list in the kernel pool.
         //
-        _SpiceLib.DVPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
+        _SpiceLib.DVPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
 
-        _SpiceLib.DVPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
+        _SpiceLib.DVPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593880 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 593904 /* "SPICE(MISSINGFRAMEVAR)" */, 22, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594456 /* "Unrecognized base frame name" */, 28);
+        _TestUtil.TCASE(_text + 594480 /* "Unrecognized base frame name" */, 28);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
 
-        _SpiceLib.DVPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
-        _SpiceLib.PCPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
+        _SpiceLib.DVPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
+        _SpiceLib.PCPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594488 /* "SPICE(FRAMENAMENOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594512 /* "SPICE(FRAMENAMENOTFOUND)" */, 24, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594520 /* "Base frame triggers FRINFO error" */, 32);
+        _TestUtil.TCASE(_text + 594544 /* "Base frame triggers FRINFO error" */, 32);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
 
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, -777));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, -777));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594560 /* "SPICE(FRAMEINFONOTFOUND)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594584 /* "SPICE(FRAMEINFONOTFOUND)" */, 24, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594592 /* "Base frame ID triggers GIPOOL error" */, 35);
+        _TestUtil.TCASE(_text + 594616 /* "Base frame ID triggers GIPOOL error" */, 35);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
 
-        _SpiceLib.PDPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_d1, 1E+20));
+        _SpiceLib.PDPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_d1, 1E+20));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 163792 /* "SPICE(INTOUTOFRANGE)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594632 /* "Start time provided without stop time" */, 37);
+        _TestUtil.TCASE(_text + 594656 /* "Start time provided without stop time" */, 37);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
 
-        _SpiceLib.DVPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.DVPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26);
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
-        _SpiceLib.PDPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), Arg(&_d1, 0.0));
+        _SpiceLib.PDPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), Arg(&_d1, 0.0));
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594696 /* "SPICE(PARTIALFRAMESPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594720 /* "SPICE(PARTIALFRAMESPEC)" */, 23, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594720 /* "Stop time provided without start time" */, 37);
+        _TestUtil.TCASE(_text + 594744 /* "Stop time provided without start time" */, 37);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
-        _SpiceLib.DVPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19);
+        _SpiceLib.DVPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19);
 
-        _SpiceLib.PDPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), Arg(&_d1, 0.0));
+        _SpiceLib.PDPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), Arg(&_d1, 0.0));
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594696 /* "SPICE(PARTIALFRAMESPEC)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594720 /* "SPICE(PARTIALFRAMESPEC)" */, 23, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594784 /* "Start time count doesn't match base frame count." */, 48);
+        _TestUtil.TCASE(_text + 594808 /* "Start time count doesn't match base frame count." */, 48);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         starts[0] = 0.0;
         starts[1] = 1.0;
@@ -1308,31 +1308,31 @@ public unsafe partial class TSpiceMain
         stops[0] = 1.0;
         stops[1] = 2.0;
 
-        _SpiceLib.PDPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 2), starts);
-        _SpiceLib.PDPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), stops);
+        _SpiceLib.PDPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 2), starts);
+        _SpiceLib.PDPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), stops);
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594840 /* "SPICE(COUNTMISMATCH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594864 /* "SPICE(COUNTMISMATCH)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594864 /* "Stop time count doesn't match base frame count." */, 47);
+        _TestUtil.TCASE(_text + 594888 /* "Stop time count doesn't match base frame count." */, 47);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         starts[0] = 0.0;
         starts[1] = 1.0;
@@ -1340,31 +1340,31 @@ public unsafe partial class TSpiceMain
         stops[0] = 1.0;
         stops[1] = 2.0;
 
-        _SpiceLib.PDPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), starts);
-        _SpiceLib.PDPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 2), stops);
+        _SpiceLib.PDPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), starts);
+        _SpiceLib.PDPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 2), stops);
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594840 /* "SPICE(COUNTMISMATCH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594864 /* "SPICE(COUNTMISMATCH)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594912 /* "Start and stop time counts are equal but don't match base frame count." */, 70);
+        _TestUtil.TCASE(_text + 594936 /* "Start and stop time counts are equal but don't match base frame count." */, 70);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
         starts[0] = 0.0;
         starts[1] = 1.0;
@@ -1372,83 +1372,83 @@ public unsafe partial class TSpiceMain
         stops[0] = 1.0;
         stops[1] = 2.0;
 
-        _SpiceLib.PDPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 2), starts);
-        _SpiceLib.PDPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 2), stops);
+        _SpiceLib.PDPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 2), starts);
+        _SpiceLib.PDPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 2), stops);
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594840 /* "SPICE(COUNTMISMATCH)" */, 20, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 594864 /* "SPICE(COUNTMISMATCH)" */, 20, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 594984 /* "Bad string start time." */, 22);
+        _TestUtil.TCASE(_text + 595008 /* "Bad string start time." */, 22);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
-        _SpiceLib.DVPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19);
-        _SpiceLib.DVPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18);
+        _SpiceLib.DVPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19);
+        _SpiceLib.DVPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18);
 
-        _SpiceLib.PCPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
-        _SpiceLib.PCPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), _text + 515440 /* "2000 JAN 1" */, 10);
+        _SpiceLib.PCPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
+        _SpiceLib.PCPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), _text + 515464 /* "2000 JAN 1" */, 10);
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 595008 /* "SPICE(UNPARSEDTIME)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 595032 /* "SPICE(UNPARSEDTIME)" */, 19, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 595032 /* "Bad string stop time." */, 21);
+        _TestUtil.TCASE(_text + 595056 /* "Bad string stop time." */, 21);
 
         *framid = 1500000;
 
-        _SpiceLib.PIPOOL(_text + 593960 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
-        _SpiceLib.PCPOOL(_text + 594112 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594136 /* "SWITCH_ERROR" */, 12);
-        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
-        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
-        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
+        _SpiceLib.PIPOOL(_text + 593984 /* "FRAME_SWITCH_ERROR" */, 18, Arg(&_i1, 1), framid);
+        _SpiceLib.PCPOOL(_text + 594136 /* "FRAME_1500000_NAME" */, 18, Arg(&_i1, 1), _text + 594160 /* "SWITCH_ERROR" */, 12);
+        _SpiceLib.PIPOOL(_text + 594008 /* "FRAME_1500000_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 594032 /* "FRAME_1500000_CLASS_ID" */, 22, Arg(&_i1, 1), framid);
+        _SpiceLib.PIPOOL(_text + 594056 /* "FRAME_1500000_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 594080 /* "FRAME_1500000_ALIGNED_WITH" */, 26, Arg(&_i1, 1), Arg(&_i2, 1));
 
-        _SpiceLib.DVPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19);
-        _SpiceLib.DVPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18);
+        _SpiceLib.DVPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19);
+        _SpiceLib.DVPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18);
 
-        _SpiceLib.PCPOOL(_text + 594672 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), _text + 515440 /* "2000 JAN 1" */, 10);
-        _SpiceLib.PCPOOL(_text + 594760 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
+        _SpiceLib.PCPOOL(_text + 594696 /* "FRAME_1500000_START" */, 19, Arg(&_i1, 1), _text + 515464 /* "2000 JAN 1" */, 10);
+        _SpiceLib.PCPOOL(_text + 594784 /* "FRAME_1500000_STOP" */, 18, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
 
         _SpiceLib.ZZSWFFET(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 595008 /* "SPICE(UNPARSEDTIME)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 595032 /* "SPICE(UNPARSEDTIME)" */, 19, ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKAI_core(_text + 593904 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
-        _TestUtil._CHCKAI_core(_text + 593912 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
-        _TestUtil._CHCKAI_core(_text + 593920 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593928 /* "FRPOOL" */, 6, frpool, _text + 1192 /* "=" */, 1, nwpool, Arg(&_i1, maxfrm + 6), ok);
+        _TestUtil._CHCKAI_core(_text + 593936 /* "HDFRAM" */, 6, hdfram, _text + 1192 /* "=" */, 1, nwhdfr, Arg(&_i1, maxfrm), ok);
+        _TestUtil._CHCKAI_core(_text + 593944 /* "BASBEG" */, 6, basbeg, _text + 1192 /* "=" */, 1, nwhdbs, Arg(&_i1, maxfrm), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 595056 /* "Create and use a switch frame having half the maximum number of base frame intervals. Post error test case version." */, 115);
+        _TestUtil.TCASE(_text + 595080 /* "Create and use a switch frame having half the maximum number of base frame intervals. Post error test case version." */, 115);
 
         //
         // Don't clear the kernel pool: force the switch frame subsystem
@@ -1456,18 +1456,18 @@ public unsafe partial class TSpiceMain
         //
         *nbases = maxbas / 2;
 
-        _SpiceLib.PIPOOL(_text + 593336 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400010));
-        _SpiceLib.PCPOOL(_text + 593360 /* "FRAME_1400010_NAME" */, 18, Arg(&_i1, 1), _text + 593384 /* "SWITCH_MAXBASE" */, 14);
-        _SpiceLib.PIPOOL(_text + 593400 /* "FRAME_1400010_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 593424 /* "FRAME_1400010_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400010));
-        _SpiceLib.PIPOOL(_text + 593448 /* "FRAME_1400010_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593360 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400010));
+        _SpiceLib.PCPOOL(_text + 593384 /* "FRAME_1400010_NAME" */, 18, Arg(&_i1, 1), _text + 593408 /* "SWITCH_MAXBASE" */, 14);
+        _SpiceLib.PIPOOL(_text + 593424 /* "FRAME_1400010_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 593448 /* "FRAME_1400010_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400010));
+        _SpiceLib.PIPOOL(_text + 593472 /* "FRAME_1400010_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // 17 is the ID code of ECLIPJ2000.
         //
         _SpiceLib.FILLI(Arg(&_i1, 17), nbases, ibasbf);
-        _SpiceLib.PIPOOL(_text + 593472 /* "FRAME_1400010_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 593496 /* "FRAME_1400010_ALIGNED_WITH" */, 26, nbases, ibasbf);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.FILLI(Arg(&_i1, inertl), nbases, xclass);
@@ -1483,15 +1483,15 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = xstart[*i - 1] + 0.9;
         }
 
-        _SpiceLib.PDPOOL(_text + 593504 /* "FRAME_1400010_START" */, 19, nbases, xstart);
-        _SpiceLib.PDPOOL(_text + 593528 /* "FRAME_1400010_STOP" */, 18, nbases, xstop);
+        _SpiceLib.PDPOOL(_text + 593528 /* "FRAME_1400010_START" */, 19, nbases, xstart);
+        _SpiceLib.PDPOOL(_text + 593552 /* "FRAME_1400010_STOP" */, 18, nbases, xstop);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Do a frame transformation to populate the switch frame database.
         //
         *et = xstart[*nbases / 2 - 1] + 0.5;
-        _SpiceLib.SXFORM(_text + 593384 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 593408 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1508,40 +1508,40 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, free, _text + 1192 /* "=" */, 1, Arg(&_i1, *nbases + 1), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             //
             // This test depends on the previous test cases.
             //
-            _TestUtil._CHCKSI_core(_text + 593552 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593576 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
 
             int _last11 = *nbases;
             for (*i = 1; *i <= _last11; *i += 1)
             {
                 *j = basbeg[*framat - 1] - 1 + *i;
 
-                _TestUtil._CHCKSI_core(_text + 593568 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593592 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 595176 /* "Create and use a switch frame having the maximum number of base frame intervals. Post error test case version." */, 110);
+        _TestUtil.TCASE(_text + 595200 /* "Create and use a switch frame having the maximum number of base frame intervals. Post error test case version." */, 110);
 
         //
         // Don't clear the kernel pool: force the switch frame subsystem
@@ -1549,18 +1549,18 @@ public unsafe partial class TSpiceMain
         //
         *nbases = maxbas;
 
-        _SpiceLib.PIPOOL(_text + 593336 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400011));
-        _SpiceLib.PCPOOL(_text + 593664 /* "FRAME_1400011_NAME" */, 18, Arg(&_i1, 1), _text + 593384 /* "SWITCH_MAXBASE" */, 14);
-        _SpiceLib.PIPOOL(_text + 593688 /* "FRAME_1400011_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
-        _SpiceLib.PIPOOL(_text + 593712 /* "FRAME_1400011_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400011));
-        _SpiceLib.PIPOOL(_text + 593736 /* "FRAME_1400011_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
+        _SpiceLib.PIPOOL(_text + 593360 /* "FRAME_SWITCH_MAXBASE" */, 20, Arg(&_i1, 1), Arg(&_i2, 1400011));
+        _SpiceLib.PCPOOL(_text + 593688 /* "FRAME_1400011_NAME" */, 18, Arg(&_i1, 1), _text + 593408 /* "SWITCH_MAXBASE" */, 14);
+        _SpiceLib.PIPOOL(_text + 593712 /* "FRAME_1400011_CLASS" */, 19, Arg(&_i1, 1), Arg(&_i2, 6));
+        _SpiceLib.PIPOOL(_text + 593736 /* "FRAME_1400011_CLASS_ID" */, 22, Arg(&_i1, 1), Arg(&_i2, 1400011));
+        _SpiceLib.PIPOOL(_text + 593760 /* "FRAME_1400011_CENTER" */, 20, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // 17 is the ID code of ECLIPJ2000.
         //
         _SpiceLib.FILLI(Arg(&_i1, 17), nbases, ibasbf);
-        _SpiceLib.PIPOOL(_text + 593760 /* "FRAME_1400011_ALIGNED_WITH" */, 26, nbases, ibasbf);
+        _SpiceLib.PIPOOL(_text + 593784 /* "FRAME_1400011_ALIGNED_WITH" */, 26, nbases, ibasbf);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.FILLI(Arg(&_i1, inertl), nbases, xclass);
@@ -1576,15 +1576,15 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = xstart[*i - 1] + 0.9;
         }
 
-        _SpiceLib.PDPOOL(_text + 593792 /* "FRAME_1400011_START" */, 19, nbases, xstart);
-        _SpiceLib.PDPOOL(_text + 593816 /* "FRAME_1400011_STOP" */, 18, nbases, xstop);
+        _SpiceLib.PDPOOL(_text + 593816 /* "FRAME_1400011_START" */, 19, nbases, xstart);
+        _SpiceLib.PDPOOL(_text + 593840 /* "FRAME_1400011_STOP" */, 18, nbases, xstop);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // Do a frame transformation to populate the switch frame database.
         //
         *et = xstart[*nbases / 2 - 1] + 0.5;
-        _SpiceLib.SXFORM(_text + 593384 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
+        _SpiceLib.SXFORM(_text + 593408 /* "SWITCH_MAXBASE" */, 14, _text /* "J2000" */, 5, et, xform);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1601,40 +1601,40 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, free, _text + 1192 /* "=" */, 1, Arg(&_i1, maxbas + 1), Arg(&_i2, 0), ok);
 
-        _TestUtil._CHCKSI_core(_text + 592968 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 592992 /* "FRAMAT" */, 6, framat, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         if (*framat != 0)
         {
             //
             // This test depends on the previous test cases.
             //
-            _TestUtil._CHCKSI_core(_text + 593552 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593576 /* "BASBEG(FRAMAT)" */, 14, &basbeg[*framat - 1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
             *havtim = usetim[*framat - 1] != 0 ? 1 : 0;
 
-            _TestUtil._CHCKSL_core(_text + 592976 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593000 /* "HAVTIM" */, 6, havtim, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSL_core(_text + 592984 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 593008 /* "BINARY" */, 6, &binary[*framat - 1], Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKSI_core(_text + 592992 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 593016 /* "NBASES" */, 6, &bascnt[*framat - 1], _text + 1192 /* "=" */, 1, nbases, Arg(&_i1, 0), ok);
 
             int _last13 = *nbases;
             for (*i = 1; *i <= _last13; *i += 1)
             {
                 *j = basbeg[*framat - 1] - 1 + *i;
 
-                _TestUtil._CHCKSI_core(_text + 593568 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSD_core(_text + 581392 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSD_core(_text + 581400 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
-                _TestUtil._CHCKSI_core(_text + 593008 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
-                _TestUtil._CHCKSI_core(_text + 593016 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593592 /* "BASEID" */, 6, &baslst[*j - 1], _text + 1192 /* "=" */, 1, &ibasbf[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSD_core(_text + 581416 /* "STARTS" */, 6, &starts[*j - 1], _text + 1192 /* "=" */, 1, &xstart[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSD_core(_text + 581424 /* "STOPS" */, 5, &stops[*j - 1], _text + 1192 /* "=" */, 1, &xstop[*i - 1], Arg(&_d1, 0.0), ok);
+                _TestUtil._CHCKSI_core(_text + 593032 /* "CLSSES" */, 6, &clsses[*j - 1], _text + 1192 /* "=" */, 1, &xclass[*i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 593040 /* "CLSIDS" */, 6, &clsids[*j - 1], _text + 1192 /* "=" */, 1, &xclsid[*i - 1], Arg(&_i1, 0), ok);
             }
         }
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 595288 /* "Error case: return on entry" */, 27);
+        _TestUtil.TCASE(_text + 595312 /* "Error case: return on entry" */, 27);
 
         Assign(shrtms, 25, _text + 214312 /* "SPICE(TESTERROR)" */, 16);
         _SpiceLib.SIGERR(shrtms, 25);
@@ -1648,7 +1648,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
-        _TestUtil.KILFIL(_text + 592768 /* FK0 = "zzswffet_test0.tf" */, 17);
+        _TestUtil.KILFIL(_text + 592792 /* FK0 = "zzswffet_test0.tf" */, 17);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

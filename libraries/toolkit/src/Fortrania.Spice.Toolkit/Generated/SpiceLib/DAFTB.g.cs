@@ -486,9 +486,9 @@ public unsafe partial class SpiceLib
         // error occurs, set an appropriate error message and signal the
         // error.
         //
-        _io.ReadList(ProgramUnits.DAFTB.Value, xfrlun_value);
-        _io.Read(idword, 8);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+        _reader1.Read(idword, 8);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -540,9 +540,9 @@ public unsafe partial class SpiceLib
         //
         // Read the internal filename for the DAF file.
         //
-        _io.ReadList(ProgramUnits.DAFTB.Value, xfrlun_value);
-        _io.Read(ifname, 60);
-        iostat = _io.EndRead();
+        var _reader2 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+        _reader2.Read(ifname, 60);
+        iostat = _reader2.End();
 
         if (iostat != 0)
         {
@@ -601,9 +601,9 @@ public unsafe partial class SpiceLib
         //
         while (more != 0)
         {
-            _io.ReadFormatted(ProgramUnits.DAFTB.Value, xfrlun_value, "(A)"u8);
-            _io.Read(line, 255);
-            iostat = _io.EndRead();
+            var _reader3 = _io.BeginFormattedRead(ProgramUnits.DAFTB.Value, xfrlun_value, "(A)"u8);
+            _reader3.Read(line, 255);
+            iostat = _reader3.End();
 
             if (iostat != 0)
             {
@@ -802,9 +802,9 @@ public unsafe partial class SpiceLib
             {
                 dtacnt = 0;
 
-                _io.ReadList(ProgramUnits.DAFTB.Value, xfrlun_value);
-                _io.Read(name, snmlen);
-                iostat = _io.EndRead();
+                var _reader4 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+                _reader4.Read(name, snmlen);
+                iostat = _reader4.End();
 
                 if (iostat != 0)
                 {
@@ -874,9 +874,9 @@ public unsafe partial class SpiceLib
                     // First, read in the count of encoded numbers in the
                     // current data block.
                     //
-                    _io.ReadList(ProgramUnits.DAFTB.Value, xfrlun_value);
-                    _io.Read(&numdta);
-                    iostat = _io.EndRead();
+                    var _reader5 = _io.BeginListRead(ProgramUnits.DAFTB.Value, xfrlun_value);
+                    _reader5.Read(&numdta);
+                    iostat = _reader5.End();
 
                     if (iostat != 0)
                     {

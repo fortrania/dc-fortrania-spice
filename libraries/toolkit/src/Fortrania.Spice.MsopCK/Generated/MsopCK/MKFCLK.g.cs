@@ -181,7 +181,6 @@ public unsafe partial class MsopCKMain
         //
 
         byte* _text = _textBlock;
-        const int bslash = 92;
         const int txtsiz = 33;
         byte* _state = _state_MKFCLK;
         if (_state == null)
@@ -234,20 +233,20 @@ public unsafe partial class MsopCKMain
         Assign(text + 15 * 80, 80, _text + 664 /* "Kernel data" */, 11);
         Assign(text + 16 * 80, 80, _text + 176 /* "--------------------------------------------------------" */, 56);
         Assign(text + 17 * 80, 80, _text + 120 /* " " */, 1);
-        Concat(text + 18 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 688 /* "begindata" */, 9).Pad();
+        Assign(text + 18 * 80, 80, _text + 680 /* "   \\begindata" */, 13);
         Assign(text + 19 * 80, 80, _text + 120 /* " " */, 1);
-        Assign(text + 20 * 80, 80, _text + 704 /* "      SCLK_KERNEL_ID = ( @$ )" */, 29);
-        Assign(text + 21 * 80, 80, _text + 736 /* "      SCLK_DATA_TYPE_#       = ( 1 )" */, 36);
-        Assign(text + 22 * 80, 80, _text + 776 /* "      SCLK01_TIME_SYSTEM_#   = ( 1 )" */, 36);
-        Assign(text + 23 * 80, 80, _text + 816 /* "      SCLK01_N_FIELDS_#      = ( 2 )" */, 36);
-        Assign(text + 24 * 80, 80, _text + 856 /* "      SCLK01_MODULI_#        = ( 3155760000 1000 )" */, 50);
-        Assign(text + 25 * 80, 80, _text + 912 /* "      SCLK01_OFFSETS_#       = ( 0 0 )" */, 38);
-        Assign(text + 26 * 80, 80, _text + 952 /* "      SCLK01_OUTPUT_DELIM_#  = ( 1 )" */, 36);
-        Assign(text + 27 * 80, 80, _text + 992 /* "      SCLK_PARTITION_START_# = ( 0.00000E+00 )" */, 46);
-        Assign(text + 28 * 80, 80, _text + 1040 /* "      SCLK_PARTITION_END_#   = ( 3.15576E+12 )" */, 46);
-        Assign(text + 29 * 80, 80, _text + 1088 /* "      SCLK01_COEFFICIENTS_#  = ( 0.0 @! 1.0 )" */, 45);
+        Assign(text + 20 * 80, 80, _text + 696 /* "      SCLK_KERNEL_ID = ( @$ )" */, 29);
+        Assign(text + 21 * 80, 80, _text + 728 /* "      SCLK_DATA_TYPE_#       = ( 1 )" */, 36);
+        Assign(text + 22 * 80, 80, _text + 768 /* "      SCLK01_TIME_SYSTEM_#   = ( 1 )" */, 36);
+        Assign(text + 23 * 80, 80, _text + 808 /* "      SCLK01_N_FIELDS_#      = ( 2 )" */, 36);
+        Assign(text + 24 * 80, 80, _text + 848 /* "      SCLK01_MODULI_#        = ( 3155760000 1000 )" */, 50);
+        Assign(text + 25 * 80, 80, _text + 904 /* "      SCLK01_OFFSETS_#       = ( 0 0 )" */, 38);
+        Assign(text + 26 * 80, 80, _text + 944 /* "      SCLK01_OUTPUT_DELIM_#  = ( 1 )" */, 36);
+        Assign(text + 27 * 80, 80, _text + 984 /* "      SCLK_PARTITION_START_# = ( 0.00000E+00 )" */, 46);
+        Assign(text + 28 * 80, 80, _text + 1032 /* "      SCLK_PARTITION_END_#   = ( 3.15576E+12 )" */, 46);
+        Assign(text + 29 * 80, 80, _text + 1080 /* "      SCLK01_COEFFICIENTS_#  = ( 0.0 @! 1.0 )" */, 45);
         Assign(text + 30 * 80, 80, _text + 120 /* " " */, 1);
-        Concat(text + 31 * 80, 80).Add(_text + 680 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 1136 /* "begintext" */, 9).Pad();
+        Assign(text + 31 * 80, 80, _text + 1128 /* "   \\begintext" */, 13);
         Assign(text + 32 * 80, 80, _text + 120 /* " " */, 1);
 
         //
@@ -256,31 +255,31 @@ public unsafe partial class MsopCKMain
         _SpiceLib.ETCAL(refet, start, 80);
         _SpiceLib.CMPRSS(_text + 120 /* " " */, 1, Arg(&_i1, 1), start, 80, start, 80);
         i_value = _SpiceLib.RTRIM(start, 80);
-        _SpiceLib.REPLCH(start, i_value, _text + 120 /* " " */, 1, _text + 1152 /* "-" */, 1, start, i_value);
+        _SpiceLib.REPLCH(start, i_value, _text + 120 /* " " */, 1, _text + 1144 /* "-" */, 1, start, i_value);
 
         //
         // Get CPU time and package it into a string.
         //
-        Assign(curtim, 80, _text + 1160 /* "YYYY-MM-DD/HR:MN:SC" */, 19);
+        Assign(curtim, 80, _text + 1152 /* "YYYY-MM-DD/HR:MN:SC" */, 19);
         _Support.CPUTIM(tvec);
-        _SpiceLib.DPFMT(&tvec[0], _text + 1184 /* "0YYY" */, 4, curtim, 4);
-        _SpiceLib.DPFMT(&tvec[1], _text + 1192 /* "0M" */, 2, curtim + 5, 2);
-        _SpiceLib.DPFMT(&tvec[2], _text + 1200 /* "0D" */, 2, curtim + 8, 2);
-        _SpiceLib.DPFMT(&tvec[3], _text + 1208 /* "0h" */, 2, curtim + 11, 2);
-        _SpiceLib.DPFMT(&tvec[4], _text + 1216 /* "0m" */, 2, curtim + 14, 2);
-        _SpiceLib.DPFMT(&tvec[5], _text + 1224 /* "0s" */, 2, curtim + 17, 2);
+        _SpiceLib.DPFMT(&tvec[0], _text + 1176 /* "0YYY" */, 4, curtim, 4);
+        _SpiceLib.DPFMT(&tvec[1], _text + 1184 /* "0M" */, 2, curtim + 5, 2);
+        _SpiceLib.DPFMT(&tvec[2], _text + 1192 /* "0D" */, 2, curtim + 8, 2);
+        _SpiceLib.DPFMT(&tvec[3], _text + 1200 /* "0h" */, 2, curtim + 11, 2);
+        _SpiceLib.DPFMT(&tvec[4], _text + 1208 /* "0m" */, 2, curtim + 14, 2);
+        _SpiceLib.DPFMT(&tvec[5], _text + 1216 /* "0s" */, 2, curtim + 17, 2);
 
         //
         // Replace markers in template with IDs, times, etc.
         //
         for (i_value = 1; i_value <= txtsiz; i_value += 1)
         {
-            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, _text + 1232 /* "#" */, 1, Arg(&_i1, -scid_value), text + (i_value - 1) * 80, 80);
-            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, _text + 1240 /* "%" */, 1, scid, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, _text + 1224 /* "#" */, 1, Arg(&_i1, -scid_value), text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMI(text + (i_value - 1) * 80, 80, _text + 1232 /* "%" */, 1, scid, text + (i_value - 1) * 80, 80);
             scid_value = *scid;
-            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1248 /* "!" */, 1, start, 80, text + (i_value - 1) * 80, 80);
-            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1256 /* "$" */, 1, curtim, 80, text + (i_value - 1) * 80, 80);
-            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1264 /* "^" */, 1, madeby, madeby_len, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1240 /* "!" */, 1, start, 80, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1248 /* "$" */, 1, curtim, 80, text + (i_value - 1) * 80, 80);
+            _SpiceLib.REPMC(text + (i_value - 1) * 80, 80, _text + 1256 /* "^" */, 1, madeby, madeby_len, text + (i_value - 1) * 80, 80);
         }
 
         //

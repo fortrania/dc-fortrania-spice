@@ -220,16 +220,16 @@ public unsafe partial class TSpiceMain
         Assign(format, 8, _text + 1072 /* " " */, 1);
         Assign(tail, 932, _text + 1072 /* " " */, 1);
 
-        _io.ReadUnformatted(ProgramUnits.F_DASFR.Value, lun, record: 1);
-        _io.Get(idword, 8, 1);
-        _io.Get(ifname, 60, 1);
-        _io.Get(&nresvr, 4, 4);
-        _io.Get(&nresvc, 4, 4);
-        _io.Get(&ncomr, 4, 4);
-        _io.Get(&ncomc, 4, 4);
-        _io.Get(format, 8, 1);
-        _io.Get(tail, 932, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.F_DASFR.Value, lun, record: 1);
+        _reader1.Read(idword, 8, 1);
+        _reader1.Read(ifname, 60, 1);
+        _reader1.Read(&nresvr, 4, 4);
+        _reader1.Read(&nresvc, 4, 4);
+        _reader1.Read(&ncomr, 4, 4);
+        _reader1.Read(&ncomc, 4, 4);
+        _reader1.Read(format, 8, 1);
+        _reader1.Read(tail, 932, 1);
+        iostat = _reader1.End();
 
         //
         // Check the results.
@@ -348,16 +348,16 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASHLU(&handle, &lun);
 
-        _io.ReadUnformatted(ProgramUnits.F_DASFR.Value, lun, record: 1);
-        _io.Get(idword, 8, 1);
-        _io.Get(ifname, 60, 1);
-        _io.Get(&nresvr, 4, 4);
-        _io.Get(&nresvc, 4, 4);
-        _io.Get(&ncomr, 4, 4);
-        _io.Get(&ncomc, 4, 4);
-        _io.Get(format, 8, 1);
-        _io.Get(tail, 932, 1);
-        iostat = _io.EndRead();
+        var _reader2 = _io.BeginUnformattedRead(ProgramUnits.F_DASFR.Value, lun, record: 1);
+        _reader2.Read(idword, 8, 1);
+        _reader2.Read(ifname, 60, 1);
+        _reader2.Read(&nresvr, 4, 4);
+        _reader2.Read(&nresvc, 4, 4);
+        _reader2.Read(&ncomr, 4, 4);
+        _reader2.Read(&ncomc, 4, 4);
+        _reader2.Read(format, 8, 1);
+        _reader2.Read(tail, 932, 1);
+        iostat = _reader2.End();
 
         //
         // Check the results.

@@ -120,7 +120,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 632872 /* "T_GENC06" */, 8);
+        _SpiceLib.CHKIN(_text + 632896 /* "T_GENC06" */, 8);
 
         //
         // We'll construct a sequence of C-matrices and angular velocities
@@ -219,7 +219,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 632872 /* "T_GENC06" */, 8);
+        _SpiceLib.CHKOUT(_text + 632896 /* "T_GENC06" */, 8);
         return;
     }
 

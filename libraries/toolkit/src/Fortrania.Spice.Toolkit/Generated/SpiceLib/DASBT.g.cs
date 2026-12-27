@@ -563,9 +563,9 @@ public unsafe partial class SpiceLib
         // for other purposes. Right now, it simply contains an expanded
         // description of the file format version information ``word.''
         //
-        _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(_text + 27856 /* "DASETF NAIF DAS ENCODED TRANSFER FILE" */, 37);
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        _writer1.Write(_text + 27856 /* "DASETF NAIF DAS ENCODED TRANSFER FILE" */, 37);
+        iostat = _writer1.End();
 
         if (iostat != 0)
         {
@@ -586,9 +586,9 @@ public unsafe partial class SpiceLib
         //
         // Write the DAS ID word to the DAS transfer file.
         //
-        _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        _writer2.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {
@@ -610,9 +610,9 @@ public unsafe partial class SpiceLib
         // Write the internal file name of the DAS file to the DAS transfer
         // file.
         //
-        _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        _writer3.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer3.End();
 
         if (iostat != 0)
         {
@@ -716,9 +716,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 27952 /* "BEGIN_COMMENT_BLOCK # #" */, 23);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer4 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer4.Write(line, RTRIM(line, 80));
+                iostat = _writer4.End();
 
                 if (iostat != 0)
                 {
@@ -764,9 +764,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 27976 /* "END_COMMENT_BLOCK # #" */, 21);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer5 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer5.Write(line, RTRIM(line, 80));
+                iostat = _writer5.End();
 
                 if (iostat != 0)
                 {
@@ -798,9 +798,9 @@ public unsafe partial class SpiceLib
             Assign(line, 80, _text + 28000 /* "TOTAL_COMMENT_BLOCKS # #" */, 24);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &ncomc, line, 80);
-            _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _io.Write(line, RTRIM(line, 80));
-            iostat = _io.EndWrite();
+            var _writer6 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            _writer6.Write(line, RTRIM(line, 80));
+            iostat = _writer6.End();
 
             if (iostat != 0)
             {
@@ -879,9 +879,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 28032 /* "BEGIN_CHARACTER_BLOCK # #" */, 25);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer7 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer7.Write(line, RTRIM(line, 80));
+                iostat = _writer7.End();
 
                 if (iostat != 0)
                 {
@@ -933,9 +933,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 28064 /* "END_CHARACTER_BLOCK # #" */, 23);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer8 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer8.Write(line, RTRIM(line, 80));
+                iostat = _writer8.End();
 
                 if (iostat != 0)
                 {
@@ -968,9 +968,9 @@ public unsafe partial class SpiceLib
             Assign(line, 80, _text + 28088 /* "TOTAL_CHARACTER_BLOCKS # #" */, 26);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &ncdata, line, 80);
-            _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _io.Write(line, RTRIM(line, 80));
-            iostat = _io.EndWrite();
+            var _writer9 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            _writer9.Write(line, RTRIM(line, 80));
+            iostat = _writer9.End();
 
             if (iostat != 0)
             {
@@ -1019,9 +1019,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 28120 /* "BEGIN_DP_BLOCK # #" */, 18);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer10 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer10.Write(line, RTRIM(line, 80));
+                iostat = _writer10.End();
 
                 if (iostat != 0)
                 {
@@ -1073,9 +1073,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 28144 /* "END_DP_BLOCK # #" */, 16);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer11 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer11.Write(line, RTRIM(line, 80));
+                iostat = _writer11.End();
 
                 if (iostat != 0)
                 {
@@ -1108,9 +1108,9 @@ public unsafe partial class SpiceLib
             Assign(line, 80, _text + 28168 /* "TOTAL_DP_BLOCKS # #" */, 19);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &nddata, line, 80);
-            _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _io.Write(line, RTRIM(line, 80));
-            iostat = _io.EndWrite();
+            var _writer12 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            _writer12.Write(line, RTRIM(line, 80));
+            iostat = _writer12.End();
 
             if (iostat != 0)
             {
@@ -1159,9 +1159,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 28192 /* "BEGIN_INTEGER_BLOCK # #" */, 23);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer13 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer13.Write(line, RTRIM(line, 80));
+                iostat = _writer13.End();
 
                 if (iostat != 0)
                 {
@@ -1213,9 +1213,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 28216 /* "END_INTEGER_BLOCK # #" */, 21);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer14 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                _writer14.Write(line, RTRIM(line, 80));
+                iostat = _writer14.End();
 
                 if (iostat != 0)
                 {
@@ -1248,9 +1248,9 @@ public unsafe partial class SpiceLib
             Assign(line, 80, _text + 28240 /* "TOTAL_INTEGER_BLOCKS # #" */, 24);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &nidata, line, 80);
-            _io.WriteFormatted(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
-            _io.Write(line, RTRIM(line, 80));
-            iostat = _io.EndWrite();
+            var _writer15 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            _writer15.Write(line, RTRIM(line, 80));
+            iostat = _writer15.End();
 
             if (iostat != 0)
             {

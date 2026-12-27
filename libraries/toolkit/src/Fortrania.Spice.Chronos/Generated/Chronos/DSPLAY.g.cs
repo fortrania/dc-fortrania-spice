@@ -174,7 +174,6 @@ public unsafe partial class ChronosMain
         //
 
         byte* _text = _textBlock;
-        const int bslash = 92;
         const int vercnt = 4;
         const int usgcnt = 26;
         const int hlpcnt = 18;
@@ -321,51 +320,51 @@ public unsafe partial class ChronosMain
         Assign(tmlmsg + 5 * 80, 80, _text + 10656 /* "file format specification, i.e. it must contain data formatted as" */, 65);
         Assign(tmlmsg + 6 * 80, 80, _text + 10728 /* "a set of KEYWORD=VALUE assignments enclosed between" */, 51);
         Assign(tmlmsg + 7 * 80, 80, _text + 216 /* " " */, 1);
-        Concat(tmlmsg + 8 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
-        Concat(tmlmsg + 9 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
+        Assign(tmlmsg + 8 * 80, 80, _text + 10784 /* "   \\begindata" */, 13);
+        Assign(tmlmsg + 9 * 80, 80, _text + 10800 /* "   \\begintext" */, 13);
         Assign(tmlmsg + 10 * 80, 80, _text + 216 /* " " */, 1);
-        Assign(tmlmsg + 11 * 80, 80, _text + 10824 /* "markers. Each assignment and marker must be on a line by itself." */, 64);
+        Assign(tmlmsg + 11 * 80, 80, _text + 10816 /* "markers. Each assignment and marker must be on a line by itself." */, 64);
         Assign(tmlmsg + 12 * 80, 80, _text + 216 /* " " */, 1);
-        Assign(tmlmsg + 13 * 80, 80, _text + 10896 /* "The following parameters may be provided in a setup file:" */, 57);
+        Assign(tmlmsg + 13 * 80, 80, _text + 10888 /* "The following parameters may be provided in a setup file:" */, 57);
         Assign(tmlmsg + 14 * 80, 80, _text + 216 /* " " */, 1);
-        Concat(tmlmsg + 15 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
-        Assign(tmlmsg + 16 * 80, 80, _text + 10960 /* "      # = 'name of a LSK file'" */, 30);
-        Assign(tmlmsg + 17 * 80, 80, _text + 10992 /* "      # = 'name of a SCLK file for the mission'" */, 47);
-        Assign(tmlmsg + 18 * 80, 80, _text + 11040 /* "      # = 'name of a PCK file'" */, 30);
-        Assign(tmlmsg + 19 * 80, 80, _text + 11072 /* "      # = ( 'name of an SPK file', '...' )" */, 42);
-        Assign(tmlmsg + 20 * 80, 80, _text + 11120 /* "      # = ( 'name of a CK file', '...' )" */, 40);
-        Assign(tmlmsg + 21 * 80, 80, _text + 11168 /* "      # = 'name of a frame definitions file'" */, 44);
-        Assign(tmlmsg + 22 * 80, 80, _text + 11216 /* "      # = NAIF ID for the spacecraft" */, 36);
-        Assign(tmlmsg + 23 * 80, 80, _text + 11256 /* "      # = NAIF ID for the center body" */, 37);
-        Assign(tmlmsg + 24 * 80, 80, _text + 11296 /* "      # = 'UTC time of the landing'" */, 35);
-        Assign(tmlmsg + 25 * 80, 80, _text + 11336 /* "      # = SOL index of the landing" */, 34);
-        Concat(tmlmsg + 26 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
+        Assign(tmlmsg + 15 * 80, 80, _text + 10784 /* "   \\begindata" */, 13);
+        Assign(tmlmsg + 16 * 80, 80, _text + 10952 /* "      # = 'name of a LSK file'" */, 30);
+        Assign(tmlmsg + 17 * 80, 80, _text + 10984 /* "      # = 'name of a SCLK file for the mission'" */, 47);
+        Assign(tmlmsg + 18 * 80, 80, _text + 11032 /* "      # = 'name of a PCK file'" */, 30);
+        Assign(tmlmsg + 19 * 80, 80, _text + 11064 /* "      # = ( 'name of an SPK file', '...' )" */, 42);
+        Assign(tmlmsg + 20 * 80, 80, _text + 11112 /* "      # = ( 'name of a CK file', '...' )" */, 40);
+        Assign(tmlmsg + 21 * 80, 80, _text + 11160 /* "      # = 'name of a frame definitions file'" */, 44);
+        Assign(tmlmsg + 22 * 80, 80, _text + 11208 /* "      # = NAIF ID for the spacecraft" */, 36);
+        Assign(tmlmsg + 23 * 80, 80, _text + 11248 /* "      # = NAIF ID for the center body" */, 37);
+        Assign(tmlmsg + 24 * 80, 80, _text + 11288 /* "      # = 'UTC time of the landing'" */, 35);
+        Assign(tmlmsg + 25 * 80, 80, _text + 11328 /* "      # = SOL index of the landing" */, 34);
+        Assign(tmlmsg + 26 * 80, 80, _text + 10800 /* "   \\begintext" */, 13);
         Assign(tmlmsg + 27 * 80, 80, _text + 216 /* " " */, 1);
-        Assign(tmlmsg + 28 * 80, 80, _text + 11376 /* "Note that either or all of the #, #, #, " */, 40);
-        Assign(tmlmsg + 29 * 80, 80, _text + 11424 /* "and # parameters can also be provided using the command" */, 55);
-        Assign(tmlmsg + 30 * 80, 80, _text + 11480 /* "line switches. If done so, the setup file value corresponding to a command " */, 75);
-        Assign(tmlmsg + 31 * 80, 80, _text + 11560 /* "line value is not needed, and, if present, is ignored by the program." */, 69);
+        Assign(tmlmsg + 28 * 80, 80, _text + 11368 /* "Note that either or all of the #, #, #, " */, 40);
+        Assign(tmlmsg + 29 * 80, 80, _text + 11416 /* "and # parameters can also be provided using the command" */, 55);
+        Assign(tmlmsg + 30 * 80, 80, _text + 11472 /* "line switches. If done so, the setup file value corresponding to a command " */, 75);
+        Assign(tmlmsg + 31 * 80, 80, _text + 11552 /* "line value is not needed, and, if present, is ignored by the program." */, 69);
         Assign(tmlmsg + 32 * 80, 80, _text + 216 /* " " */, 1);
-        Assign(tmlmsg + 33 * 80, 80, _text + 11632 /* "Similarly, the kernels files to be loaded can be provided using the " */, 68);
-        Assign(tmlmsg + 34 * 80, 80, _text + 11704 /* "standard SPICE interface -- with the KERNELS_TO_LOAD parameter:" */, 63);
+        Assign(tmlmsg + 33 * 80, 80, _text + 11624 /* "Similarly, the kernels files to be loaded can be provided using the " */, 68);
+        Assign(tmlmsg + 34 * 80, 80, _text + 11696 /* "standard SPICE interface -- with the KERNELS_TO_LOAD parameter:" */, 63);
         Assign(tmlmsg + 35 * 80, 80, _text + 216 /* " " */, 1);
-        Concat(tmlmsg + 36 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10792 /* "begindata" */, 9).Pad();
-        Assign(tmlmsg + 37 * 80, 80, _text + 11768 /* "      KERNELS_TO_LOAD = ( " */, 26);
-        Assign(tmlmsg + 38 * 80, 80, _text + 11800 /* "                    'name of a LSK file'," */, 41);
-        Assign(tmlmsg + 39 * 80, 80, _text + 11848 /* "                    'name of a SCLK file '," */, 43);
-        Assign(tmlmsg + 40 * 80, 80, _text + 11896 /* "                    'name of a PCK file'," */, 41);
-        Assign(tmlmsg + 41 * 80, 80, _text + 11944 /* "                    'name of an SPK file'," */, 42);
-        Assign(tmlmsg + 42 * 80, 80, _text + 11992 /* "                    '...'," */, 26);
-        Assign(tmlmsg + 43 * 80, 80, _text + 12024 /* "                    'name of a CK file'," */, 40);
-        Assign(tmlmsg + 44 * 80, 80, _text + 11992 /* "                    '...'," */, 26);
-        Assign(tmlmsg + 45 * 80, 80, _text + 12072 /* "                    'name of an FK file'" */, 40);
-        Assign(tmlmsg + 46 * 80, 80, _text + 12120 /* "                        )" */, 25);
-        Concat(tmlmsg + 47 * 80, 80).Add(_text + 10784 /* "   " */, 3).Add(ToCharacter(bslash), 1).Add(_text + 10808 /* "begintext" */, 9).Pad();
+        Assign(tmlmsg + 36 * 80, 80, _text + 10784 /* "   \\begindata" */, 13);
+        Assign(tmlmsg + 37 * 80, 80, _text + 11760 /* "      KERNELS_TO_LOAD = ( " */, 26);
+        Assign(tmlmsg + 38 * 80, 80, _text + 11792 /* "                    'name of a LSK file'," */, 41);
+        Assign(tmlmsg + 39 * 80, 80, _text + 11840 /* "                    'name of a SCLK file '," */, 43);
+        Assign(tmlmsg + 40 * 80, 80, _text + 11888 /* "                    'name of a PCK file'," */, 41);
+        Assign(tmlmsg + 41 * 80, 80, _text + 11936 /* "                    'name of an SPK file'," */, 42);
+        Assign(tmlmsg + 42 * 80, 80, _text + 11984 /* "                    '...'," */, 26);
+        Assign(tmlmsg + 43 * 80, 80, _text + 12016 /* "                    'name of a CK file'," */, 40);
+        Assign(tmlmsg + 44 * 80, 80, _text + 11984 /* "                    '...'," */, 26);
+        Assign(tmlmsg + 45 * 80, 80, _text + 12064 /* "                    'name of an FK file'" */, 40);
+        Assign(tmlmsg + 46 * 80, 80, _text + 12112 /* "                        )" */, 25);
+        Assign(tmlmsg + 47 * 80, 80, _text + 10800 /* "   \\begintext" */, 13);
         Assign(tmlmsg + 48 * 80, 80, _text + 216 /* " " */, 1);
-        Assign(tmlmsg + 49 * 80, 80, _text + 12152 /* "or even by simply listing them after the # command line switch. In" */, 66);
-        Assign(tmlmsg + 50 * 80, 80, _text + 12224 /* "either of these two cases, specifying the #, #, " */, 48);
-        Assign(tmlmsg + 51 * 80, 80, _text + 12280 /* "#, #, #, and # setup file parameters " */, 37);
-        Assign(tmlmsg + 52 * 80, 80, _text + 12320 /* "is not necessary." */, 17);
+        Assign(tmlmsg + 49 * 80, 80, _text + 12144 /* "or even by simply listing them after the # command line switch. In" */, 66);
+        Assign(tmlmsg + 50 * 80, 80, _text + 12216 /* "either of these two cases, specifying the #, #, " */, 48);
+        Assign(tmlmsg + 51 * 80, 80, _text + 12272 /* "#, #, #, and # setup file parameters " */, 37);
+        Assign(tmlmsg + 52 * 80, 80, _text + 12312 /* "is not necessary." */, 17);
         Assign(tmlmsg + 53 * 80, 80, _text + 216 /* " " */, 1);
 
         _SpiceLib.REPMC(tmlmsg + 16 * 80, 80, _text + 416 /* "#" */, 1, _text + 2288 /* LSKKWD = "LEAPSECONDS_FILE" */, 16, tmlmsg + 16 * 80, 80);
@@ -396,7 +395,7 @@ public unsafe partial class ChronosMain
         //
         // Get STDOUT
         //
-        _SpiceLib.STDIO(_text + 12344 /* "STDOUT" */, 6, &stdout);
+        _SpiceLib.STDIO(_text + 12336 /* "STDOUT" */, 6, &stdout);
 
         //
         // What was requested for display?

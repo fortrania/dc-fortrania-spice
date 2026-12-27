@@ -338,9 +338,9 @@ public unsafe partial class SpiceLib
         // is check out, leaving the file pointer where it is, but
         // that's better than signaling an error.
         //
-        _io.ReadFormatted(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
-        _io.Read(line, 1000);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
+        _reader1.Read(line, 1000);
+        iostat = _reader1.End();
 
         if (iostat > 0)
         {
@@ -382,9 +382,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteFormatted(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
-        _io.Write(line, RTRIM(line, 1000));
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
+        _writer2.Write(line, RTRIM(line, 1000));
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {
@@ -402,9 +402,9 @@ public unsafe partial class SpiceLib
         //
         while (!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23))
         {
-            _io.ReadFormatted(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
-            _io.Read(line, 1000);
-            iostat = _io.EndRead();
+            var _reader3 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
+            _reader3.Read(line, 1000);
+            iostat = _reader3.End();
 
             if (iostat != 0)
             {
@@ -417,9 +417,9 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.WriteFormatted(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
-            _io.Write(line, RTRIM(line, 1000));
-            iostat = _io.EndWrite();
+            var _writer4 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
+            _writer4.Write(line, RTRIM(line, 1000));
+            iostat = _writer4.End();
 
             if (iostat != 0)
             {

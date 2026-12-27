@@ -337,7 +337,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TOPEN(_text + 531304 /* "F_ZZINLAT" */, 9);
+        _TestUtil.TOPEN(_text + 531328 /* "F_ZZINLAT" */, 9);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -392,7 +392,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531320 /* "Initialize coordinate bounds" */, 28);
+        _TestUtil.TCASE(_text + 531344 /* "Initialize coordinate bounds" */, 28);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -457,7 +457,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531352 /* "Near-origin case: input point is near the origin and the minimum radius bound nearly zero. Interior case." */, 105);
+        _TestUtil.TCASE(_text + 531376 /* "Near-origin case: input point is near the origin and the minimum radius bound nearly zero. Interior case." */, 105);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531472 /* "Near-origin case: input point is near the origin and the minimum radius bound nearly zero. Exterior case." */, 105);
+        _TestUtil.TCASE(_text + 531496 /* "Near-origin case: input point is near the origin and the minimum radius bound nearly zero. Exterior case." */, 105);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -799,7 +799,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -849,7 +849,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531584 /* "Near-polar latitude (North) case: radius, latitude, and longitude are within bounds (taking margin into account). No coordinate is excluded." */, 140);
+        _TestUtil.TCASE(_text + 531608 /* "Near-polar latitude (North) case: radius, latitude, and longitude are within bounds (taking margin into account). No coordinate is excluded." */, 140);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1002,7 +1002,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1051,7 +1051,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531728 /* "Near-polar latitude (South) case: radius, latitude, and longitude are within bounds (taking margin into account). No coordinate is excluded." */, 140);
+        _TestUtil.TCASE(_text + 531752 /* "Near-polar latitude (South) case: radius, latitude, and longitude are within bounds (taking margin into account). No coordinate is excluded." */, 140);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1178,7 +1178,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531872 /* "Near-polar latitude (North) case: radius and latitude are within bounds; longitude is not. No coordinate is excluded." */, 117);
+        _TestUtil.TCASE(_text + 531896 /* "Near-polar latitude (North) case: radius and latitude are within bounds; longitude is not. No coordinate is excluded." */, 117);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1361,7 +1361,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1411,7 +1411,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531992 /* "Near-polar latitude (South) case: radius and latitude are within bounds; longitude is not. No coordinate is excluded." */, 117);
+        _TestUtil.TCASE(_text + 532016 /* "Near-polar latitude (South) case: radius and latitude are within bounds; longitude is not. No coordinate is excluded." */, 117);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1544,7 +1544,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1594,7 +1594,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532112 /* "Near-polar latitude (North) case: radius is out of bounds; latitude and longitude are not. No coordinate is excluded." */, 117);
+        _TestUtil.TCASE(_text + 532136 /* "Near-polar latitude (North) case: radius is out of bounds; latitude and longitude are not. No coordinate is excluded." */, 117);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1738,7 +1738,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532232 /* "INSIDE (large)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532256 /* "INSIDE (large)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1846,7 +1846,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532248 /* "INSIDE (small)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532272 /* "INSIDE (small)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -1896,7 +1896,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532264 /* "Near-polar latitude (South) case: radius is out of bounds; latitude and longitude are not. No coordinate is excluded." */, 117);
+        _TestUtil.TCASE(_text + 532288 /* "Near-polar latitude (South) case: radius is out of bounds; latitude and longitude are not. No coordinate is excluded." */, 117);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2040,7 +2040,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532232 /* "INSIDE (large)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532256 /* "INSIDE (large)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2148,7 +2148,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532248 /* "INSIDE (small)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532272 /* "INSIDE (small)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2198,7 +2198,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532384 /* "Near-polar latitude (North) case: radius and longitude are within bounds; latitude is not. No coordinate is excluded." */, 117);
+        _TestUtil.TCASE(_text + 532408 /* "Near-polar latitude (North) case: radius and longitude are within bounds; latitude is not. No coordinate is excluded." */, 117);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2341,7 +2341,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2391,7 +2391,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532504 /* "Near-polar latitude (South) case: radius and longitude are within bounds; latitude is not. No coordinate is excluded." */, 117);
+        _TestUtil.TCASE(_text + 532528 /* "Near-polar latitude (South) case: radius and longitude are within bounds; latitude is not. No coordinate is excluded." */, 117);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2534,7 +2534,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2584,7 +2584,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532624 /* "Near-polar latitude (North) case: radius and longitude are out of bounds; latitude is not. Radius is excluded." */, 110);
+        _TestUtil.TCASE(_text + 532648 /* "Near-polar latitude (North) case: radius and longitude are out of bounds; latitude is not. Radius is excluded." */, 110);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2731,7 +2731,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532232 /* "INSIDE (large)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532256 /* "INSIDE (large)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2839,7 +2839,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532248 /* "INSIDE (small)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532272 /* "INSIDE (small)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -2889,7 +2889,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532736 /* "Near-polar latitude (South) case: radius and longitude are out of bounds; latitude is not. Radius is excluded." */, 110);
+        _TestUtil.TCASE(_text + 532760 /* "Near-polar latitude (South) case: radius and longitude are out of bounds; latitude is not. Radius is excluded." */, 110);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3031,7 +3031,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532232 /* "INSIDE (large)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532256 /* "INSIDE (large)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3139,7 +3139,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 532248 /* "INSIDE (small)" */, 14, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 532272 /* "INSIDE (small)" */, 14, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3189,7 +3189,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532848 /* "Near-polar latitude (North) case: latitude is out of bounds; radius and longitude are not. Latitude is excluded." */, 112);
+        _TestUtil.TCASE(_text + 532872 /* "Near-polar latitude (North) case: latitude is out of bounds; radius and longitude are not. Latitude is excluded." */, 112);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3330,7 +3330,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3380,7 +3380,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 532968 /* "Near-polar latitude (South) case: latitude is out of bounds; radius and longitude are not. Latitude is excluded." */, 112);
+        _TestUtil.TCASE(_text + 532992 /* "Near-polar latitude (South) case: latitude is out of bounds; radius and longitude are not. Latitude is excluded." */, 112);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3521,7 +3521,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3571,7 +3571,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 533088 /* "Longitude acceptance test for longitude lower than lower bound by less than ANGMRG. Other coordinates are in range. Non-polar case." */, 131);
+        _TestUtil.TCASE(_text + 533112 /* "Longitude acceptance test for longitude lower than lower bound by less than ANGMRG. Other coordinates are in range. Non-polar case." */, 131);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3721,7 +3721,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3771,7 +3771,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 533224 /* "Longitude acceptance test for longitude greater than upper bound by less than ANGMRG. Other coordinates are in range. Non-polar case." */, 133);
+        _TestUtil.TCASE(_text + 533248 /* "Longitude acceptance test for longitude greater than upper bound by less than ANGMRG. Other coordinates are in range. Non-polar case." */, 133);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -3921,7 +3921,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
         aeps_value = *aeps;
         eps_value = *eps;
         lat_value = *lat;
@@ -4076,7 +4076,7 @@ public unsafe partial class TSpiceMain
                                 // that coordinate.
                                 //
 
-                                Assign(stem, 240, _text + 533360 /* "Lon #:#; Lat #:#; Rad #:#; EXCLUD = #;" */, 38);
+                                Assign(stem, 240, _text + 533384 /* "Lon #:#; Lat #:#; Rad #:#; EXCLUD = #;" */, 38);
 
                                 _SpiceLib.REPMD(stem, 240, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[0] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 240);
                                 _SpiceLib.REPMD(stem, 240, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[1] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 240);
@@ -4139,7 +4139,7 @@ public unsafe partial class TSpiceMain
                                 //
 
                                 Assign(title, 240, stem, 240);
-                                _SpiceLib.SUFFIX(_text + 533400 /* "Midpoint case" */, 13, Arg(&_i1, 1), title, 240);
+                                _SpiceLib.SUFFIX(_text + 533424 /* "Midpoint case" */, 13, Arg(&_i1, 1), title, 240);
                                 *aeps = aeps_value;
                                 *eps = eps_value;
                                 *lat = lat_value;
@@ -4275,7 +4275,7 @@ public unsafe partial class TSpiceMain
                                 *latub = latub_value;
                                 *lonbds = lonbds_value;
                                 *rlb = rlb_value;
-                                _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                 aeps_value = *aeps;
                                 eps_value = *eps;
                                 lat_value = *lat;
@@ -4318,7 +4318,7 @@ public unsafe partial class TSpiceMain
                                             //
                                             Assign(title, 240, stem, 240);
 
-                                            _SpiceLib.SUFFIX(_text + 533416 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 240);
+                                            _SpiceLib.SUFFIX(_text + 533440 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 240);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, l, title, 240);
                                             l_value = *l;
@@ -4522,7 +4522,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             lat_value = *lat;
@@ -4551,7 +4551,7 @@ public unsafe partial class TSpiceMain
                                             // -- Case: ------------------------------------------------------
                                             //
                                             Assign(title, 240, stem, 240);
-                                            _SpiceLib.SUFFIX(_text + 533456 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 240);
+                                            _SpiceLib.SUFFIX(_text + 533480 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 240);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, l, title, 240);
                                             l_value = *l;
@@ -4814,7 +4814,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             lat_value = *lat;
@@ -4843,7 +4843,7 @@ public unsafe partial class TSpiceMain
                                             // -- Case: ------------------------------------------------------
                                             //
                                             Assign(title, 240, stem, 240);
-                                            _SpiceLib.SUFFIX(_text + 533528 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 240);
+                                            _SpiceLib.SUFFIX(_text + 533552 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 240);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, l, title, 240);
                                             l_value = *l;
@@ -5133,7 +5133,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             lat_value = *lat;
@@ -5162,7 +5162,7 @@ public unsafe partial class TSpiceMain
                                             // -- Case: ------------------------------------------------------
                                             //
                                             Assign(title, 240, stem, 240);
-                                            _SpiceLib.SUFFIX(_text + 533616 /* "Point near corner # # #; exterior; predecessor of excluded coordinate out of range." */, 83, Arg(&_i1, 1), title, 240);
+                                            _SpiceLib.SUFFIX(_text + 533640 /* "Point near corner # # #; exterior; predecessor of excluded coordinate out of range." */, 83, Arg(&_i1, 1), title, 240);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, l, title, 240);
                                             l_value = *l;
@@ -5452,7 +5452,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             lat_value = *lat;

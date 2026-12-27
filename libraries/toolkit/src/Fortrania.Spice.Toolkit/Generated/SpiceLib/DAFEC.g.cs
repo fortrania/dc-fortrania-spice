@@ -928,9 +928,9 @@ public unsafe partial class SpiceLib
                 {
                     recno = ncomr + 1;
 
-                    _io.ReadUnformatted(ProgramUnits.DAFEC.Value, daflun, record: recno);
-                    _io.Get(crecrd, 1000, 1);
-                    iostat = _io.EndRead();
+                    var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFEC.Value, daflun, record: recno);
+                    _reader1.Read(crecrd, 1000, 1);
+                    iostat = _reader1.End();
 
                     if (iostat != 0)
                     {
@@ -1037,9 +1037,9 @@ public unsafe partial class SpiceLib
             // from the DAF comment area. Otherwise the record was saved and
             // so we don't need to read it in.
             //
-            _io.ReadUnformatted(ProgramUnits.DAFEC.Value, daflun, record: recno);
-            _io.Get(crecrd, 1000, 1);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.DAFEC.Value, daflun, record: recno);
+            _reader2.Read(crecrd, 1000, 1);
+            iostat = _reader2.End();
 
             if (iostat != 0)
             {
@@ -1115,9 +1115,9 @@ public unsafe partial class SpiceLib
                 if (curpos == mxcrec)
                 {
                     recno = recno + 1;
-                    _io.ReadUnformatted(ProgramUnits.DAFEC.Value, daflun, record: recno);
-                    _io.Get(crecrd, 1000, 1);
-                    iostat = _io.EndRead();
+                    var _reader3 = _io.BeginUnformattedRead(ProgramUnits.DAFEC.Value, daflun, record: recno);
+                    _reader3.Read(crecrd, 1000, 1);
+                    iostat = _reader3.End();
 
                     if (iostat != 0)
                     {

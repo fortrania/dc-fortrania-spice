@@ -183,7 +183,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 535704 /* "F_ZZINVELT" */, 10);
+        _TestUtil.TOPEN(_text + 535728 /* "F_ZZINVELT" */, 10);
 
         // ***********************************************************************
         //
@@ -194,7 +194,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535720 /* "RECSYS: interior case. Exclude none. Zero MARGIN." */, 49);
+        _TestUtil.TCASE(_text + 535744 /* "RECSYS: interior case. Exclude none. Zero MARGIN." */, 49);
 
         *corsys = recsys;
 
@@ -219,12 +219,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535776 /* "RECSYS: interior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(_text + 535800 /* "RECSYS: interior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = recsys;
 
@@ -251,12 +251,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535832 /* "RECSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(_text + 535856 /* "RECSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = recsys;
 
@@ -283,12 +283,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 0;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535888 /* "RECSYS: interior case. Exclude Z. MARGIN > 0." */, 45);
+        _TestUtil.TCASE(_text + 535912 /* "RECSYS: interior case. Exclude Z. MARGIN > 0." */, 45);
 
         *corsys = recsys;
 
@@ -315,12 +315,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535936 /* "LATSYS: interior case. Exclude none. Zero MARGIN." */, 49);
+        _TestUtil.TCASE(_text + 535960 /* "LATSYS: interior case. Exclude none. Zero MARGIN." */, 49);
 
         *corsys = latsys;
 
@@ -345,12 +345,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535992 /* "LATSYS: interior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(_text + 536016 /* "LATSYS: interior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = latsys;
 
@@ -375,12 +375,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536048 /* "LATSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(_text + 536072 /* "LATSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = latsys;
 
@@ -405,12 +405,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 0;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536104 /* "LATSYS: interior case. Exclude radius. MARGIN > 0." */, 50);
+        _TestUtil.TCASE(_text + 536128 /* "LATSYS: interior case. Exclude radius. MARGIN > 0." */, 50);
 
         *corsys = latsys;
 
@@ -435,12 +435,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536160 /* "PDTSYS: interior case. Exclude none. Zero MARGIN." */, 49);
+        _TestUtil.TCASE(_text + 536184 /* "PDTSYS: interior case. Exclude none. Zero MARGIN." */, 49);
 
         *corsys = pdtsys;
 
@@ -469,12 +469,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536216 /* "PDTSYS: interior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(_text + 536240 /* "PDTSYS: interior case. Exclude none. MARGIN > 0." */, 48);
 
         corpar[0] = 8.0;
         corpar[1] = 0.5;
@@ -501,12 +501,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536272 /* "PDTSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
+        _TestUtil.TCASE(_text + 536296 /* "PDTSYS: exterior case. Exclude none. MARGIN > 0." */, 48);
 
         *corsys = pdtsys;
 
@@ -537,12 +537,12 @@ public unsafe partial class TSpiceMain
 
         *xin = 0;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536328 /* "PDTSYS: interior case. Exclude altitude. MARGIN > 0." */, 52);
+        _TestUtil.TCASE(_text + 536352 /* "PDTSYS: interior case. Exclude altitude. MARGIN > 0." */, 52);
 
         *corsys = pdtsys;
 
@@ -570,7 +570,7 @@ public unsafe partial class TSpiceMain
 
         *xin = 1;
 
-        _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+        _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
 
         // ***********************************************************************
         //
@@ -581,7 +581,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535600 /* "Error: Negative margin." */, 23);
+        _TestUtil.TCASE(_text + 535624 /* "Error: Negative margin." */, 23);
 
         *corsys = pdtsys;
 
@@ -610,7 +610,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536384 /* "Error: Invalid coordinate system code." */, 38);
+        _TestUtil.TCASE(_text + 536408 /* "Error: Invalid coordinate system code." */, 38);
 
         *margin = 0.0;
 
@@ -623,7 +623,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535624 /* "Error: Invalid exclude index." */, 29);
+        _TestUtil.TCASE(_text + 535648 /* "Error: Invalid exclude index." */, 29);
 
         *margin = 0.0;
 
@@ -640,7 +640,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 535656 /* "Error: invalid rectangular coordinate bounds." */, 45);
+        _TestUtil.TCASE(_text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
 
         *corsys = recsys;
 
@@ -666,7 +666,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536424 /* "Error: invalid planetodetic coordinate parameters." */, 50);
+        _TestUtil.TCASE(_text + 536448 /* "Error: invalid planetodetic coordinate parameters." */, 50);
 
         *corsys = pdtsys;
 

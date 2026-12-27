@@ -366,14 +366,14 @@ public unsafe partial class SpiceLib
             //
             // We're looking at a native file. Just read the file record.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
-            _io.Get(tmpidw, 8, 1);
-            _io.Get(tmpifn, 60, 1);
-            _io.Get(nresvr, 4, 4);
-            _io.Get(nresvc, 4, 4);
-            _io.Get(ncomr, 4, 4);
-            _io.Get(ncomc, 4, 4);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
+            _reader1.Read(tmpidw, 8, 1);
+            _reader1.Read(tmpifn, 60, 1);
+            _reader1.Read(nresvr, 4, 4);
+            _reader1.Read(nresvc, 4, 4);
+            _reader1.Read(ncomr, 4, 4);
+            _reader1.Read(ncomc, 4, 4);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
@@ -400,9 +400,9 @@ public unsafe partial class SpiceLib
             // We'll read the file record as a character string and then
             // pick it apart.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
-            _io.Get(chrbuf, 1024, 1);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDASRFR.Value, unit, record: 1);
+            _reader2.Read(chrbuf, 1024, 1);
+            iostat = _reader2.End();
 
             if (iostat != 0)
             {

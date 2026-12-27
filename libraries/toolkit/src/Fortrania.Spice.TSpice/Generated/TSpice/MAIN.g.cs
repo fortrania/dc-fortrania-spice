@@ -147,7 +147,7 @@ public unsafe partial class TSpiceMain
         // the version number of the test program.
         //
         _Support.GETCML(cmline, 1024);
-        _TestUtil.TSETUP(cmline, 1024, _text + 625064 /* "spice{0-9}{0-9}.log" */, 19, _text + 625088 /* "1.0.0" */, 5);
+        _TestUtil.TSETUP(cmline, 1024, _text + 625088 /* "spice{0-9}{0-9}.log" */, 19, _text + 625112 /* "1.0.0" */, 5);
         F_AAAAPHSH(&ok);
         F_AB(&ok);
         F_ASNACSN(&ok);
@@ -264,7 +264,7 @@ public unsafe partial class TSpiceMain
         F_GFPOSC(&ok);
         _F_GFREFN_core(&ok);
         F_GFRFOV(&ok);
-        _F_GFRPRT_core(&ok);
+        F_GFRPRT(&ok);
         F_GFRR(&ok);
         F_GFSCRP(&ok);
         F_GFSEP(&ok);
@@ -556,11 +556,11 @@ public unsafe partial class TSpiceMain
 
         if (ok != 0)
         {
-            _SpiceLib.BYEBYE(_text + 625096 /* "SUCCESS" */, 7);
+            _SpiceLib.BYEBYE(_text + 625120 /* "SUCCESS" */, 7);
         }
         else
         {
-            _SpiceLib.BYEBYE(_text + 625104 /* "FAILURE" */, 7);
+            _SpiceLib.BYEBYE(_text + 625128 /* "FAILURE" */, 7);
         }
     }
 

@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 631456 /* "T_CPTFIL" */, 8);
+            _SpiceLib.CHKIN(_text + 631480 /* "T_CPTFIL" */, 8);
         }
 
         //
@@ -261,11 +261,11 @@ public unsafe partial class TSpiceMain
         {
             _io.Require(_io.Close(ProgramUnits.T_CPTFIL.Value, lun));
 
-            _SpiceLib.SETMSG(_text + 631472 /* "Attempt to open file, '#', failed. IOSTAT was $." */, 48);
+            _SpiceLib.SETMSG(_text + 631496 /* "Attempt to open file, '#', failed. IOSTAT was $." */, 48);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, name, name_len);
-            _SpiceLib.ERRINT(_text + 631528 /* "$" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 628384 /* "SPICE(FILEOPENFAILED)" */, 21);
-            _SpiceLib.CHKOUT(_text + 631456 /* "T_CPTFIL" */, 8);
+            _SpiceLib.ERRINT(_text + 631552 /* "$" */, 1, &iostat);
+            _SpiceLib.SIGERR(_text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
+            _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
             return;
         }
 
@@ -285,7 +285,7 @@ public unsafe partial class TSpiceMain
             //
             // Assemble the file record.
             //
-            Assign(record, 8, _text + 493608 /* "DAF/TEST" */, 8);
+            Assign(record, 8, _text + 493632 /* "DAF/TEST" */, 8);
             Assign(record + 12, 4, cni, cni_len);
             Assign(record + 76, 4, cfdrec, cfdrec_len);
             Assign(record + 88, 8, bffid, bffid_len);
@@ -329,9 +329,9 @@ public unsafe partial class TSpiceMain
             //
             // Write the record.
             //
-            _io.WriteUnformatted(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
-            _io.Put(record, 1024, 1);
-            iostat = _io.EndWrite();
+            var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
+            _writer1.Write(record, 1024, 1);
+            iostat = _writer1.End();
 
             //
             // Now create the first descriptor record.
@@ -340,23 +340,23 @@ public unsafe partial class TSpiceMain
             Assign(record + 16, 8, cnsum, cnsum_len);
             Assign(record + 24, 18, _text + 1072 /* " " */, 1);
 
-            _io.WriteUnformatted(ProgramUnits.T_CPTFIL.Value, lun, record: *fdrec);
-            _io.Put(record, 1024, 1);
-            iostat = _io.EndWrite();
+            var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: *fdrec);
+            _writer2.Write(record, 1024, 1);
+            iostat = _writer2.End();
 
             //
             // Check IOSTAT for trouble.
             //
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 631536 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
+                _SpiceLib.SETMSG(_text + 631560 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
                 _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, &lun);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
 
                 _io.Require(_io.Close(ProgramUnits.T_CPTFIL.Value, lun, status: "DELETE"u8));
 
-                _SpiceLib.SIGERR(_text + 631624 /* "SPICE(WRITEFAILURE)" */, 19);
-                _SpiceLib.CHKOUT(_text + 631456 /* "T_CPTFIL" */, 8);
+                _SpiceLib.SIGERR(_text + 631648 /* "SPICE(WRITEFAILURE)" */, 19);
+                _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
                 return;
             }
 
@@ -414,23 +414,23 @@ public unsafe partial class TSpiceMain
             //
             // Write the record.
             //
-            _io.WriteUnformatted(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
-            _io.Put(record, 1024, 1);
-            iostat = _io.EndWrite();
+            var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.T_CPTFIL.Value, lun, record: 1);
+            _writer3.Write(record, 1024, 1);
+            iostat = _writer3.End();
 
             //
             // Check IOSTAT for trouble.
             //
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 631536 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
+                _SpiceLib.SETMSG(_text + 631560 /* "Attempt to write file '#' failed. Value of IOSTAT was #. The file has been deleted." */, 83);
                 _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, &lun);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
 
                 _io.Require(_io.Close(ProgramUnits.T_CPTFIL.Value, lun, status: "DELETE"u8));
 
-                _SpiceLib.SIGERR(_text + 631624 /* "SPICE(WRITEFAILURE)" */, 19);
-                _SpiceLib.CHKOUT(_text + 631456 /* "T_CPTFIL" */, 8);
+                _SpiceLib.SIGERR(_text + 631648 /* "SPICE(WRITEFAILURE)" */, 19);
+                _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
                 return;
             }
 
@@ -442,13 +442,13 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 631648 /* "Unknown architecture code." */, 26);
+            _SpiceLib.SETMSG(_text + 631672 /* "Unknown architecture code." */, 26);
             _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 631456 /* "T_CPTFIL" */, 8);
+            _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 631456 /* "T_CPTFIL" */, 8);
+        _SpiceLib.CHKOUT(_text + 631480 /* "T_CPTFIL" */, 8);
         return;
     }
 

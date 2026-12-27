@@ -110,7 +110,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the relative error in the approximation to LINMIN.
         //
-        _TestUtil._CHCKAD_core(_text + 633272 /* "APPROX" */, 6, approx, _text + 3584 /* "~~/" */, 3, linmin, Arg(&_i1, 3), Arg(&_d1, nptol), ok);
+        _TestUtil._CHCKAD_core(_text + 633296 /* "APPROX" */, 6, approx, _text + 3584 /* "~~/" */, 3, linmin, Arg(&_i1, 3), Arg(&_d1, nptol), ok);
 
         t_isnpln = *ok != 0 ? 1 : 0;
 

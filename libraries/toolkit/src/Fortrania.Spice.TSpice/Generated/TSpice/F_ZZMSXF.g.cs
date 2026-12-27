@@ -116,9 +116,9 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 538912 /* "F_ZZMSXF" */, 8);
+        _TestUtil.TOPEN(_text + 538936 /* "F_ZZMSXF" */, 8);
 
-        _TestUtil.TCASE(_text + 538928 /* "Test out the case when N = 0. We should get the 6x6 identity matrix in this case." */, 81);
+        _TestUtil.TCASE(_text + 538952 /* "Test out the case when N = 0. We should get the 6x6 identity matrix in this case." */, 81);
 
         for (j = 1; j <= 6; j += 1)
         {
@@ -135,7 +135,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539016 /* "Test the case when N = 1.  For this case the output should be a copy of the input." */, 82);
+        _TestUtil.TCASE(_text + 539040 /* "Test the case when N = 1.  For this case the output should be a copy of the input." */, 82);
 
         for (j = 1; j <= 6; j += 1)
         {
@@ -168,7 +168,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539104 /* "N = 2, Actual product computed." */, 31);
+        _TestUtil.TCASE(_text + 539128 /* "N = 2, Actual product computed." */, 31);
 
         for (j = 1; j <= 6; j += 1)
         {
@@ -245,7 +245,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.MXMG(&sxform[36], &sxform[0], Arg(&_i1, 6), Arg(&_i2, 6), Arg(&_i3, 6), expect);
         _SpiceLib.ZZMSXF(sxform, &n, output);
 
-        _TestUtil.TCASE(_text + 539136 /* "Three matrices multiplied together" */, 34);
+        _TestUtil.TCASE(_text + 539160 /* "Three matrices multiplied together" */, 34);
 
         for (j = 1; j <= 6; j += 1)
         {
@@ -275,7 +275,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539176 /* "Four matrices multiplied together" */, 33);
+        _TestUtil.TCASE(_text + 539200 /* "Four matrices multiplied together" */, 33);
 
         n = 4;
 
@@ -307,7 +307,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         _TestUtil._CHCKAD_core(_text + 117072 /* "OUTPUT" */, 6, output, _text + 1192 /* "=" */, 1, expect, Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
 
-        _TestUtil.TCASE(_text + 539216 /* "Five matrices multiplied together" */, 33);
+        _TestUtil.TCASE(_text + 539240 /* "Five matrices multiplied together" */, 33);
 
         n = 5;
 

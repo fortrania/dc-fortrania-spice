@@ -215,7 +215,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 635488 /* "T_TSTRLN" */, 8);
+            _SpiceLib.CHKIN(_text + 635512 /* "T_TSTRLN" */, 8);
         }
 
         //
@@ -233,12 +233,12 @@ public unsafe partial class TSpiceMain
         //
         if (iostat != 0)
         {
-            _SpiceLib.SETMSG(_text + 635504 /* "Attempt to perform INQUIRE on logical unit, '#', failed.  IOSTAT = #." */, 69);
+            _SpiceLib.SETMSG(_text + 635528 /* "Attempt to perform INQUIRE on logical unit, '#', failed.  IOSTAT = #." */, 69);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, lun);
             lun_value = *lun;
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-            _SpiceLib.SIGERR(_text + 635576 /* "SPICE(INQUIREFAILED)" */, 20);
-            _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+            _SpiceLib.SIGERR(_text + 635600 /* "SPICE(INQUIREFAILED)" */, 20);
+            _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
             return;
         }
 
@@ -247,11 +247,11 @@ public unsafe partial class TSpiceMain
         //
         if (opened != 0)
         {
-            _SpiceLib.SETMSG(_text + 635600 /* "The logical unit, '#', is currently attached to a file.  This routine can only verify the reserved state of units not currently attached to files." */, 146);
+            _SpiceLib.SETMSG(_text + 635624 /* "The logical unit, '#', is currently attached to a file.  This routine can only verify the reserved state of units not currently attached to files." */, 146);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, lun);
             lun_value = *lun;
-            _SpiceLib.SIGERR(_text + 635752 /* "SPICE(LUNINUSE)" */, 15);
-            _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+            _SpiceLib.SIGERR(_text + 635776 /* "SPICE(LUNINUSE)" */, 15);
+            _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
             return;
         }
 
@@ -281,10 +281,10 @@ public unsafe partial class TSpiceMain
             //
             if (lunary[i - 1] < 0)
             {
-                _SpiceLib.SETMSG(_text + 635768 /* "INQUIRE failed. IOSTAT = #." */, 27);
+                _SpiceLib.SETMSG(_text + 635792 /* "INQUIRE failed. IOSTAT = #." */, 27);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, -lunary[i - 1]));
-                _SpiceLib.SIGERR(_text + 635576 /* "SPICE(INQUIREFAILED)" */, 20);
-                _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+                _SpiceLib.SIGERR(_text + 635600 /* "SPICE(INQUIREFAILED)" */, 20);
+                _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
                 return;
             }
 
@@ -318,18 +318,18 @@ public unsafe partial class TSpiceMain
                 // Create a temporary, unused file, at logical unit
                 // LUNARY(I).
                 //
-                Assign(fname, 128, _text + 635800 /* "tmp.#" */, 5);
+                Assign(fname, 128, _text + 635824 /* "tmp.#" */, 5);
                 _SpiceLib.REPMI(fname, 128, _text + 1000 /* "#" */, 1, &i, fname, 128);
 
                 iostat = _io.Open(ProgramUnits.T_TSTRLN.Value, lunary[i - 1], file: new(fname, 128), status: "NEW"u8, access: "SEQUENTIAL"u8, form: "FORMATTED"u8);
 
                 if (iostat != 0)
                 {
-                    _SpiceLib.SETMSG(_text + 635808 /* "Could not open file #. IOSTAT was #. " */, 37);
+                    _SpiceLib.SETMSG(_text + 635832 /* "Could not open file #. IOSTAT was #. " */, 37);
                     _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, fname, 128);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                    _SpiceLib.SIGERR(_text + 628384 /* "SPICE(FILEOPENFAILED)" */, 21);
-                    _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+                    _SpiceLib.SIGERR(_text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
+                    _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
                     return;
                 }
             }
@@ -354,13 +354,13 @@ public unsafe partial class TSpiceMain
         {
             _io.Require(_io.Close(ProgramUnits.T_TSTRLN.Value, lunary[j - 1]));
 
-            Assign(fname, 128, _text + 635800 /* "tmp.#" */, 5);
+            Assign(fname, 128, _text + 635824 /* "tmp.#" */, 5);
             _SpiceLib.REPMI(fname, 128, _text + 1000 /* "#" */, 1, &j, fname, 128);
             _SpiceLib.DELFIL(fname, 128);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+                _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
                 return;
             }
         }
@@ -379,9 +379,9 @@ public unsafe partial class TSpiceMain
             if ((i == maxlun) && (lunary[i - 1] > 0))
             {
                 _io.Require(_io.Close(ProgramUnits.T_TSTRLN.Value, lunary[i - 1]));
-                _SpiceLib.SETMSG(_text + 635848 /* "FNDLUN returned too many logical units for the test to be conclusive.  Increase the parameter MAXLUN and recompile this module." */, 127);
-                _SpiceLib.SIGERR(_text + 635976 /* "SPICE(PARAMTOOSMALL)" */, 20);
-                _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+                _SpiceLib.SETMSG(_text + 635872 /* "FNDLUN returned too many logical units for the test to be conclusive.  Increase the parameter MAXLUN and recompile this module." */, 127);
+                _SpiceLib.SIGERR(_text + 636000 /* "SPICE(PARAMTOOSMALL)" */, 20);
+                _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
                 return;
             }
 
@@ -397,9 +397,9 @@ public unsafe partial class TSpiceMain
                 //
                 // This should never happen, signal SPICE(BUG) and return.
                 //
-                _SpiceLib.SETMSG(_text + 636000 /* "All of the unit storage space was not exhausted, and the last logical unit returned by FNDLUN was not zero.  This should never happen." */, 134);
+                _SpiceLib.SETMSG(_text + 636024 /* "All of the unit storage space was not exhausted, and the last logical unit returned by FNDLUN was not zero.  This should never happen." */, 134);
                 _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+                _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
                 return;
             }
 
@@ -411,7 +411,7 @@ public unsafe partial class TSpiceMain
             *resrvd = 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 635488 /* "T_TSTRLN" */, 8);
+        _SpiceLib.CHKOUT(_text + 635512 /* "T_TSTRLN" */, 8);
         return;
     }
 

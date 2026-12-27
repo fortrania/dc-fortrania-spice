@@ -133,12 +133,12 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 470728 /* "F_ZZASRYEL" */, 10);
+        _TestUtil.TOPEN(_text + 470752 /* "F_ZZASRYEL" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 470744 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies in the x-z plane and slants up at a 60 degree angle, passing over sphere. Find min." */, 199);
+        Assign(title, 255, _text + 470768 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies in the x-z plane and slants up at a 60 degree angle, passing over sphere. Find min." */, 199);
 
         _TestUtil.TCASE(title, 255);
 
@@ -158,7 +158,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EDLIMB(&a, &b, &c, v, limb);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZASRYEL(_text + 470944 /* "MIN" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -166,7 +166,7 @@ public unsafe partial class TSpiceMain
         //
         xang = _SpiceLib.PI() / 6.0;
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -176,16 +176,16 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), Arg(&_d3, Math.Sqrt(3.0) / 2.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, loose), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, loose), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 470968 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies in the x-z plane and slants up at a 60 degree angle, passing over sphere.  Find max." */, 200);
+        Assign(title, 255, _text + 470992 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies in the x-z plane and slants up at a 60 degree angle, passing over sphere.  Find max." */, 200);
 
         _TestUtil.TCASE(title, 255);
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         //
         xang = _SpiceLib.PI() / 2.0;
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -203,12 +203,12 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), Arg(&_d3, -(Math.Sqrt(3.0) / 2.0)), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, loose), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, loose), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 471184 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies along the -x axis.  Find min." */, 145);
+        Assign(title, 255, _text + 471208 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies along the -x axis.  Find min." */, 145);
 
         _TestUtil.TCASE(title, 255);
 
@@ -218,7 +218,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), d);
 
-        _SpiceLib.ZZASRYEL(_text + 470944 /* "MIN" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, limb, v, d, &angle, extpt);
 
         //
         // The expected angular separation from the limb is 30 degrees.
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         //
         xang = -(_SpiceLib.PI() / 6.0);
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -235,16 +235,16 @@ public unsafe partial class TSpiceMain
         // x-component -1/2 and an orthogonal component with length
         // sqrt(3)/2.
         //
-        _TestUtil._CHCKSD_core(_text + 471336 /* "EXTPT(1)" */, 8, &extpt[0], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.5), Arg(&_d2, loose), ok);
+        _TestUtil._CHCKSD_core(_text + 471360 /* "EXTPT(1)" */, 8, &extpt[0], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.5), Arg(&_d2, loose), ok);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), &xpt[1], &xpt[2], ptperp);
 
-        _TestUtil._CHCKSD_core(_text + 471352 /* "||perp||" */, 8, Arg(&_d1, _SpiceLib.VNORM(ptperp)), _text + 3432 /* "~" */, 1, Arg(&_d2, Math.Sqrt(3.0) / 2.0), Arg(&_d3, loose), ok);
+        _TestUtil._CHCKSD_core(_text + 471376 /* "||perp||" */, 8, Arg(&_d1, _SpiceLib.VNORM(ptperp)), _text + 3432 /* "~" */, 1, Arg(&_d2, Math.Sqrt(3.0) / 2.0), Arg(&_d3, loose), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 471368 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies along the -x axis.  Find max." */, 145);
+        Assign(title, 255, _text + 471392 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is along +x axis.  Ray lies along the -x axis.  Find max." */, 145);
 
         _TestUtil.TCASE(title, 255);
 
@@ -252,7 +252,7 @@ public unsafe partial class TSpiceMain
         // In this case, all limb points correspond to both minima and
         // maxima.
         //
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
 
         //
         // The expected angular separation from the limb is 30 degrees.
@@ -261,7 +261,7 @@ public unsafe partial class TSpiceMain
         //
         xang = -(_SpiceLib.PI() / 6.0);
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -269,16 +269,16 @@ public unsafe partial class TSpiceMain
         // x-component -1/2 and an orthogonal component with length
         // sqrt(3)/2.
         //
-        _TestUtil._CHCKSD_core(_text + 471336 /* "EXTPT(1)" */, 8, &extpt[0], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.5), Arg(&_d2, loose), ok);
+        _TestUtil._CHCKSD_core(_text + 471360 /* "EXTPT(1)" */, 8, &extpt[0], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.5), Arg(&_d2, loose), ok);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), &xpt[1], &xpt[2], ptperp);
 
-        _TestUtil._CHCKSD_core(_text + 471352 /* "||perp||" */, 8, Arg(&_d1, _SpiceLib.VNORM(ptperp)), _text + 3432 /* "~" */, 1, Arg(&_d2, Math.Sqrt(3.0) / 2.0), Arg(&_d3, loose), ok);
+        _TestUtil._CHCKSD_core(_text + 471376 /* "||perp||" */, 8, Arg(&_d1, _SpiceLib.VNORM(ptperp)), _text + 3432 /* "~" */, 1, Arg(&_d2, Math.Sqrt(3.0) / 2.0), Arg(&_d3, loose), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 471520 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is on the +x axis.  Ray points slightly above parallel to the -x axis.  Find min." */, 169);
+        Assign(title, 255, _text + 471544 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is on the +x axis.  Ray points slightly above parallel to the -x axis.  Find min." */, 169);
 
         _TestUtil.TCASE(title, 255);
 
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), &raise, d);
 
-        _SpiceLib.ZZASRYEL(_text + 470944 /* "MIN" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, limb, v, d, &angle, extpt);
 
         //
         // The expected magnitude of the angular separation from the limb is
@@ -302,7 +302,7 @@ public unsafe partial class TSpiceMain
         //
         xang = -((_SpiceLib.PI() / 6.0) - Math.Atan(raise / 1.0));
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
 
         //
         // The expected limb point is again at the top of the limb.  Because
@@ -311,14 +311,14 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), Arg(&_d3, Math.Sqrt(3.0) / 2.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 471696 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is on the +x axis.  Ray points slightly above parallel to the -x axis.  Find max." */, 169);
+        Assign(title, 255, _text + 471720 /* "Simple inspection case using sphere. Unit sphere is centered at the origin.  View point is on the +x axis.  Ray points slightly above parallel to the -x axis.  Find max." */, 169);
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
 
         //
         // The expected magnitude of the angular separation from the limb is
@@ -333,7 +333,7 @@ public unsafe partial class TSpiceMain
         //
         xang = -((_SpiceLib.PI() / 6.0) + Math.Atan(raise / 1.0));
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, tight), ok);
 
         //
         // Because this is a near-degenerate case, the determination of the
@@ -341,12 +341,12 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), Arg(&_d3, -(Math.Sqrt(3.0) / 2.0)), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 471872 /* "Simple inspection case derived from first unit sphere case.  This time ellipsoid is very wide in the +/- y directions.  Find min." */, 129);
+        Assign(title, 255, _text + 471896 /* "Simple inspection case derived from first unit sphere case.  This time ellipsoid is very wide in the +/- y directions.  Find min." */, 129);
 
         _TestUtil.TCASE(title, 255);
 
@@ -367,7 +367,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EDLIMB(&a, &b, &c, v, limb);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZASRYEL(_text + 470944 /* "MIN" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -375,7 +375,7 @@ public unsafe partial class TSpiceMain
         //
         xang = _SpiceLib.PI() / 6.0;
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -385,12 +385,12 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), Arg(&_d3, Math.Sqrt(3.0) / 2.0), xpt);
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472008 /* "Extreme case:  this time ellipsoid is very wide in the +/- y directions and flat in z-direction. Find max." */, 106);
+        Assign(title, 255, _text + 472032 /* "Extreme case:  this time ellipsoid is very wide in the +/- y directions and flat in z-direction. Find max." */, 106);
 
         _TestUtil.TCASE(title, 255);
 
@@ -413,7 +413,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EDLIMB(&a, &b, &c, v, limb);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -423,7 +423,7 @@ public unsafe partial class TSpiceMain
         //
         xang = Math.Atan((b * Math.Sqrt(3.0) / 2.0) / 1.5);
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
 
         //
         // The expected limb point at which the maximum angular separation
@@ -440,12 +440,12 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, -(b * Math.Sqrt(3.0) / 2.0)), Arg(&_d3, 0.0), xpt);
         }
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3584 /* "~~/" */, 3, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472120 /* "Interior case with ray pointing in -x direction. This time ellipsoid is very wide in the +/- y directions.  Find min." */, 117);
+        Assign(title, 255, _text + 472144 /* "Interior case with ray pointing in -x direction. This time ellipsoid is very wide in the +/- y directions.  Find min." */, 117);
 
         _TestUtil.TCASE(title, 255);
 
@@ -459,7 +459,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EDLIMB(&a, &b, &c, v, limb);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZASRYEL(_text + 470944 /* "MIN" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -469,7 +469,7 @@ public unsafe partial class TSpiceMain
         //
         xang = -(_SpiceLib.PI() / 6.0);
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -486,19 +486,19 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, 0.0), Arg(&_d3, -(Math.Sqrt(3.0) / 2.0)), xpt);
         }
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472240 /* "Interior case with ray pointing in -x direction. This time ellipsoid is very wide in the +/- y directions.  Find max." */, 117);
+        Assign(title, 255, _text + 472264 /* "Interior case with ray pointing in -x direction. This time ellipsoid is very wide in the +/- y directions.  Find max." */, 117);
 
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), v);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), d);
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -509,7 +509,7 @@ public unsafe partial class TSpiceMain
         //
         xang = -Math.Atan((b * Math.Sqrt(3.0) / 2.0) / 1.5);
 
-        _TestUtil._CHCKSD_core(_text + 470952 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
+        _TestUtil._CHCKSD_core(_text + 470976 /* "ANGLE," */, 6, &angle, _text + 3432 /* "~" */, 1, &xang, Arg(&_d1, medtol), ok);
 
         //
         // The expected limb point at which the minimum angular separation
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, 0.5), Arg(&_d2, -(b * Math.Sqrt(3.0) / 2.0)), Arg(&_d3, 0.0), xpt);
         }
 
-        _TestUtil._CHCKAD_core(_text + 470960 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
+        _TestUtil._CHCKAD_core(_text + 470984 /* "EXTPT," */, 6, extpt, _text + 3432 /* "~" */, 1, xpt, Arg(&_i1, 3), Arg(&_d1, sloppy), ok);
 
         //
         // Error cases:
@@ -536,7 +536,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472360 /* "Direction vector is zero vector." */, 32);
+        Assign(title, 255, _text + 472384 /* "Direction vector is zero vector." */, 32);
 
         _TestUtil.TCASE(title, 255);
 
@@ -557,13 +557,13 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EDLIMB(&a, &b, &c, v, limb);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472400 /* "Limb has zero-length semi-minor axis" */, 36);
+        Assign(title, 255, _text + 472424 /* "Limb has zero-length semi-minor axis" */, 36);
 
         _TestUtil.TCASE(title, 255);
 
@@ -573,13 +573,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, Math.Sqrt(3.0)), d);
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 253240 /* "SPICE(INVALIDAXISLENGTH)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472440 /* "Vertex lies in plane of ellipse." */, 32);
+        Assign(title, 255, _text + 472464 /* "Vertex lies in plane of ellipse." */, 32);
 
         limb[3] = 0.0;
         limb[4] = 2.0;
@@ -588,13 +588,13 @@ public unsafe partial class TSpiceMain
         limb[7] = 0.0;
         limb[8] = 0.0;
 
-        _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 122440 /* "SPICE(DEGENERATECASE)" */, 21, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 472480 /* "Unrecognized extremum specifier" */, 31);
+        Assign(title, 255, _text + 472504 /* "Unrecognized extremum specifier" */, 31);
 
         a = 1.0;
         b = 1.0;
@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.EDLIMB(&a, &b, &c, v, limb);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.ZZASRYEL(_text + 472512 /* "MX" */, 2, limb, v, d, &angle, extpt);
+        _SpiceLib.ZZASRYEL(_text + 472536 /* "MX" */, 2, limb, v, d, &angle, extpt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19, ok);
         _TestUtil.T_SUCCESS(ok);
         return;

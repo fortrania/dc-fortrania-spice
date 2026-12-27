@@ -287,7 +287,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 628016 /* "T_BGODAS" */, 8);
+        _SpiceLib.CHKIN(_text + 628040 /* "T_BGODAS" */, 8);
 
         if (pass1_value != 0)
         {
@@ -299,7 +299,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+                _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
                 *pass1 = pass1_value;
                 return;
             }
@@ -314,7 +314,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+            _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -338,7 +338,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+            _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -349,7 +349,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+            _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
             *pass1 = pass1_value;
             return;
         }
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+                _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
                 *pass1 = pass1_value;
                 return;
             }
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+                _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
                 *pass1 = pass1_value;
                 return;
             }
@@ -533,12 +533,12 @@ public unsafe partial class TSpiceMain
                         // We found a "new" data type code. The input file is
                         // probably corrupted.
                         //
-                        _SpiceLib.SETMSG(_text + 628032 /* "In DAS file #; directory record having record number # contains cluster type of #. The valid range is 1-3." */, 106);
+                        _SpiceLib.SETMSG(_text + 628056 /* "In DAS file #; directory record having record number # contains cluster type of #. The valid range is 1-3." */, 106);
                         _SpiceLib.ERRHAN(_text + 1000 /* "#" */, 1, &ihan);
                         _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &dirloc);
                         _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &cltype);
-                        _SpiceLib.SIGERR(_text + 628144 /* "SPICE(DASBADDIRECTORY)" */, 22);
-                        _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+                        _SpiceLib.SIGERR(_text + 628168 /* "SPICE(DASBADDIRECTORY)" */, 22);
+                        _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
                         *pass1 = pass1_value;
                         return;
                     }
@@ -613,7 +613,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DASCLS(&ihan);
 
-        _SpiceLib.CHKOUT(_text + 628016 /* "T_BGODAS" */, 8);
+        _SpiceLib.CHKOUT(_text + 628040 /* "T_BGODAS" */, 8);
         *pass1 = pass1_value;
         return;
     }

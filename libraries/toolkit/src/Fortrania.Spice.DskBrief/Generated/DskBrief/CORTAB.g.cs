@@ -322,9 +322,9 @@ public unsafe partial class DskBriefMain
                 // Write the value to the output table, starting at
                 // index BCOL.
                 //
-                _io.WriteFormatted(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, 1, new(fmt1, 30));
-                _io.Write(dpval);
-                _io.Require(_io.EndWrite());
+                var _writer1 = _io.BeginFormattedWrite(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, 1, new(fmt1, 30));
+                _writer1.Write(dpval);
+                _io.Require(_writer1.End());
 
                 //
                 // Find the offset of the decimal point within the string

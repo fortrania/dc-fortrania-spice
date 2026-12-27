@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TOPEN(_text + 581040 /* "F_ZZRYTREC" */, 10);
+        _TestUtil.TOPEN(_text + 581064 /* "F_ZZRYTREC" */, 10);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581056 /* "Hit case. Zero MARGIN." */, 22);
+        _TestUtil.TCASE(_text + 581080 /* "Hit case. Zero MARGIN." */, 22);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -422,7 +422,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581080 /* "Miss case. Zero MARGIN." */, 23);
+        _TestUtil.TCASE(_text + 581104 /* "Miss case. Zero MARGIN." */, 23);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -571,7 +571,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581104 /* "Hit case. Positive MARGIN." */, 26);
+        _TestUtil.TCASE(_text + 581128 /* "Hit case. Positive MARGIN." */, 26);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -756,7 +756,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581136 /* "Miss case. Positive MARGIN." */, 27);
+        _TestUtil.TCASE(_text + 581160 /* "Miss case. Positive MARGIN." */, 27);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -911,7 +911,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581168 /* "Vertex inside element. Positive MARGIN." */, 39);
+        _TestUtil.TCASE(_text + 581192 /* "Vertex inside element. Positive MARGIN." */, 39);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -1099,7 +1099,7 @@ public unsafe partial class TSpiceMain
         *m = m_value;
         *p = p_value;
         *s = s_value;
-        _TestUtil.TCASE(_text + 581208 /* "Bounds out of order." */, 20);
+        _TestUtil.TCASE(_text + 581232 /* "Bounds out of order." */, 20);
         delta_value = *delta;
         margin_value = *margin;
         c1_value = *c1;
@@ -1144,7 +1144,7 @@ public unsafe partial class TSpiceMain
             *m = m_value;
             *p = p_value;
             *s = s_value;
-            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 581232 /* "SPICE(BADCOORDBOUNDS)" */, 21, ok);
+            _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 581256 /* "SPICE(BADCOORDBOUNDS)" */, 21, ok);
             delta_value = *delta;
             margin_value = *margin;
             c1_value = *c1;

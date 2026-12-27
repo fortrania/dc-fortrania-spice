@@ -236,7 +236,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TOPEN(_text + 492360 /* "F_ZZDASGRC" */, 10);
+        _TestUtil.TOPEN(_text + 492384 /* "F_ZZDASGRC" */, 10);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -253,14 +253,14 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492376 /* "Setup: create supporting kernels." */, 33);
+        _TestUtil.TCASE(_text + 492400 /* "Setup: create supporting kernels." */, 33);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        if (_SpiceLib.EXISTS(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17);
+            _SpiceLib.DELFIL(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -270,7 +270,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _TestUtil.TSTPCK(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17, Arg(&_i1, 1), Arg(&_i2, 0));
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -285,7 +285,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492440 /* "Setup: create tessellated ellipsoid DSK." */, 40);
+        _TestUtil.TCASE(_text + 492464 /* "Setup: create tessellated ellipsoid DSK." */, 40);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -297,9 +297,9 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17))
+        if (_SpiceLib.EXISTS(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
+            _SpiceLib.DELFIL(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -309,7 +309,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -321,7 +321,7 @@ public unsafe partial class TSpiceMain
         //
         // Add a few comments to the DSK.
         //
-        _SpiceLib.DASOPW(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPW(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -330,7 +330,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASAC(handle, Arg(&_i1, 1), _text + 492512 /* "Comment line number one out of one." */, 35);
+        _SpiceLib.DASAC(handle, Arg(&_i1, 1), _text + 492536 /* "Comment line number one out of one." */, 35);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -354,7 +354,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492552 /* "Setup: create non-native version of DSK." */, 40);
+        _TestUtil.TCASE(_text + 492576 /* "Setup: create non-native version of DSK." */, 40);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -383,7 +383,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 492600 /* "Found unexpected native BFF code #." */, 35);
+            _SpiceLib.SETMSG(_text + 492624 /* "Found unexpected native BFF code #." */, 35);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, natbff);
             _SpiceLib.SIGERR(_text + 104296 /* "SPICE(UNSUPPORTEDBFF)" */, 21);
 
@@ -396,9 +396,9 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        if (_SpiceLib.EXISTS(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20))
+        if (_SpiceLib.EXISTS(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20))
         {
-            _SpiceLib.DELFIL(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
+            _SpiceLib.DELFIL(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        T_BINGO(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, _text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, obff);
+        T_BINGO(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, _text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, obff);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -435,12 +435,12 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492664 /* "Open native DSK for read access; read file record." */, 50);
+        _TestUtil.TCASE(_text + 492688 /* "Open native DSK for read access; read file record." */, 50);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -458,8 +458,8 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        Assign(xidw, 8, _text + 492720 /* "DAS/DSK" */, 7);
-        Assign(xifnam, 60, _text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
+        Assign(xidw, 8, _text + 492744 /* "DAS/DSK" */, 7);
+        Assign(xifnam, 60, _text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *xnrsvr = 0;
         *xnrsvc = 0;
         *xncomr = 1;
@@ -522,12 +522,12 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492728 /* "Open NON-native DSK for read access; read file record." */, 54);
+        _TestUtil.TCASE(_text + 492752 /* "Open NON-native DSK for read access; read file record." */, 54);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492784 /* "ZZDASRFR: Invalid file handle" */, 29);
+        _TestUtil.TCASE(_text + 492808 /* "ZZDASRFR: Invalid file handle" */, 29);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -673,7 +673,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492816 /* "Check d.p. records read from native DSK." */, 40);
+        _TestUtil.TCASE(_text + 492840 /* "Check d.p. records read from native DSK." */, 40);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -686,7 +686,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -755,7 +755,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492864 /* "DREC@ record #" */, 14);
+            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -795,7 +795,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492880 /* "Check d.p. records read from native DSK. Use unit-oriented record reader to fetch expected record." */, 98);
+        _TestUtil.TCASE(_text + 492904 /* "Check d.p. records read from native DSK. Use unit-oriented record reader to fetch expected record." */, 98);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -876,7 +876,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492864 /* "DREC@ record #" */, 14);
+            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -916,7 +916,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 492984 /* "Check d.p. records read from non-native DSK." */, 44);
+        _TestUtil.TCASE(_text + 493008 /* "Check d.p. records read from non-native DSK." */, 44);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -924,7 +924,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -993,7 +993,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492864 /* "DREC@ record #" */, 14);
+            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -1033,7 +1033,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493032 /* "Check d.p. records read from non-native DSK, comparing directly to native data." */, 79);
+        _TestUtil.TCASE(_text + 493056 /* "Check d.p. records read from non-native DSK, comparing directly to native data." */, 79);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1041,7 +1041,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the native DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1055,7 +1055,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the non-native DSK for read access as well.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
+        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1123,7 +1123,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 492864 /* "DREC@ record #" */, 14);
+            Assign(label, 40, _text + 492888 /* "DREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -1183,7 +1183,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493112 /* "ZZDASGRD: Invalid file handle" */, 29);
+        _TestUtil.TCASE(_text + 493136 /* "ZZDASGRD: Invalid file handle" */, 29);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1215,7 +1215,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493144 /* "Check integer records read from native DSK." */, 43);
+        _TestUtil.TCASE(_text + 493168 /* "Check integer records read from native DSK." */, 43);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1297,7 +1297,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493192 /* "IREC@ record #" */, 14);
+            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493208 /* "Check integer records read from native DSK.Use unit-oriented record reader to fetch expected record." */, 100);
+        _TestUtil.TCASE(_text + 493232 /* "Check integer records read from native DSK.Use unit-oriented record reader to fetch expected record." */, 100);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1345,7 +1345,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1424,7 +1424,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493192 /* "IREC@ record #" */, 14);
+            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -1464,7 +1464,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493312 /* "Check integer records read from non-native DSK." */, 47);
+        _TestUtil.TCASE(_text + 493336 /* "Check integer records read from non-native DSK." */, 47);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1472,7 +1472,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
+        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1541,7 +1541,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493192 /* "IREC@ record #" */, 14);
+            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -1581,7 +1581,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493360 /* "Check integer records read from non-native DSK, comparing directly to native data." */, 82);
+        _TestUtil.TCASE(_text + 493384 /* "Check integer records read from non-native DSK, comparing directly to native data." */, 82);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1589,7 +1589,7 @@ public unsafe partial class TSpiceMain
         //
         // Get the native DSK's file summary info.
         //
-        _SpiceLib.DASOPR(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
+        _SpiceLib.DASOPR(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17, handle);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1603,7 +1603,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the non-native DSK for read access as well.
         //
-        _SpiceLib.DASOPR(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
+        _SpiceLib.DASOPR(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20, nnhan);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1671,7 +1671,7 @@ public unsafe partial class TSpiceMain
             //
             // We expect an exact match.
             //
-            Assign(label, 40, _text + 493192 /* "IREC@ record #" */, 14);
+            Assign(label, 40, _text + 493216 /* "IREC@ record #" */, 14);
             _SpiceLib.REPMI(label, 40, _text + 1000 /* "#" */, 1, recno, label, 40);
             *b = b_value;
             *nread = nread_value;
@@ -1731,7 +1731,7 @@ public unsafe partial class TSpiceMain
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
-        _TestUtil.TCASE(_text + 493448 /* "ZZDASGRI: Invalid file handle" */, 29);
+        _TestUtil.TCASE(_text + 493472 /* "ZZDASGRI: Invalid file handle" */, 29);
         b_value = *b;
         nread_value = *nread;
         remain_value = *remain;
@@ -1756,9 +1756,9 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        if (_SpiceLib.EXISTS(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17))
+        if (_SpiceLib.EXISTS(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17))
         {
-            _SpiceLib.DELFIL(_text + 492416 /* PCK = "zzdasgrc_test.tpc" */, 17);
+            _SpiceLib.DELFIL(_text + 492440 /* PCK = "zzdasgrc_test.tpc" */, 17);
             *b = b_value;
             *nread = nread_value;
             *remain = remain_value;
@@ -1768,7 +1768,7 @@ public unsafe partial class TSpiceMain
             remain_value = *remain;
         }
 
-        _SpiceLib.UNLOAD(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
+        _SpiceLib.UNLOAD(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1777,7 +1777,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DELFIL(_text + 492488 /* DSK = "zzdasgrc_test.bds" */, 17);
+        _SpiceLib.DELFIL(_text + 492512 /* DSK = "zzdasgrc_test.bds" */, 17);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1786,7 +1786,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.UNLOAD(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
+        _SpiceLib.UNLOAD(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;
@@ -1795,7 +1795,7 @@ public unsafe partial class TSpiceMain
         nread_value = *nread;
         remain_value = *remain;
 
-        _SpiceLib.DELFIL(_text + 492640 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
+        _SpiceLib.DELFIL(_text + 492664 /* NNDSK = "nn_zzdasgrc_test.bds" */, 20);
         *b = b_value;
         *nread = nread_value;
         *remain = remain_value;

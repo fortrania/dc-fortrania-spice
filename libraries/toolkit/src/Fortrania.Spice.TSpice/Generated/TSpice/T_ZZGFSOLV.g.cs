@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     public void T_ZZGFSOLV(double* et, int* in_con, double* val, double* ivbeg, double* ivend, int* nval)
     {
         byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 637720 /* "T_ZZGFSOLV" */, 10);
+        _SpiceLib.CHKIN(_text + 637744 /* "T_ZZGFSOLV" */, 10);
         _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 637720 /* "T_ZZGFSOLV" */, 10);
+        _SpiceLib.CHKOUT(_text + 637744 /* "T_ZZGFSOLV" */, 10);
 
         return;
     }

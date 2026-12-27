@@ -390,9 +390,9 @@ public unsafe partial class SpiceLib
             int _last2 = nitms;
             for (i = 1; i <= _last2; i += 1)
             {
-                _io.WriteFormatted(ProgramUnits.WRENCI.Value, unit_value, "(A)"u8);
-                _io.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(work + (i - 1) * 64, length[i - 1]).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-                iostat = _io.EndWrite();
+                var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCI.Value, unit_value, "(A)"u8);
+                _writer1.Write(Concat(_s1, 66).Add(_text + 480 /* "'" */, 1).Add(work + (i - 1) * 64, length[i - 1]).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+                iostat = _writer1.End();
 
                 //
                 // Check to see if we got a write error, IOSTAT .NE. 0.

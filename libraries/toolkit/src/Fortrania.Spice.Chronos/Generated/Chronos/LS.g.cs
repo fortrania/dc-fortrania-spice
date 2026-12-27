@@ -333,7 +333,7 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12352 /* "LS" */, 2);
+            _SpiceLib.CHKIN(_text + 12344 /* "LS" */, 2);
         }
 
         //
@@ -400,7 +400,7 @@ public unsafe partial class ChronosMain
         //
         _SpiceLib.RECLAT(pos, &radius, &ls, &lat);
 
-        _SpiceLib.CHKOUT(_text + 12352 /* "LS" */, 2);
+        _SpiceLib.CHKOUT(_text + 12344 /* "LS" */, 2);
         return ls;
     }
 

@@ -218,7 +218,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 627704 /* "T_BGODAF" */, 8);
+            _SpiceLib.CHKIN(_text + 627728 /* "T_BGODAF" */, 8);
         }
 
         //
@@ -241,9 +241,9 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.DAFCLS(&inhan);
             _TestUtil.KILFIL(oname, oname_len);
-            _SpiceLib.SETMSG(_text + 627720 /* "Unable to find file record." */, 27);
-            _SpiceLib.SIGERR(_text + 627752 /* "SPICE(DAFREADFAILURE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+            _SpiceLib.SETMSG(_text + 627744 /* "Unable to find file record." */, 27);
+            _SpiceLib.SIGERR(_text + 627776 /* "SPICE(DAFREADFAILURE)" */, 21);
+            _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
             return;
         }
 
@@ -264,33 +264,33 @@ public unsafe partial class TSpiceMain
         int _last1 = (fward - 1);
         for (i = 2; i <= _last1; i += 1)
         {
-            _io.ReadUnformatted(ProgramUnits.T_BGODAF.Value, inunit, record: i);
-            _io.Get(crec, 1024, 1);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.T_BGODAF.Value, inunit, record: i);
+            _reader1.Read(crec, 1024, 1);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
                 _SpiceLib.DAFCLS(&inhan);
                 _TestUtil.KILFIL(oname, oname_len);
-                _SpiceLib.SETMSG(_text + 627776 /* "Unable to read comment record, #." */, 33);
+                _SpiceLib.SETMSG(_text + 627800 /* "Unable to read comment record, #." */, 33);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 627752 /* "SPICE(DAFREADFAILURE)" */, 21);
-                _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+                _SpiceLib.SIGERR(_text + 627776 /* "SPICE(DAFREADFAILURE)" */, 21);
+                _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
                 return;
             }
 
-            _io.WriteUnformatted(ProgramUnits.T_BGODAF.Value, unit, record: i);
-            _io.Put(crec, 1024, 1);
-            iostat = _io.EndWrite();
+            var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.T_BGODAF.Value, unit, record: i);
+            _writer2.Write(crec, 1024, 1);
+            iostat = _writer2.End();
 
             if (iostat != 0)
             {
                 _SpiceLib.DAFCLS(&inhan);
                 _TestUtil.KILFIL(oname, oname_len);
-                _SpiceLib.SETMSG(_text + 627816 /* "Unable to write comment record, #." */, 34);
+                _SpiceLib.SETMSG(_text + 627840 /* "Unable to write comment record, #." */, 34);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 627856 /* "SPICE(DAFWRITEFAILURE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+                _SpiceLib.SIGERR(_text + 627880 /* "SPICE(DAFWRITEFAILURE)" */, 22);
+                _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
                 return;
             }
         }
@@ -318,10 +318,10 @@ public unsafe partial class TSpiceMain
                 {
                     _SpiceLib.DAFCLS(&inhan);
                     _TestUtil.KILFIL(oname, oname_len);
-                    _SpiceLib.SETMSG(_text + 627880 /* "Unable to read summary record, #." */, 33);
+                    _SpiceLib.SETMSG(_text + 627904 /* "Unable to read summary record, #." */, 33);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                    _SpiceLib.SIGERR(_text + 627752 /* "SPICE(DAFREADFAILURE)" */, 21);
-                    _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+                    _SpiceLib.SIGERR(_text + 627776 /* "SPICE(DAFREADFAILURE)" */, 21);
+                    _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
                     return;
                 }
 
@@ -334,33 +334,33 @@ public unsafe partial class TSpiceMain
                 //
                 i = i + 1;
 
-                _io.ReadUnformatted(ProgramUnits.T_BGODAF.Value, inunit, record: i);
-                _io.Get(crec, 1024, 1);
-                iostat = _io.EndRead();
+                var _reader3 = _io.BeginUnformattedRead(ProgramUnits.T_BGODAF.Value, inunit, record: i);
+                _reader3.Read(crec, 1024, 1);
+                iostat = _reader3.End();
 
                 if (iostat != 0)
                 {
                     _SpiceLib.DAFCLS(&inhan);
                     _TestUtil.KILFIL(oname, oname_len);
-                    _SpiceLib.SETMSG(_text + 627920 /* "Unable to read name record, #." */, 30);
+                    _SpiceLib.SETMSG(_text + 627944 /* "Unable to read name record, #." */, 30);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                    _SpiceLib.SIGERR(_text + 627752 /* "SPICE(DAFREADFAILURE)" */, 21);
-                    _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+                    _SpiceLib.SIGERR(_text + 627776 /* "SPICE(DAFREADFAILURE)" */, 21);
+                    _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
                     return;
                 }
 
-                _io.WriteUnformatted(ProgramUnits.T_BGODAF.Value, unit, record: i);
-                _io.Put(crec, 1024, 1);
-                iostat = _io.EndWrite();
+                var _writer4 = _io.BeginUnformattedWrite(ProgramUnits.T_BGODAF.Value, unit, record: i);
+                _writer4.Write(crec, 1024, 1);
+                iostat = _writer4.End();
 
                 if (iostat != 0)
                 {
                     _SpiceLib.DAFCLS(&inhan);
                     _TestUtil.KILFIL(oname, oname_len);
-                    _SpiceLib.SETMSG(_text + 627952 /* "Unable to write name record, #." */, 31);
+                    _SpiceLib.SETMSG(_text + 627976 /* "Unable to write name record, #." */, 31);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                    _SpiceLib.SIGERR(_text + 627856 /* "SPICE(DAFWRITEFAILURE)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+                    _SpiceLib.SIGERR(_text + 627880 /* "SPICE(DAFWRITEFAILURE)" */, 22);
+                    _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
                     return;
                 }
             }
@@ -376,10 +376,10 @@ public unsafe partial class TSpiceMain
                 {
                     _SpiceLib.DAFCLS(&inhan);
                     _TestUtil.KILFIL(oname, oname_len);
-                    _SpiceLib.SETMSG(_text + 627984 /* "Unable to read data record, #." */, 30);
+                    _SpiceLib.SETMSG(_text + 628008 /* "Unable to read data record, #." */, 30);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                    _SpiceLib.SIGERR(_text + 627752 /* "SPICE(DAFREADFAILURE)" */, 21);
-                    _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+                    _SpiceLib.SIGERR(_text + 627776 /* "SPICE(DAFREADFAILURE)" */, 21);
+                    _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
                     return;
                 }
 
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
             _io.Require(_io.Close(ProgramUnits.T_BGODAF.Value, unit));
         }
 
-        _SpiceLib.CHKOUT(_text + 627704 /* "T_BGODAF" */, 8);
+        _SpiceLib.CHKOUT(_text + 627728 /* "T_BGODAF" */, 8);
         return;
     }
 

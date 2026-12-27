@@ -229,12 +229,12 @@ public unsafe partial class TSpiceMain
             if (_SpiceLib.EQSTR(kind, kind_len, _text + 117008 /* "TOTAL" */, 5))
             {
                 _SpiceLib.DPFMT(Arg(&_d1, secs - secs0_value), _text + 125592 /* "xxxxxx.xxx" */, 10, hword, 32);
-                _SpiceLib.TOSTDO(Concat(_s1, 92).Add(hline, 50).Add(_text + 632824 /* ": elapsed " */, 10).Add(hword, 32).End(&_i1), _i1);
+                _SpiceLib.TOSTDO(Concat(_s1, 92).Add(hline, 50).Add(_text + 632848 /* ": elapsed " */, 10).Add(hword, 32).End(&_i1), _i1);
             }
             else
             {
                 _SpiceLib.DPFMT(Arg(&_d1, secs - secsp_value), _text + 125592 /* "xxxxxx.xxx" */, 10, hword, 32);
-                _SpiceLib.TOSTDO(Concat(_s1, 92).Add(hline, 50).Add(_text + 632824 /* ": elapsed " */, 10).Add(hword, 32).End(&_i1), _i1);
+                _SpiceLib.TOSTDO(Concat(_s1, 92).Add(hline, 50).Add(_text + 632848 /* ": elapsed " */, 10).Add(hword, 32).End(&_i1), _i1);
             }
         }
 

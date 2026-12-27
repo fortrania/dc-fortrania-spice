@@ -139,9 +139,9 @@ public unsafe partial class TSpiceMain
 
 
         byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 635360 /* "T_SOLVX" */, 7);
+        _SpiceLib.CHKIN(_text + 635384 /* "T_SOLVX" */, 7);
         _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 635360 /* "T_SOLVX" */, 7);
+        _SpiceLib.CHKOUT(_text + 635384 /* "T_SOLVX" */, 7);
 
         return;
     }

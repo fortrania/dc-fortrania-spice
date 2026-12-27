@@ -443,7 +443,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+            _SpiceLib.CHKIN(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
         }
 
         //
@@ -455,7 +455,7 @@ public unsafe partial class TSpiceMain
             *lt = 0.0;
 
             _SpiceLib.CLEARD(Arg(&_i1, 6), state);
-            _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+            _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
             return;
         }
 
@@ -522,16 +522,16 @@ public unsafe partial class TSpiceMain
         {
             if (_SpiceLib.FRSTNP(@ref, ref_len) > 0)
             {
-                _SpiceLib.SETMSG(_text + 627080 /* "The string supplied to specify the reference frame, ('#') contains non-printing characters.  The two most common causes for this kind of error are: 1. an error in the call to SPKGEO_S; 2. an uninitialized variable. " */, 215);
+                _SpiceLib.SETMSG(_text + 627104 /* "The string supplied to specify the reference frame, ('#') contains non-printing characters.  The two most common causes for this kind of error are: 1. an error in the call to SPKGEO_S; 2. an uninitialized variable. " */, 215);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, @ref, ref_len);
             }
             else if (IsEqual(@ref, ref_len, _text + 1072 /* " " */, 1))
             {
-                _SpiceLib.SETMSG(_text + 626552 /* "The string supplied to specify the reference frame is blank.  The most common cause for this kind of error is an uninitialized variable. " */, 137);
+                _SpiceLib.SETMSG(_text + 626576 /* "The string supplied to specify the reference frame is blank.  The most common cause for this kind of error is an uninitialized variable. " */, 137);
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 626696 /* "The string supplied to specify the reference frame was '#'.  This frame is not recognized. Possible causes for this error are: 1. failure to load the frame definition into the kernel pool; 2. An out-of-date edition of the toolkit. " */, 231);
+                _SpiceLib.SETMSG(_text + 626720 /* "The string supplied to specify the reference frame was '#'.  This frame is not recognized. Possible causes for this error are: 1. failure to load the frame definition into the kernel pool; 2. An out-of-date edition of the toolkit. " */, 231);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, @ref, ref_len);
             }
 
@@ -539,7 +539,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                 return;
             }
         }
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                    _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                     return;
                 }
             }
@@ -657,7 +657,7 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                            _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                             return;
                         }
 
@@ -674,7 +674,7 @@ public unsafe partial class TSpiceMain
                     //
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                        _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                         return;
                     }
                 }
@@ -805,7 +805,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                        _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                         return;
                     }
 
@@ -820,7 +820,7 @@ public unsafe partial class TSpiceMain
                 //
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                    _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                     return;
                 }
 
@@ -845,7 +845,7 @@ public unsafe partial class TSpiceMain
 
             if (found != 0)
             {
-                _SpiceLib.PREFIX(_text + 626928 /* "# (" */, 3, Arg(&_i1, 0), tname, 40);
+                _SpiceLib.PREFIX(_text + 626952 /* "# (" */, 3, Arg(&_i1, 0), tname, 40);
                 _SpiceLib.SUFFIX(_text + 116568 /* ")" */, 1, Arg(&_i1, 0), tname, 40);
                 _SpiceLib.REPMI(tname, 40, _text + 1000 /* "#" */, 1, targ, tname, 40);
             }
@@ -859,7 +859,7 @@ public unsafe partial class TSpiceMain
 
             if (found != 0)
             {
-                _SpiceLib.PREFIX(_text + 626928 /* "# (" */, 3, Arg(&_i1, 0), oname, 40);
+                _SpiceLib.PREFIX(_text + 626952 /* "# (" */, 3, Arg(&_i1, 0), oname, 40);
                 _SpiceLib.SUFFIX(_text + 116568 /* ")" */, 1, Arg(&_i1, 0), oname, 40);
                 _SpiceLib.REPMI(oname, 40, _text + 1000 /* "#" */, 1, obs, oname, 40);
                 obs_value = *obs;
@@ -870,14 +870,14 @@ public unsafe partial class TSpiceMain
                 obs_value = *obs;
             }
 
-            _SpiceLib.SETMSG(_text + 626936 /* "Insufficient ephemeris data has been loaded to compute the state of TARG relative to OBS at the ephemeris epoch #. " */, 115);
+            _SpiceLib.SETMSG(_text + 626960 /* "Insufficient ephemeris data has been loaded to compute the state of TARG relative to OBS at the ephemeris epoch #. " */, 115);
 
             _SpiceLib.ETCAL(et, tstring, 80);
-            _SpiceLib.ERRCH(_text + 485440 /* "TARG" */, 4, tname, 40);
-            _SpiceLib.ERRCH(_text + 627056 /* "OBS" */, 3, oname, 40);
+            _SpiceLib.ERRCH(_text + 485464 /* "TARG" */, 4, tname, 40);
+            _SpiceLib.ERRCH(_text + 627080 /* "OBS" */, 3, oname, 40);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, tstring, 80);
             _SpiceLib.SIGERR(_text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20);
-            _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+            _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
             return;
         }
 
@@ -945,7 +945,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                    _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                     return;
                 }
 
@@ -985,7 +985,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                    _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                     return;
                 }
 
@@ -1019,7 +1019,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                 return;
             }
 
@@ -1054,7 +1054,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+                _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
                 return;
             }
 
@@ -1064,7 +1064,7 @@ public unsafe partial class TSpiceMain
 
         *lt = _SpiceLib.VNORM(state) / _SpiceLib.CLIGHT();
 
-        _SpiceLib.CHKOUT(_text + 627064 /* RNAME = "SPKGEO_S" */, 8);
+        _SpiceLib.CHKOUT(_text + 627088 /* RNAME = "SPKGEO_S" */, 8);
         return;
     }
 

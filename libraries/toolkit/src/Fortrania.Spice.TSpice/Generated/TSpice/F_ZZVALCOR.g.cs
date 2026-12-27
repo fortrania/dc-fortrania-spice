@@ -39,12 +39,12 @@ public unsafe partial class TSpiceMain
         Assign(corlst, 80, _text + 179936 /* "None" */, 4);
         Assign(corlst + 80, 80, _text + 251392 /* "lT" */, 2);
         Assign(corlst + 160, 80, _text + 327016 /* "Xlt" */, 3);
-        Assign(corlst + 240, 80, _text + 623880 /* "lt + s" */, 6);
-        Assign(corlst + 320, 80, _text + 623888 /* "XLt + S" */, 7);
+        Assign(corlst + 240, 80, _text + 623904 /* "lt + s" */, 6);
+        Assign(corlst + 320, 80, _text + 623912 /* "XLt + S" */, 7);
         Assign(corlst + 400, 80, _text + 236128 /* "Cn" */, 2);
-        Assign(corlst + 480, 80, _text + 521456 /* "xCn" */, 3);
-        Assign(corlst + 560, 80, _text + 623896 /* "cN  +  s" */, 8);
-        Assign(corlst + 640, 80, _text + 623912 /* "xCN +  S" */, 8);
+        Assign(corlst + 480, 80, _text + 521480 /* "xCn" */, 3);
+        Assign(corlst + 560, 80, _text + 623920 /* "cN  +  s" */, 8);
+        Assign(corlst + 640, 80, _text + 623936 /* "xCN +  S" */, 8);
         _state_F_ZZVALCOR = _state;
         return _state;
     }
@@ -192,7 +192,7 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 623928 /* "F_ZZVALCOR" */, 10);
+        _TestUtil.TOPEN(_text + 623952 /* "F_ZZVALCOR" */, 10);
         i_value = *i;
 
         // *********************************************************************
@@ -205,7 +205,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 623944 /* "Reject stellar aberration correction without light time correction" */, 66);
+        _TestUtil.TCASE(_text + 623968 /* "Reject stellar aberration correction without light time correction" */, 66);
         i_value = *i;
 
         _SpiceLib.ZZVALCOR(_text + 141688 /* "S" */, 1, attblk);
@@ -214,7 +214,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624016 /* " s" */, 2, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624040 /* " s" */, 2, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
@@ -226,13 +226,13 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624024 /* " + s" */, 4, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624048 /* " + s" */, 4, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624032 /* " + S" */, 4, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624056 /* " + S" */, 4, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
@@ -243,7 +243,7 @@ public unsafe partial class TSpiceMain
         //
 
         *i = i_value;
-        _TestUtil.TCASE(_text + 624040 /* "Reject relativistic light time correction" */, 41);
+        _TestUtil.TCASE(_text + 624064 /* "Reject relativistic light time correction" */, 41);
         i_value = *i;
 
         _SpiceLib.ZZVALCOR(_text + 215920 /* "RLT" */, 3, attblk);
@@ -252,31 +252,31 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624088 /* " rlT" */, 4, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624112 /* " rlT" */, 4, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624096 /* "xRLT" */, 4, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624120 /* "xRLT" */, 4, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624104 /* " XrlT" */, 5, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624128 /* " XrlT" */, 5, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624112 /* "RLT + S" */, 7, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624136 /* "RLT + S" */, 7, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
         i_value = *i;
 
-        _SpiceLib.ZZVALCOR(_text + 624120 /* "xRLT + s" */, 8, attblk);
+        _SpiceLib.ZZVALCOR(_text + 624144 /* "xRLT + s" */, 8, attblk);
 
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 6360 /* "SPICE(INVALIDOPTION)" */, 20, ok);
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         // ---- Case -------------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 624136 /* "Check attribute block for each normal aberration correction flag." */, 65);
+        _TestUtil.TCASE(_text + 624160 /* "Check attribute block for each normal aberration correction flag." */, 65);
         i_value = *i;
 
         for (i_value = 1; i_value <= maxcor; i_value += 1)
@@ -317,7 +317,7 @@ public unsafe partial class TSpiceMain
             //
             // Set the expected geometric element.
             //
-            xatblk[0] = _SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624208 /* "*NONE*" */, 6, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+            xatblk[0] = _SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624232 /* "*NONE*" */, 6, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
 
             //
             // Set the expected transmission element.
@@ -327,18 +327,18 @@ public unsafe partial class TSpiceMain
             //
             // Set the expected stellar aberration element.
             //
-            xatblk[2] = _SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624216 /* "*+*S*" */, 5, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+            xatblk[2] = _SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624240 /* "*+*S*" */, 5, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
 
             //
             // Set the expected relativistic correction element.
             //
-            xatblk[5] = _SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624224 /* "*RLT*" */, 5, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
+            xatblk[5] = _SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624248 /* "*RLT*" */, 5, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1) ? 1 : 0;
 
             //
             // Set the expected light time and converted Newtonian
             // elements.
             //
-            if (_SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624232 /* "*LT*" */, 4, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1))
+            if (_SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624256 /* "*LT*" */, 4, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1))
             {
                 //
                 // The light time element should be set; the converged
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
                 xatblk[1] = 1;
                 xatblk[3] = 0;
             }
-            else if (_SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624240 /* "*CN*" */, 4, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1))
+            else if (_SpiceLib.MATCHI(corlst + (i_value - 1) * 80, 80, _text + 624264 /* "*CN*" */, 4, _text + 84000 /* "*" */, 1, _text + 8008 /* "?" */, 1))
             {
                 xatblk[1] = 1;
                 xatblk[3] = 1;
@@ -365,7 +365,7 @@ public unsafe partial class TSpiceMain
             {
                 Assign(qname, 80, corlst + (i_value - 1) * 80, 80);
                 _SpiceLib.SUFFIX(_text + 146040 /* "/" */, 1, Arg(&_i1, 0), qname, 80);
-                _SpiceLib.SUFFIX(_text + 624248 /* "attblk elt. #" */, 13, Arg(&_i1, 1), qname, 80);
+                _SpiceLib.SUFFIX(_text + 624272 /* "attblk elt. #" */, 13, Arg(&_i1, 1), qname, 80);
                 *i = i_value;
                 _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
                 i_value = *i;

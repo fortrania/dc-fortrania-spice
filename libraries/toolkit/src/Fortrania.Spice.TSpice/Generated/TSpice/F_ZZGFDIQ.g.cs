@@ -205,7 +205,7 @@ public unsafe partial class TSpiceMain
         //
         *stepsz = stepsz_value;
         *i = i_value;
-        _TestUtil.TOPEN(_text + 516808 /* "F_ZZGFDIQ" */, 9);
+        _TestUtil.TOPEN(_text + 516832 /* "F_ZZGFDIQ" */, 9);
         et0_value = *et0;
         stepsz_value = *stepsz;
         i_value = *i;
@@ -231,7 +231,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 516824 /* SPK = "zzgfdiq.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 516848 /* SPK = "zzgfdiq.bsp" */, 11, Arg(&_i1, 1), handle);
         *stepsz = stepsz_value;
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -313,7 +313,7 @@ public unsafe partial class TSpiceMain
         stepsz_value = *stepsz;
         i_value = *i;
 
-        Assign(timstr, 50, _text + 516840 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et);
         *stepsz = stepsz_value;
         *i = i_value;
@@ -340,7 +340,7 @@ public unsafe partial class TSpiceMain
         // Check values returned by ZZGFDIQ entry points for each aberration
         // correction and a variety of times.
         //
-        Assign(timstr, 50, _text + 516840 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et0);
         et0_value = *et0;
         *stepsz = stepsz_value;
@@ -381,7 +381,7 @@ public unsafe partial class TSpiceMain
                 // ---- Case -------------------------------------------------------------
                 //
 
-                Assign(title, 80, _text + 516856 /* "ZZGFDIQ: check #-# distance. ABCORR = #." */, 40);
+                Assign(title, 80, _text + 516880 /* "ZZGFDIQ: check #-# distance. ABCORR = #." */, 40);
                 _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, obsrvr, title, 80);
                 _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, target, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
@@ -441,7 +441,7 @@ public unsafe partial class TSpiceMain
         stepsz_value = *stepsz;
         i_value = *i;
 
-        _SpiceLib.DELFIL(_text + 516824 /* SPK = "zzgfdiq.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 516848 /* SPK = "zzgfdiq.bsp" */, 11);
         *stepsz = stepsz_value;
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

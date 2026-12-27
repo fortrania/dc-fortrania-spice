@@ -399,9 +399,9 @@ public unsafe partial class SpiceLib
         //
         *rec = 2;
 
-        _io.ReadUnformatted(ProgramUnits.SPCRFL.Value, *dafu, record: *rec);
-        _io.Get(record, 1000, 1);
-        *iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: *rec);
+        _reader1.Read(record, 1000, 1);
+        *iostat = _reader1.End();
 
         if (*iostat != 0)
         {
@@ -844,9 +844,9 @@ public unsafe partial class SpiceLib
             //
             // All clear to read the record.
             //
-            _io.ReadUnformatted(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
-            _io.Get(record, 1000, 1);
-            iostat_value = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
+            _reader2.Read(record, 1000, 1);
+            iostat_value = _reader2.End();
 
             if (iostat_value != 0)
             {
@@ -974,9 +974,9 @@ public unsafe partial class SpiceLib
             //
             // All clear to read the record.
             //
-            _io.ReadUnformatted(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
-            _io.Get(record, 1000, 1);
-            iostat_value = _io.EndRead();
+            var _reader3 = _io.BeginUnformattedRead(ProgramUnits.SPCRFL.Value, *dafu, record: rec_value);
+            _reader3.Read(record, 1000, 1);
+            iostat_value = _reader3.End();
 
             if (iostat_value != 0)
             {

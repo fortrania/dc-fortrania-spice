@@ -351,19 +351,19 @@ public unsafe partial class SpiceLib
         // Write the file record components out to the first record of the
         // file.
         //
-        _io.WriteUnformatted(ProgramUnits.ZZDAFNFR.Value, *lun, record: 1);
-        _io.Put(locidw, 8, 1);
-        _io.Put(nd, 4, 4);
-        _io.Put(ni, 4, 4);
-        _io.Put(locifn, 60, 1);
-        _io.Put(fward, 4, 4);
-        _io.Put(bward, 4, 4);
-        _io.Put(free, 4, 4);
-        _io.Put(locfmt, 8, 1);
-        _io.Put(prenul, 603, 1);
-        _io.Put(ftpstr, 28, 1);
-        _io.Put(pstnul, 297, 1);
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.ZZDAFNFR.Value, *lun, record: 1);
+        _writer1.Write(locidw, 8, 1);
+        _writer1.Write(nd, 4, 4);
+        _writer1.Write(ni, 4, 4);
+        _writer1.Write(locifn, 60, 1);
+        _writer1.Write(fward, 4, 4);
+        _writer1.Write(bward, 4, 4);
+        _writer1.Write(free, 4, 4);
+        _writer1.Write(locfmt, 8, 1);
+        _writer1.Write(prenul, 603, 1);
+        _writer1.Write(ftpstr, 28, 1);
+        _writer1.Write(pstnul, 297, 1);
+        iostat = _writer1.End();
 
         //
         // Check IOSTAT for errors.

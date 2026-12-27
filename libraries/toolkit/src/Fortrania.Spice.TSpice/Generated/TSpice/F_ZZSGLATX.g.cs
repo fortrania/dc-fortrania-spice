@@ -221,12 +221,12 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 584424 /* "F_ZZSGLATX" */, 10);
+        _TestUtil.TOPEN(_text + 584448 /* "F_ZZSGLATX" */, 10);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584440 /* "Tangent case: segment parallel to X-Y plane, Z>0" */, 48);
+        _TestUtil.TCASE(_text + 584464 /* "Tangent case: segment parallel to X-Y plane, Z>0" */, 48);
 
         sq2 = Math.Sqrt(2.0);
         sq22 = sq2 / 2.0;
@@ -242,11 +242,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude occurs at an endpoint, but which one is
@@ -260,19 +260,19 @@ public unsafe partial class TSpiceMain
             xminp[1] = -xminp[1];
         }
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude has sine = 1/2, so the latitude is 30 deg.
         //
         xminlt = _SpiceLib.PI() / 6;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584528 /* "Tangent case: segment parallel to X-Y plane, Z>0, segment max Y is at X-Z plane." */, 80);
+        _TestUtil.TCASE(_text + 584552 /* "Tangent case: segment parallel to X-Y plane, Z>0, segment max Y is at X-Z plane." */, 80);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -sq2), Arg(&_d3, 1.0), p1);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), p2);
@@ -285,11 +285,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude occurs at the endpoint where Y is
@@ -297,19 +297,19 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VEQU(p1, xminp);
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude has sine = 1/2, so the latitude is 30 deg.
         //
         xminlt = _SpiceLib.PI() / 6;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584616 /* "Tangent case: segment parallel to X-Y plane, Z>0, segment min Y is at X-Z plane." */, 80);
+        _TestUtil.TCASE(_text + 584640 /* "Tangent case: segment parallel to X-Y plane, Z>0, segment min Y is at X-Z plane." */, 80);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), p1);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), &sq2, Arg(&_d2, 1.0), p2);
@@ -323,11 +323,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude occurs at the endpoint where Y is
@@ -335,14 +335,14 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VEQU(p2, xminp);
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude has sine = 1/2, so the latitude is 30 deg.
         //
         xminlt = _SpiceLib.PI() / 6;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
         // generates new segments in the same tangent plane. Try such
         // a case.
         //
-        _TestUtil.TCASE(_text + 584704 /* "Tangent case: segment non parallel to X-Y plane, Z>0, segment min Y is negative." */, 80);
+        _TestUtil.TCASE(_text + 584728 /* "Tangent case: segment non parallel to X-Y plane, Z>0, segment min Y is negative." */, 80);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -sq2), Arg(&_d3, 1.0), p1);
 
@@ -367,11 +367,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VLCOM(Arg(&_d1, 0.5), p1, Arg(&_d2, 0.5), p2, xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude will occur at the endpoint at which Y
@@ -379,19 +379,19 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VEQU(p1, xminp);
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude has sine = 1/2, so the latitude is 30 deg.
         //
         xminlt = _SpiceLib.PI() / 6;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584528 /* "Tangent case: segment parallel to X-Y plane, Z>0, segment max Y is at X-Z plane." */, 80);
+        _TestUtil.TCASE(_text + 584552 /* "Tangent case: segment parallel to X-Y plane, Z>0, segment max Y is at X-Z plane." */, 80);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -sq2), Arg(&_d3, 1.0), p1);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), p2);
@@ -404,11 +404,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude occurs at the endpoint where Y is
@@ -416,19 +416,19 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VEQU(p1, xminp);
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude has sine = 1/2, so the latitude is 30 deg.
         //
         xminlt = _SpiceLib.PI() / 6;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584792 /* "Tangent *miss* case: segment parallel to X-Y plane, Z>0, segment max Y < 0." */, 75);
+        _TestUtil.TCASE(_text + 584816 /* "Tangent *miss* case: segment parallel to X-Y plane, Z>0, segment max Y < 0." */, 75);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -2.0), Arg(&_d3, 1.0), p1);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -sq2), Arg(&_d3, 1.0), p2);
@@ -441,11 +441,11 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VEQU(p2, xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         xmaxlt = _SpiceLib.PI() / 6;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude occurs at the endpoint where Y is
@@ -453,19 +453,19 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VEQU(p1, xminp);
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude has sine = 1/sqrt(6).
         //
         xminlt = Math.Asin(1.0 / Math.Sqrt(6.0));
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584872 /* "P2 = 2 * P1" */, 11);
+        _TestUtil.TCASE(_text + 584896 /* "P2 = 2 * P1" */, 11);
 
         _SpiceLib.VPACK(&sq22, Arg(&_d1, -sq22), Arg(&_d2, 1.0), p1);
         _SpiceLib.VSCL(Arg(&_d1, 2.0), p1, p2);
@@ -514,16 +514,16 @@ public unsafe partial class TSpiceMain
         //
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         xminlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584888 /* "P2 = - P1" */, 9);
+        _TestUtil.TCASE(_text + 584912 /* "P2 = - P1" */, 9);
 
         _SpiceLib.VPACK(&sq22, Arg(&_d1, -sq22), Arg(&_d2, 1.0), p1);
         _SpiceLib.VMINUS(p1, p2);
@@ -573,16 +573,16 @@ public unsafe partial class TSpiceMain
         //
         xmaxlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         xminlt = -(_SpiceLib.PI() / 4);
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584904 /* "Segment is in X-Y plane." */, 24);
+        _TestUtil.TCASE(_text + 584928 /* "Segment is in X-Y plane." */, 24);
 
         _SpiceLib.VPACK(&sq22, Arg(&_d1, -sq22), Arg(&_d2, 0.0), p1);
         _SpiceLib.VPACK(&sq22, &sq22, Arg(&_d1, 0.0), p2);
@@ -631,16 +631,16 @@ public unsafe partial class TSpiceMain
         //
         xmaxlt = 0.0;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         xminlt = 0.0;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584936 /* "Segment is contained in +Z axis" */, 31);
+        _TestUtil.TCASE(_text + 584960 /* "Segment is contained in +Z axis" */, 31);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), p2);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 2.0), p1);
@@ -689,16 +689,16 @@ public unsafe partial class TSpiceMain
         //
         xmaxlt = _SpiceLib.PI() / 2;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         xminlt = _SpiceLib.PI() / 2;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584968 /* "Segment is contained in -Z axis" */, 31);
+        _TestUtil.TCASE(_text + 584992 /* "Segment is contained in -Z axis" */, 31);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), p1);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -2.0), p2);
@@ -747,16 +747,16 @@ public unsafe partial class TSpiceMain
         //
         xmaxlt = -(_SpiceLib.PI() / 2);
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         xminlt = -(_SpiceLib.PI() / 2);
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585000 /* "Segment intersects but is not contained in +Z axis" */, 50);
+        _TestUtil.TCASE(_text + 585024 /* "Segment intersects but is not contained in +Z axis" */, 50);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), p2);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), p1);
@@ -769,7 +769,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), xmaxp);
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The minimum latitude will be found at one of the
@@ -782,26 +782,26 @@ public unsafe partial class TSpiceMain
             xminp[0] = -xminp[0];
         }
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // Latitude is pi/2 at the maximum.
         //
         xmaxlt = _SpiceLib.PI() / 2;
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         //
         // Latitude is pi/4 at the minimum.
         //
         xminlt = _SpiceLib.PI() / 4;
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585056 /* "Segment intersects but is not contained in -Z axis" */, 50);
+        _TestUtil.TCASE(_text + 585080 /* "Segment intersects but is not contained in -Z axis" */, 50);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), p2);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), p1);
@@ -814,7 +814,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), xminp);
 
-        _TestUtil._CHCKAD_core(_text + 584512 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584536 /* "MINP" */, 4, minp, _text + 3584 /* "~~/" */, 3, xminp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // The maximum latitude will be found at one of the
@@ -827,21 +827,21 @@ public unsafe partial class TSpiceMain
             xmaxp[0] = -xmaxp[0];
         }
 
-        _TestUtil._CHCKAD_core(_text + 584496 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKAD_core(_text + 584520 /* "MAXP" */, 4, maxp, _text + 3584 /* "~~/" */, 3, xmaxp, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
 
         //
         // Latitude is -pi/2 at the minimum.
         //
         xminlt = -(_SpiceLib.PI() / 2);
 
-        _TestUtil._CHCKSD_core(_text + 584520 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584544 /* "MINLAT" */, 6, &minlat, _text + 3432 /* "~" */, 1, &xminlt, Arg(&_d1, vtight), ok);
 
         //
         // Latitude is -pi/4 at the maximum.
         //
         xmaxlt = -(_SpiceLib.PI() / 4);
 
-        _TestUtil._CHCKSD_core(_text + 584504 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 584528 /* "MAXLAT" */, 6, &maxlat, _text + 3432 /* "~" */, 1, &xmaxlt, Arg(&_d1, vtight), ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

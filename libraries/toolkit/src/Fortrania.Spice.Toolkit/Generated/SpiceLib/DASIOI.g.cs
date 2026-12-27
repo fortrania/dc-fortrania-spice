@@ -259,9 +259,9 @@ public unsafe partial class SpiceLib
             //
             // We're supposed to read the file.
             //
-            _io.ReadUnformatted(ProgramUnits.DASIOI.Value, *unit, record: *recno);
-            _io.Get(record, 1024, 4);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DASIOI.Value, *unit, record: *recno);
+            _reader1.Read(record, 1024, 4);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
@@ -280,9 +280,9 @@ public unsafe partial class SpiceLib
             //
             // We're supposed to write to the file.
             //
-            _io.WriteUnformatted(ProgramUnits.DASIOI.Value, *unit, record: *recno);
-            _io.Put(record, 1024, 4);
-            iostat = _io.EndWrite();
+            var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DASIOI.Value, *unit, record: *recno);
+            _writer2.Write(record, 1024, 4);
+            iostat = _writer2.End();
 
             if (iostat != 0)
             {

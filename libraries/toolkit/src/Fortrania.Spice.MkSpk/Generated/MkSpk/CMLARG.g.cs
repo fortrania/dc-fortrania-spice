@@ -254,7 +254,6 @@ public unsafe partial class MkSpkMain
 
 
         byte* _text = _textBlock;
-        const int bslash = 92;
         byte* _locals = _region.Start + 696;
         if (_region.CurrentSource == BufferSource.Stack)
         {
@@ -298,8 +297,8 @@ public unsafe partial class MkSpkMain
         //
         // Form the terms that must enclose setup assignments
         //
-        Concat(begdat, 11).Add(ToCharacter(bslash), 1).Add(_text + 608 /* "begindata                                                                       " */, 80).Pad();
-        Concat(begtxt, 11).Add(ToCharacter(bslash), 1).Add(_text + 696 /* "begintext                                                                       " */, 80).Pad();
+        Assign(begdat, 11, _text + 608 /* "\\begindata                                                                       " */, 81);
+        Assign(begtxt, 11, _text + 696 /* "\\begintext                                                                       " */, 81);
 
         //
         // Read command line. Add one space at the beginning and one the

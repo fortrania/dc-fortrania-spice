@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 632808 /* "T_DZZILU" */, 8);
+        _SpiceLib.CHKIN(_text + 632832 /* "T_DZZILU" */, 8);
 
         //
         // Initialize angle computation functions:
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 632808 /* "T_DZZILU" */, 8);
+            _SpiceLib.CHKOUT(_text + 632832 /* "T_DZZILU" */, 8);
             return;
         }
 
@@ -311,7 +311,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUINC, this, et, Arg(&_d1, delta), &nterms, &nrtain, &f, dincdn);
         _TestUtil.T_DCHEB((void*)(delegate*<object, double*, double>)&_T_DZZILU_passes_T_ILUEMI, this, et, Arg(&_d1, delta), &nterms, &nrtain, &f, demssn);
 
-        _SpiceLib.CHKOUT(_text + 632808 /* "T_DZZILU" */, 8);
+        _SpiceLib.CHKOUT(_text + 632832 /* "T_DZZILU" */, 8);
         return;
     }
 }

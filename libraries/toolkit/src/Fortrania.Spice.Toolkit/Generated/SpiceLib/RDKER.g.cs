@@ -411,7 +411,6 @@ public unsafe partial class SpiceLib
     public void RDKNEW(byte* kernel, int kernel_len)
     {
         byte* _text = _textBlock;
-        const int bslash = 92;
         const int tabcde = 9;
         const int endoff = 3;
         const int indata = 2;
@@ -646,8 +645,8 @@ public unsafe partial class SpiceLib
         //
         if (frstim_value != 0)
         {
-            Concat(begdat, 10).Add(ToCharacter(bslash), 1).Add(_text + 96584 /* "begindata" */, 9).Pad();
-            Concat(begtxt, 10).Add(ToCharacter(bslash), 1).Add(_text + 96600 /* "begintext" */, 9).Pad();
+            Assign(begdat, 10, _text + 96584 /* "\\begindata" */, 10);
+            Assign(begtxt, 10, _text + 96600 /* "\\begintext" */, 10);
 
             frstim_value = 0;
         }

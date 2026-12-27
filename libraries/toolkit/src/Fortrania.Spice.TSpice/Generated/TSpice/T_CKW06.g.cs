@@ -736,7 +736,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 631448 /* "T_CKW06" */, 7);
+        _SpiceLib.CHKIN(_text + 631472 /* "T_CKW06" */, 7);
 
         //
         // Check the input data before writing to the file.
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 631448 /* "T_CKW06" */, 7);
+            _SpiceLib.CHKOUT(_text + 631472 /* "T_CKW06" */, 7);
             return;
         }
 
@@ -972,7 +972,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 631448 /* "T_CKW06" */, 7);
+                _SpiceLib.CHKOUT(_text + 631472 /* "T_CKW06" */, 7);
                 return;
             }
         }
@@ -1087,7 +1087,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DAFENA();
 
-        _SpiceLib.CHKOUT(_text + 631448 /* "T_CKW06" */, 7);
+        _SpiceLib.CHKOUT(_text + 631472 /* "T_CKW06" */, 7);
         return;
     }
 

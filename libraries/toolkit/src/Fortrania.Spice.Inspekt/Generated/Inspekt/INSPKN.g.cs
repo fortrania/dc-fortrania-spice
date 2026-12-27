@@ -249,9 +249,9 @@ public unsafe partial class InspektMain
         }
         else
         {
-            _io.WriteList(ProgramUnits.INSPKN.Value, 6);
-            _io.Write(_text + 4560 /* "Unrecognized or unimplemented" */, 29);
-            _io.Require(_io.EndWrite());
+            var _writer1 = _io.BeginListWrite(ProgramUnits.INSPKN.Value, 6);
+            _writer1.Write(_text + 4560 /* "Unrecognized or unimplemented" */, 29);
+            _io.Require(_writer1.End());
             Assign(error, error_len, _text + 4592 /* "The input command is not yet supported." */, 39);
         }
 

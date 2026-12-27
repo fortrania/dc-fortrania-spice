@@ -403,7 +403,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 625624 /* "SPKE53" */, 6);
+        _SpiceLib.CHKIN(_text + 625648 /* "SPKE53" */, 6);
 
         if (first_value != 0)
         {
@@ -470,10 +470,10 @@ public unsafe partial class TSpiceMain
 
         if (p_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 625632 /* "The semi-latus rectum supplied to the SPK type 53 evaluator was zero.  This value must be non-zero. " */, 100);
+            _SpiceLib.SETMSG(_text + 625656 /* "The semi-latus rectum supplied to the SPK type 53 evaluator was zero.  This value must be non-zero. " */, 100);
 
             _SpiceLib.SIGERR(_text + 357328 /* "SPICE(BADLATUSRECTUM)" */, 21);
-            _SpiceLib.CHKOUT(_text + 625624 /* "SPKE53" */, 6);
+            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -503,13 +503,13 @@ public unsafe partial class TSpiceMain
         }
         else if (ecc_value == 1.0 || ecc_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 625736 /* "The eccentricity supplied for a type 53 segment is out of the range of acceptable values ( 0 <= ecc < 1 or ecc >1). The value supplied to the type 53 evaluator was #. " */, 167);
+            _SpiceLib.SETMSG(_text + 625760 /* "The eccentricity supplied for a type 53 segment is out of the range of acceptable values ( 0 <= ecc < 1 or ecc >1). The value supplied to the type 53 evaluator was #. " */, 167);
 
             *ecc = ecc_value;
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, ecc);
             ecc_value = *ecc;
             _SpiceLib.SIGERR(_text + 342944 /* "SPICE(BADECCENTRICITY)" */, 22);
-            _SpiceLib.CHKOUT(_text + 625624 /* "SPKE53" */, 6);
+            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -539,9 +539,9 @@ public unsafe partial class TSpiceMain
         }
         else if (chcktp_value == 0.0)
         {
-            _SpiceLib.SETMSG(_text + 625904 /* "The trajectory pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 138);
+            _SpiceLib.SETMSG(_text + 625928 /* "The trajectory pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 138);
             _SpiceLib.SIGERR(_text + 357488 /* "SPICE(BADVECTOR)" */, 16);
-            _SpiceLib.CHKOUT(_text + 625624 /* "SPKE53" */, 6);
+            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -571,9 +571,9 @@ public unsafe partial class TSpiceMain
         }
         else if (chckpa_value == 0.0)
         {
-            _SpiceLib.SETMSG(_text + 626048 /* "The periapse vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 131);
+            _SpiceLib.SETMSG(_text + 626072 /* "The periapse vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 131);
             _SpiceLib.SIGERR(_text + 357488 /* "SPICE(BADVECTOR)" */, 16);
-            _SpiceLib.CHKOUT(_text + 625624 /* "SPKE53" */, 6);
+            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -603,9 +603,9 @@ public unsafe partial class TSpiceMain
         }
         else if (chckpv_value == 0.0)
         {
-            _SpiceLib.SETMSG(_text + 626184 /* "The central pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 135);
+            _SpiceLib.SETMSG(_text + 626208 /* "The central pole vector supplied to SPKE53 had length zero. The most likely cause of this problem is a corrupted SPK (ephemeris) file. " */, 135);
             _SpiceLib.SIGERR(_text + 357488 /* "SPICE(BADVECTOR)" */, 16);
-            _SpiceLib.CHKOUT(_text + 625624 /* "SPKE53" */, 6);
+            _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
             *chckpa = chckpa_value;
             *chckpv = chckpv_value;
             *chcktp = chcktp_value;
@@ -787,7 +787,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VSCLIP(z, &state[3]);
         z_value = *z;
 
-        _SpiceLib.CHKOUT(_text + 625624 /* "SPKE53" */, 6);
+        _SpiceLib.CHKOUT(_text + 625648 /* "SPKE53" */, 6);
         *chckpa = chckpa_value;
         *chckpv = chckpv_value;
         *chcktp = chcktp_value;

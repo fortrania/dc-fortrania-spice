@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 628168 /* "T_BINGO" */, 7);
+        _SpiceLib.CHKIN(_text + 628192 /* "T_BINGO" */, 7);
 
         //
         // First things first, check to see if the handle manager has
@@ -237,11 +237,11 @@ public unsafe partial class TSpiceMain
 
         if (found != 0)
         {
-            _SpiceLib.SETMSG(_text + 628176 /* "Can not create file, '#'.  It is currently loaded and associated with handle, #.  This routine may only create files not currently loaded." */, 138);
+            _SpiceLib.SETMSG(_text + 628200 /* "Can not create file, '#'.  It is currently loaded and associated with handle, #.  This routine may only create files not currently loaded." */, 138);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, oname, oname_len);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &handle);
-            _SpiceLib.SIGERR(_text + 628320 /* "SPICE(CANTCREATEFILE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 628168 /* "T_BINGO" */, 7);
+            _SpiceLib.SIGERR(_text + 628344 /* "SPICE(CANTCREATEFILE)" */, 21);
+            _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
             return;
         }
 
@@ -270,25 +270,25 @@ public unsafe partial class TSpiceMain
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 628344 /* "Unable to open file, '#'. IOSTAT = #." */, 37);
+                _SpiceLib.SETMSG(_text + 628368 /* "Unable to open file, '#'. IOSTAT = #." */, 37);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, iname, iname_len);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 628384 /* "SPICE(FILEOPENFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 628168 /* "T_BINGO" */, 7);
+                _SpiceLib.SIGERR(_text + 628408 /* "SPICE(FILEOPENFAILED)" */, 21);
+                _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
                 return;
             }
 
-            _io.ReadUnformatted(ProgramUnits.T_BINGO.Value, unit, record: 1);
-            _io.Get(idword, 8, 1);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.T_BINGO.Value, unit, record: 1);
+            _reader1.Read(idword, 8, 1);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 628408 /* "Unable to read ID word from file, '#'.  IOSTAT = #." */, 51);
+                _SpiceLib.SETMSG(_text + 628432 /* "Unable to read ID word from file, '#'.  IOSTAT = #." */, 51);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, iname, iname_len);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 628464 /* "SPICE(FILEREADFAILED)" */, 21);
-                _SpiceLib.CHKOUT(_text + 628168 /* "T_BINGO" */, 7);
+                _SpiceLib.SIGERR(_text + 628488 /* "SPICE(FILEREADFAILED)" */, 21);
+                _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
                 return;
             }
 
@@ -323,13 +323,13 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 628488 /* "The architecture of file, '#', is unknown.  No conversion possible." */, 67);
-            _SpiceLib.SIGERR(_text + 628560 /* "SPICE(UNKNOWNARCH)" */, 18);
-            _SpiceLib.CHKOUT(_text + 628168 /* "T_BINGO" */, 7);
+            _SpiceLib.SETMSG(_text + 628512 /* "The architecture of file, '#', is unknown.  No conversion possible." */, 67);
+            _SpiceLib.SIGERR(_text + 628584 /* "SPICE(UNKNOWNARCH)" */, 18);
+            _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
             return;
         }
 
-        _SpiceLib.CHKOUT(_text + 628168 /* "T_BINGO" */, 7);
+        _SpiceLib.CHKOUT(_text + 628192 /* "T_BINGO" */, 7);
         return;
     }
 

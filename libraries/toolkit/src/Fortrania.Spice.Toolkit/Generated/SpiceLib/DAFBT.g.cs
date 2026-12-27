@@ -517,9 +517,9 @@ public unsafe partial class SpiceLib
         // Read the ID word from the binary file. It should be the first 8
         // characters on the first record in the file.
         //
-        _io.ReadUnformatted(ProgramUnits.DAFBT.Value, binlun, record: 1);
-        _io.Get(idword, 8, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFBT.Value, binlun, record: 1);
+        _reader1.Read(idword, 8, 1);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -553,9 +553,9 @@ public unsafe partial class SpiceLib
         // for other purposes. Right now, it simply contains an expanded
         // description of the file type information ``word.''
         //
-        _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(_text + 22176 /* "DAFETF NAIF DAF ENCODED TRANSFER FILE" */, 37);
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        _writer2.Write(_text + 22176 /* "DAFETF NAIF DAF ENCODED TRANSFER FILE" */, 37);
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {
@@ -571,9 +571,9 @@ public unsafe partial class SpiceLib
         //
         // Write the ID word to the DAF transfer file.
         //
-        _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        _writer3.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer3.End();
 
         if (iostat != 0)
         {
@@ -604,9 +604,9 @@ public unsafe partial class SpiceLib
         //
         // Write out the internal file name.
         //
-        _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer4 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        _writer4.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer4.End();
 
         if (iostat != 0)
         {
@@ -710,9 +710,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 22328 /* "BEGIN_ARRAY # #" */, 15);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numarr, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &dtacnt, line, 80);
-                _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer5 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                _writer5.Write(line, RTRIM(line, 80));
+                iostat = _writer5.End();
 
                 if (iostat != 0)
                 {
@@ -728,9 +728,9 @@ public unsafe partial class SpiceLib
                 //
                 // Write the name of the current array.
                 //
-                _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, snmlen).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-                iostat = _io.EndWrite();
+                var _writer6 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                _writer6.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, snmlen).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+                iostat = _writer6.End();
 
                 if (iostat != 0)
                 {
@@ -809,9 +809,9 @@ public unsafe partial class SpiceLib
                     //
                     Assign(line, 80, _text + 992 /* "#" */, 1);
                     _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numdta, line, 80);
-                    _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                    _io.Write(line, RTRIM(line, 80));
-                    iostat = _io.EndWrite();
+                    var _writer7 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                    _writer7.Write(line, RTRIM(line, 80));
+                    iostat = _writer7.End();
 
                     if (iostat != 0)
                     {
@@ -850,9 +850,9 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, _text + 22344 /* "END_ARRAY # #" */, 13);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numarr, line, 80);
                 _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &dtacnt, line, 80);
-                _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-                _io.Write(line, RTRIM(line, 80));
-                iostat = _io.EndWrite();
+                var _writer8 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+                _writer8.Write(line, RTRIM(line, 80));
+                iostat = _writer8.End();
 
                 if (iostat != 0)
                 {
@@ -877,9 +877,9 @@ public unsafe partial class SpiceLib
         //
         Assign(line, 80, _text + 22360 /* "TOTAL_ARRAYS #" */, 14);
         _REPMI_core(line, 80, _text + 992 /* "#" */, 1, &numarr, line, 80);
-        _io.WriteFormatted(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
-        _io.Write(line, RTRIM(line, 80));
-        iostat = _io.EndWrite();
+        var _writer9 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, "(A)"u8);
+        _writer9.Write(line, RTRIM(line, 80));
+        iostat = _writer9.End();
 
         if (iostat != 0)
         {

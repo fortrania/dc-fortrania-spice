@@ -328,7 +328,6 @@ public unsafe partial class Support
         //
 
         byte* _text = _textBlock;
-        const int bslash = 92;
         const int space = 1;
         const int fail = 6;
         const int finsh = 7;
@@ -478,7 +477,7 @@ public unsafe partial class Support
         Assign(quote, 15, _text + 5080 /* "\"'" */, 2);
         Assign(qtype, 15, _text + 5088 /* "PP" */, 2);
 
-        Concat(other, 15).Add(_text + 5096 /* "?!~$@^=_%* /|&+" */, 14).Add(ToCharacter(bslash), 1).Pad();
+        Assign(other, 15, _text + 5096 /* "?!~$@^=_%* /|&+\\" */, 15);
         Assign(otype, 15, _text + 5112 /* "AABBBBAAABBBBBB" */, 15);
 
         //

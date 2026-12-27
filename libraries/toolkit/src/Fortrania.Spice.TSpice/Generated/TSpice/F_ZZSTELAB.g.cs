@@ -253,7 +253,7 @@ public unsafe partial class TSpiceMain
 
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 590104 /* "F_ZZSTELAB" */, 10);
+        _TestUtil.TOPEN(_text + 590128 /* "F_ZZSTELAB" */, 10);
 
         //
         // We're going to do all of our work in a reference frame that's
@@ -445,7 +445,7 @@ public unsafe partial class TSpiceMain
                 // be made AFTER we compute the separation angle; this
                 // angle will appear in the title.
                 //
-                Assign(title, 80, _text + 590120 /* "Case #; sample number #, separation angle #" */, 43);
+                Assign(title, 80, _text + 590144 /* "Case #; sample number #, separation angle #" */, 43);
 
                 _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &cn, title, 80);
                 _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, &sn, title, 80);
@@ -558,22 +558,22 @@ public unsafe partial class TSpiceMain
                     //
                     // Test the relative position error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590168 /* "PCORR" */, 5, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, 0.0001), ok);
+                    _TestUtil._CHCKAD_core(_text + 590192 /* "PCORR" */, 5, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, 0.0001), ok);
 
                     //
                     // Test the absolute position error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590168 /* "PCORR" */, 5, pcorr, _text + 3432 /* "~" */, 1, pcorr2, Arg(&_i1, 3), Arg(&_d1, 1E-09), ok);
+                    _TestUtil._CHCKAD_core(_text + 590192 /* "PCORR" */, 5, pcorr, _text + 3432 /* "~" */, 1, pcorr2, Arg(&_i1, 3), Arg(&_d1, 1E-09), ok);
 
                     //
                     // Test the relative velocity error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590176 /* "DPCORR" */, 6, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, 1E-07), ok);
+                    _TestUtil._CHCKAD_core(_text + 590200 /* "DPCORR" */, 6, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, 1E-07), ok);
 
                     //
                     // Test the absolute velocity error.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590176 /* "DPCORR" */, 6, dpcorr, _text + 3432 /* "~" */, 1, dpcor2, Arg(&_i1, 3), Arg(&_d1, 1E-09), ok);
+                    _TestUtil._CHCKAD_core(_text + 590200 /* "DPCORR" */, 6, dpcorr, _text + 3432 /* "~" */, 1, dpcor2, Arg(&_i1, 3), Arg(&_d1, 1E-09), ok);
                 }
 
                 if ((_SpiceLib.PI() - sep < numlim) || (sep < numlim))
@@ -591,9 +591,9 @@ public unsafe partial class TSpiceMain
                     //
                     // Test the relative position and velocity errors.
                     //
-                    _TestUtil._CHCKAD_core(_text + 590168 /* "PCORR" */, 5, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
+                    _TestUtil._CHCKAD_core(_text + 590192 /* "PCORR" */, 5, pcorr, _text + 3584 /* "~~/" */, 3, pcorr2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
 
-                    _TestUtil._CHCKAD_core(_text + 590176 /* "DPCORR" */, 6, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
+                    _TestUtil._CHCKAD_core(_text + 590200 /* "DPCORR" */, 6, dpcorr, _text + 3584 /* "~~/" */, 3, dpcor2, Arg(&_i1, 3), Arg(&_d1, medium), ok);
                 }
             }
 

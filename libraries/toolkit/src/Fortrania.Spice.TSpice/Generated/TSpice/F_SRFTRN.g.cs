@@ -274,9 +274,9 @@ public unsafe partial class TSpiceMain
                 nkvar_value = *nkvar;
                 found_value = *found;
 
-                _io.WriteFormatted(numstr, 11, 1, "(I4.4)"u8);
-                _io.Write(*i);
-                _io.Require(_io.EndWrite());
+                var _writer1 = _io.BeginFormattedWrite(numstr, 11, 1, "(I4.4)"u8);
+                _writer1.Write(*i);
+                _io.Require(_writer1.End());
 
                 Assign(kernam + (*k - 1) * 36, 36, _text + 368832 /* "Surface # name" */, 14);
 

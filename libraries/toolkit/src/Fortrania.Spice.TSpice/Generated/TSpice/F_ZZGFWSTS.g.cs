@@ -36,10 +36,10 @@ public unsafe partial class TSpiceMain
         byte* _text = _textBlock;
         byte* _state = _stateMemory.Allocate(32352);
         byte* ops = _state + 0;
-        Assign(ops, 2, _text + 528824 /* "()" */, 2);
-        Assign(ops + 2, 2, _text + 528832 /* "[]" */, 2);
-        Assign(ops + 4, 2, _text + 528840 /* "[)" */, 2);
-        Assign(ops + 6, 2, _text + 528848 /* "(]" */, 2);
+        Assign(ops, 2, _text + 528848 /* "()" */, 2);
+        Assign(ops + 2, 2, _text + 528856 /* "[]" */, 2);
+        Assign(ops + 4, 2, _text + 528864 /* "[)" */, 2);
+        Assign(ops + 6, 2, _text + 528872 /* "(]" */, 2);
         _state_F_ZZGFWSTS = _state;
         return _state;
     }
@@ -214,7 +214,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TOPEN(_text + 528856 /* "F_ZZGFWSTS" */, 10);
+        _TestUtil.TOPEN(_text + 528880 /* "F_ZZGFWSTS" */, 10);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -239,7 +239,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 528872 /* "Invalid inclusion operator" */, 26);
+        _TestUtil.TCASE(_text + 528896 /* "Invalid inclusion operator" */, 26);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -299,7 +299,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528904 /* ") )" */, 3, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528928 /* ") )" */, 3, wndw3);
 
         *delta1 = delta1_value;
         *delta2 = delta2_value;
@@ -308,7 +308,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 528912 /* "SPICE(UNKNOWNINCLUSION)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 528936 /* "SPICE(UNKNOWNINCLUSION)" */, 23, ok);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -327,7 +327,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 528936 /* "Window overflow" */, 15);
+        _TestUtil.TCASE(_text + 528960 /* "Window overflow" */, 15);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528832 /* "[]" */, 2, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528856 /* "[]" */, 2, wndw3);
 
         *delta1 = delta1_value;
         *delta2 = delta2_value;
@@ -473,7 +473,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 528952 /* "First window precedes second; one interval each." */, 48);
+        _TestUtil.TCASE(_text + 528976 /* "First window precedes second; one interval each." */, 48);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -606,7 +606,7 @@ public unsafe partial class TSpiceMain
 
             *card = _SpiceLib.WNCARD(wndw3);
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -638,7 +638,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529024 /* "Second window precedes first; one interval each." */, 48);
+        _TestUtil.TCASE(_text + 529048 /* "Second window precedes first; one interval each." */, 48);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -771,7 +771,7 @@ public unsafe partial class TSpiceMain
 
             *card = _SpiceLib.WNCARD(wndw3);
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -803,7 +803,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529080 /* "First window properly contained in second; one interval each." */, 61);
+        _TestUtil.TCASE(_text + 529104 /* "First window properly contained in second; one interval each." */, 61);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -953,7 +953,7 @@ public unsafe partial class TSpiceMain
 
             *card = _SpiceLib.WNCARD(wndw3);
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -974,7 +974,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             xcard_value = *xcard;
 
-            Assign(qname, 80, _text + 529144 /* "WNDW3 (I=#)" */, 11);
+            Assign(qname, 80, _text + 529168 /* "WNDW3 (I=#)" */, 11);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -1006,7 +1006,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529160 /* "Second window properly contained in first; one interval each." */, 61);
+        _TestUtil.TCASE(_text + 529184 /* "Second window properly contained in first; one interval each." */, 61);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -1156,7 +1156,7 @@ public unsafe partial class TSpiceMain
 
             *card = _SpiceLib.WNCARD(wndw3);
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -1191,7 +1191,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529224 /* "First window's endpoints match those of second; one interval each." */, 66);
+        _TestUtil.TCASE(_text + 529248 /* "First window's endpoints match those of second; one interval each." */, 66);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -1345,7 +1345,7 @@ public unsafe partial class TSpiceMain
             // We have inclusion only if the second window's interval
             // is treated as being closed.
             //
-            if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528832 /* "[]" */, 2))
+            if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528856 /* "[]" */, 2))
             {
                 xcard_value = 1;
             }
@@ -1354,7 +1354,7 @@ public unsafe partial class TSpiceMain
                 xcard_value = 0;
             }
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -1377,7 +1377,7 @@ public unsafe partial class TSpiceMain
 
             if (xcard_value > 0)
             {
-                Assign(qname, 80, _text + 529144 /* "WNDW3 (I=#)" */, 11);
+                Assign(qname, 80, _text + 529168 /* "WNDW3 (I=#)" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
                 i_value = *i;
@@ -1410,7 +1410,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529296 /* "First window's left endpoint matches that of second; one interval each." */, 71);
+        _TestUtil.TCASE(_text + 529320 /* "First window's left endpoint matches that of second; one interval each." */, 71);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -1564,11 +1564,11 @@ public unsafe partial class TSpiceMain
             // We have inclusion only if the second window's interval
             // is treated as being closed on the left.
             //
-            if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528832 /* "[]" */, 2))
+            if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528856 /* "[]" */, 2))
             {
                 xcard_value = 1;
             }
-            else if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528840 /* "[)" */, 2))
+            else if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528864 /* "[)" */, 2))
             {
                 xcard_value = 1;
             }
@@ -1577,7 +1577,7 @@ public unsafe partial class TSpiceMain
                 xcard_value = 0;
             }
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -1600,7 +1600,7 @@ public unsafe partial class TSpiceMain
 
             if (xcard_value > 0)
             {
-                Assign(qname, 80, _text + 529144 /* "WNDW3 (I=#)" */, 11);
+                Assign(qname, 80, _text + 529168 /* "WNDW3 (I=#)" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
                 i_value = *i;
@@ -1633,7 +1633,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529368 /* "First window's right endpoint matches that of second; one interval each." */, 72);
+        _TestUtil.TCASE(_text + 529392 /* "First window's right endpoint matches that of second; one interval each." */, 72);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -1787,11 +1787,11 @@ public unsafe partial class TSpiceMain
             // We have inclusion only if the second window's interval
             // is treated as being closed on the right.
             //
-            if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528832 /* "[]" */, 2))
+            if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528856 /* "[]" */, 2))
             {
                 xcard_value = 1;
             }
-            else if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528848 /* "(]" */, 2))
+            else if (IsEqual(ops + (i_value - 1) * 2, 2, _text + 528872 /* "(]" */, 2))
             {
                 xcard_value = 1;
             }
@@ -1800,7 +1800,7 @@ public unsafe partial class TSpiceMain
                 xcard_value = 0;
             }
 
-            Assign(qname, 80, _text + 529008 /* "CARD (I=#)" */, 10);
+            Assign(qname, 80, _text + 529032 /* "CARD (I=#)" */, 10);
             *i = i_value;
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
             i_value = *i;
@@ -1823,7 +1823,7 @@ public unsafe partial class TSpiceMain
 
             if (xcard_value > 0)
             {
-                Assign(qname, 80, _text + 529144 /* "WNDW3 (I=#)" */, 11);
+                Assign(qname, 80, _text + 529168 /* "WNDW3 (I=#)" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
                 i_value = *i;
@@ -1856,7 +1856,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529448 /* "Multiple WNDW1 intervals in each WNDW2 interval." */, 48);
+        _TestUtil.TCASE(_text + 529472 /* "Multiple WNDW1 intervals in each WNDW2 interval." */, 48);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -2016,7 +2016,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528832 /* "[]" */, 2, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528856 /* "[]" */, 2, wndw3);
 
         *delta1 = delta1_value;
         *delta2 = delta2_value;
@@ -2036,7 +2036,7 @@ public unsafe partial class TSpiceMain
 
         *card = _SpiceLib.WNCARD(wndw3);
 
-        Assign(qname, 80, _text + 529504 /* "CARD" */, 4);
+        Assign(qname, 80, _text + 529528 /* "CARD" */, 4);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2057,7 +2057,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        Assign(qname, 80, _text + 529512 /* "WNDW3" */, 5);
+        Assign(qname, 80, _text + 529536 /* "WNDW3" */, 5);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2088,7 +2088,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529520 /* "WNDW2 intervals span multiple WNDW1 intervals." */, 46);
+        _TestUtil.TCASE(_text + 529544 /* "WNDW2 intervals span multiple WNDW1 intervals." */, 46);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -2101,7 +2101,7 @@ public unsafe partial class TSpiceMain
         // Use the input windows from the previous test.
         //
 
-        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 528832 /* "[]" */, 2, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 528856 /* "[]" */, 2, wndw3);
 
         *delta1 = delta1_value;
         *delta2 = delta2_value;
@@ -2121,7 +2121,7 @@ public unsafe partial class TSpiceMain
 
         *card = _SpiceLib.WNCARD(wndw3);
 
-        Assign(qname, 80, _text + 529504 /* "CARD" */, 4);
+        Assign(qname, 80, _text + 529528 /* "CARD" */, 4);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2152,7 +2152,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529568 /* "Multiple WNDW1 intervals in each WNDW2 interval; some intervals not contained." */, 78);
+        _TestUtil.TCASE(_text + 529592 /* "Multiple WNDW1 intervals in each WNDW2 interval; some intervals not contained." */, 78);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -2317,7 +2317,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528832 /* "[]" */, 2, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528856 /* "[]" */, 2, wndw3);
 
         *delta1 = delta1_value;
         *delta2 = delta2_value;
@@ -2337,7 +2337,7 @@ public unsafe partial class TSpiceMain
 
         *card = _SpiceLib.WNCARD(wndw3);
 
-        Assign(qname, 80, _text + 529504 /* "CARD" */, 4);
+        Assign(qname, 80, _text + 529528 /* "CARD" */, 4);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2358,7 +2358,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        Assign(qname, 80, _text + 529512 /* "WNDW3" */, 5);
+        Assign(qname, 80, _text + 529536 /* "WNDW3" */, 5);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2389,7 +2389,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529648 /* "Multiple WNDW1 intervals between each WNDW2 interval." */, 53);
+        _TestUtil.TCASE(_text + 529672 /* "Multiple WNDW1 intervals between each WNDW2 interval." */, 53);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -2515,7 +2515,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528832 /* "[]" */, 2, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw1, wndw2, _text + 528856 /* "[]" */, 2, wndw3);
 
         *delta1 = delta1_value;
         *delta2 = delta2_value;
@@ -2535,7 +2535,7 @@ public unsafe partial class TSpiceMain
 
         *card = _SpiceLib.WNCARD(wndw3);
 
-        Assign(qname, 80, _text + 529504 /* "CARD" */, 4);
+        Assign(qname, 80, _text + 529528 /* "CARD" */, 4);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2556,7 +2556,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        Assign(qname, 80, _text + 529512 /* "WNDW3" */, 5);
+        Assign(qname, 80, _text + 529536 /* "WNDW3" */, 5);
         *i = i_value;
         _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
         i_value = *i;
@@ -2587,7 +2587,7 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *j = j_value;
         *xcard = xcard_value;
-        _TestUtil.TCASE(_text + 529704 /* "Valid inclusion operators with blanks" */, 37);
+        _TestUtil.TCASE(_text + 529728 /* "Valid inclusion operators with blanks" */, 37);
         delta1_value = *delta1;
         delta2_value = *delta2;
         step1_value = *step1;
@@ -2630,7 +2630,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529744 /* "  (   ) " */, 8, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529768 /* "  (   ) " */, 8, wndw3);
         *delta1 = delta1_value;
         *delta2 = delta2_value;
         *step1 = step1_value;
@@ -2647,7 +2647,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529760 /* "  [   ] " */, 8, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529784 /* "  [   ] " */, 8, wndw3);
         *delta1 = delta1_value;
         *delta2 = delta2_value;
         *step1 = step1_value;
@@ -2664,7 +2664,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529776 /* "  [   ) " */, 8, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529800 /* "  [   ) " */, 8, wndw3);
         *delta1 = delta1_value;
         *delta2 = delta2_value;
         *step1 = step1_value;
@@ -2681,7 +2681,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         xcard_value = *xcard;
 
-        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529792 /* "  (   ] " */, 8, wndw3);
+        _SpiceLib.ZZGFWSTS(wndw2, wndw1, _text + 529816 /* "  (   ] " */, 8, wndw3);
         *delta1 = delta1_value;
         *delta2 = delta2_value;
         *step1 = step1_value;

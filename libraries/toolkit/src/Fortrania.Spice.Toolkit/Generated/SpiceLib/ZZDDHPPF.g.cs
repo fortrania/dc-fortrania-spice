@@ -597,9 +597,9 @@ public unsafe partial class SpiceLib
         // Read the first record from the file as a string of NUMCHR
         // characters.
         //
-        _io.ReadUnformatted(ProgramUnits.ZZDDHPPF.Value, *unit, record: 1);
-        _io.Get(chrrec, 1000, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHPPF.Value, *unit, record: 1);
+        _reader1.Read(chrrec, 1000, 1);
+        iostat = _reader1.End();
 
         //
         // Check for read failure.
@@ -822,9 +822,9 @@ public unsafe partial class SpiceLib
             //
             // Read the record into CHRREC.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDDHPPF.Value, *unit, record: fdrec);
-            _io.Get(chrrec, 1000, 1);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHPPF.Value, *unit, record: fdrec);
+            _reader2.Read(chrrec, 1000, 1);
+            iostat = _reader2.End();
 
             //
             // Check for read failure.

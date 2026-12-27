@@ -541,9 +541,9 @@ public unsafe partial class TSpiceMain
         //
         // Read the file record into the CHARS buffer.
         //
-        _io.ReadUnformatted(ProgramUnits.F_DAFNN.Value, unit, record: 1);
-        _io.Get(chars, 1024, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.F_DAFNN.Value, unit, record: 1);
+        _reader1.Read(chars, 1024, 1);
+        iostat = _reader1.End();
 
         //
         // Check IOSTAT.
@@ -558,9 +558,9 @@ public unsafe partial class TSpiceMain
             *(chars + i - 1) = *ToCharacter(0);
         }
 
-        _io.WriteUnformatted(ProgramUnits.F_DAFNN.Value, unit, record: 1);
-        _io.Put(chars, 1024, 1);
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.F_DAFNN.Value, unit, record: 1);
+        _writer2.Write(chars, 1024, 1);
+        iostat = _writer2.End();
 
         //
         // Check IOSTAT.

@@ -186,8 +186,8 @@ public unsafe partial class TSpiceMain
         //
         // Here are some progress report prefix and suffix strings.
         //
-        Assign(begin, 80, _text + 627664 /* "This is the beginning:" */, 22);
-        Assign(end, 80, _text + 627688 /* "That was it." */, 12);
+        Assign(begin, 80, _text + 627688 /* "This is the beginning:" */, 22);
+        Assign(end, 80, _text + 627712 /* "That was it." */, 12);
 
         //
         // Initialize the progress report.

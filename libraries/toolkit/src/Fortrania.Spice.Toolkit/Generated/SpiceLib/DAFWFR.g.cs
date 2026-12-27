@@ -407,17 +407,17 @@ public unsafe partial class SpiceLib
         // buffers. The values of the LOCxxx variables are simply
         // ignored, since the caller passes new values in for updates.
         //
-        _io.ReadUnformatted(ProgramUnits.DAFWFR.Value, unit, record: 1);
-        _io.Get(idword, 8, 1);
-        _io.Get(&locnd, 4, 4);
-        _io.Get(&locni, 4, 4);
-        _io.Get(locifn, 60, 1);
-        _io.Get(&locfdr, 4, 4);
-        _io.Get(&locldr, 4, 4);
-        _io.Get(&locffa, 4, 4);
-        _io.Get(format, 8, 1);
-        _io.Get(tail, 928, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFWFR.Value, unit, record: 1);
+        _reader1.Read(idword, 8, 1);
+        _reader1.Read(&locnd, 4, 4);
+        _reader1.Read(&locni, 4, 4);
+        _reader1.Read(locifn, 60, 1);
+        _reader1.Read(&locfdr, 4, 4);
+        _reader1.Read(&locldr, 4, 4);
+        _reader1.Read(&locffa, 4, 4);
+        _reader1.Read(format, 8, 1);
+        _reader1.Read(tail, 928, 1);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -435,17 +435,17 @@ public unsafe partial class SpiceLib
         //
         Assign(ifn, 60, ifname, ifname_len);
 
-        _io.WriteUnformatted(ProgramUnits.DAFWFR.Value, unit, record: 1);
-        _io.Put(idword, 8, 1);
-        _io.Put(nd, 4, 4);
-        _io.Put(ni, 4, 4);
-        _io.Put(ifn, 60, 1);
-        _io.Put(fward, 4, 4);
-        _io.Put(bward, 4, 4);
-        _io.Put(free, 4, 4);
-        _io.Put(format, 8, 1);
-        _io.Put(tail, 928, 1);
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DAFWFR.Value, unit, record: 1);
+        _writer2.Write(idword, 8, 1);
+        _writer2.Write(nd, 4, 4);
+        _writer2.Write(ni, 4, 4);
+        _writer2.Write(ifn, 60, 1);
+        _writer2.Write(fward, 4, 4);
+        _writer2.Write(bward, 4, 4);
+        _writer2.Write(free, 4, 4);
+        _writer2.Write(format, 8, 1);
+        _writer2.Write(tail, 928, 1);
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {

@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 559736 /* "F_ZZPDTBOX" */, 10);
+        _TestUtil.TOPEN(_text + 559760 /* "F_ZZPDTBOX" */, 10);
 
         // **********************************************************************
         //
@@ -209,7 +209,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536496 /* "Bad longitude range: max is less than min by more than 2*pi." */, 60);
+        _TestUtil.TCASE(_text + 536520 /* "Bad longitude range: max is less than min by more than 2*pi." */, 60);
 
         _SpiceLib.CLEARD(Arg(&_i1, nsypar), corpar);
 
@@ -230,12 +230,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536560 /* "SPICE(BADLONGITUDERANGE)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536584 /* "SPICE(BADLONGITUDERANGE)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536592 /* "Latitude bounds out of order" */, 28);
+        _TestUtil.TCASE(_text + 536616 /* "Latitude bounds out of order" */, 28);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -248,12 +248,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536624 /* "SPICE(BADLATITUDEBOUNDS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536648 /* "SPICE(BADLATITUDEBOUNDS)" */, 24, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536656 /* "Minimum latitude is too small" */, 29);
+        _TestUtil.TCASE(_text + 536680 /* "Minimum latitude is too small" */, 29);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -266,12 +266,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536688 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536712 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536712 /* "Maximum latitude is too large" */, 29);
+        _TestUtil.TCASE(_text + 536736 /* "Maximum latitude is too large" */, 29);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -284,12 +284,12 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZPDTBOX(bounds, corpar, center, lr, lt, lz, radius);
 
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536688 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 536712 /* "SPICE(BADLATITUDERANGE)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559752 /* "Invalid shape parameters." */, 25);
+        _TestUtil.TCASE(_text + 559776 /* "Invalid shape parameters." */, 25);
 
         bounds[0] = 0.0;
         bounds[1] = _SpiceLib.TWOPI();
@@ -325,7 +325,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559784 /* "Trivial case: element is spherical shell." */, 41);
+        _TestUtil.TCASE(_text + 559808 /* "Trivial case: element is spherical shell." */, 41);
 
         *re = 3000.0;
         *f = 0.0;
@@ -361,13 +361,13 @@ public unsafe partial class TSpiceMain
         *xlz = *xlr;
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536800 /* "Element is north polar cap with zero thickness." */, 47);
+        _TestUtil.TCASE(_text + 536824 /* "Element is north polar cap with zero thickness." */, 47);
 
         *re = 3000.0;
         *f = 0.5;
@@ -410,8 +410,8 @@ public unsafe partial class TSpiceMain
         *xlz = (*rp + bounds[5]) - p[2];
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -420,7 +420,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559832 /* "Element is north polar cap with zero thickness. Prolate case." */, 61);
+        _TestUtil.TCASE(_text + 559856 /* "Element is north polar cap with zero thickness. Prolate case." */, 61);
 
         *re = 3000.0;
         *f = -0.5;
@@ -463,8 +463,8 @@ public unsafe partial class TSpiceMain
         *xlz = (*rp + bounds[5]) - p[2];
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -473,7 +473,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536848 /* "Element is north polar cap with non-zero thickness." */, 51);
+        _TestUtil.TCASE(_text + 536872 /* "Element is north polar cap with non-zero thickness." */, 51);
 
         *re = 3000.0;
         *f = 0.5;
@@ -524,8 +524,8 @@ public unsafe partial class TSpiceMain
         *xlz = (*rp + bounds[5]) - pmin[2];
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559896 /* "Element is north polar cap with non-zero thickness. Prolate case." */, 65);
+        _TestUtil.TCASE(_text + 559920 /* "Element is north polar cap with non-zero thickness. Prolate case." */, 65);
 
         *re = 3000.0;
         *f = -0.5;
@@ -585,8 +585,8 @@ public unsafe partial class TSpiceMain
         *xlz = (*rp + bounds[5]) - pmin[2];
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536904 /* "Element is south polar cap with zero thickness." */, 47);
+        _TestUtil.TCASE(_text + 536928 /* "Element is south polar cap with zero thickness." */, 47);
 
         *re = 3000.0;
         *f = 0.5;
@@ -637,8 +637,8 @@ public unsafe partial class TSpiceMain
         *xlz = 2 * Math.Abs(xctr[2] - p[2]);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -647,7 +647,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 559968 /* "Element is south polar cap with zero thickness. Prolate case." */, 61);
+        _TestUtil.TCASE(_text + 559992 /* "Element is south polar cap with zero thickness. Prolate case." */, 61);
 
         *re = 3000.0;
         *f = -0.5;
@@ -689,8 +689,8 @@ public unsafe partial class TSpiceMain
         *xlz = 2 * Math.Abs(xctr[2] - p[2]);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -699,7 +699,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 536952 /* "Element is south polar cap with non-zero thickness." */, 51);
+        _TestUtil.TCASE(_text + 536976 /* "Element is south polar cap with non-zero thickness." */, 51);
 
         *re = 3000.0;
         *f = 0.5;
@@ -751,8 +751,8 @@ public unsafe partial class TSpiceMain
         *xlz = pmin[2] - (-*rp - bounds[5]);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -761,7 +761,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560032 /* "Element is south polar cap with non-zero thickness. Prolate case." */, 65);
+        _TestUtil.TCASE(_text + 560056 /* "Element is south polar cap with non-zero thickness. Prolate case." */, 65);
 
         *re = 3000.0;
         *f = -0.5;
@@ -813,8 +813,8 @@ public unsafe partial class TSpiceMain
         *xlz = pmin[2] - (-*rp - bounds[5]);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -823,7 +823,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537008 /* "Element is chunk above the X-Y plane, lying over the +X axis." */, 61);
+        _TestUtil.TCASE(_text + 537032 /* "Element is chunk above the X-Y plane, lying over the +X axis." */, 61);
 
         *re = 3000.0;
         *f = 0.5;
@@ -854,8 +854,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -864,7 +864,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560104 /* "Element is chunk above the X-Y plane, lying over the +X axis. Prolate case." */, 75);
+        _TestUtil.TCASE(_text + 560128 /* "Element is chunk above the X-Y plane, lying over the +X axis. Prolate case." */, 75);
 
         *re = 3000.0;
         *f = -0.5;
@@ -895,8 +895,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -905,7 +905,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537072 /* "Element is chunk below the X-Y plane, lying under the +X axis." */, 62);
+        _TestUtil.TCASE(_text + 537096 /* "Element is chunk below the X-Y plane, lying under the +X axis." */, 62);
 
         *re = 3000.0;
         *f = 0.5;
@@ -936,8 +936,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560184 /* "Element is chunk below the X-Y plane, lying under the +X axis. Prolate case." */, 76);
+        _TestUtil.TCASE(_text + 560208 /* "Element is chunk below the X-Y plane, lying under the +X axis. Prolate case." */, 76);
 
         *re = 3000.0;
         *f = -0.5;
@@ -977,8 +977,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -987,7 +987,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537136 /* "Element is chunk above the X-Y plane, lying over the -X axis. Longitude extent is > pi." */, 87);
+        _TestUtil.TCASE(_text + 537160 /* "Element is chunk above the X-Y plane, lying over the -X axis. Longitude extent is > pi." */, 87);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1018,8 +1018,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -1028,7 +1028,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537224 /* "Element is chunk below the X-Y plane, lying under the -X axis. Longitude extent is > pi." */, 88);
+        _TestUtil.TCASE(_text + 537248 /* "Element is chunk below the X-Y plane, lying under the -X axis. Longitude extent is > pi." */, 88);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1059,8 +1059,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -1069,7 +1069,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537320 /* "Element is an equatorial belt that is symmetric about the X-Y plane." */, 68);
+        _TestUtil.TCASE(_text + 537344 /* "Element is an equatorial belt that is symmetric about the X-Y plane." */, 68);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1100,8 +1100,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -1110,7 +1110,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537392 /* "Element is an equatorial belt that is asymmetric about the X-Y plane." */, 69);
+        _TestUtil.TCASE(_text + 537416 /* "Element is an equatorial belt that is asymmetric about the X-Y plane." */, 69);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1141,8 +1141,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -1151,7 +1151,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537464 /* "Element is a slice ranging from the north to the south pole. Longitude extent is < pi." */, 86);
+        _TestUtil.TCASE(_text + 537488 /* "Element is a slice ranging from the north to the south pole. Longitude extent is < pi." */, 86);
 
         *re = 3000.0;
         *f = 0.5;
@@ -1182,8 +1182,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 
@@ -1192,7 +1192,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 537552 /* "Element is a slice ranging from the north to the south pole. Longitude extent is > pi." */, 86);
+        _TestUtil.TCASE(_text + 537576 /* "Element is a slice ranging from the north to the south pole. Longitude extent is > pi." */, 86);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = -(_SpiceLib.PI() / 4);
@@ -1216,8 +1216,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKAD(_text + 180464 /* "CENTER" */, 6, center, _text + 3432 /* "~" */, 1, xctr, Arg(&_i1, 3), tol, ok);
 
         _TestUtil.CHCKSD(_text + 141624 /* "LT" */, 2, lt, _text + 3432 /* "~" */, 1, xlt, tol, ok);
-        _TestUtil.CHCKSD(_text + 536784 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536808 /* "LR" */, 2, lr, _text + 3432 /* "~" */, 1, xlr, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
 
         *xrad = Math.Sqrt(Pow((*xlr / 2), 2) + Pow((*xlt / 2), 2) + Pow((*xlz / 2), 2));
 

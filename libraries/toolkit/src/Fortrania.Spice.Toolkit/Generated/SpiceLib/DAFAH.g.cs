@@ -2659,9 +2659,9 @@ public unsafe partial class SpiceLib
                     *crec = *ToCharacter(0);
                 }
 
-                _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
-                _io.Put(crec, 1000, 1);
-                iostat_value = _io.EndWrite();
+                var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
+                _writer1.Write(crec, 1000, 1);
+                iostat_value = _writer1.End();
 
                 if (iostat_value != 0)
                 {
@@ -2684,9 +2684,9 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
-        _io.Put(drec, 1024, 8);
-        iostat_value = _io.EndWrite();
+        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
+        _writer2.Write(drec, 1024, 8);
+        iostat_value = _writer2.End();
 
         if (iostat_value != 0)
         {
@@ -2707,9 +2707,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
-        _io.Put(crec, 1000, 1);
-        iostat_value = _io.EndWrite();
+        var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
+        _writer3.Write(crec, 1000, 1);
+        iostat_value = _writer3.End();
 
         if (iostat_value != 0)
         {
@@ -3327,9 +3327,9 @@ public unsafe partial class SpiceLib
             int _last2 = resv_value + 1;
             for (i_value = 2; i_value <= _last2; i_value += 1)
             {
-                _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
-                _io.Put(crec, 1000, 1);
-                iostat_value = _io.EndWrite();
+                var _writer4 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: i_value);
+                _writer4.Write(crec, 1000, 1);
+                iostat_value = _writer4.End();
 
                 if (iostat_value != 0)
                 {
@@ -3352,9 +3352,9 @@ public unsafe partial class SpiceLib
             }
         }
 
-        _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
-        _io.Put(drec, 1024, 8);
-        iostat_value = _io.EndWrite();
+        var _writer5 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value);
+        _writer5.Write(drec, 1024, 8);
+        iostat_value = _writer5.End();
 
         if (iostat_value != 0)
         {
@@ -3375,9 +3375,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteUnformatted(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
-        _io.Put(crec, 1000, 1);
-        iostat_value = _io.EndWrite();
+        var _writer6 = _io.BeginUnformattedWrite(ProgramUnits.DAFAH.Value, lun_value, record: fward_value + 1);
+        _writer6.Write(crec, 1000, 1);
+        iostat_value = _writer6.End();
 
         if (iostat_value != 0)
         {

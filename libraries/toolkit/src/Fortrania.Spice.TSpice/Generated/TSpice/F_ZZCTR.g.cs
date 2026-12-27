@@ -173,68 +173,68 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 491032 /* "F_ZZCTR" */, 7);
+        _TestUtil.TOPEN(_text + 491056 /* "F_ZZCTR" */, 7);
 
         //
         // Initialize counters to high value.
         //
-        _TestUtil.TCASE(_text + 491040 /* "Initialize counter to user values." */, 34);
+        _TestUtil.TCASE(_text + 491064 /* "Initialize counter to user values." */, 34);
 
         _SpiceLib.ZZCTRUIN(oldctr);
 
-        _TestUtil._CHCKSI_core(_text + 491080 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 491096 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491104 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491120 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
 
         //
         // Initialize counters to low value.
         //
-        _TestUtil.TCASE(_text + 491112 /* "Initialize counter to subsystem values." */, 39);
+        _TestUtil.TCASE(_text + 491136 /* "Initialize counter to subsystem values." */, 39);
 
         _SpiceLib.ZZCTRSIN(oldctr);
 
-        _TestUtil._CHCKSI_core(_text + 491080 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 491096 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491104 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491120 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
 
         //
         // Increment counters.
         //
-        _TestUtil.TCASE(_text + 491152 /* "Increment counter." */, 18);
+        _TestUtil.TCASE(_text + 491176 /* "Increment counter." */, 18);
 
         _SpiceLib.ZZCTRINC(oldctr);
 
-        _TestUtil._CHCKSI_core(_text + 491080 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN() + 1), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 491096 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491104 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN() + 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491120 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
 
         //
         // Increment counters with roll over.
         //
-        _TestUtil.TCASE(_text + 491176 /* "Increment counter with roll over." */, 33);
+        _TestUtil.TCASE(_text + 491200 /* "Increment counter with roll over." */, 33);
 
         oldctr[0] = _SpiceLib.INTMAX();
 
         _SpiceLib.ZZCTRINC(oldctr);
 
-        _TestUtil._CHCKSI_core(_text + 491080 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 491096 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN() + 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491104 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491120 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMIN() + 1), Arg(&_i2, 0), ok);
 
         //
         // Check counters without update.
         //
-        _TestUtil.TCASE(_text + 491216 /* "Check counter with no update." */, 29);
+        _TestUtil.TCASE(_text + 491240 /* "Check counter with no update." */, 29);
 
         _SpiceLib.MOVEI(oldctr, Arg(&_i1, ctrsiz), newctr);
         _SpiceLib.MOVEI(oldctr, Arg(&_i1, ctrsiz), savctr);
 
         _SpiceLib.ZZCTRCHK(newctr, oldctr, &update);
 
-        _TestUtil._CHCKAI_core(_text + 491248 /* "OLDCTR" */, 6, oldctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKAI_core(_text + 491256 /* "NEWCTR" */, 6, newctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSL_core(_text + 473624 /* "UPDATE" */, 6, &update, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKAI_core(_text + 491272 /* "OLDCTR" */, 6, oldctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKAI_core(_text + 491280 /* "NEWCTR" */, 6, newctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSL_core(_text + 473648 /* "UPDATE" */, 6, &update, Arg(&_i1, 0), ok);
 
         //
         // Check with first element different and update.
         //
-        _TestUtil.TCASE(_text + 491264 /* "Check counter with update, first element." */, 41);
+        _TestUtil.TCASE(_text + 491288 /* "Check counter with update, first element." */, 41);
 
         _SpiceLib.MOVEI(oldctr, Arg(&_i1, ctrsiz), newctr);
         newctr[0] = newctr[0] + 1;
@@ -242,14 +242,14 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZCTRCHK(newctr, oldctr, &update);
 
-        _TestUtil._CHCKAI_core(_text + 491248 /* "OLDCTR" */, 6, oldctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKAI_core(_text + 491256 /* "NEWCTR" */, 6, newctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSL_core(_text + 473624 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKAI_core(_text + 491272 /* "OLDCTR" */, 6, oldctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKAI_core(_text + 491280 /* "NEWCTR" */, 6, newctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSL_core(_text + 473648 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
 
         //
         // Check with second element different and update.
         //
-        _TestUtil.TCASE(_text + 491312 /* "Check counter with update, second element." */, 42);
+        _TestUtil.TCASE(_text + 491336 /* "Check counter with update, second element." */, 42);
 
         _SpiceLib.MOVEI(oldctr, Arg(&_i1, ctrsiz), newctr);
         newctr[1] = newctr[1] + 1;
@@ -257,25 +257,25 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZCTRCHK(newctr, oldctr, &update);
 
-        _TestUtil._CHCKAI_core(_text + 491248 /* "OLDCTR" */, 6, oldctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKAI_core(_text + 491256 /* "NEWCTR" */, 6, newctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSL_core(_text + 473624 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKAI_core(_text + 491272 /* "OLDCTR" */, 6, oldctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKAI_core(_text + 491280 /* "NEWCTR" */, 6, newctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSL_core(_text + 473648 /* "UPDATE" */, 6, &update, Arg(&_i1, 1), ok);
 
         //
         // Exception: try to increment counters at maximum value.
         //
-        _TestUtil.TCASE(_text + 491360 /* "Exception: try to increment at maximum value." */, 45);
+        _TestUtil.TCASE(_text + 491384 /* "Exception: try to increment at maximum value." */, 45);
 
         _SpiceLib.ZZCTRUIN(oldctr);
 
-        _TestUtil._CHCKSI_core(_text + 491080 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 491096 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491104 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491120 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
 
         _SpiceLib.ZZCTRINC(oldctr);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 491408 /* "SPICE(SPICEISTIRED)" */, 19, ok);
-        _TestUtil._CHCKSI_core(_text + 491080 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 491096 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 491432 /* "SPICE(SPICEISTIRED)" */, 19, ok);
+        _TestUtil._CHCKSI_core(_text + 491104 /* "OLDCTR(1)" */, 9, &oldctr[0], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 491120 /* "OLDCTR(2)" */, 9, &oldctr[1], _text + 1192 /* "=" */, 1, Arg(&_i1, _SpiceLib.INTMAX()), Arg(&_i2, 0), ok);
 
         //
         // This is good enough for now.

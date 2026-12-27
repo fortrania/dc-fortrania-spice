@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 514944 /* "F_ZZGFCSLV" */, 10);
+        _TestUtil.TOPEN(_text + 514968 /* "F_ZZGFCSLV" */, 10);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -392,12 +392,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 514960 /* PCK = "zzgfcslv.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 514984 /* PCK = "zzgfcslv.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 514976 /* SPK = "zzgfcslv.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 515000 /* SPK = "zzgfcslv.bsp" */, 12, Arg(&_i1, 1), handle);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -454,7 +454,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
 
-        Assign(timstr, 50, _text + 512592 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
 
         _SpiceLib.STR2ET(timstr, 50, et);
         *i = i_value;
@@ -535,7 +535,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 514992 /* "Bad window count" */, 16);
+        _TestUtil.TCASE(_text + 515016 /* "Bad window count" */, 16);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -552,7 +552,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515016 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -566,7 +566,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515016 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -580,7 +580,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515016 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -590,7 +590,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515040 /* "Bad window size" */, 15);
+        _TestUtil.TCASE(_text + 515064 /* "Bad window size" */, 15);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -607,7 +607,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515056 /* "SPICE(WINDOWSTOOSMALL)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515080 /* "SPICE(WINDOWSTOOSMALL)" */, 22, ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -621,7 +621,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515056 /* "SPICE(WINDOWSTOOSMALL)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515080 /* "SPICE(WINDOWSTOOSMALL)" */, 22, ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -635,7 +635,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515056 /* "SPICE(WINDOWSTOOSMALL)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515080 /* "SPICE(WINDOWSTOOSMALL)" */, 22, ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -700,7 +700,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515080 /* "Non-positive tolerance value" */, 28);
+        _TestUtil.TCASE(_text + 515104 /* "Non-positive tolerance value" */, 28);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -754,7 +754,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512664 /* "Bad vector definition" */, 21);
+        _TestUtil.TCASE(_text + 512688 /* "Bad vector definition" */, 21);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -762,9 +762,9 @@ public unsafe partial class TSpiceMain
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
         Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487016 /* "Near point" */, 10);
+        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
 
-        Assign(vecdef, 32, _text + 513360 /* "ACCELERATION" */, 12);
+        Assign(vecdef, 32, _text + 513384 /* "ACCELERATION" */, 12);
 
         *i = i_value;
         *j = j_value;
@@ -785,7 +785,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512744 /* "Bad computation method" */, 22);
+        _TestUtil.TCASE(_text + 512768 /* "Bad computation method" */, 22);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -795,7 +795,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487016 /* "Near point" */, 10);
+        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
 
         *i = i_value;
         *j = j_value;
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512704 /* "Bad aberration correction" */, 25);
+        _TestUtil.TCASE(_text + 512728 /* "Bad aberration correction" */, 25);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -826,7 +826,7 @@ public unsafe partial class TSpiceMain
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
 
-        Assign(abcorr, 200, _text + 512736 /* "None." */, 5);
+        Assign(abcorr, 200, _text + 512760 /* "None." */, 5);
 
         *i = i_value;
         *j = j_value;
@@ -847,7 +847,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512568 /* "Bad coordinate system" */, 21);
+        _TestUtil.TCASE(_text + 512592 /* "Bad coordinate system" */, 21);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -856,7 +856,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
         Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
 
-        Assign(crdsys, 32, _text + 512608 /* "GAUSSIAN" */, 8);
+        Assign(crdsys, 32, _text + 512632 /* "GAUSSIAN" */, 8);
 
         *i = i_value;
         *j = j_value;
@@ -877,7 +877,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512624 /* "Bad coordinate name" */, 19);
+        _TestUtil.TCASE(_text + 512648 /* "Bad coordinate name" */, 19);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -908,7 +908,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 513376 /* "Bad reference frame REF" */, 23);
+        _TestUtil.TCASE(_text + 513400 /* "Bad reference frame REF" */, 23);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -941,7 +941,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515112 /* "SINDEF: Reference frame REF not centered on target when VECDEF requires it." */, 75);
+        _TestUtil.TCASE(_text + 515136 /* "SINDEF: Reference frame REF not centered on target when VECDEF requires it." */, 75);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -987,7 +987,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515192 /* "SINDEF: Non-existent reference frame DREF" */, 41);
+        _TestUtil.TCASE(_text + 515216 /* "SINDEF: Non-existent reference frame DREF" */, 41);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1023,7 +1023,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 513528 /* "Bad vector DVEC" */, 15);
+        _TestUtil.TCASE(_text + 513552 /* "Bad vector DVEC" */, 15);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1221,7 +1221,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512808 /* "No DREF ephemeris data available" */, 32);
+        _TestUtil.TCASE(_text + 512832 /* "No DREF ephemeris data available" */, 32);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1252,7 +1252,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 512848 /* "No DREF orientation data available" */, 34);
+        _TestUtil.TCASE(_text + 512872 /* "No DREF orientation data available" */, 34);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1302,7 +1302,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515240 /* "Find times when Gamma crosses the J2000 x-y plane." */, 50);
+        _TestUtil.TCASE(_text + 515264 /* "Find times when Gamma crosses the J2000 x-y plane." */, 50);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1317,7 +1317,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515296 /* "2000 JAN 1 3:00 TDB" */, 19, et0);
+        _SpiceLib.STR2ET(_text + 515320 /* "2000 JAN 1 3:00 TDB" */, 19, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1325,7 +1325,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515320 /* "2000 JAN 3 3:00 TDB" */, 19, et1);
+        _SpiceLib.STR2ET(_text + 515344 /* "2000 JAN 3 3:00 TDB" */, 19, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1414,7 +1414,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1468,7 +1468,7 @@ public unsafe partial class TSpiceMain
                 *qtol = _SpiceLib.VNORM(&state[3]) * cnvtol;
             }
 
-            Assign(qname, 200, _text + 515368 /* "Z # (0)" */, 7);
+            Assign(qname, 200, _text + 515392 /* "Z # (0)" */, 7);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1501,7 +1501,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515376 /* "Find times when the Sun crosses the IAU_EARTH x-y plane." */, 56);
+        _TestUtil.TCASE(_text + 515400 /* "Find times when the Sun crosses the IAU_EARTH x-y plane." */, 56);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1516,7 +1516,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515440 /* "2000 JAN 1" */, 10, et0);
+        _SpiceLib.STR2ET(_text + 515464 /* "2000 JAN 1" */, 10, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1524,7 +1524,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515456 /* "2001 JAN 1" */, 10, et1);
+        _SpiceLib.STR2ET(_text + 515480 /* "2001 JAN 1" */, 10, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1547,8 +1547,8 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 5728 /* "399" */, 3);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
-        Assign(crdsys, 32, _text + 515472 /* "latitudinal" */, 11);
-        Assign(crdnam, 32, _text + 512648 /* "latitude" */, 8);
+        Assign(crdsys, 32, _text + 515496 /* "latitudinal" */, 11);
+        Assign(crdnam, 32, _text + 512672 /* "latitude" */, 8);
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -1589,7 +1589,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1612,7 +1612,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1653,7 +1653,7 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.RECLAT(pos, r, lon, lat);
 
-            Assign(qname, 200, _text + 515496 /* "Latitude # (0)" */, 14);
+            Assign(qname, 200, _text + 515520 /* "Latitude # (0)" */, 14);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1676,7 +1676,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515512 /* "Find local min/max of Solar latitude as seen from Earth." */, 56);
+        _TestUtil.TCASE(_text + 515536 /* "Find local min/max of Solar latitude as seen from Earth." */, 56);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1691,7 +1691,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515440 /* "2000 JAN 1" */, 10, et0);
+        _SpiceLib.STR2ET(_text + 515464 /* "2000 JAN 1" */, 10, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1722,8 +1722,8 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
-        Assign(crdsys, 32, _text + 515472 /* "latitudinal" */, 11);
-        Assign(crdnam, 32, _text + 512648 /* "latitude" */, 8);
+        Assign(crdsys, 32, _text + 515496 /* "latitudinal" */, 11);
+        Assign(crdnam, 32, _text + 512672 /* "latitude" */, 8);
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -1764,7 +1764,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1787,7 +1787,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1836,7 +1836,7 @@ public unsafe partial class TSpiceMain
 
             // WRITE (*, '(I10,3E24.16)'  ) I, LATS
 
-            Assign(qname, 200, _text + 515576 /* "Max: Left side latitude #" */, 25);
+            Assign(qname, 200, _text + 515600 /* "Max: Left side latitude #" */, 25);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1848,7 +1848,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515608 /* "Max: Right side latitude #" */, 26);
+            Assign(qname, 200, _text + 515632 /* "Max: Right side latitude #" */, 26);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1890,7 +1890,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 5), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -1913,7 +1913,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1962,7 +1962,7 @@ public unsafe partial class TSpiceMain
 
             // WRITE (*, '(I10,3E24.16)'  ) I, LATS
 
-            Assign(qname, 200, _text + 515640 /* "Min: Left side latitude #" */, 25);
+            Assign(qname, 200, _text + 515664 /* "Min: Left side latitude #" */, 25);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1974,7 +1974,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515672 /* "Min: Right side latitude #" */, 26);
+            Assign(qname, 200, _text + 515696 /* "Min: Right side latitude #" */, 26);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -1993,7 +1993,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515704 /* "Find times when the Sun crosses the J2000 prime meridian." */, 57);
+        _TestUtil.TCASE(_text + 515728 /* "Find times when the Sun crosses the J2000 prime meridian." */, 57);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2009,7 +2009,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515440 /* "2000 JAN 1" */, 10, et0);
+        _SpiceLib.STR2ET(_text + 515464 /* "2000 JAN 1" */, 10, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2017,7 +2017,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515456 /* "2001 JAN 1" */, 10, et1);
+        _SpiceLib.STR2ET(_text + 515480 /* "2001 JAN 1" */, 10, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2040,7 +2040,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(@ref, 32, _text /* "J2000" */, 5);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
-        Assign(crdsys, 32, _text + 513328 /* "Latitudinal" */, 11);
+        Assign(crdsys, 32, _text + 513352 /* "Latitudinal" */, 11);
         Assign(crdnam, 32, _text + 159368 /* "LONGITUDE" */, 9);
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -2083,7 +2083,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2106,7 +2106,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2147,7 +2147,7 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.RECLAT(pos, r, lon, lat);
 
-            Assign(qname, 200, _text + 515768 /* "Longitude # (0)" */, 15);
+            Assign(qname, 200, _text + 515792 /* "Longitude # (0)" */, 15);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2227,7 +2227,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515784 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(_text + 515808 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2238,7 +2238,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 515792 /* "RESLT3" */, 6, reslt3, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
+        _TestUtil.CHCKAD(_text + 515816 /* "RESLT3" */, 6, reslt3, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2258,7 +2258,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515800 /* "Find times when the sub-solar point on the Earth (near point definition) crosses the IAU_EARTH x-y plane." */, 105);
+        _TestUtil.TCASE(_text + 515824 /* "Find times when the sub-solar point on the Earth (near point definition) crosses the IAU_EARTH x-y plane." */, 105);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2273,7 +2273,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515440 /* "2000 JAN 1" */, 10, et0);
+        _SpiceLib.STR2ET(_text + 515464 /* "2000 JAN 1" */, 10, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2281,7 +2281,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 515456 /* "2001 JAN 1" */, 10, et1);
+        _SpiceLib.STR2ET(_text + 515480 /* "2001 JAN 1" */, 10, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2299,13 +2299,13 @@ public unsafe partial class TSpiceMain
 
         Assign(abcorr, 200, _text + 141632 /* "LT+S" */, 4);
         Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(method, 80, _text + 515912 /* "Near point: Ellipsoid" */, 21);
+        Assign(method, 80, _text + 515936 /* "Near point: Ellipsoid" */, 21);
         Assign(target, 36, _text + 5728 /* "399" */, 3);
         Assign(obsrvr, 36, _text + 189984 /* "10" */, 2);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
-        Assign(crdsys, 32, _text + 515936 /* "Geodetic" */, 8);
-        Assign(crdnam, 32, _text + 512648 /* "latitude" */, 8);
+        Assign(crdsys, 32, _text + 515960 /* "Geodetic" */, 8);
+        Assign(crdnam, 32, _text + 512672 /* "latitude" */, 8);
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -2346,7 +2346,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2369,7 +2369,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2410,7 +2410,7 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.RECLAT(pos, r, lon, lat);
 
-            Assign(qname, 200, _text + 515496 /* "Latitude # (0)" */, 14);
+            Assign(qname, 200, _text + 515520 /* "Latitude # (0)" */, 14);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2426,7 +2426,7 @@ public unsafe partial class TSpiceMain
         //
         // Repeat the search using Cartesian coordinates.
         //
-        Assign(crdsys, 32, _text + 515952 /* "Rectangular" */, 11);
+        Assign(crdsys, 32, _text + 515976 /* "Rectangular" */, 11);
         Assign(crdnam, 32, _text + 215936 /* "z" */, 1);
 
         //
@@ -2455,7 +2455,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515784 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(_text + 515808 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2466,7 +2466,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 515968 /* "RESLT2" */, 6, reslt2, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
+        _TestUtil.CHCKAD(_text + 515992 /* "RESLT2" */, 6, reslt2, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2476,7 +2476,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515976 /* "Find times when the sub-solar point on the Earth (near point definition) crosses the IAU_EARTH prime meridian." */, 110);
+        _TestUtil.TCASE(_text + 516000 /* "Find times when the sub-solar point on the Earth (near point definition) crosses the IAU_EARTH prime meridian." */, 110);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2495,7 +2495,7 @@ public unsafe partial class TSpiceMain
         //
         // We use a time period of a few days, not a year.
         //
-        _SpiceLib.STR2ET(_text + 515440 /* "2000 JAN 1" */, 10, et0);
+        _SpiceLib.STR2ET(_text + 515464 /* "2000 JAN 1" */, 10, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2503,7 +2503,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516088 /* "2000 JAN 5" */, 10, et1);
+        _SpiceLib.STR2ET(_text + 516112 /* "2000 JAN 5" */, 10, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2519,15 +2519,15 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(abcorr, 200, _text + 516104 /* "lt+s" */, 4);
+        Assign(abcorr, 200, _text + 516128 /* "lt+s" */, 4);
         Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
         Assign(method, 80, _text + 384336 /* "near point: ellipsoid" */, 21);
         Assign(target, 36, _text + 6032 /* "Earth" */, 5);
         Assign(obsrvr, 36, _text + 220944 /* "Sun" */, 3);
-        Assign(@ref, 32, _text + 516112 /* "Iau_Earth" */, 9);
+        Assign(@ref, 32, _text + 516136 /* "Iau_Earth" */, 9);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
-        Assign(crdsys, 32, _text + 513328 /* "Latitudinal" */, 11);
-        Assign(crdnam, 32, _text + 516128 /* "Longitude" */, 9);
+        Assign(crdsys, 32, _text + 513352 /* "Latitudinal" */, 11);
+        Assign(crdnam, 32, _text + 516152 /* "Longitude" */, 9);
 
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
 
@@ -2569,7 +2569,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2592,7 +2592,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2633,7 +2633,7 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.RECLAT(pos, r, lon, lat);
 
-            Assign(qname, 200, _text + 515768 /* "Longitude # (0)" */, 15);
+            Assign(qname, 200, _text + 515792 /* "Longitude # (0)" */, 15);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2652,7 +2652,7 @@ public unsafe partial class TSpiceMain
         // should match that from the longitude search.
         //
         Assign(crdsys, 32, _text + 467600 /* "rectangular" */, 11);
-        Assign(crdnam, 32, _text + 516144 /* "y" */, 1);
+        Assign(crdnam, 32, _text + 516168 /* "y" */, 1);
 
         //
         // Perform the search.
@@ -2712,7 +2712,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515784 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(_text + 515808 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2723,7 +2723,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 515792 /* "RESLT3" */, 6, reslt3, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
+        _TestUtil.CHCKAD(_text + 515816 /* "RESLT3" */, 6, reslt3, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2742,7 +2742,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 516152 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 crosses the IAU_EARTH x-y plane." */, 73);
+        _TestUtil.TCASE(_text + 516176 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 crosses the IAU_EARTH x-y plane." */, 73);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2757,7 +2757,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516232 /* "2000 MAR 20" */, 11, et0);
+        _SpiceLib.STR2ET(_text + 516256 /* "2000 MAR 20" */, 11, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2765,7 +2765,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516248 /* "2000 MAR 22" */, 11, et1);
+        _SpiceLib.STR2ET(_text + 516272 /* "2000 MAR 22" */, 11, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2788,13 +2788,13 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 189984 /* "10" */, 2);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text /* "J2000" */, 5);
-        Assign(crdsys, 32, _text + 515936 /* "Geodetic" */, 8);
-        Assign(crdnam, 32, _text + 512648 /* "latitude" */, 8);
+        Assign(crdsys, 32, _text + 515960 /* "Geodetic" */, 8);
+        Assign(crdnam, 32, _text + 512672 /* "latitude" */, 8);
 
         //
         // Set DVEC.
         //
-        _SpiceLib.STR2ET(_text + 516264 /* "2000 MAR 21" */, 11, et);
+        _SpiceLib.STR2ET(_text + 516288 /* "2000 MAR 21" */, 11, et);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2850,7 +2850,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 7344 /* ">" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2873,7 +2873,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2913,7 +2913,7 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 516280 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
             start_value = *start;
             i_value = *i;
             j_value = *j;
@@ -2933,14 +2933,14 @@ public unsafe partial class TSpiceMain
             j_value = *j;
             *i = i_value;
             *j = j_value;
-            _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (1)" */, 19, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 516328 /* "Intercept FOUND (1)" */, 19, found, Arg(&_i1, 1), ok);
             start_value = *start;
             i_value = *i;
             j_value = *j;
 
             _SpiceLib.RECLAT(pos, r, lon, lat);
 
-            Assign(qname, 200, _text + 515496 /* "Latitude # (0)" */, 14);
+            Assign(qname, 200, _text + 515520 /* "Latitude # (0)" */, 14);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -2956,7 +2956,7 @@ public unsafe partial class TSpiceMain
         //
         // Repeat the search using Cartesian coordinates.
         //
-        Assign(crdsys, 32, _text + 515952 /* "Rectangular" */, 11);
+        Assign(crdsys, 32, _text + 515976 /* "Rectangular" */, 11);
         Assign(crdnam, 32, _text + 215936 /* "z" */, 1);
 
         //
@@ -2985,7 +2985,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515784 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(_text + 515808 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -2996,7 +2996,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 515968 /* "RESLT2" */, 6, reslt2, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
+        _TestUtil.CHCKAD(_text + 515992 /* "RESLT2" */, 6, reslt2, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3019,7 +3019,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 516328 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 attains extreme RA values." */, 67);
+        _TestUtil.TCASE(_text + 516352 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 attains extreme RA values." */, 67);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3034,7 +3034,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516232 /* "2000 MAR 20" */, 11, et0);
+        _SpiceLib.STR2ET(_text + 516256 /* "2000 MAR 20" */, 11, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3042,7 +3042,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516248 /* "2000 MAR 22" */, 11, et1);
+        _SpiceLib.STR2ET(_text + 516272 /* "2000 MAR 22" */, 11, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3065,13 +3065,13 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text /* "J2000" */, 5);
-        Assign(crdsys, 32, _text + 516400 /* "ra/dec" */, 6);
-        Assign(crdnam, 32, _text + 516408 /* "right ascension" */, 15);
+        Assign(crdsys, 32, _text + 516424 /* "ra/dec" */, 6);
+        Assign(crdnam, 32, _text + 516432 /* "right ascension" */, 15);
 
         //
         // Set DVEC.
         //
-        _SpiceLib.STR2ET(_text + 516264 /* "2000 MAR 21" */, 11, et);
+        _SpiceLib.STR2ET(_text + 516288 /* "2000 MAR 21" */, 11, et);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3127,7 +3127,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3150,7 +3150,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -3194,7 +3194,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3217,7 +3217,7 @@ public unsafe partial class TSpiceMain
             i_value = *i;
             j_value = *j;
 
-            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
             *i = i_value;
             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
             i_value = *i;
@@ -3248,7 +3248,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 516280 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3264,7 +3264,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 516280 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3276,13 +3276,13 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 516424 /* "epoch order" */, 11, minepc, _text + 7688 /* "<" */, 1, maxepc, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(_text + 516448 /* "epoch order" */, 11, minepc, _text + 7688 /* "<" */, 1, maxepc, Arg(&_d1, 0.0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 516440 /* "RA order" */, 8, ra0, _text + 7688 /* "<" */, 1, ra1, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKSD(_text + 516464 /* "RA order" */, 8, ra0, _text + 7688 /* "<" */, 1, ra1, Arg(&_d1, 0.0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3297,7 +3297,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 516456 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 attains extreme RA values; adjust = 1 deg." */, 83);
+        _TestUtil.TCASE(_text + 516480 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 attains extreme RA values; adjust = 1 deg." */, 83);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3312,7 +3312,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516232 /* "2000 MAR 20" */, 11, et0);
+        _SpiceLib.STR2ET(_text + 516256 /* "2000 MAR 20" */, 11, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3320,7 +3320,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516248 /* "2000 MAR 22" */, 11, et1);
+        _SpiceLib.STR2ET(_text + 516272 /* "2000 MAR 22" */, 11, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3343,13 +3343,13 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text /* "J2000" */, 5);
-        Assign(crdsys, 32, _text + 516400 /* "ra/dec" */, 6);
-        Assign(crdnam, 32, _text + 516408 /* "right ascension" */, 15);
+        Assign(crdsys, 32, _text + 516424 /* "ra/dec" */, 6);
+        Assign(crdnam, 32, _text + 516432 /* "right ascension" */, 15);
 
         //
         // Set DVEC.
         //
-        _SpiceLib.STR2ET(_text + 516264 /* "2000 MAR 21" */, 11, et);
+        _SpiceLib.STR2ET(_text + 516288 /* "2000 MAR 21" */, 11, et);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3407,7 +3407,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3443,7 +3443,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3466,7 +3466,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 516280 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3475,7 +3475,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 516544 /* "Adjusted min RA" */, 15, ra, _text + 3432 /* "~" */, 1, Arg(&_d1, *ra0 + *adjust), Arg(&_d2, tight), ok);
+        _TestUtil.CHCKSD(_text + 516568 /* "Adjusted min RA" */, 15, ra, _text + 3432 /* "~" */, 1, Arg(&_d1, *ra0 + *adjust), Arg(&_d2, tight), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3489,7 +3489,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 516280 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3498,7 +3498,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 516560 /* "Adjusted max RA" */, 15, ra, _text + 3432 /* "~" */, 1, Arg(&_d1, *ra1 - *adjust), Arg(&_d2, tight), ok);
+        _TestUtil.CHCKSD(_text + 516584 /* "Adjusted max RA" */, 15, ra, _text + 3432 /* "~" */, 1, Arg(&_d1, *ra1 - *adjust), Arg(&_d2, tight), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3514,7 +3514,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 516576 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 attains RA 180 degrees." */, 64);
+        _TestUtil.TCASE(_text + 516600 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 attains RA 180 degrees." */, 64);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3529,7 +3529,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516232 /* "2000 MAR 20" */, 11, et0);
+        _SpiceLib.STR2ET(_text + 516256 /* "2000 MAR 20" */, 11, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3537,7 +3537,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516248 /* "2000 MAR 22" */, 11, et1);
+        _SpiceLib.STR2ET(_text + 516272 /* "2000 MAR 22" */, 11, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3560,13 +3560,13 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text /* "J2000" */, 5);
-        Assign(crdsys, 32, _text + 516400 /* "ra/dec" */, 6);
-        Assign(crdnam, 32, _text + 516408 /* "right ascension" */, 15);
+        Assign(crdsys, 32, _text + 516424 /* "ra/dec" */, 6);
+        Assign(crdnam, 32, _text + 516432 /* "right ascension" */, 15);
 
         //
         // Set DVEC.
         //
-        _SpiceLib.STR2ET(_text + 516264 /* "2000 MAR 21" */, 11, et);
+        _SpiceLib.STR2ET(_text + 516288 /* "2000 MAR 21" */, 11, et);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3622,7 +3622,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3640,7 +3640,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+        Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
         *i = i_value;
         _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
         i_value = *i;
@@ -3669,7 +3669,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 516280 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 516304 /* "Intercept FOUND (0)" */, 19, found, Arg(&_i1, 1), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3678,7 +3678,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSD(_text + 516648 /* "RA0" */, 3, ra0, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, medabs), ok);
+        _TestUtil.CHCKSD(_text + 516672 /* "RA0" */, 3, ra0, _text + 3432 /* "~" */, 1, Arg(&_d1, _SpiceLib.PI()), Arg(&_d2, medabs), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3690,7 +3690,7 @@ public unsafe partial class TSpiceMain
         // find the same epoch as we did in the RA search.
         //
         //
-        Assign(crdsys, 32, _text + 515952 /* "Rectangular" */, 11);
+        Assign(crdsys, 32, _text + 515976 /* "Rectangular" */, 11);
         Assign(crdnam, 32, _text + 145664 /* "Y" */, 1);
         *refval = 0.0;
 
@@ -3720,7 +3720,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515784 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSI(_text + 515808 /* "N (1)" */, 5, n, _text + 1192 /* "=" */, 1, xn, Arg(&_i1, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3731,7 +3731,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 515968 /* "RESLT2" */, 6, reslt2, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
+        _TestUtil.CHCKAD(_text + 515992 /* "RESLT2" */, 6, reslt2, _text + 3432 /* "~" */, 1, result, n, Arg(&_d1, timtol), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3747,7 +3747,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 516656 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 has RA < 180 degrees." */, 62);
+        _TestUtil.TCASE(_text + 516680 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 has RA < 180 degrees." */, 62);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3762,7 +3762,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516232 /* "2000 MAR 20" */, 11, et0);
+        _SpiceLib.STR2ET(_text + 516256 /* "2000 MAR 20" */, 11, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3770,7 +3770,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516248 /* "2000 MAR 22" */, 11, et1);
+        _SpiceLib.STR2ET(_text + 516272 /* "2000 MAR 22" */, 11, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3793,13 +3793,13 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text /* "J2000" */, 5);
-        Assign(crdsys, 32, _text + 516400 /* "ra/dec" */, 6);
-        Assign(crdnam, 32, _text + 516408 /* "right ascension" */, 15);
+        Assign(crdsys, 32, _text + 516424 /* "ra/dec" */, 6);
+        Assign(crdnam, 32, _text + 516432 /* "right ascension" */, 15);
 
         //
         // Set DVEC.
         //
-        _SpiceLib.STR2ET(_text + 516264 /* "2000 MAR 21" */, 11, et);
+        _SpiceLib.STR2ET(_text + 516288 /* "2000 MAR 21" */, 11, et);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3855,7 +3855,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3873,7 +3873,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+        Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
         *i = i_value;
         _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
         i_value = *i;
@@ -3885,7 +3885,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(qname, 200, _text + 516720 /* "Interval end # (0)" */, 18);
+        Assign(qname, 200, _text + 516744 /* "Interval end # (0)" */, 18);
         *i = i_value;
         _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
         i_value = *i;
@@ -3908,7 +3908,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 516744 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 has RA > 180 degrees." */, 62);
+        _TestUtil.TCASE(_text + 516768 /* "J2000-fixed Sun-Earth ray at 2000 Mar 21 has RA > 180 degrees." */, 62);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -3923,7 +3923,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516232 /* "2000 MAR 20" */, 11, et0);
+        _SpiceLib.STR2ET(_text + 516256 /* "2000 MAR 20" */, 11, et0);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3931,7 +3931,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.STR2ET(_text + 516248 /* "2000 MAR 22" */, 11, et1);
+        _SpiceLib.STR2ET(_text + 516272 /* "2000 MAR 22" */, 11, et1);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -3954,13 +3954,13 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 138264 /* "SUN" */, 3);
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, _text /* "J2000" */, 5);
-        Assign(crdsys, 32, _text + 516400 /* "ra/dec" */, 6);
-        Assign(crdnam, 32, _text + 516408 /* "right ascension" */, 15);
+        Assign(crdsys, 32, _text + 516424 /* "ra/dec" */, 6);
+        Assign(crdnam, 32, _text + 516432 /* "right ascension" */, 15);
 
         //
         // Set DVEC.
         //
-        _SpiceLib.STR2ET(_text + 516264 /* "2000 MAR 21" */, 11, et);
+        _SpiceLib.STR2ET(_text + 516288 /* "2000 MAR 21" */, 11, et);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -4016,7 +4016,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 515488 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 515512 /* "N (0)" */, 5, n, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         start_value = *start;
         i_value = *i;
         j_value = *j;
@@ -4034,7 +4034,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+        Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
         *i = i_value;
         _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
         i_value = *i;
@@ -4046,7 +4046,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        Assign(qname, 200, _text + 516720 /* "Interval end # (0)" */, 18);
+        Assign(qname, 200, _text + 516744 /* "Interval end # (0)" */, 18);
         *i = i_value;
         _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
         i_value = *i;
@@ -4076,7 +4076,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         j_value = *j;
 
-        _SpiceLib.DELFIL(_text + 514976 /* SPK = "zzgfcslv.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 515000 /* SPK = "zzgfcslv.bsp" */, 12);
         *i = i_value;
         *j = j_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

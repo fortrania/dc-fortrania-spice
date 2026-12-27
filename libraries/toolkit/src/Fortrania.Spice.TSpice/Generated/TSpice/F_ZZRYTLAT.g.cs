@@ -209,7 +209,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 562808 /* "F_ZZRYTLAT" */, 10);
+        _TestUtil.TOPEN(_text + 562832 /* "F_ZZRYTLAT" */, 10);
 
         // ***********************************************************************
         //
@@ -227,7 +227,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562824 /* "Hit on north polar cap. Margin = 0." */, 35);
+        _TestUtil.TCASE(_text + 562848 /* "Hit on north polar cap. Margin = 0." */, 35);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -259,7 +259,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562864 /* "Hit on south polar cap. Margin = 0." */, 35);
+        _TestUtil.TCASE(_text + 562888 /* "Hit on south polar cap. Margin = 0." */, 35);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -291,7 +291,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562904 /* "Small element in northern hemisphere. Vertex is inside element. Margin = 0." */, 75);
+        _TestUtil.TCASE(_text + 562928 /* "Small element in northern hemisphere. Vertex is inside element. Margin = 0." */, 75);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -328,7 +328,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562984 /* "Small element in northern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(_text + 563008 /* "Small element in northern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -365,7 +365,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563088 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
+        _TestUtil.TCASE(_text + 563112 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -402,7 +402,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563192 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
+        _TestUtil.TCASE(_text + 563216 /* "Small element in northern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563296 /* "Small element in northern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(_text + 563320 /* "Small element in northern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -476,7 +476,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563400 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 563424 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
 
         //
         // This case produces a single intercept of the ray with
@@ -517,7 +517,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563488 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Intercept is second solution. Margin = 0." */, 111);
+        _TestUtil.TCASE(_text + 563512 /* "Small element in northern hemisphere. Hit on upper latitude boundary. Intercept is second solution. Margin = 0." */, 111);
 
         //
         // This case produces a single intercept of the ray with
@@ -568,7 +568,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563600 /* "Small element in northern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 563624 /* "Small element in northern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -615,7 +615,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563688 /* "Small element in northern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 563712 /* "Small element in northern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -652,7 +652,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563776 /* "Small element in northern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 563800 /* "Small element in northern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563864 /* "Small element in southern hemisphere. Vertex is inside element. Margin = 0." */, 75);
+        _TestUtil.TCASE(_text + 563888 /* "Small element in southern hemisphere. Vertex is inside element. Margin = 0." */, 75);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -733,7 +733,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 563944 /* "Small element in southern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(_text + 563968 /* "Small element in southern hemisphere. Hit on outer sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -770,7 +770,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564048 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
+        _TestUtil.TCASE(_text + 564072 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is outside outer sphere. Margin = 0." */, 102);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -807,7 +807,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564152 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
+        _TestUtil.TCASE(_text + 564176 /* "Small element in southern hemisphere. Hit on inner sphere. Vertex is inside inner sphere. Margin = 0." */, 101);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -844,7 +844,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564256 /* "Small element in southern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
+        _TestUtil.TCASE(_text + 564280 /* "Small element in southern hemisphere. Hit on inner sphere. Margin = 0. Longitude wrap-around case." */, 98);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -881,7 +881,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564360 /* "Small element in southern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 564384 /* "Small element in southern hemisphere. Hit on upper latitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564448 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 564472 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -955,7 +955,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564536 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Intercept is second solution. Margin = 0." */, 111);
+        _TestUtil.TCASE(_text + 564560 /* "Small element in southern hemisphere. Hit on lower latitude boundary. Intercept is second solution. Margin = 0." */, 111);
 
         //
         // This case produces a single intercept of the ray with
@@ -1016,7 +1016,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564648 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 564672 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1053,7 +1053,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564736 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
+        _TestUtil.TCASE(_text + 564760 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin = 0." */, 81);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1097,7 +1097,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564824 /* "Small element with southern boundary on the equator. Margin = 0." */, 64);
+        _TestUtil.TCASE(_text + 564848 /* "Small element with southern boundary on the equator. Margin = 0." */, 64);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1134,7 +1134,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564896 /* "Small element with northern boundary on the equator. Margin = 0." */, 64);
+        _TestUtil.TCASE(_text + 564920 /* "Small element with northern boundary on the equator. Margin = 0." */, 64);
 
         bounds[0] = _SpiceLib.PI() / 4;
         bounds[1] = _SpiceLib.PI() / 2;
@@ -1171,7 +1171,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 564968 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +X axis." */, 74);
+        _TestUtil.TCASE(_text + 564992 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +X axis." */, 74);
 
         bounds[0] = -_SpiceLib.PI();
         bounds[1] = _SpiceLib.PI();
@@ -1204,7 +1204,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565048 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Y axis." */, 74);
+        _TestUtil.TCASE(_text + 565072 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Y axis." */, 74);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -1241,7 +1241,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565128 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Z axis." */, 74);
+        _TestUtil.TCASE(_text + 565152 /* "Equatorial band; longitude extent = 2pi. Margin = 0. Vertex is on +Z axis." */, 74);
 
         bounds[0] = 0.0;
         bounds[1] = 2 * _SpiceLib.PI();
@@ -1278,7 +1278,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565208 /* "Small element with wrap-around longitude. Margin = 0. Hit on west (left) longitude boundary." */, 92);
+        _TestUtil.TCASE(_text + 565232 /* "Small element with wrap-around longitude. Margin = 0. Hit on west (left) longitude boundary." */, 92);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -1312,7 +1312,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565304 /* "Small element with wrap-around longitude. Margin = 0. Hit on east (right) longitude boundary." */, 93);
+        _TestUtil.TCASE(_text + 565328 /* "Small element with wrap-around longitude. Margin = 0. Hit on east (right) longitude boundary." */, 93);
 
         bounds[0] = 5 * _SpiceLib.PI() / 6;
         bounds[1] = -(5 * _SpiceLib.PI() / 6);
@@ -1359,7 +1359,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565400 /* "Small element in northern hemisphere. Vertex is inside element. Margin > 0. Interior case." */, 90);
+        _TestUtil.TCASE(_text + 565424 /* "Small element in northern hemisphere. Vertex is inside element. Margin > 0. Interior case." */, 90);
 
         *margin = 1E-08;
 
@@ -1395,7 +1395,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565496 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 565520 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1433,7 +1433,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565624 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 565648 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1454,7 +1454,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565752 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond east longitude boundary." */, 152);
+        _TestUtil.TCASE(_text + 565776 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond east longitude boundary." */, 152);
 
         *margin = 1E-08;
 
@@ -1492,7 +1492,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 565912 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond east longitude boundary." */, 152);
+        _TestUtil.TCASE(_text + 565936 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond east longitude boundary." */, 152);
 
         *margin = 1E-08;
 
@@ -1526,7 +1526,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566072 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 566096 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1564,7 +1564,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566200 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond west longitude boundary." */, 152);
+        _TestUtil.TCASE(_text + 566224 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Interior case. Hit is beyond west longitude boundary." */, 152);
 
         *margin = 1E-08;
 
@@ -1602,7 +1602,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566360 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond west longitude boundary." */, 152);
+        _TestUtil.TCASE(_text + 566384 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Longitude wrap-around case. Exterior case. Hit is beyond west longitude boundary." */, 152);
 
         *lon = bounds[0] - (*margin * 2);
 
@@ -1621,7 +1621,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566520 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 566544 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1659,7 +1659,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566648 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 566672 /* "Small element in northern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -1678,7 +1678,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566776 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 566800 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1716,7 +1716,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 566904 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 566928 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 124);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -1735,7 +1735,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567032 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 567056 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 124);
 
         *margin = 1E-08;
 
@@ -1773,7 +1773,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567160 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 124);
+        _TestUtil.TCASE(_text + 567184 /* "Small element in southern hemisphere. Hit on outer sphere. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 124);
 
         *lat = bounds[2] - (*margin * 2);
 
@@ -1799,7 +1799,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567288 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 567312 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -1837,7 +1837,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567424 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 567448 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
 
         *lat = bounds[2] - (*margin * 2);
 
@@ -1856,7 +1856,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567560 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 567584 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -1900,7 +1900,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567696 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 567720 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -1919,7 +1919,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567832 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 567856 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There is no possibility of a hit
@@ -1929,7 +1929,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 567968 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 567992 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -1969,7 +1969,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568104 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 568128 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2013,7 +2013,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568240 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 568264 /* "Small element in southern hemisphere. Hit on east longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Pick a radius value that makes it easy to miss the inner
@@ -2048,7 +2048,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568376 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 568400 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2086,7 +2086,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568512 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 568536 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary." */, 135);
 
         *lat = bounds[2] - (*margin * 2);
 
@@ -2105,7 +2105,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568648 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 568672 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2149,7 +2149,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568784 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 568808 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary." */, 135);
 
         *lat = bounds[3] + (*margin * 2);
 
@@ -2168,7 +2168,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 568920 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 568944 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There is no possibility of a hit
@@ -2178,7 +2178,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569056 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 569080 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2218,7 +2218,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569192 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 569216 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2262,7 +2262,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569328 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 569352 /* "Small element in southern hemisphere. Hit on west longitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Pick a radius value that makes it easy to miss the inner
@@ -2300,7 +2300,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569464 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 569488 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2338,7 +2338,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569600 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 569624 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2359,7 +2359,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569736 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 569760 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2397,7 +2397,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 569872 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 569896 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2418,7 +2418,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570008 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 570032 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -2427,7 +2427,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570144 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 570168 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2467,7 +2467,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570280 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 570304 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2505,7 +2505,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570416 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 570440 /* "Small element in southern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2550,7 +2550,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570552 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 570576 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2588,7 +2588,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570688 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 570712 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2609,7 +2609,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570824 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 570848 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2647,7 +2647,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 570960 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 570984 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2668,7 +2668,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571096 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 571120 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -2677,7 +2677,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571232 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 571256 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2716,7 +2716,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571368 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 571392 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2754,7 +2754,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571504 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 571528 /* "Small element in southern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2798,7 +2798,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571640 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 571664 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2836,7 +2836,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571776 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 571800 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *lon = bounds[0] - (*margin * 2);
 
@@ -2855,7 +2855,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 571912 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 571936 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -2893,7 +2893,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572048 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 572072 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *lon = bounds[1] + (*margin * 2);
 
@@ -2912,7 +2912,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572184 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 572208 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -2921,7 +2921,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572320 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 572344 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2960,7 +2960,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572456 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 572480 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -2998,7 +2998,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572592 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 572616 /* "Small element in northern hemisphere. Hit on north latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Choose R to ensure a miss.
@@ -3033,7 +3033,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572728 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 572752 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3071,7 +3071,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 572864 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 572888 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary." */, 135);
 
         *lon = bounds[0] - (*margin * 2);
 
@@ -3090,7 +3090,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573000 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 573024 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3128,7 +3128,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573136 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 573160 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary." */, 135);
 
         *lon = bounds[1] + (*margin * 2);
 
@@ -3147,7 +3147,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573272 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 573296 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond outer radius boundary." */, 133);
 
         //
         // This is a place holder. There's no such hit case.
@@ -3156,7 +3156,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573408 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 573432 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond outer radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -3190,7 +3190,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573544 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 573568 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Interior case. Hit is beyond inner radius boundary." */, 133);
 
         *margin = 1E-08;
 
@@ -3219,7 +3219,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573680 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
+        _TestUtil.TCASE(_text + 573704 /* "Small element in northern hemisphere. Hit on south latitude boundary. Margin > 0. Exterior case. Hit is beyond inner radius boundary." */, 133);
 
         //
         // Choose R to ensure a miss.
@@ -3253,7 +3253,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 573816 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 573840 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3289,7 +3289,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574016 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 574040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3321,7 +3321,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574216 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 574240 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3357,7 +3357,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574416 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 574440 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3389,7 +3389,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574616 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 574640 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3425,7 +3425,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 574816 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 574840 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3457,7 +3457,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575016 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 575040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3493,7 +3493,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575216 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
+        _TestUtil.TCASE(_text + 575240 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is inside inner sphere; this is the \"first endpoint\" case." */, 199);
 
         *margin = 1E-08;
 
@@ -3525,7 +3525,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575416 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 575440 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3564,7 +3564,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575624 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 575648 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond east longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlat = (bounds[2] + bounds[3]) / 2;
 
@@ -3588,7 +3588,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 575832 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 575856 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3626,7 +3626,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576040 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 576064 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond west longitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlat = (bounds[2] + bounds[3]) / 2;
 
@@ -3649,7 +3649,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576248 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 576272 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3687,7 +3687,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576456 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 576480 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond north latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlon = (bounds[0] + bounds[1]) / 2;
 
@@ -3710,7 +3710,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576664 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 576688 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Interior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *margin = 1E-08;
 
@@ -3748,7 +3748,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 576872 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
+        _TestUtil.TCASE(_text + 576896 /* "Small element that spans the equator. Hit on inner radius boundary. Margin > 0. Exterior case. Hit is beyond south latitude boundary. Vertex is outside inner sphere; this is the \"second endpoint\" case." */, 201);
 
         *midlon = (bounds[0] + bounds[1]) / 2;
 
@@ -3783,7 +3783,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577080 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 577104 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond north latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3821,7 +3821,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577216 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is below north latitude boundary, but above high latitude limit. Longitude is off by pi radians." */, 197);
+        _TestUtil.TCASE(_text + 577240 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Interior case. Hit is below north latitude boundary, but above high latitude limit. Longitude is off by pi radians." */, 197);
 
         *margin = 1E-08;
 
@@ -3859,7 +3859,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577416 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is below north latitude boundary, and below high latitude limit. Longitude is off by pi radians." */, 197);
+        _TestUtil.TCASE(_text + 577440 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is below north latitude boundary, and below high latitude limit. Longitude is off by pi radians." */, 197);
 
         *margin = 1E-08;
 
@@ -3893,7 +3893,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577616 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
+        _TestUtil.TCASE(_text + 577640 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is beyond south latitude boundary." */, 135);
 
         *margin = 1E-08;
 
@@ -3931,7 +3931,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577752 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is above south latitude boundary, but below low latitude limit. Longitude is off by pi radians." */, 196);
+        _TestUtil.TCASE(_text + 577776 /* "Element ranging from equator to near south pole. Hit on outer sphere. Margin > 0. Interior case. Hit is above south latitude boundary, but below low latitude limit. Longitude is off by pi radians." */, 196);
 
         *margin = 1E-08;
 
@@ -3969,7 +3969,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 577952 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is above south latitude boundary, and above low latitude limit. Longitude is off by pi radians." */, 196);
+        _TestUtil.TCASE(_text + 577976 /* "Element ranging from equator to near north pole. Hit on outer sphere. Margin > 0. Exterior case. Hit is above south latitude boundary, and above low latitude limit. Longitude is off by pi radians." */, 196);
 
         *margin = 1E-08;
 
@@ -4003,7 +4003,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578152 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on +Z axis; ray points in -Z direction." */, 109);
+        _TestUtil.TCASE(_text + 578176 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on +Z axis; ray points in -Z direction." */, 109);
 
         *margin = 1E-08;
 
@@ -4034,7 +4034,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578264 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on -Z axis; ray points in +Z direction." */, 109);
+        _TestUtil.TCASE(_text + 578288 /* "Element is \"orange slice\" ranging from south to north pole. Vertex is on -Z axis; ray points in +Z direction." */, 109);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -bounds[5]), xxpt);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -*mag), vertex);
@@ -4060,7 +4060,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578376 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
+        _TestUtil.TCASE(_text + 578400 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
 
         *margin = 1E-08;
 
@@ -4096,7 +4096,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578504 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
+        _TestUtil.TCASE(_text + 578528 /* "Element is high latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
@@ -4117,7 +4117,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578632 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
+        _TestUtil.TCASE(_text + 578656 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 121);
 
         *margin = 1E-08;
 
@@ -4153,7 +4153,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578760 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
+        _TestUtil.TCASE(_text + 578784 /* "Element is high latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 121);
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
@@ -4178,7 +4178,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 578888 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
+        _TestUtil.TCASE(_text + 578912 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
 
         *margin = 1E-08;
 
@@ -4214,7 +4214,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579016 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
+        _TestUtil.TCASE(_text + 579040 /* "Element is low latitude patch. Ray hits beyond east longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
@@ -4235,7 +4235,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579144 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
+        _TestUtil.TCASE(_text + 579168 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Interior case." */, 120);
 
         *margin = 1E-08;
 
@@ -4271,7 +4271,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 579272 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
+        _TestUtil.TCASE(_text + 579296 /* "Element is low latitude patch. Ray hits beyond west longitude boundary. Test of longitude margin scaling. Exterior case." */, 120);
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;

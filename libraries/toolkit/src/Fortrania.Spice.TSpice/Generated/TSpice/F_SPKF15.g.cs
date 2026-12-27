@@ -385,12 +385,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 359464 /* "Non-Printing Characters Exception" */, 33);
 
-        Concat(segid, 80).Add(_text + 359504 /* "This is a " */, 10).Add(ToCharacter(9), 1).Add(_text + 359520 /* "test segment" */, 12).Pad();
+        Assign(segid, 80, _text + 359504 /* "This is a \u0009test segment" */, 23);
 
         _SpiceLib.SPKW15(&handle, &body, &center, frame, 8, &first, &last, segid, 80, &epoch, tp, pa, &p, &ecc, &j2flg, pv, &gm, &j2, &radius);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 79136 /* "SPICE(NONPRINTABLECHARS)" */, 24, ok);
 
-        Assign(segid, 80, _text + 359536 /* "Test segment" */, 12);
+        Assign(segid, 80, _text + 359528 /* "Test segment" */, 12);
 
         //
         // That takes care of all noted excpetions in  SPKW15.
@@ -418,7 +418,7 @@ public unsafe partial class TSpiceMain
         myrec[14] = j2;
         myrec[15] = radius;
 
-        _TestUtil.TCASE(_text + 359552 /* "Writing a segment" */, 17);
+        _TestUtil.TCASE(_text + 359544 /* "Writing a segment" */, 17);
 
         first = 1000.0;
         last = 100000.0;
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.SPKPDS(&body, &center, frame, 8, &type, &first, &last, descr);
 
-        _SpiceLib.DAFBNA(&handle, descr, _text + 359576 /* "Bogus Segment" */, 13);
+        _SpiceLib.DAFBNA(&handle, descr, _text + 359568 /* "Bogus Segment" */, 13);
         _SpiceLib.DAFADA(record, Arg(&_i1, 17));
         _SpiceLib.DAFENA();
         _SpiceLib.DAFCLS(&handle);
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
         // Corrupt the descriptor in the type component of the segment
         // and make sure that SPKR15 properly diagnoses the problem.
         //
-        _TestUtil.TCASE(_text + 359592 /* "SPKR15 bad type exception." */, 26);
+        _TestUtil.TCASE(_text + 359584 /* "SPKR15 bad type exception." */, 26);
 
         et = 2000.0;
 
@@ -462,7 +462,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dps, nums, descr);
 
             _SpiceLib.SPKR15(&handle, descr, &et, record);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 359624 /* "SPICE(WRONGSPKTYPE)" */, 19, ok);
+            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 359616 /* "SPICE(WRONGSPKTYPE)" */, 19, ok);
         }
 
         //
@@ -472,7 +472,7 @@ public unsafe partial class TSpiceMain
         // is handled properly.
         //
 
-        _TestUtil.TCASE(_text + 359648 /* "SPKR15 bad segment exception." */, 29);
+        _TestUtil.TCASE(_text + 359640 /* "SPKR15 bad segment exception." */, 29);
 
         et = -2000.0;
 
@@ -482,10 +482,10 @@ public unsafe partial class TSpiceMain
         if (*ok != 0)
         {
             _SpiceLib.SPKR15(&handle, descr, &et, record);
-            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 359680 /* "SPICE(MALFORMEDSEGMENT)" */, 23, ok);
+            _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 359672 /* "SPICE(MALFORMEDSEGMENT)" */, 23, ok);
         }
 
-        _TestUtil.TCASE(_text + 359704 /* "SPKR15 checking segment values." */, 31);
+        _TestUtil.TCASE(_text + 359696 /* "SPKR15 checking segment values." */, 31);
 
         et = 2000.0;
         _SpiceLib.SPKSFS(&body, &et, &handle, descr, segid, 80, &found);
@@ -496,7 +496,7 @@ public unsafe partial class TSpiceMain
         {
             _SpiceLib.SPKR15(&handle, descr, &et, record);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 359736 /* "RECORD" */, 6, record, _text + 1192 /* "=" */, 1, myrec, Arg(&_i1, 16), Arg(&_d1, 1E-14), ok);
+            _TestUtil._CHCKAD_core(_text + 359728 /* "RECORD" */, 6, record, _text + 1192 /* "=" */, 1, myrec, Arg(&_i1, 16), Arg(&_d1, 1E-14), ok);
         }
 
         //

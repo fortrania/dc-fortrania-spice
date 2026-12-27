@@ -267,7 +267,7 @@ public unsafe partial class TSpiceMain
         pv[2] = 1.0;
         radius = 6378.184;
 
-        Assign(segid, 80, _text + 359536 /* "Test segment" */, 12);
+        Assign(segid, 80, _text + 359528 /* "Test segment" */, 12);
 
         //
         // Copy the record we expect to be in the SPK file.
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         // The data in the record should be identical to the one we
         // stored earlier.
         //
-        _TestUtil._CHCKAD_core(_text + 359736 /* "RECORD" */, 6, record, _text + 1192 /* "=" */, 1, myrec, Arg(&_i1, 16), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 359728 /* "RECORD" */, 6, record, _text + 1192 /* "=" */, 1, myrec, Arg(&_i1, 16), Arg(&_d1, 0.0), ok);
 
         //
         // The stop and end times should be what we set them to earlier.

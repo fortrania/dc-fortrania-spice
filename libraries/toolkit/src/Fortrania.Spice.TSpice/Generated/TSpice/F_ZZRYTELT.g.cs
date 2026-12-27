@@ -204,7 +204,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 562128 /* "F_ZZRYTELT" */, 10);
+        _TestUtil.TOPEN(_text + 562152 /* "F_ZZRYTELT" */, 10);
 
         // ***********************************************************************
         //
@@ -223,7 +223,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562144 /* "Rectangular coordinate hit case. Zero MARGIN." */, 45);
+        _TestUtil.TCASE(_text + 562168 /* "Rectangular coordinate hit case. Zero MARGIN." */, 45);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
@@ -272,7 +272,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562192 /* "Rectangular coordinate miss case. Zero MARGIN." */, 46);
+        _TestUtil.TCASE(_text + 562216 /* "Rectangular coordinate miss case. Zero MARGIN." */, 46);
 
         //
         // Use the descriptor from the previous case.
@@ -302,7 +302,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562240 /* "Rectangular coordinate hit case. Positive MARGIN." */, 49);
+        _TestUtil.TCASE(_text + 562264 /* "Rectangular coordinate hit case. Positive MARGIN." */, 49);
 
         //
         // Use the descriptor from the previous case.
@@ -341,7 +341,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562296 /* "Rectangular coordinate miss case. Positive MARGIN." */, 50);
+        _TestUtil.TCASE(_text + 562320 /* "Rectangular coordinate miss case. Positive MARGIN." */, 50);
 
         //
         // Use the descriptor from the previous case.
@@ -379,7 +379,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562352 /* "Latitudinal coordinate hit case. Zero MARGIN." */, 45);
+        _TestUtil.TCASE(_text + 562376 /* "Latitudinal coordinate hit case. Zero MARGIN." */, 45);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
@@ -424,7 +424,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562400 /* "Latitudinal coordinate miss case. Zero MARGIN." */, 46);
+        _TestUtil.TCASE(_text + 562424 /* "Latitudinal coordinate miss case. Zero MARGIN." */, 46);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
@@ -460,7 +460,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562448 /* "Latitudinal coordinate hit case. Positive MARGIN." */, 49);
+        _TestUtil.TCASE(_text + 562472 /* "Latitudinal coordinate hit case. Positive MARGIN." */, 49);
 
         *margin = 1E-12;
 
@@ -509,7 +509,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562504 /* "Latitudinal coordinate miss case. Positive MARGIN." */, 50);
+        _TestUtil.TCASE(_text + 562528 /* "Latitudinal coordinate miss case. Positive MARGIN." */, 50);
 
         *margin = 1E-12;
 
@@ -557,7 +557,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562560 /* "Planetodetic coordinate hit case. Zero MARGIN." */, 46);
+        _TestUtil.TCASE(_text + 562584 /* "Planetodetic coordinate hit case. Zero MARGIN." */, 46);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
@@ -618,7 +618,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SURFPT(vertex, raydir, amax, amax, bmax, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 562608 /* "SURFPT FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 562632 /* "SURFPT FOUND" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -627,7 +627,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562624 /* "Planetodetic coordinate miss case. Zero MARGIN." */, 47);
+        _TestUtil.TCASE(_text + 562648 /* "Planetodetic coordinate miss case. Zero MARGIN." */, 47);
 
         *lon = -(_SpiceLib.PI() / 4);
         *lat = 0.0;
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562672 /* "Planetodetic coordinate hit case. Positive MARGIN." */, 50);
+        _TestUtil.TCASE(_text + 562696 /* "Planetodetic coordinate hit case. Positive MARGIN." */, 50);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
@@ -718,7 +718,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SURFPT(vertex, raydir, amax, amax, bmax, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 562608 /* "SURFPT FOUND" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 562632 /* "SURFPT FOUND" */, 12, found, Arg(&_i1, 1), ok);
 
         *tol = tight;
 
@@ -727,7 +727,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 562728 /* "Planetodetic coordinate miss case. Positive MARGIN." */, 51);
+        _TestUtil.TCASE(_text + 562752 /* "Planetodetic coordinate miss case. Positive MARGIN." */, 51);
 
         //
         // Set the coordinate system and bounds in the DSK descriptor.
@@ -791,7 +791,7 @@ public unsafe partial class TSpiceMain
         dskdsc[5] = -1;
 
         _SpiceLib.ZZRYTELT(vertex, raydir, dskdsc, margin, nxpts, xpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 562784 /* "SPICE(BADCOORDSYS)" */, 18, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 562808 /* "SPICE(BADCOORDSYS)" */, 18, ok);
 
         //
         // Close out the test family.

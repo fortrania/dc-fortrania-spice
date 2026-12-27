@@ -218,7 +218,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TOPEN(_text + 510168 /* "F_ZZFGEO" */, 8);
+        _TestUtil.TOPEN(_text + 510192 /* "F_ZZFGEO" */, 8);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -236,7 +236,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510184 /* "ZZINRYPL: basic test with plane parallel to X-Y axes." */, 53);
+        _TestUtil.TCASE(_text + 510208 /* "ZZINRYPL: basic test with plane parallel to X-Y axes." */, 53);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -280,7 +280,7 @@ public unsafe partial class TSpiceMain
 
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.CHCKSI(_text + 510240 /* "ZNXPTS" */, 6, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 510264 /* "ZNXPTS" */, 6, xnxpts, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         ok_value = *ok;
         scale_value = *scale;
         caseno_value = *caseno;
@@ -333,7 +333,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510248 /* "ZZINRYPL: ray lies in plane." */, 28);
+        _TestUtil.TCASE(_text + 510272 /* "ZZINRYPL: ray lies in plane." */, 28);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510280 /* "ZZINRYPL: ray vertex only lies in plane." */, 40);
+        _TestUtil.TCASE(_text + 510304 /* "ZZINRYPL: ray vertex only lies in plane." */, 40);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case --------------------------------------------------------
             //
-            Assign(title, 240, _text + 510328 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
+            Assign(title, 240, _text + 510352 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
 
             *scale = scale_value;
             _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, scale, Arg(&_i1, 7), title, 240);
@@ -613,7 +613,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510408 /* "Unit sphere, vertex at center" */, 29);
+        _TestUtil.TCASE(_text + 510432 /* "Unit sphere, vertex at center" */, 29);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -670,7 +670,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510440 /* "Unit sphere, vertex on Z axis at Z=2; DIR points in -Z direction." */, 65);
+        _TestUtil.TCASE(_text + 510464 /* "Unit sphere, vertex on Z axis at Z=2; DIR points in -Z direction." */, 65);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -727,7 +727,7 @@ public unsafe partial class TSpiceMain
         //
         *scale = scale_value;
         *caseno = caseno_value;
-        _TestUtil.TCASE(_text + 510512 /* "Unit sphere, vertex on line X=1,Y=2 at Z=2; DIR points in -Z direction. Miss expected." */, 86);
+        _TestUtil.TCASE(_text + 510536 /* "Unit sphere, vertex on line X=1,Y=2 at Z=2; DIR points in -Z direction. Miss expected." */, 86);
         scale_value = *scale;
         caseno_value = *caseno;
         nxpts_value = *nxpts;
@@ -805,7 +805,7 @@ public unsafe partial class TSpiceMain
             //
             // --- Case --------------------------------------------------------
             //
-            Assign(title, 240, _text + 510328 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
+            Assign(title, 240, _text + 510352 /* "Scale = #; unit normal = (#,#,#); const = #; UDIR = (#,#,#), VERTEX = (#,#,#)." */, 78);
 
             *scale = scale_value;
             _SpiceLib.REPMD(title, 240, _text + 1000 /* "#" */, 1, scale, Arg(&_i1, 7), title, 240);

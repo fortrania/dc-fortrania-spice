@@ -306,13 +306,13 @@ public unsafe partial class SpiceLib
             //
             // Read in a block of data items to be decoded.
             //
-            _io.ReadList(ProgramUnits.RDENCI.Value, unit_value);
+            var _reader1 = _io.BeginListRead(ProgramUnits.RDENCI.Value, unit_value);
             int _last1 = nitms;
             for (i = 1; i <= _last1; i += 1)
             {
-                _io.Read(work + (i - 1) * 64, 64);
+                _reader1.Read(work + (i - 1) * 64, 64);
             }
-            iostat = _io.EndRead();
+            iostat = _reader1.End();
 
             //
             // Check to see if we got a read error: IOSTAT .NE. 0. If we did,
