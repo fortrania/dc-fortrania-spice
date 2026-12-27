@@ -288,16 +288,16 @@ public unsafe partial class Support
                     Assign(line, 80, title, title_len);
                 }
 
-                _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                _io.Require(_io.EndWrite());
-                _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                _io.Write(line, 80);
-                _io.Require(_io.EndWrite());
+                var _writer1 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                _io.Require(_writer1.End());
+                var _writer2 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                _writer2.Write(line, 80);
+                _io.Require(_writer2.End());
             }
             Assign(line, 80, _text + 48 /* " " */, 1);
-            _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-            _io.Write(line, 1);
-            _io.Require(_io.EndWrite());
+            var _writer3 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+            _writer3.Write(line, 1);
+            _io.Require(_writer3.End());
 
             int _last1 = nopt_value;
             for (itask = 1; itask <= _last1; itask += 1)
@@ -320,9 +320,9 @@ public unsafe partial class Support
                     Assign(line, 80, myopt, 80);
                 }
 
-                _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                _io.Write(line, _SpiceLib.RTRIM(line, 80));
-                _io.Require(_io.EndWrite());
+                var _writer4 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                _writer4.Write(line, _SpiceLib.RTRIM(line, 80));
+                _io.Require(_writer4.End());
             }
 
             //
@@ -330,8 +330,8 @@ public unsafe partial class Support
             //
             itask = 0;
 
-            _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-            _io.Require(_io.EndWrite());
+            var _writer5 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+            _io.Require(_writer5.End());
             _SpiceLib.PROMPT(Concat(_s1, 88).Add(space, oindnt_value).Add(_text + 37280 /* "Option: " */, 8).End(&_i1), _i1, line, 80);
 
             if (!IsEqual(line, 80, _text + 48 /* " " */, 1))
@@ -346,17 +346,17 @@ public unsafe partial class Support
                 {
                     Assign(msg, 80, _text + 37728 /* "***** '#' was not a valid option. Please try again." */, 51);
                     _SpiceLib.REPMC(msg, 80, _text + 112 /* "#" */, 1, line, 80, msg, 80);
-                    _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                    _io.Require(_io.EndWrite());
-                    _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                    _io.Write(_text + 37784 /* STARS = "*****" */, 5);
-                    _io.Require(_io.EndWrite());
-                    _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                    _io.Write(msg, _SpiceLib.RTRIM(msg, 80));
-                    _io.Require(_io.EndWrite());
-                    _io.WriteList(ProgramUnits.GETOPT_2.Value, 6);
-                    _io.Write(_text + 37784 /* STARS = "*****" */, 5);
-                    _io.Require(_io.EndWrite());
+                    var _writer6 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                    _io.Require(_writer6.End());
+                    var _writer7 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                    _writer7.Write(_text + 37784 /* STARS = "*****" */, 5);
+                    _io.Require(_writer7.End());
+                    var _writer8 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                    _writer8.Write(msg, _SpiceLib.RTRIM(msg, 80));
+                    _io.Require(_writer8.End());
+                    var _writer9 = _io.BeginListWrite(ProgramUnits.GETOPT_2.Value, 6);
+                    _writer9.Write(_text + 37784 /* STARS = "*****" */, 5);
+                    _io.Require(_writer9.End());
                 }
                 else
                 {

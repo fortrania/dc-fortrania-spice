@@ -528,9 +528,9 @@ public unsafe partial class SpiceLib
         // error.
         //
         Assign(idword, 8, _text + 488 /* " " */, 1);
-        _io.ReadList(ProgramUnits.DASTB.Value, xfrlun_value);
-        _io.Read(idword, 8);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginListRead(ProgramUnits.DASTB.Value, xfrlun_value);
+        _reader1.Read(idword, 8);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -564,9 +564,9 @@ public unsafe partial class SpiceLib
         // Read the internal filename for the DAS file.
         //
         Assign(ifname, 60, _text + 488 /* " " */, 1);
-        _io.ReadList(ProgramUnits.DASTB.Value, xfrlun_value);
-        _io.Read(ifname, 60);
-        iostat = _io.EndRead();
+        var _reader2 = _io.BeginListRead(ProgramUnits.DASTB.Value, xfrlun_value);
+        _reader2.Read(ifname, 60);
+        iostat = _reader2.End();
 
         if (iostat != 0)
         {
@@ -766,9 +766,9 @@ public unsafe partial class SpiceLib
             {
                 Assign(crecrd, 1024, _text + 488 /* " " */, 1);
 
-                _io.ReadFormatted(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _io.Read(line, 255);
-                iostat = _io.EndRead();
+                var _reader3 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                _reader3.Read(line, 255);
+                iostat = _reader3.End();
 
                 if (iostat != 0)
                 {
@@ -1202,9 +1202,9 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                _io.ReadFormatted(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _io.Read(line, 255);
-                iostat = _io.EndRead();
+                var _reader4 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                _reader4.Read(line, 255);
+                iostat = _reader4.End();
 
                 if (iostat != 0)
                 {
@@ -1619,9 +1619,9 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                _io.ReadFormatted(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _io.Read(line, 255);
-                iostat = _io.EndRead();
+                var _reader5 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                _reader5.Read(line, 255);
+                iostat = _reader5.End();
 
                 if (iostat != 0)
                 {
@@ -2035,9 +2035,9 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                _io.ReadFormatted(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
-                _io.Read(line, 255);
-                iostat = _io.EndRead();
+                var _reader6 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, "(A)"u8);
+                _reader6.Read(line, 255);
+                iostat = _reader6.End();
 
                 if (iostat != 0)
                 {

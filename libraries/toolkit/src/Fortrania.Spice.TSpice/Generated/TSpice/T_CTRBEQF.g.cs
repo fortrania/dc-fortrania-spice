@@ -194,7 +194,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 631736 /* "T_CTRBEQF" */, 9);
+            _SpiceLib.CHKIN(_text + 631760 /* "T_CTRBEQF" */, 9);
         }
 
         //
@@ -212,24 +212,24 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+            _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
             return;
         }
 
         if (!(found != 0))
         {
-            _SpiceLib.SETMSG(_text + 631752 /* "ZZBODS2C error: expected FOUND = .TRUE., got FOUND = .FALSE." */, 60);
-            _SpiceLib.SIGERR(_text + 631816 /* "SPICE(ZZBODS2CFAILED1)" */, 22);
-            _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+            _SpiceLib.SETMSG(_text + 631776 /* "ZZBODS2C error: expected FOUND = .TRUE., got FOUND = .FALSE." */, 60);
+            _SpiceLib.SIGERR(_text + 631840 /* "SPICE(ZZBODS2CFAILED1)" */, 22);
+            _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
             return;
         }
 
         if (bodyid != 10)
         {
-            _SpiceLib.SETMSG(_text + 631840 /* "ZZBODS2C error: expected BODYID = 10, got BODYID = #." */, 53);
+            _SpiceLib.SETMSG(_text + 631864 /* "ZZBODS2C error: expected BODYID = 10, got BODYID = #." */, 53);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &bodyid);
-            _SpiceLib.SIGERR(_text + 631896 /* "SPICE(ZZBODS2CFAILED2)" */, 22);
-            _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+            _SpiceLib.SIGERR(_text + 631920 /* "SPICE(ZZBODS2CFAILED2)" */, 22);
+            _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
             return;
         }
 
@@ -246,16 +246,16 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+            _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
             return;
         }
 
         if (frcode != 1)
         {
-            _SpiceLib.SETMSG(_text + 631920 /* "ZZNAMFRM error: expected FRCODE = 1, got FRCODE = #." */, 52);
+            _SpiceLib.SETMSG(_text + 631944 /* "ZZNAMFRM error: expected FRCODE = 1, got FRCODE = #." */, 52);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &frcode);
-            _SpiceLib.SIGERR(_text + 631976 /* "SPICE(ZZNAMFRMFAILED1)" */, 22);
-            _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+            _SpiceLib.SIGERR(_text + 632000 /* "SPICE(ZZNAMFRMFAILED1)" */, 22);
+            _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
             return;
         }
 
@@ -285,7 +285,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
@@ -301,24 +301,24 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
                     if (!(found != 0))
                     {
-                        _SpiceLib.SETMSG(_text + 631752 /* "ZZBODS2C error: expected FOUND = .TRUE., got FOUND = .FALSE." */, 60);
-                        _SpiceLib.SIGERR(_text + 632000 /* "SPICE(ZZBODS2CFAILED3)" */, 22);
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.SETMSG(_text + 631776 /* "ZZBODS2C error: expected FOUND = .TRUE., got FOUND = .FALSE." */, 60);
+                        _SpiceLib.SIGERR(_text + 632024 /* "SPICE(ZZBODS2CFAILED3)" */, 22);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
                     if (bodyid != 10)
                     {
-                        _SpiceLib.SETMSG(_text + 631840 /* "ZZBODS2C error: expected BODYID = 10, got BODYID = #." */, 53);
+                        _SpiceLib.SETMSG(_text + 631864 /* "ZZBODS2C error: expected BODYID = 10, got BODYID = #." */, 53);
                         _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &bodyid);
-                        _SpiceLib.SIGERR(_text + 632024 /* "SPICE(ZZBODS2CFAILED4)" */, 22);
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.SIGERR(_text + 632048 /* "SPICE(ZZBODS2CFAILED4)" */, 22);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
@@ -336,11 +336,11 @@ public unsafe partial class TSpiceMain
                 while (update != 0)
                 {
                     ivals[0] = 0;
-                    _SpiceLib.PIPOOL(_text + 632048 /* "F_CTRBEQF_DUMMY" */, 15, Arg(&_i1, 1), ivals);
+                    _SpiceLib.PIPOOL(_text + 632072 /* "F_CTRBEQF_DUMMY" */, 15, Arg(&_i1, 1), ivals);
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
@@ -354,16 +354,16 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
                     if (frcode != 1)
                     {
-                        _SpiceLib.SETMSG(_text + 631920 /* "ZZNAMFRM error: expected FRCODE = 1, got FRCODE = #." */, 52);
+                        _SpiceLib.SETMSG(_text + 631944 /* "ZZNAMFRM error: expected FRCODE = 1, got FRCODE = #." */, 52);
                         _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &frcode);
-                        _SpiceLib.SIGERR(_text + 632064 /* "SPICE(ZZNAMFRMFAILED2)" */, 22);
-                        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+                        _SpiceLib.SIGERR(_text + 632088 /* "SPICE(ZZNAMFRMFAILED2)" */, 22);
+                        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
                         return;
                     }
 
@@ -374,7 +374,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 631736 /* "T_CTRBEQF" */, 9);
+        _SpiceLib.CHKOUT(_text + 631760 /* "T_CTRBEQF" */, 9);
         return;
     }
 

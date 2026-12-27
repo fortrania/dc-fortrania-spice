@@ -183,7 +183,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 487232 /* "F_ZZBODVCD" */, 10);
+        _TestUtil.TOPEN(_text + 487256 /* "F_ZZBODVCD" */, 10);
 
         // **********************************************************************
         //
@@ -194,15 +194,15 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 487248 /* "Set-up: create PCK." */, 19);
+        _TestUtil.TCASE(_text + 487272 /* "Set-up: create PCK." */, 19);
 
-        if (_SpiceLib.EXISTS(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12);
+            _SpiceLib.DELFIL(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_PCK08(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -217,7 +217,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 487288 /* "Fetch moon radii." */, 17);
+        Assign(title, 255, _text + 487312 /* "Fetch moon radii." */, 17);
 
         _TestUtil.TCASE(title, 255);
 
@@ -239,9 +239,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZPCTRCK(xctr, update);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
 
-        _TestUtil.CHCKAI(_text + 487312 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
 
         //
         // Check data size and values.
@@ -253,7 +253,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 487320 /* "Fetch moon radii a second time. Counter should remain unchanged." */, 64);
+        Assign(title, 255, _text + 487344 /* "Fetch moon radii a second time. Counter should remain unchanged." */, 64);
 
         _TestUtil.TCASE(title, 255);
 
@@ -263,9 +263,9 @@ public unsafe partial class TSpiceMain
         //
         // Check counter.
         //
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
 
-        _TestUtil.CHCKAI(_text + 487312 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
 
         //
         // Check data size and values.
@@ -277,9 +277,9 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 487392 /* "Touch the pool; fetch moon radii a third time. Counter should be updated." */, 73);
+        Assign(title, 255, _text + 487416 /* "Touch the pool; fetch moon radii a third time. Counter should be updated." */, 73);
 
-        _SpiceLib.DVPOOL(_text + 487472 /* "BODY599_PM" */, 10);
+        _SpiceLib.DVPOOL(_text + 487496 /* "BODY599_PM" */, 10);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.ZZBODVCD(bodyid, item, 32, Arg(&_i1, 3), varctr, n, dpbuff);
@@ -291,14 +291,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZPCTRCK(xctr, update);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
 
         //
         // Check counter.
         //
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
 
-        _TestUtil.CHCKAI(_text + 487312 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
 
         //
         // Check data size and values.
@@ -310,7 +310,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 487488 /* "Verify that input values are returned if the pool wasn't touched." */, 65);
+        Assign(title, 255, _text + 487512 /* "Verify that input values are returned if the pool wasn't touched." */, 65);
 
         _TestUtil.TCASE(title, 255);
 
@@ -324,7 +324,7 @@ public unsafe partial class TSpiceMain
         //
         // Check counter.
         //
-        _TestUtil.CHCKAI(_text + 487312 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil.CHCKAI(_text + 487336 /* "VARCTR" */, 6, varctr, _text + 1192 /* "=" */, 1, xctr, Arg(&_i1, ctrsiz), ok);
 
         //
         // Check data size and values.
@@ -338,7 +338,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
-        _SpiceLib.DELFIL(_text + 487272 /* PCK0 = "zzbodvcd.tpc" */, 12);
+        _SpiceLib.DELFIL(_text + 487296 /* PCK0 = "zzbodvcd.tpc" */, 12);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

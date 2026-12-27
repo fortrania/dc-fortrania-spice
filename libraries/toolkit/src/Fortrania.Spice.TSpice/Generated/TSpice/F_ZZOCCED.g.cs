@@ -143,7 +143,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 546904 /* "F_ZZOCCED" */, 9);
+        _TestUtil.TOPEN(_text + 546928 /* "F_ZZOCCED" */, 9);
 
         //
         //     We're going to start out with some very basic cases involving
@@ -152,7 +152,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 546920 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
+        Assign(title, 255, _text + 546944 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
 
         _TestUtil.TCASE(title, 255);
 
@@ -196,12 +196,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547000 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, _text + 547024 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -228,12 +228,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547120 /* "Total occultation of second object by the first. Switch semi-axis matrices." */, 75);
+        Assign(title, 255, _text + 547144 /* "Total occultation of second object by the first. Switch semi-axis matrices." */, 75);
 
         _TestUtil.TCASE(title, 255);
 
@@ -249,12 +249,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547200 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, _text + 547224 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -281,12 +281,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547320 /* "Annular transit of second body across the first. Switch arguments." */, 66);
+        Assign(title, 255, _text + 547344 /* "Annular transit of second body across the first. Switch arguments." */, 66);
 
         _TestUtil.TCASE(title, 255);
 
@@ -302,12 +302,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547392 /* "Partial occultation of first body by the second." */, 48);
+        Assign(title, 255, _text + 547416 /* "Partial occultation of first body by the second." */, 48);
 
         _TestUtil.TCASE(title, 255);
 
@@ -331,12 +331,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547448 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
+        Assign(title, 255, _text + 547472 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -352,7 +352,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // At this point, we've done all we can with spherical targets.
@@ -363,7 +363,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547536 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
+        Assign(title, 255, _text + 547560 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
 
         _TestUtil.TCASE(title, 255);
 
@@ -388,12 +388,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547584 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
+        Assign(title, 255, _text + 547608 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
 
         _TestUtil.TCASE(title, 255);
 
@@ -426,12 +426,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547680 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
+        Assign(title, 255, _text + 547704 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
 
         _TestUtil.TCASE(title, 255);
 
@@ -446,12 +446,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547824 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
+        Assign(title, 255, _text + 547848 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
 
         _TestUtil.TCASE(title, 255);
 
@@ -488,12 +488,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548000 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
+        Assign(title, 255, _text + 548024 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
 
         _TestUtil.TCASE(title, 255);
 
@@ -509,13 +509,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548216 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
+        Assign(title, 255, _text + 548240 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
 
         _TestUtil.TCASE(title, 255);
 
@@ -551,12 +551,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548392 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
+        Assign(title, 255, _text + 548416 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
 
         _TestUtil.TCASE(title, 255);
 
@@ -571,12 +571,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548608 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
+        Assign(title, 255, _text + 548632 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -607,12 +607,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548696 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
+        Assign(title, 255, _text + 548720 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
 
         _TestUtil.TCASE(title, 255);
 
@@ -627,12 +627,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548816 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
+        Assign(title, 255, _text + 548840 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -663,12 +663,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548904 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
+        Assign(title, 255, _text + 548928 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -693,12 +693,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549024 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
+        Assign(title, 255, _text + 549048 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -731,12 +731,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549112 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
+        Assign(title, 255, _text + 549136 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -762,12 +762,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549232 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
+        Assign(title, 255, _text + 549256 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
 
         _TestUtil.TCASE(title, 255);
 
@@ -798,12 +798,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549384 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
+        Assign(title, 255, _text + 549408 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
 
         _TestUtil.TCASE(title, 255);
 
@@ -818,12 +818,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549552 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, _text + 549576 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -854,12 +854,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549704 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
+        Assign(title, 255, _text + 549728 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
 
         _TestUtil.TCASE(title, 255);
 
@@ -871,12 +871,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549872 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, _text + 549896 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -907,12 +907,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550024 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
+        Assign(title, 255, _text + 550048 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
 
         _TestUtil.TCASE(title, 255);
 
@@ -926,12 +926,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550192 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
+        Assign(title, 255, _text + 550216 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
 
         _TestUtil.TCASE(title, 255);
 
@@ -962,12 +962,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550344 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
+        Assign(title, 255, _text + 550368 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
 
         _TestUtil.TCASE(title, 255);
 
@@ -982,12 +982,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550528 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, _text + 550552 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1076,12 +1076,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550616 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
+        Assign(title, 255, _text + 550640 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1091,12 +1091,12 @@ public unsafe partial class TSpiceMain
         xcode = annlr1;
 
         code = _SpiceLib.ZZOCCED(viewpt, centr2, semax2, centr1, semax1);
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550720 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
+        Assign(title, 255, _text + 550744 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1135,12 +1135,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550800 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
+        Assign(title, 255, _text + 550824 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1155,12 +1155,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550896 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
+        Assign(title, 255, _text + 550920 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1200,12 +1200,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550984 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, _text + 551008 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1220,13 +1220,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551088 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, _text + 551112 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1264,13 +1264,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551176 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, _text + 551200 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1286,13 +1286,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551280 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
+        Assign(title, 255, _text + 551304 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1331,13 +1331,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551384 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
+        Assign(title, 255, _text + 551408 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1352,13 +1352,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551512 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
+        Assign(title, 255, _text + 551536 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1399,13 +1399,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551616 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
+        Assign(title, 255, _text + 551640 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1420,7 +1420,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // The next series of tests exercises the logical branches of
@@ -1433,7 +1433,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551736 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
+        Assign(title, 255, _text + 551760 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1506,13 +1506,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551824 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
+        Assign(title, 255, _text + 551848 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1527,13 +1527,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551928 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
+        Assign(title, 255, _text + 551952 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1555,13 +1555,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552032 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
+        Assign(title, 255, _text + 552056 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1575,13 +1575,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552152 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
+        Assign(title, 255, _text + 552176 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1619,13 +1619,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552240 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
+        Assign(title, 255, _text + 552264 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1640,13 +1640,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552352 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
+        Assign(title, 255, _text + 552376 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1668,13 +1668,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552448 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
+        Assign(title, 255, _text + 552472 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1696,7 +1696,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // The next set of cases all have negative maximum angular
@@ -1710,7 +1710,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552568 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
+        Assign(title, 255, _text + 552592 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1785,13 +1785,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552696 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
+        Assign(title, 255, _text + 552720 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1806,13 +1806,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552848 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
+        Assign(title, 255, _text + 552872 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1833,13 +1833,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552992 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
+        Assign(title, 255, _text + 553016 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1854,13 +1854,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553152 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
+        Assign(title, 255, _text + 553176 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1898,13 +1898,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553288 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
+        Assign(title, 255, _text + 553312 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1919,13 +1919,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553440 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
+        Assign(title, 255, _text + 553464 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1963,13 +1963,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553576 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
+        Assign(title, 255, _text + 553600 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
 
         _TestUtil.TCASE(title, 255);
 
@@ -1984,7 +1984,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         // *******
         // *******
@@ -2028,7 +2028,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 546920 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
+        Assign(title, 255, _text + 546944 /* "Disjoint spheres.  This should be handled using maximum bounding cones." */, 71);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2078,12 +2078,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547000 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, _text + 547024 /* "Total occultation of first object by the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2115,12 +2115,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 553736 /* "Total occultation of second object by the first. Switch targets." */, 64);
+        Assign(title, 255, _text + 553760 /* "Total occultation of second object by the first. Switch targets." */, 64);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2141,12 +2141,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547200 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
+        Assign(title, 255, _text + 547224 /* "Annular transit of first body across the second. This should be handled using minimum and maximum bounding cones." */, 113);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2178,12 +2178,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547320 /* "Annular transit of second body across the first. Switch arguments." */, 66);
+        Assign(title, 255, _text + 547344 /* "Annular transit of second body across the first. Switch arguments." */, 66);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2204,12 +2204,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547392 /* "Partial occultation of first body by the second." */, 48);
+        Assign(title, 255, _text + 547416 /* "Partial occultation of first body by the second." */, 48);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2238,12 +2238,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547448 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
+        Assign(title, 255, _text + 547472 /* "Partial occultation of second body by the first. Switch centers and semi-axis matrices." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2264,7 +2264,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // At this point, we've done all we can with spherical targets.
@@ -2275,7 +2275,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547536 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
+        Assign(title, 255, _text + 547560 /* "Small ellipsoid is prolate:  disjoint case" */, 42);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2305,12 +2305,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547584 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
+        Assign(title, 255, _text + 547608 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 93);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2348,12 +2348,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547680 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
+        Assign(title, 255, _text + 547704 /* "Occultation is total. This is a minimum angular separation case requiring a call to ZZASRYEL.  Switch roles of first and second targets." */, 136);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2373,12 +2373,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 547824 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
+        Assign(title, 255, _text + 547848 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 173);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2420,12 +2420,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548000 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
+        Assign(title, 255, _text + 548024 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of small ellipsoid is annular. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 215);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2446,13 +2446,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548216 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
+        Assign(title, 255, _text + 548240 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL." */, 171);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2493,12 +2493,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548392 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
+        Assign(title, 255, _text + 548416 /* "Small ellipsoid presents larger limb than large ellipsoid; occultation of large ellipsoid is total. This is a minimum angular separation case requiring a call to ZZASRYEL. Switch roles of first and second targets." */, 213);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2518,12 +2518,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548608 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
+        Assign(title, 255, _text + 548632 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2559,12 +2559,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548696 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
+        Assign(title, 255, _text + 548720 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by large ellipsoid.  Switch argument positions." */, 114);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2584,12 +2584,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548816 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
+        Assign(title, 255, _text + 548840 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid." */, 86);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2625,12 +2625,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 548904 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
+        Assign(title, 255, _text + 548928 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2660,12 +2660,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549024 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
+        Assign(title, 255, _text + 549048 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2703,12 +2703,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549112 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
+        Assign(title, 255, _text + 549136 /* "Small ellipsoid is prolate:  annular transit of small ellipsoid across large ellipsoid. Switch positions of arguments." */, 118);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2739,12 +2739,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549232 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
+        Assign(title, 255, _text + 549256 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 147);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2780,12 +2780,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549384 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
+        Assign(title, 255, _text + 549408 /* "Small ellipsoid is oblate:  total occultation of big ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 165);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2805,12 +2805,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549552 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, _text + 549576 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2846,12 +2846,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549704 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
+        Assign(title, 255, _text + 549728 /* "Small ellipsoid is oblate:  annular transit by big ellipsoid across small ellipsoid.  This case requires determination of maximum angular separation.Switch arguments." */, 166);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2871,12 +2871,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 549872 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
+        Assign(title, 255, _text + 549896 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation." */, 149);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2912,12 +2912,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550024 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
+        Assign(title, 255, _text + 550048 /* "Small ellipsoid is oblate:  partial occultation of small ellipsoid by big ellipsoid.  This case requires determination of maximum angular separation. Switch arguments." */, 167);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2937,12 +2937,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550192 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
+        Assign(title, 255, _text + 550216 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.  This case requires determination of maximum angular separation." */, 151);
 
         _TestUtil.TCASE(title, 255);
 
@@ -2978,12 +2978,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550344 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
+        Assign(title, 255, _text + 550368 /* "Small ellipsoid is oblate:  partial occultation of large ellipsoid by small ellipsoid.   This case requires determination of maximum angular separation. Switch positions of arguments." */, 183);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3003,12 +3003,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550528 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, _text + 550552 /* "Potato chip test #1:  annular transit across large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3102,12 +3102,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550616 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
+        Assign(title, 255, _text + 550640 /* "Potato chip test #2:  annular transit across large ellipsoid by small ellipsoid. Switch arguments." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3130,7 +3130,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550720 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
+        Assign(title, 255, _text + 550744 /* "Potato chip test #3:  total occultation of small ellipsoid by large ellipsoid." */, 78);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3174,12 +3174,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550800 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
+        Assign(title, 255, _text + 550824 /* "Potato chip test #4:  total occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 95);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3199,12 +3199,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550896 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
+        Assign(title, 255, _text + 550920 /* "Potato chip test #5:  partial occultation of small ellipsoid by large ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3249,12 +3249,12 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 550984 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, _text + 551008 /* "Potato chip test #6:  partial occultation of small ellipsoid by large ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3274,13 +3274,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551088 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
+        Assign(title, 255, _text + 551112 /* "Potato chip test #7:  partial occultation of large ellipsoid by small ellipsoid." */, 80);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3323,13 +3323,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551176 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
+        Assign(title, 255, _text + 551200 /* "Potato chip test #8:  partial occultation of large ellipsoid by small ellipsoid.Switch arguments." */, 97);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3350,13 +3350,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551280 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
+        Assign(title, 255, _text + 551304 /* "Potato chip test #9:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3400,13 +3400,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551384 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
+        Assign(title, 255, _text + 551408 /* "Potato chip test #10:  no occultation of large ellipsoid by small ellipsoid.  Small target is in front.Switch arguments." */, 120);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3426,13 +3426,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551512 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
+        Assign(title, 255, _text + 551536 /* "Potato chip test #11:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3478,13 +3478,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551616 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
+        Assign(title, 255, _text + 551640 /* "Potato chip test #12:  no occultation of large ellipsoid by small ellipsoid.  Small target is in back.Switch arguments." */, 119);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3504,7 +3504,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = noocc;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // The next series of tests exercises the logical branches of
@@ -3517,7 +3517,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551736 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
+        Assign(title, 255, _text + 551760 /* "Maximum angular separation case #1:  large ellipsoid totally occults small ellipsoid." */, 85);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3595,13 +3595,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551824 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
+        Assign(title, 255, _text + 551848 /* "Maximum angular separation case #2:  large ellipsoid totally occults small ellipsoid.Switch arguments." */, 102);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3621,13 +3621,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 551928 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
+        Assign(title, 255, _text + 551952 /* "Maximum angular separation case #3:  small ellipsoid is in annular transit across large ellipsoid." */, 98);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3654,13 +3654,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552032 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
+        Assign(title, 255, _text + 552056 /* "Maximum angular separation case #4:  small ellipsoid is in annular transit across large ellipsoid.Switch arguments." */, 115);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3680,13 +3680,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552152 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
+        Assign(title, 255, _text + 552176 /* "Maximum angular separation case #5:  small ellipsoid partially occults large ellipsoid." */, 87);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3729,13 +3729,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552240 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
+        Assign(title, 255, _text + 552264 /* "Maximum angular separation case #6:  small ellipsoid partially occults large ellipsoid. Switch arguments." */, 105);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3755,13 +3755,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552352 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
+        Assign(title, 255, _text + 552376 /* "Maximum angular separation case #7:  small ellipsoid is partially occulted by large ellipsoid." */, 94);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3788,13 +3788,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552448 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
+        Assign(title, 255, _text + 552472 /* "Maximum angular separation case #8:  small ellipsoid is partially occulted by large ellipsoid. Switch arguments." */, 112);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3821,7 +3821,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // The next set of cases all have negative maximum angular
@@ -3835,7 +3835,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552568 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
+        Assign(title, 255, _text + 552592 /* "Maximum angular separation case #9:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative." */, 125);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3915,13 +3915,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552696 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
+        Assign(title, 255, _text + 552720 /* "Maximum angular separation case #10:  large ellipsoid totally occults small ellipsoid. Maximum angular separation is negative. Switch arguments." */, 144);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3941,13 +3941,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = total2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552848 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
+        Assign(title, 255, _text + 552872 /* "Maximum angular separation case #11:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative." */, 139);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3973,13 +3973,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 552992 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
+        Assign(title, 255, _text + 553016 /* "Maximum angular separation case #12:  small ellipsoid is in annular transit across large ellipsoid; maximum angular separation is negative. Switch arguments." */, 157);
 
         _TestUtil.TCASE(title, 255);
 
@@ -3999,13 +3999,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = annlr1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553152 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
+        Assign(title, 255, _text + 553176 /* "Maximum angular separation case #13:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative." */, 128);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4048,13 +4048,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553288 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
+        Assign(title, 255, _text + 553312 /* "Maximum angular separation case #14:  small ellipsoid partially occults large ellipsoid; maximum angular separation is negative. Switch arguments." */, 146);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4074,13 +4074,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553440 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
+        Assign(title, 255, _text + 553464 /* "Maximum angular separation case #15:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative." */, 135);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4123,13 +4123,13 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl1;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
 
-        Assign(title, 255, _text + 553576 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
+        Assign(title, 255, _text + 553600 /* "Maximum angular separation case #16:  small ellipsoid is partially occulted by large ellipsoid; maximum angular separation is negative. Switch arguments." */, 153);
 
         _TestUtil.TCASE(title, 255);
 
@@ -4149,7 +4149,7 @@ public unsafe partial class TSpiceMain
         //
         xcode = partl2;
 
-        _TestUtil._CHCKSI_core(_text + 546992 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 547016 /* "ZZOCCED" */, 7, &code, _text + 1192 /* "=" */, 1, &xcode, Arg(&_i1, 0), ok);
 
         // *******
         // *******
@@ -4166,7 +4166,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 553808 /* "Viewing point is inside outer bounding sphere of first ellipsoid, but outside the ellipsoid itself. Make sure NO error is signaled." */, 131);
+        Assign(title, 255, _text + 553832 /* "Viewing point is inside outer bounding sphere of first ellipsoid, but outside the ellipsoid itself. Make sure NO error is signaled." */, 131);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
@@ -4195,7 +4195,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 553944 /* "Viewing point is inside first ellipsoid." */, 40);
+        Assign(title, 255, _text + 553968 /* "Viewing point is inside first ellipsoid." */, 40);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 2.0), Arg(&_d3, 3.0), viewpt);
@@ -4214,12 +4214,12 @@ public unsafe partial class TSpiceMain
 
         code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 553992 /* "SPICE(NOTDISJOINT)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554016 /* "Viewing point is inside second ellipsoid." */, 41);
+        Assign(title, 255, _text + 554040 /* "Viewing point is inside second ellipsoid." */, 41);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
@@ -4238,12 +4238,12 @@ public unsafe partial class TSpiceMain
 
         code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 553992 /* "SPICE(NOTDISJOINT)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554064 /* "Target bodies intersect" */, 23);
+        Assign(title, 255, _text + 554088 /* "Target bodies intersect" */, 23);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
@@ -4262,12 +4262,12 @@ public unsafe partial class TSpiceMain
 
         code = _SpiceLib.ZZOCCED(viewpt, centr1, semax1, centr2, semax2);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 553992 /* "SPICE(NOTDISJOINT)" */, 18, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 554016 /* "SPICE(NOTDISJOINT)" */, 18, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554088 /* "Non-positive radii" */, 18);
+        Assign(title, 255, _text + 554112 /* "Non-positive radii" */, 18);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
@@ -4323,7 +4323,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554112 /* "First matrix is not a rotation" */, 30);
+        Assign(title, 255, _text + 554136 /* "First matrix is not a rotation" */, 30);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);
@@ -4346,7 +4346,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 255, _text + 554144 /* "Second matrix is not a rotation" */, 31);
+        Assign(title, 255, _text + 554168 /* "Second matrix is not a rotation" */, 31);
         _TestUtil.TCASE(title, 255);
 
         _SpiceLib.VPACK(Arg(&_d1, 10.0), Arg(&_d2, -2.0), Arg(&_d3, 3.0), viewpt);

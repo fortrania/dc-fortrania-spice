@@ -314,7 +314,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TOPEN(_text + 533704 /* "F_ZZINLAT0" */, 10);
+        _TestUtil.TOPEN(_text + 533728 /* "F_ZZINLAT0" */, 10);
         aeps_value = *aeps;
         eps_value = *eps;
         midlat_value = *midlat;
@@ -365,7 +365,7 @@ public unsafe partial class TSpiceMain
         *latub = latub_value;
         *lonbds = lonbds_value;
         *rlb = rlb_value;
-        _TestUtil.TCASE(_text + 531320 /* "Initialize coordinate bounds" */, 28);
+        _TestUtil.TCASE(_text + 531344 /* "Initialize coordinate bounds" */, 28);
         aeps_value = *aeps;
         eps_value = *eps;
         midlat_value = *midlat;
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
                                 // that coordinate.
                                 //
 
-                                Assign(stem, 200, _text + 533360 /* "Lon #:#; Lat #:#; Rad #:#; EXCLUD = #;" */, 38);
+                                Assign(stem, 200, _text + 533384 /* "Lon #:#; Lat #:#; Rad #:#; EXCLUD = #;" */, 38);
 
                                 _SpiceLib.REPMD(stem, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[0] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 200);
                                 _SpiceLib.REPMD(stem, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, bounds[1] * _SpiceLib.DPR()), Arg(&_i1, 9), stem, 200);
@@ -575,7 +575,7 @@ public unsafe partial class TSpiceMain
                                 //
 
                                 Assign(title, 200, stem, 200);
-                                _SpiceLib.SUFFIX(_text + 533400 /* "Midpoint case" */, 13, Arg(&_i1, 1), title, 200);
+                                _SpiceLib.SUFFIX(_text + 533424 /* "Midpoint case" */, 13, Arg(&_i1, 1), title, 200);
                                 *aeps = aeps_value;
                                 *eps = eps_value;
                                 *midlat = midlat_value;
@@ -697,7 +697,7 @@ public unsafe partial class TSpiceMain
                                 *latub = latub_value;
                                 *lonbds = lonbds_value;
                                 *rlb = rlb_value;
-                                _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                 aeps_value = *aeps;
                                 eps_value = *eps;
                                 midlat_value = *midlat;
@@ -738,7 +738,7 @@ public unsafe partial class TSpiceMain
                                             //
                                             Assign(title, 200, stem, 200);
 
-                                            _SpiceLib.SUFFIX(_text + 533416 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 200);
+                                            _SpiceLib.SUFFIX(_text + 533440 /* "Point near corner # # #; interior" */, 33, Arg(&_i1, 1), title, 200);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 200, _text + 1000 /* "#" */, 1, l, title, 200);
                                             l_value = *l;
@@ -922,7 +922,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             midlat_value = *midlat;
@@ -949,7 +949,7 @@ public unsafe partial class TSpiceMain
                                             // -- Case: ------------------------------------------------------
                                             //
                                             Assign(title, 200, stem, 200);
-                                            _SpiceLib.SUFFIX(_text + 533456 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 200);
+                                            _SpiceLib.SUFFIX(_text + 533480 /* "Point near corner # # #; interior; excluded coordinate out of range." */, 68, Arg(&_i1, 1), title, 200);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 200, _text + 1000 /* "#" */, 1, l, title, 200);
                                             l_value = *l;
@@ -1185,7 +1185,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             midlat_value = *midlat;
@@ -1212,7 +1212,7 @@ public unsafe partial class TSpiceMain
                                             // -- Case: ------------------------------------------------------
                                             //
                                             Assign(title, 200, stem, 200);
-                                            _SpiceLib.SUFFIX(_text + 533528 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 200);
+                                            _SpiceLib.SUFFIX(_text + 533552 /* "Point near corner # # #; exterior; successor of excluded coordinate out of range." */, 81, Arg(&_i1, 1), title, 200);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 200, _text + 1000 /* "#" */, 1, l, title, 200);
                                             l_value = *l;
@@ -1461,7 +1461,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             midlat_value = *midlat;
@@ -1488,7 +1488,7 @@ public unsafe partial class TSpiceMain
                                             // -- Case: ------------------------------------------------------
                                             //
                                             Assign(title, 200, stem, 200);
-                                            _SpiceLib.SUFFIX(_text + 533616 /* "Point near corner # # #; exterior; predecessor of excluded coordinate out of range." */, 83, Arg(&_i1, 1), title, 200);
+                                            _SpiceLib.SUFFIX(_text + 533640 /* "Point near corner # # #; exterior; predecessor of excluded coordinate out of range." */, 83, Arg(&_i1, 1), title, 200);
                                             *l = l_value;
                                             _SpiceLib.REPMI(title, 200, _text + 1000 /* "#" */, 1, l, title, 200);
                                             l_value = *l;
@@ -1737,7 +1737,7 @@ public unsafe partial class TSpiceMain
                                             *latub = latub_value;
                                             *lonbds = lonbds_value;
                                             *rlb = rlb_value;
-                                            _TestUtil.CHCKSL(_text + 531464 /* "INSIDE" */, 6, inside, xin, ok);
+                                            _TestUtil.CHCKSL(_text + 531488 /* "INSIDE" */, 6, inside, xin, ok);
                                             aeps_value = *aeps;
                                             eps_value = *eps;
                                             midlat_value = *midlat;

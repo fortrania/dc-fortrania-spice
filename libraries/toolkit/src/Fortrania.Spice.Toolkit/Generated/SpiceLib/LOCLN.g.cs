@@ -505,9 +505,9 @@ public unsafe partial class SpiceLib
 
         while ((!(bfound != 0)) && (!(eof != 0)))
         {
-            _io.ReadFormatted(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
-            _io.Read(line, line_len);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
+            _reader1.Read(line, line_len);
+            iostat = _reader1.End();
 
             //
             // An end-of-file condition is indicated by a negative value
@@ -567,9 +567,9 @@ public unsafe partial class SpiceLib
 
         while ((!(efound != 0)) && (!(eof != 0)))
         {
-            _io.ReadFormatted(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
-            _io.Read(line, line_len);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
+            _reader2.Read(line, line_len);
+            iostat = _reader2.End();
 
             //
             // An end-of-file condition is indicated by a negative value

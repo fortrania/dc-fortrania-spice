@@ -258,7 +258,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 539256 /* "F_ZZNAMFRM" */, 10);
+        _TestUtil.TOPEN(_text + 539280 /* "F_ZZNAMFRM" */, 10);
 
         //
         // Check ZZNAMFRM update after counter set to user value.
@@ -266,7 +266,7 @@ public unsafe partial class TSpiceMain
         // Call ZZNAMFRM twice, first to make sure that there is an
         // update, second that there is no update.
         //
-        _TestUtil.TCASE(_text + 539272 /* "ZZNAMFRM update after initial counter setting." */, 46);
+        _TestUtil.TCASE(_text + 539296 /* "ZZNAMFRM update after initial counter setting." */, 46);
 
         _SpiceLib.ZZCTRUIN(usrctr);
 
@@ -280,9 +280,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 485408 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 485432 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
@@ -291,9 +291,9 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
 
@@ -303,20 +303,20 @@ public unsafe partial class TSpiceMain
         // Call ZZNAMFRM twice, first to make sure that there is an
         // update, second that there is no update.
         //
-        _TestUtil.TCASE(_text + 539336 /* "ZZNAMFRM update after POOL frame insertion." */, 43);
+        _TestUtil.TCASE(_text + 539360 /* "ZZNAMFRM update after POOL frame insertion." */, 43);
 
-        Assign(buffer, 80, _text + 539384 /* "FRAME_MYFRAME        = -99" */, 26);
-        Assign(buffer + 1 * 80, 80, _text + 539416 /* "FRAME_-99_NAME       = 'MYFRAME'" */, 32);
-        Assign(buffer + 2 * 80, 80, _text + 539456 /* "FRAME_-99_CLASS      = 4" */, 24);
-        Assign(buffer + 3 * 80, 80, _text + 539488 /* "FRAME_-99_CLASS_ID   = -99" */, 26);
-        Assign(buffer + 4 * 80, 80, _text + 539520 /* "FRAME_-99_CENTER     = 0" */, 24);
+        Assign(buffer, 80, _text + 539408 /* "FRAME_MYFRAME        = -99" */, 26);
+        Assign(buffer + 1 * 80, 80, _text + 539440 /* "FRAME_-99_NAME       = 'MYFRAME'" */, 32);
+        Assign(buffer + 2 * 80, 80, _text + 539480 /* "FRAME_-99_CLASS      = 4" */, 24);
+        Assign(buffer + 3 * 80, 80, _text + 539512 /* "FRAME_-99_CLASS_ID   = -99" */, 26);
+        Assign(buffer + 4 * 80, 80, _text + 539544 /* "FRAME_-99_CENTER     = 0" */, 24);
 
         _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 5));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
 
-        Assign(frname, 32, _text + 539552 /* "MYFRAME" */, 7);
+        Assign(frname, 32, _text + 539576 /* "MYFRAME" */, 7);
         frcode = -1;
         Assign(savnam, 32, _text + 456 /* "ECLIPJ2000" */, 10);
         savcde = 17;
@@ -324,10 +324,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 485408 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -99), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 485432 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -99), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -99), Arg(&_i2, 0), ok);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
@@ -335,10 +335,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -99), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -99), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -99), Arg(&_i2, 0), ok);
 
         //
@@ -347,20 +347,20 @@ public unsafe partial class TSpiceMain
         // Call ZZNAMFRM twice, first to make sure that there is an
         // update, second that there is no update.
         //
-        _TestUtil.TCASE(_text + 539560 /* "ZZNAMFRM update after POOL frame update." */, 40);
+        _TestUtil.TCASE(_text + 539584 /* "ZZNAMFRM update after POOL frame update." */, 40);
 
-        Assign(buffer, 80, _text + 539608 /* "FRAME_MYFRAME        = -88" */, 26);
-        Assign(buffer + 1 * 80, 80, _text + 539640 /* "FRAME_-88_NAME       = 'MYFRAME'" */, 32);
-        Assign(buffer + 2 * 80, 80, _text + 539680 /* "FRAME_-88_CLASS      = 4" */, 24);
-        Assign(buffer + 3 * 80, 80, _text + 539712 /* "FRAME_-88_CLASS_ID   = -88" */, 26);
-        Assign(buffer + 4 * 80, 80, _text + 539744 /* "FRAME_-88_CENTER     = 0" */, 24);
+        Assign(buffer, 80, _text + 539632 /* "FRAME_MYFRAME        = -88" */, 26);
+        Assign(buffer + 1 * 80, 80, _text + 539664 /* "FRAME_-88_NAME       = 'MYFRAME'" */, 32);
+        Assign(buffer + 2 * 80, 80, _text + 539704 /* "FRAME_-88_CLASS      = 4" */, 24);
+        Assign(buffer + 3 * 80, 80, _text + 539736 /* "FRAME_-88_CLASS_ID   = -88" */, 26);
+        Assign(buffer + 4 * 80, 80, _text + 539768 /* "FRAME_-88_CENTER     = 0" */, 24);
 
         _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 5));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
 
-        Assign(frname, 32, _text + 539552 /* "MYFRAME" */, 7);
+        Assign(frname, 32, _text + 539576 /* "MYFRAME" */, 7);
         frcode = -1;
         Assign(savnam, 32, _text + 456 /* "ECLIPJ2000" */, 10);
         savcde = 17;
@@ -368,10 +368,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKSI_core(_text + 485408 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 485432 /* "USRCTR" */, 6, &usrctr[0], _text + 75104 /* "!=" */, 2, &savctr[0], Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
@@ -379,10 +379,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
 
         //
@@ -391,11 +391,11 @@ public unsafe partial class TSpiceMain
         // Call ZZNAMFRM twice, first to make sure that there is an
         // update, second that there is no update.
         //
-        _TestUtil.TCASE(_text + 539776 /* "ZZNAMFRM update after 0 saved frame ID." */, 39);
+        _TestUtil.TCASE(_text + 539800 /* "ZZNAMFRM update after 0 saved frame ID." */, 39);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
 
-        Assign(frname, 32, _text + 539552 /* "MYFRAME" */, 7);
+        Assign(frname, 32, _text + 539576 /* "MYFRAME" */, 7);
         frcode = -1;
         Assign(savnam, 32, _text + 456 /* "ECLIPJ2000" */, 10);
         savcde = 0;
@@ -403,10 +403,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
@@ -414,10 +414,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539552 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539576 /* "MYFRAME" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
 
         //
@@ -426,11 +426,11 @@ public unsafe partial class TSpiceMain
         // Call ZZNAMFRM twice, first to make sure that there is an
         // update, second that there is no update.
         //
-        _TestUtil.TCASE(_text + 539816 /* "ZZNAMFRM update for different input name." */, 41);
+        _TestUtil.TCASE(_text + 539840 /* "ZZNAMFRM update for different input name." */, 41);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
 
-        Assign(frname, 32, _text + 539864 /* "MyFrame" */, 7);
+        Assign(frname, 32, _text + 539888 /* "MyFrame" */, 7);
         frcode = -1;
         Assign(savnam, 32, _text + 456 /* "ECLIPJ2000" */, 10);
         savcde = 17;
@@ -438,10 +438,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539864 /* "MyFrame" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539864 /* "MyFrame" */, 7, ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539888 /* "MyFrame" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539888 /* "MyFrame" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
 
         _SpiceLib.MOVEI(usrctr, Arg(&_i1, ctrsiz), savctr);
@@ -449,10 +449,10 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZNAMFRM(usrctr, savnam, 32, &savcde, frname, 32, &frcode);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-        _TestUtil._CHCKAI_core(_text + 485408 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
-        _TestUtil._CHCKSC_core(_text + 539320 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539864 /* "MyFrame" */, 7, ok);
-        _TestUtil._CHCKSI_core(_text + 539328 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539864 /* "MyFrame" */, 7, ok);
+        _TestUtil._CHCKAI_core(_text + 485432 /* "USRCTR" */, 6, usrctr, _text + 1192 /* "=" */, 1, savctr, Arg(&_i1, ctrsiz), ok);
+        _TestUtil._CHCKSC_core(_text + 539344 /* "SAVNAM" */, 6, savnam, 32, _text + 1192 /* "=" */, 1, _text + 539888 /* "MyFrame" */, 7, ok);
+        _TestUtil._CHCKSI_core(_text + 539352 /* "SAVCDE" */, 6, &savcde, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSC_core(_text + 75112 /* "FRNAME" */, 6, frname, 32, _text + 1192 /* "=" */, 1, _text + 539888 /* "MyFrame" */, 7, ok);
         _TestUtil._CHCKSI_core(_text + 75096 /* "FRCODE" */, 6, &frcode, _text + 1192 /* "=" */, 1, Arg(&_i1, -88), Arg(&_i2, 0), ok);
 
         //
@@ -461,14 +461,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CLPOOL();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.KILFIL(_text + 539872 /* "fun.bsp" */, 7);
-        _TestUtil.KILFIL(_text + 539880 /* "fun.ker" */, 7);
-        _TestUtil.KILFIL(_text + 539888 /* "fun.bc" */, 6);
-        _TestUtil.KILFIL(_text + 539896 /* "fun.tsc" */, 7);
+        _TestUtil.KILFIL(_text + 539896 /* "fun.bsp" */, 7);
+        _TestUtil.KILFIL(_text + 539904 /* "fun.ker" */, 7);
+        _TestUtil.KILFIL(_text + 539912 /* "fun.bc" */, 6);
+        _TestUtil.KILFIL(_text + 539920 /* "fun.tsc" */, 7);
 
-        _TestUtil._TSTSPK_core(_text + 539872 /* "fun.bsp" */, 7, Arg(&_i1, 1), &handle);
-        _TestUtil._TSTPCK_core(_text + 539880 /* "fun.ker" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
-        _TestUtil._TSTCK3_core(_text + 539888 /* "fun.bc" */, 6, _text + 539896 /* "fun.tsc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), &handl1);
+        _TestUtil._TSTSPK_core(_text + 539896 /* "fun.bsp" */, 7, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTPCK_core(_text + 539904 /* "fun.ker" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil._TSTCK3_core(_text + 539912 /* "fun.bc" */, 6, _text + 539920 /* "fun.tsc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), &handl1);
 
         //
         // Test all routines that call ZZNAMFRM. Do it by computing two
@@ -493,10 +493,10 @@ public unsafe partial class TSpiceMain
             _SpiceLib.CLPOOL();
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.LDPOOL(_text + 539880 /* "fun.ker" */, 7);
+            _SpiceLib.LDPOOL(_text + 539904 /* "fun.ker" */, 7);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            _SpiceLib.LDPOOL(_text + 539896 /* "fun.tsc" */, 7);
+            _SpiceLib.LDPOOL(_text + 539920 /* "fun.tsc" */, 7);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             //
@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
 
                 ci = 1;
 
-                Assign(title, 80, _text + 485808 /* "Check 1st bench data set against itself" */, 39);
+                Assign(title, 80, _text + 485832 /* "Check 1st bench data set against itself" */, 39);
             }
             else if (i == 2)
             {
@@ -524,7 +524,7 @@ public unsafe partial class TSpiceMain
 
                 ci = 2;
 
-                Assign(title, 80, _text + 485944 /* "Check 2nd bench data set against itself" */, 39);
+                Assign(title, 80, _text + 485968 /* "Check 2nd bench data set against itself" */, 39);
             }
             else if (i == 3)
             {
@@ -536,35 +536,35 @@ public unsafe partial class TSpiceMain
 
                 ci = 1;
 
-                Assign(buffer, 80, _text + 539904 /* "FRAME_FRAME1         = -99" */, 26);
-                Assign(buffer + 1 * 80, 80, _text + 539936 /* "FRAME_-99_NAME       = 'FRAME1'" */, 31);
-                Assign(buffer + 2 * 80, 80, _text + 539456 /* "FRAME_-99_CLASS      = 4" */, 24);
-                Assign(buffer + 3 * 80, 80, _text + 539488 /* "FRAME_-99_CLASS_ID   = -99" */, 26);
-                Assign(buffer + 4 * 80, 80, _text + 539520 /* "FRAME_-99_CENTER     = 0" */, 24);
-                Assign(buffer + 5 * 80, 80, _text + 539968 /* "TKFRAME_-99_SPEC     = 'MATRIX'" */, 31);
-                Assign(buffer + 6 * 80, 80, _text + 540000 /* "TKFRAME_-99_RELATIVE = 'J2000'" */, 30);
-                Assign(buffer + 7 * 80, 80, _text + 540032 /* "TKFRAME_-99_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
+                Assign(buffer, 80, _text + 539928 /* "FRAME_FRAME1         = -99" */, 26);
+                Assign(buffer + 1 * 80, 80, _text + 539960 /* "FRAME_-99_NAME       = 'FRAME1'" */, 31);
+                Assign(buffer + 2 * 80, 80, _text + 539480 /* "FRAME_-99_CLASS      = 4" */, 24);
+                Assign(buffer + 3 * 80, 80, _text + 539512 /* "FRAME_-99_CLASS_ID   = -99" */, 26);
+                Assign(buffer + 4 * 80, 80, _text + 539544 /* "FRAME_-99_CENTER     = 0" */, 24);
+                Assign(buffer + 5 * 80, 80, _text + 539992 /* "TKFRAME_-99_SPEC     = 'MATRIX'" */, 31);
+                Assign(buffer + 6 * 80, 80, _text + 540024 /* "TKFRAME_-99_RELATIVE = 'J2000'" */, 30);
+                Assign(buffer + 7 * 80, 80, _text + 540056 /* "TKFRAME_-99_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
                 Assign(buffer + 8 * 80, 80, _text + 1072 /* " " */, 1);
                 Assign(buffer + 9 * 80, 80, _text + 1072 /* " " */, 1);
 
                 _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 10));
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-                Assign(buffer, 80, _text + 540080 /* "FRAME_FRAME2         = -88" */, 26);
-                Assign(buffer + 1 * 80, 80, _text + 540112 /* "FRAME_-88_NAME       = 'FRAME2'" */, 31);
-                Assign(buffer + 2 * 80, 80, _text + 539680 /* "FRAME_-88_CLASS      = 4" */, 24);
-                Assign(buffer + 3 * 80, 80, _text + 539712 /* "FRAME_-88_CLASS_ID   = -88" */, 26);
-                Assign(buffer + 4 * 80, 80, _text + 540144 /* "FRAME_-88_CENTER     = 399" */, 26);
-                Assign(buffer + 5 * 80, 80, _text + 540176 /* "TKFRAME_-88_SPEC     = 'MATRIX'" */, 31);
-                Assign(buffer + 6 * 80, 80, _text + 540208 /* "TKFRAME_-88_RELATIVE = 'IAU_EARTH'" */, 34);
-                Assign(buffer + 7 * 80, 80, _text + 540248 /* "TKFRAME_-88_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
+                Assign(buffer, 80, _text + 540104 /* "FRAME_FRAME2         = -88" */, 26);
+                Assign(buffer + 1 * 80, 80, _text + 540136 /* "FRAME_-88_NAME       = 'FRAME2'" */, 31);
+                Assign(buffer + 2 * 80, 80, _text + 539704 /* "FRAME_-88_CLASS      = 4" */, 24);
+                Assign(buffer + 3 * 80, 80, _text + 539736 /* "FRAME_-88_CLASS_ID   = -88" */, 26);
+                Assign(buffer + 4 * 80, 80, _text + 540168 /* "FRAME_-88_CENTER     = 399" */, 26);
+                Assign(buffer + 5 * 80, 80, _text + 540200 /* "TKFRAME_-88_SPEC     = 'MATRIX'" */, 31);
+                Assign(buffer + 6 * 80, 80, _text + 540232 /* "TKFRAME_-88_RELATIVE = 'IAU_EARTH'" */, 34);
+                Assign(buffer + 7 * 80, 80, _text + 540272 /* "TKFRAME_-88_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
                 Assign(buffer + 8 * 80, 80, _text + 1072 /* " " */, 1);
                 Assign(buffer + 9 * 80, 80, _text + 1072 /* " " */, 1);
 
                 _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 10));
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-                Assign(title, 80, _text + 486176 /* "Check 1st mapped data set against 1st benchmark" */, 47);
+                Assign(title, 80, _text + 486200 /* "Check 1st mapped data set against 1st benchmark" */, 47);
             }
             else if (i == 4)
             {
@@ -576,35 +576,35 @@ public unsafe partial class TSpiceMain
 
                 ci = 2;
 
-                Assign(buffer, 80, _text + 540296 /* "FRAME_FRAME1         = -77" */, 26);
-                Assign(buffer + 1 * 80, 80, _text + 540328 /* "FRAME_-77_NAME       = 'FRAME1'" */, 31);
-                Assign(buffer + 2 * 80, 80, _text + 540360 /* "FRAME_-77_CLASS      = 4" */, 24);
-                Assign(buffer + 3 * 80, 80, _text + 540392 /* "FRAME_-77_CLASS_ID   = -77" */, 26);
-                Assign(buffer + 4 * 80, 80, _text + 540424 /* "FRAME_-77_CENTER     = 0" */, 24);
-                Assign(buffer + 5 * 80, 80, _text + 540456 /* "TKFRAME_-77_SPEC     = 'MATRIX'" */, 31);
-                Assign(buffer + 6 * 80, 80, _text + 540488 /* "TKFRAME_-77_RELATIVE = 'ECLIPJ2000'" */, 35);
-                Assign(buffer + 7 * 80, 80, _text + 540528 /* "TKFRAME_-77_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
+                Assign(buffer, 80, _text + 540320 /* "FRAME_FRAME1         = -77" */, 26);
+                Assign(buffer + 1 * 80, 80, _text + 540352 /* "FRAME_-77_NAME       = 'FRAME1'" */, 31);
+                Assign(buffer + 2 * 80, 80, _text + 540384 /* "FRAME_-77_CLASS      = 4" */, 24);
+                Assign(buffer + 3 * 80, 80, _text + 540416 /* "FRAME_-77_CLASS_ID   = -77" */, 26);
+                Assign(buffer + 4 * 80, 80, _text + 540448 /* "FRAME_-77_CENTER     = 0" */, 24);
+                Assign(buffer + 5 * 80, 80, _text + 540480 /* "TKFRAME_-77_SPEC     = 'MATRIX'" */, 31);
+                Assign(buffer + 6 * 80, 80, _text + 540512 /* "TKFRAME_-77_RELATIVE = 'ECLIPJ2000'" */, 35);
+                Assign(buffer + 7 * 80, 80, _text + 540552 /* "TKFRAME_-77_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
                 Assign(buffer + 8 * 80, 80, _text + 1072 /* " " */, 1);
                 Assign(buffer + 9 * 80, 80, _text + 1072 /* " " */, 1);
 
                 _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 10));
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-                Assign(buffer, 80, _text + 540576 /* "FRAME_FRAME2         = -66" */, 26);
-                Assign(buffer + 1 * 80, 80, _text + 540608 /* "FRAME_-66_NAME       = 'FRAME2'" */, 31);
-                Assign(buffer + 2 * 80, 80, _text + 540640 /* "FRAME_-66_CLASS      = 4" */, 24);
-                Assign(buffer + 3 * 80, 80, _text + 540672 /* "FRAME_-66_CLASS_ID   = -66" */, 26);
-                Assign(buffer + 4 * 80, 80, _text + 540704 /* "FRAME_-66_CENTER     = 499" */, 26);
-                Assign(buffer + 5 * 80, 80, _text + 540736 /* "TKFRAME_-66_SPEC     = 'MATRIX'" */, 31);
-                Assign(buffer + 6 * 80, 80, _text + 540768 /* "TKFRAME_-66_RELATIVE = 'IAU_MARS'" */, 33);
-                Assign(buffer + 7 * 80, 80, _text + 540808 /* "TKFRAME_-66_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
+                Assign(buffer, 80, _text + 540600 /* "FRAME_FRAME2         = -66" */, 26);
+                Assign(buffer + 1 * 80, 80, _text + 540632 /* "FRAME_-66_NAME       = 'FRAME2'" */, 31);
+                Assign(buffer + 2 * 80, 80, _text + 540664 /* "FRAME_-66_CLASS      = 4" */, 24);
+                Assign(buffer + 3 * 80, 80, _text + 540696 /* "FRAME_-66_CLASS_ID   = -66" */, 26);
+                Assign(buffer + 4 * 80, 80, _text + 540728 /* "FRAME_-66_CENTER     = 499" */, 26);
+                Assign(buffer + 5 * 80, 80, _text + 540760 /* "TKFRAME_-66_SPEC     = 'MATRIX'" */, 31);
+                Assign(buffer + 6 * 80, 80, _text + 540792 /* "TKFRAME_-66_RELATIVE = 'IAU_MARS'" */, 33);
+                Assign(buffer + 7 * 80, 80, _text + 540832 /* "TKFRAME_-66_MATRIX = ( 1,0,0,0,1,0,0,0,1 )" */, 42);
                 Assign(buffer + 8 * 80, 80, _text + 1072 /* " " */, 1);
                 Assign(buffer + 9 * 80, 80, _text + 1072 /* " " */, 1);
 
                 _SpiceLib.LMPOOL(buffer, 80, Arg(&_i1, 10));
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-                Assign(title, 80, _text + 486296 /* "Check 2nd mapped data set against 2nd benchmark" */, 47);
+                Assign(title, 80, _text + 486320 /* "Check 2nd mapped data set against 2nd benchmark" */, 47);
             }
 
             //
@@ -629,8 +629,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.CKGP(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), frame1, 32, &cmat1[i * 9 - 9], &clkou1[i - 1], &found1[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 540856 /* "CKGP CMAT" */, 9, &cmat1[i * 9 - 9], _text + 1192 /* "=" */, 1, &cmat1[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 540872 /* "CKGP CKLOUT" */, 11, &clkou1[i - 1], _text + 1192 /* "=" */, 1, &clkou1[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 540880 /* "CKGP CMAT" */, 9, &cmat1[i * 9 - 9], _text + 1192 /* "=" */, 1, &cmat1[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 540896 /* "CKGP CKLOUT" */, 11, &clkou1[i - 1], _text + 1192 /* "=" */, 1, &clkou1[ci - 1], Arg(&_d1, 0.0), ok);
             _TestUtil._CHCKSL_core(_text + 116344 /* "CKGP FOUND" */, 10, &found1[i - 1], &found1[ci - 1], ok);
 
             //
@@ -644,10 +644,10 @@ public unsafe partial class TSpiceMain
             _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), frame1, 32, &cmat2[i * 9 - 9], &av2[i * 3 - 3], &clkou2[i - 1], &found2[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 540888 /* "CKGPAV CMAT" */, 11, &cmat2[i * 9 - 9], _text + 1192 /* "=" */, 1, &cmat2[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 540904 /* "CKGPAV AV" */, 9, &av2[i * 3 - 3], _text + 1192 /* "=" */, 1, &av2[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 540872 /* "CKGP CKLOUT" */, 11, &clkou2[i - 1], _text + 1192 /* "=" */, 1, &clkou2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSL_core(_text + 540920 /* "CKGPAV FOUND" */, 12, &found2[i - 1], &found1[ci - 1], ok);
+            _TestUtil._CHCKAD_core(_text + 540912 /* "CKGPAV CMAT" */, 11, &cmat2[i * 9 - 9], _text + 1192 /* "=" */, 1, &cmat2[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 540928 /* "CKGPAV AV" */, 9, &av2[i * 3 - 3], _text + 1192 /* "=" */, 1, &av2[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 540896 /* "CKGP CKLOUT" */, 11, &clkou2[i - 1], _text + 1192 /* "=" */, 1, &clkou2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSL_core(_text + 540944 /* "CKGPAV FOUND" */, 12, &found2[i - 1], &found1[ci - 1], ok);
 
             //
             // -----------------------------------------------------------
@@ -657,9 +657,9 @@ public unsafe partial class TSpiceMain
             _SpiceLib.EDTERM(_text + 401928 /* "UMBRAL" */, 6, _text + 138264 /* "SUN" */, 3, body2, 32, &et, frame2, 32, _text + 5248 /* "NONE" */, 4, _text + 181760 /* "MERCURY" */, 7, Arg(&_i1, npts), &trgep1[i - 1], &obspo1[i * 3 - 3], &trmpt1[i * 24 - 24]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486440 /* "EDTERM TRGEPC" */, 13, &trgep1[i - 1], _text + 1192 /* "=" */, 1, &trgep1[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486456 /* "EDTERM OBSPOS" */, 13, &obspo1[i * 3 - 3], _text + 1192 /* "=" */, 1, &obspo1[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 540936 /* "EDTERM TRMPTS" */, 13, &trmpt1[i * 24 - 24], _text + 1192 /* "=" */, 1, &trmpt1[ci * 24 - 24], Arg(&_i1, 3 * npts), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486464 /* "EDTERM TRGEPC" */, 13, &trgep1[i - 1], _text + 1192 /* "=" */, 1, &trgep1[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486480 /* "EDTERM OBSPOS" */, 13, &obspo1[i * 3 - 3], _text + 1192 /* "=" */, 1, &obspo1[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 540960 /* "EDTERM TRMPTS" */, 13, &trmpt1[i * 24 - 24], _text + 1192 /* "=" */, 1, &trmpt1[ci * 24 - 24], Arg(&_i1, 3 * npts), Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -674,11 +674,11 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ILLUMG(_text + 218264 /* "Ellipsoid" */, 9, body2, 32, _text + 138264 /* "SUN" */, 3, &et, frame2, 32, _text + 5248 /* "NONE" */, 4, _text + 181760 /* "MERCURY" */, 7, spoint, &trgep2[i - 1], &srfve2[i * 3 - 3], &phase2[i - 1], &incdn2[i - 1], &emiss2[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSD_core(_text + 486536 /* "ILLUMG TRGEPC" */, 13, &trgep2[i - 1], _text + 1192 /* "=" */, 1, &trgep2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486552 /* "ILLUMG SRFVEC" */, 13, &srfve2[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve2[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486568 /* "ILLUMG PHASE" */, 12, &phase2[i - 1], _text + 1192 /* "=" */, 1, &phase2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486584 /* "ILLUMG INCDNC" */, 13, &incdn2[i - 1], _text + 1192 /* "=" */, 1, &incdn2[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486600 /* "ILLUMG EMISSN" */, 13, &emiss2[i - 1], _text + 1192 /* "=" */, 1, &emiss2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486560 /* "ILLUMG TRGEPC" */, 13, &trgep2[i - 1], _text + 1192 /* "=" */, 1, &trgep2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486576 /* "ILLUMG SRFVEC" */, 13, &srfve2[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve2[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486592 /* "ILLUMG PHASE" */, 12, &phase2[i - 1], _text + 1192 /* "=" */, 1, &phase2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486608 /* "ILLUMG INCDNC" */, 13, &incdn2[i - 1], _text + 1192 /* "=" */, 1, &incdn2[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486624 /* "ILLUMG EMISSN" */, 13, &emiss2[i - 1], _text + 1192 /* "=" */, 1, &emiss2[ci - 1], Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -688,7 +688,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.PXFORM(frame1, 32, frame2, 32, &et, &mat1[i * 9 - 9]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 540952 /* "PXFORM ROTATE" */, 13, &mat1[i * 9 - 9], _text + 1192 /* "=" */, 1, &mat1[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 540976 /* "PXFORM ROTATE" */, 13, &mat1[i * 9 - 9], _text + 1192 /* "=" */, 1, &mat1[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -698,7 +698,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.PXFRM2(frame1, 32, frame2, 32, &et, Arg(&_d1, et + 1000000.0), &mat2[i * 9 - 9]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 540968 /* "PXFRM2 ROTATE" */, 13, &mat2[i * 9 - 9], _text + 1192 /* "=" */, 1, &mat2[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 540992 /* "PXFRM2 ROTATE" */, 13, &mat2[i * 9 - 9], _text + 1192 /* "=" */, 1, &mat2[ci * 9 - 9], Arg(&_i1, 9), Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -712,10 +712,10 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SINCPT(_text + 218264 /* "Ellipsoid" */, 9, body2, 32, &et, frame2, 32, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, _text /* "J2000" */, 5, dvec, &spoin3[i * 3 - 3], &trgep3[i - 1], &srfve3[i * 3 - 3], &found3[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486696 /* "SINCPT SPOINT" */, 13, &spoin3[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin3[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486712 /* "SINCPT TRGEPC" */, 13, &trgep3[i - 1], _text + 1192 /* "=" */, 1, &trgep3[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486728 /* "SINCPT SRFVEC" */, 13, &srfve3[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve3[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSL_core(_text + 486744 /* "SINCPT FOUND" */, 12, &found3[i - 1], &found3[ci - 1], ok);
+            _TestUtil._CHCKAD_core(_text + 486720 /* "SINCPT SPOINT" */, 13, &spoin3[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin3[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486736 /* "SINCPT TRGEPC" */, 13, &trgep3[i - 1], _text + 1192 /* "=" */, 1, &trgep3[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486752 /* "SINCPT SRFVEC" */, 13, &srfve3[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve3[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSL_core(_text + 486768 /* "SINCPT FOUND" */, 12, &found3[i - 1], &found3[ci - 1], ok);
 
             //
             // -----------------------------------------------------------
@@ -728,8 +728,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKCVO(_text + 138264 /* "SUN" */, 3, &et, frame1, 32, _text + 158384 /* "OBSERVER" */, 8, _text + 141632 /* "LT+S" */, 4, obssta, &et, body2, 32, frame2, 32, &state1[i * 6 - 6], &lt1[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486760 /* "SPKCVO STATE" */, 12, &state1[i * 6 - 6], _text + 3440 /* "~/" */, 2, &state1[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, vtol), ok);
-            _TestUtil._CHCKSD_core(_text + 486776 /* "SPKCVO LT" */, 9, &lt1[i - 1], _text + 3440 /* "~/" */, 2, &lt1[ci - 1], Arg(&_d1, ttol), ok);
+            _TestUtil._CHCKAD_core(_text + 486784 /* "SPKCVO STATE" */, 12, &state1[i * 6 - 6], _text + 3440 /* "~/" */, 2, &state1[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, vtol), ok);
+            _TestUtil._CHCKSD_core(_text + 486800 /* "SPKCVO LT" */, 9, &lt1[i - 1], _text + 3440 /* "~/" */, 2, &lt1[ci - 1], Arg(&_d1, ttol), ok);
 
             //
             // -----------------------------------------------------------
@@ -739,8 +739,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKCVT(obssta, &et, body2, 32, frame2, 32, &et, frame1, 32, _text + 158384 /* "OBSERVER" */, 8, _text + 141632 /* "LT+S" */, 4, _text + 138264 /* "SUN" */, 3, &state2[i * 6 - 6], &lt2[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486792 /* "SPKCVT STATE" */, 12, &state2[i * 6 - 6], _text + 3440 /* "~/" */, 2, &state2[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, vtol), ok);
-            _TestUtil._CHCKSD_core(_text + 486808 /* "SPKCVT LT" */, 9, &lt2[i - 1], _text + 3440 /* "~/" */, 2, &lt2[ci - 1], Arg(&_d1, ttol), ok);
+            _TestUtil._CHCKAD_core(_text + 486816 /* "SPKCVT STATE" */, 12, &state2[i * 6 - 6], _text + 3440 /* "~/" */, 2, &state2[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, vtol), ok);
+            _TestUtil._CHCKSD_core(_text + 486832 /* "SPKCVT LT" */, 9, &lt2[i - 1], _text + 3440 /* "~/" */, 2, &lt2[ci - 1], Arg(&_d1, ttol), ok);
 
             //
             // -----------------------------------------------------------
@@ -750,8 +750,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKEZ(Arg(&_i1, 1), &et, frame2, 32, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 399), &state3[i * 6 - 6], &lt3[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486824 /* "SPKEZR STATE" */, 12, &state3[i * 6 - 6], _text + 1192 /* "=" */, 1, &state3[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486840 /* "SPKEZR LT" */, 9, &lt3[i - 1], _text + 1192 /* "=" */, 1, &lt3[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486848 /* "SPKEZR STATE" */, 12, &state3[i * 6 - 6], _text + 1192 /* "=" */, 1, &state3[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486864 /* "SPKEZR LT" */, 9, &lt3[i - 1], _text + 1192 /* "=" */, 1, &lt3[ci - 1], Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -761,8 +761,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKEZP(Arg(&_i1, 1), &et, frame2, 32, _text + 5248 /* "NONE" */, 4, Arg(&_i2, 399), &pos4[i * 3 - 3], &lt4[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486856 /* "SPKPOS POS" */, 10, &pos4[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486872 /* "SPKPOS LT" */, 9, &lt4[i - 1], _text + 1192 /* "=" */, 1, &lt4[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486880 /* "SPKPOS POS" */, 10, &pos4[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486896 /* "SPKPOS LT" */, 9, &lt4[i - 1], _text + 1192 /* "=" */, 1, &lt4[ci - 1], Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -772,16 +772,16 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKGEO(Arg(&_i1, 499), &et, frame1, 32, Arg(&_i2, 10), &state5[i * 6 - 6], &lt5[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 540984 /* "SPKGEO STATE" */, 12, &state5[i * 6 - 6], _text + 3440 /* "~/" */, 2, &state5[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, vtol), ok);
-            _TestUtil._CHCKSD_core(_text + 541000 /* "SPKGEO LT" */, 9, &lt5[i - 1], _text + 3440 /* "~/" */, 2, &lt5[ci - 1], Arg(&_d1, ttol), ok);
+            _TestUtil._CHCKAD_core(_text + 541008 /* "SPKGEO STATE" */, 12, &state5[i * 6 - 6], _text + 3440 /* "~/" */, 2, &state5[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, vtol), ok);
+            _TestUtil._CHCKSD_core(_text + 541024 /* "SPKGEO LT" */, 9, &lt5[i - 1], _text + 3440 /* "~/" */, 2, &lt5[ci - 1], Arg(&_d1, ttol), ok);
 
             _T_CTRBEQF_core();
 
             _SpiceLib.SPKGEO(Arg(&_i1, 1), &et, _text + 1048 /* "DEFAULT" */, 7, Arg(&_i2, 399), &state7[i * 6 - 6], &lt7[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 540984 /* "SPKGEO STATE" */, 12, &state7[i * 6 - 6], _text + 1192 /* "=" */, 1, &state7[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 541000 /* "SPKGEO LT" */, 9, &lt7[i - 1], _text + 1192 /* "=" */, 1, &lt7[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 541008 /* "SPKGEO STATE" */, 12, &state7[i * 6 - 6], _text + 1192 /* "=" */, 1, &state7[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 541024 /* "SPKGEO LT" */, 9, &lt7[i - 1], _text + 1192 /* "=" */, 1, &lt7[ci - 1], Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -791,16 +791,16 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKGPS(Arg(&_i1, 499), &et, frame1, 32, Arg(&_i2, 10), &pos6[i * 3 - 3], &lt6[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 541016 /* "SPKGPS POS" */, 10, &pos6[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos6[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 541032 /* "SPKGPS LT" */, 9, &lt6[i - 1], _text + 1192 /* "=" */, 1, &lt6[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 541040 /* "SPKGPS POS" */, 10, &pos6[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos6[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 541056 /* "SPKGPS LT" */, 9, &lt6[i - 1], _text + 1192 /* "=" */, 1, &lt6[ci - 1], Arg(&_d1, 0.0), ok);
 
             _T_CTRBEQF_core();
 
             _SpiceLib.SPKGPS(Arg(&_i1, 1), &et, _text + 1048 /* "DEFAULT" */, 7, Arg(&_i2, 399), &pos8[i * 3 - 3], &lt8[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 541016 /* "SPKGPS POS" */, 10, &pos8[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos8[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 541032 /* "SPKGPS LT" */, 9, &lt8[i - 1], _text + 1192 /* "=" */, 1, &lt8[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 541040 /* "SPKGPS POS" */, 10, &pos8[i * 3 - 3], _text + 1192 /* "=" */, 1, &pos8[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 541056 /* "SPKGPS LT" */, 9, &lt8[i - 1], _text + 1192 /* "=" */, 1, &lt8[ci - 1], Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -810,7 +810,7 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.DAFFNA(&found);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKSL_core(_text + 541048 /* "DAFFNA FOUND" */, 12, &found, Arg(&_i1, 1), ok);
+            _TestUtil._CHCKSL_core(_text + 541072 /* "DAFFNA FOUND" */, 12, &found, Arg(&_i1, 1), ok);
 
             _SpiceLib.DAFGS(descr);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -820,8 +820,8 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SPKPV(&handle, descr, &et, frame2, 32, &state9[i * 6 - 6], &cente9[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 541064 /* "SPKPV STATE" */, 11, &state9[i * 6 - 6], _text + 1192 /* "=" */, 1, &state9[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSI_core(_text + 541080 /* "SPKPV CENTER" */, 12, &cente9[i - 1], _text + 1192 /* "=" */, 1, &cente9[ci - 1], Arg(&_i1, 0), ok);
+            _TestUtil._CHCKAD_core(_text + 541088 /* "SPKPV STATE" */, 11, &state9[i * 6 - 6], _text + 1192 /* "=" */, 1, &state9[ci * 6 - 6], Arg(&_i1, 6), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSI_core(_text + 541104 /* "SPKPV CENTER" */, 12, &cente9[i - 1], _text + 1192 /* "=" */, 1, &cente9[ci - 1], Arg(&_i1, 0), ok);
 
             //
             // -----------------------------------------------------------
@@ -835,11 +835,11 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SRFXPT(_text + 218264 /* "Ellipsoid" */, 9, body2, 32, &et, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, frame1, 32, dvec, &spoin4[i * 3 - 3], &dist4[i - 1], &trgep4[i - 1], &obspo4[i * 3 - 3], &found4[i - 1]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486888 /* "SRFXPT SPOINT" */, 13, &spoin4[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486904 /* "SRFXPT DIST" */, 11, &dist4[i - 1], _text + 1192 /* "=" */, 1, &dist4[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486920 /* "SRFXPT TRGEPC" */, 13, &trgep4[i - 1], _text + 1192 /* "=" */, 1, &trgep4[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 486936 /* "SRFXPT OBSPOS" */, 13, &obspo4[i * 3 - 3], _text + 1192 /* "=" */, 1, &obspo4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSL_core(_text + 486952 /* "SRFXPT FOUND" */, 12, &found4[i - 1], &found4[ci - 1], ok);
+            _TestUtil._CHCKAD_core(_text + 486912 /* "SRFXPT SPOINT" */, 13, &spoin4[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486928 /* "SRFXPT DIST" */, 11, &dist4[i - 1], _text + 1192 /* "=" */, 1, &dist4[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 486944 /* "SRFXPT TRGEPC" */, 13, &trgep4[i - 1], _text + 1192 /* "=" */, 1, &trgep4[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486960 /* "SRFXPT OBSPOS" */, 13, &obspo4[i * 3 - 3], _text + 1192 /* "=" */, 1, &obspo4[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSL_core(_text + 486976 /* "SRFXPT FOUND" */, 12, &found4[i - 1], &found4[ci - 1], ok);
 
             //
             // -----------------------------------------------------------
@@ -849,9 +849,9 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SUBPNT(_text + 231944 /* "Near point: ellipsoid" */, 21, body2, 32, &et, frame2, 32, _text + 5248 /* "NONE" */, 4, _text + 138264 /* "SUN" */, 3, &spoin5[i * 3 - 3], &trgep5[i - 1], &srfve5[i * 3 - 3]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 486968 /* "SUBPNT SPOINT" */, 13, &spoin5[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin5[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 486984 /* "SUBPNT TRGEPC" */, 13, &trgep5[i - 1], _text + 1192 /* "=" */, 1, &trgep5[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 487000 /* "SUBPNT SRFVEC" */, 13, &srfve5[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve5[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 486992 /* "SUBPNT SPOINT" */, 13, &spoin5[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin5[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 487008 /* "SUBPNT TRGEPC" */, 13, &trgep5[i - 1], _text + 1192 /* "=" */, 1, &trgep5[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 487024 /* "SUBPNT SRFVEC" */, 13, &srfve5[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve5[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -861,9 +861,9 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SUBSLR(_text + 231944 /* "Near point: ellipsoid" */, 21, body2, 32, &et, frame2, 32, _text + 5248 /* "NONE" */, 4, _text + 181760 /* "MERCURY" */, 7, &spoin7[i * 3 - 3], &trgep7[i - 1], &srfve7[i * 3 - 3]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 487064 /* "SUBSLR SPOINT" */, 13, &spoin7[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin7[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKSD_core(_text + 487080 /* "SUBSLR TRGEPC" */, 13, &trgep7[i - 1], _text + 1192 /* "=" */, 1, &trgep7[ci - 1], Arg(&_d1, 0.0), ok);
-            _TestUtil._CHCKAD_core(_text + 487096 /* "SUBSLR SRFVEC" */, 13, &srfve7[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve7[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 487088 /* "SUBSLR SPOINT" */, 13, &spoin7[i * 3 - 3], _text + 1192 /* "=" */, 1, &spoin7[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKSD_core(_text + 487104 /* "SUBSLR TRGEPC" */, 13, &trgep7[i - 1], _text + 1192 /* "=" */, 1, &trgep7[ci - 1], Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 487120 /* "SUBSLR SRFVEC" */, 13, &srfve7[i * 3 - 3], _text + 1192 /* "=" */, 1, &srfve7[ci * 3 - 3], Arg(&_i1, 3), Arg(&_d1, 0.0), ok);
 
             //
             // -----------------------------------------------------------
@@ -873,16 +873,16 @@ public unsafe partial class TSpiceMain
             _SpiceLib.SXFORM(frame1, 32, frame2, 32, &et, &mat3[i * 36 - 36]);
 
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
-            _TestUtil._CHCKAD_core(_text + 541096 /* "SXFORM XFORM" */, 12, &mat3[i * 36 - 36], _text + 1192 /* "=" */, 1, &mat3[ci * 36 - 36], Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 541120 /* "SXFORM XFORM" */, 12, &mat3[i * 36 - 36], _text + 1192 /* "=" */, 1, &mat3[ci * 36 - 36], Arg(&_i1, 36), Arg(&_d1, 0.0), ok);
         }
 
         //
         // Clean up.
         //
-        _TestUtil.KILFIL(_text + 539872 /* "fun.bsp" */, 7);
-        _TestUtil.KILFIL(_text + 539880 /* "fun.ker" */, 7);
-        _TestUtil.KILFIL(_text + 539888 /* "fun.bc" */, 6);
-        _TestUtil.KILFIL(_text + 539896 /* "fun.tsc" */, 7);
+        _TestUtil.KILFIL(_text + 539896 /* "fun.bsp" */, 7);
+        _TestUtil.KILFIL(_text + 539904 /* "fun.ker" */, 7);
+        _TestUtil.KILFIL(_text + 539912 /* "fun.bc" */, 6);
+        _TestUtil.KILFIL(_text + 539920 /* "fun.tsc" */, 7);
 
         //
         // This is good enough for now.

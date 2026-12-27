@@ -112,7 +112,7 @@ public unsafe partial class TSpiceMain
 
         xalt = maxax + altsgn * _SpiceLib.VNORM(pvec);
 
-        _TestUtil._CHCKSD_core(_text + 633280 /* "MAXAX+ALT" */, 9, Arg(&_d1, maxax + *alt), _text + 3440 /* "~/" */, 2, &xalt, atol, ok);
+        _TestUtil._CHCKSD_core(_text + 633304 /* "MAXAX+ALT" */, 9, Arg(&_d1, maxax + *alt), _text + 3440 /* "~/" */, 2, &xalt, atol, ok);
 
         if (!(*ok != 0))
         {

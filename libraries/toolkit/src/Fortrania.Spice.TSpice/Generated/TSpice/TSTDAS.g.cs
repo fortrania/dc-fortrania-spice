@@ -330,16 +330,16 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 627296 /* "TSTDAS" */, 6);
+        _SpiceLib.CHKIN(_text + 627320 /* "TSTDAS" */, 6);
 
         if (fileno_value > maxfil)
         {
-            _SpiceLib.SETMSG(_text + 627304 /* "FILENO = #; max allowed value is #." */, 35);
+            _SpiceLib.SETMSG(_text + 627328 /* "FILENO = #; max allowed value is #." */, 35);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, fileno);
             fileno_value = *fileno;
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, maxfil));
             _SpiceLib.SIGERR(_text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+            _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
             *clidx = clidx_value;
             *i = i_value;
             *j = j_value;
@@ -366,15 +366,15 @@ public unsafe partial class TSpiceMain
             //
             if ((type_value < chr) || (type_value > @int))
             {
-                _SpiceLib.SETMSG(_text + 627344 /* "Invalid data type code # found for cluster #." */, 45);
+                _SpiceLib.SETMSG(_text + 627368 /* "Invalid data type code # found for cluster #." */, 45);
                 *type = type_value;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
                 type_value = *type;
                 *clidx = clidx_value;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, clidx);
                 clidx_value = *clidx;
-                _SpiceLib.SIGERR(_text + 627392 /* "SPICE(BADDATATYPE)" */, 18);
-                _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                _SpiceLib.SIGERR(_text + 627416 /* "SPICE(BADDATATYPE)" */, 18);
+                _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                 *clidx = clidx_value;
                 *i = i_value;
                 *j = j_value;
@@ -395,7 +395,7 @@ public unsafe partial class TSpiceMain
 
             if ((i_value < 1) || (i_value > maxcl * nwrec[type_value - 1]))
             {
-                _SpiceLib.SETMSG(_text + 627416 /* "Invalid cluster word count # found for cluster #." */, 49);
+                _SpiceLib.SETMSG(_text + 627440 /* "Invalid cluster word count # found for cluster #." */, 49);
                 *i = i_value;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
                 i_value = *i;
@@ -403,7 +403,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, clidx);
                 clidx_value = *clidx;
                 _SpiceLib.SIGERR(_text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19);
-                _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                 *clidx = clidx_value;
                 *i = i_value;
                 *j = j_value;
@@ -439,7 +439,7 @@ public unsafe partial class TSpiceMain
                     // not looking at the last cluster of data type
                     // TYPE.
                     //
-                    _SpiceLib.SETMSG(_text + 627472 /* "Partial cluster found prior to last cluster of data type #. Cluster index is #. Cluster word count is #." */, 104);
+                    _SpiceLib.SETMSG(_text + 627496 /* "Partial cluster found prior to last cluster of data type #. Cluster index is #. Cluster word count is #." */, 104);
                     *type = type_value;
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
                     type_value = *type;
@@ -450,7 +450,7 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, i);
                     i_value = *i;
                     _SpiceLib.SIGERR(_text + 5856 /* "SPICE(INVALIDCOUNT)" */, 19);
-                    _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                     *clidx = clidx_value;
                     *i = i_value;
                     *j = j_value;
@@ -472,7 +472,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+            _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
             *clidx = clidx_value;
             *i = i_value;
             *j = j_value;
@@ -497,13 +497,13 @@ public unsafe partial class TSpiceMain
         {
             if (recno_value >= maxrec)
             {
-                _SpiceLib.SETMSG(_text + 627584 /* "RECNO = #; max allowed value is #." */, 34);
+                _SpiceLib.SETMSG(_text + 627608 /* "RECNO = #; max allowed value is #." */, 34);
                 *recno = recno_value;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, recno);
                 recno_value = *recno;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, maxrec));
                 _SpiceLib.SIGERR(_text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-                _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                 *clidx = clidx_value;
                 *i = i_value;
                 *j = j_value;
@@ -559,7 +559,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                     *clidx = clidx_value;
                     *i = i_value;
                     *j = j_value;
@@ -605,7 +605,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                     *clidx = clidx_value;
                     *i = i_value;
                     *j = j_value;
@@ -653,7 +653,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                     *clidx = clidx_value;
                     *i = i_value;
                     *j = j_value;
@@ -668,15 +668,15 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.SETMSG(_text + 627624 /* "Bad data type # found for cluster #." */, 36);
+                _SpiceLib.SETMSG(_text + 627648 /* "Bad data type # found for cluster #." */, 36);
                 *type = type_value;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
                 type_value = *type;
                 *clidx = clidx_value;
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, clidx);
                 clidx_value = *clidx;
-                _SpiceLib.SIGERR(_text + 627392 /* "SPICE(BADDATATYPE)" */, 18);
-                _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+                _SpiceLib.SIGERR(_text + 627416 /* "SPICE(BADDATATYPE)" */, 18);
+                _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
                 *clidx = clidx_value;
                 *i = i_value;
                 *j = j_value;
@@ -706,7 +706,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 627296 /* "TSTDAS" */, 6);
+        _SpiceLib.CHKOUT(_text + 627320 /* "TSTDAS" */, 6);
         *clidx = clidx_value;
         *i = i_value;
         *j = j_value;

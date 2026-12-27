@@ -184,7 +184,7 @@ public unsafe partial class MsopCKMain
         //
         // Check in.
         //
-        _SpiceLib.CHKIN(_text + 14872 /* "ZZMCKDMP" */, 8);
+        _SpiceLib.CHKIN(_text + 14864 /* "ZZMCKDMP" */, 8);
 
         //
         // Load CK file.
@@ -213,34 +213,34 @@ public unsafe partial class MsopCKMain
             //
             _SpiceLib.TOSTDO(_text + 120 /* " " */, 1);
 
-            Assign(outlin, 80, _text + 14888 /* "SEGMENT #" */, 9);
+            Assign(outlin, 80, _text + 14880 /* "SEGMENT #" */, 9);
             *segmnt = segmnt_value;
-            _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, segmnt, outlin, 80);
+            _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, segmnt, outlin, 80);
             segmnt_value = *segmnt;
             _SpiceLib.TOSTDO(outlin, 80);
 
-            Assign(outlin, 80, _text + 14904 /* "   CKID #" */, 9);
-            _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, &ic[0], outlin, 80);
+            Assign(outlin, 80, _text + 14896 /* "   CKID #" */, 9);
+            _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, &ic[0], outlin, 80);
             _SpiceLib.TOSTDO(outlin, 80);
 
-            Assign(outlin, 80, _text + 14920 /* "  REFID #" */, 9);
-            _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, &ic[1], outlin, 80);
+            Assign(outlin, 80, _text + 14912 /* "  REFID #" */, 9);
+            _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, &ic[1], outlin, 80);
             _SpiceLib.TOSTDO(outlin, 80);
 
-            Assign(outlin, 80, _text + 14936 /* "   TYPE #" */, 9);
-            _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, &ic[2], outlin, 80);
+            Assign(outlin, 80, _text + 14928 /* "   TYPE #" */, 9);
+            _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, &ic[2], outlin, 80);
             _SpiceLib.TOSTDO(outlin, 80);
 
-            Assign(outlin, 80, _text + 14952 /* " AVFLAG #" */, 9);
-            _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, &ic[3], outlin, 80);
+            Assign(outlin, 80, _text + 14944 /* " AVFLAG #" */, 9);
+            _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, &ic[3], outlin, 80);
             _SpiceLib.TOSTDO(outlin, 80);
 
-            _SpiceLib.DPFMT(&dc[0], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
-            Concat(outlin, 80).Add(_text + 14992 /* "  BTIME " */, 8).Add(number, 80).Pad();
+            _SpiceLib.DPFMT(&dc[0], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+            Concat(outlin, 80).Add(_text + 14984 /* "  BTIME " */, 8).Add(number, 80).Pad();
             _SpiceLib.TOSTDO(outlin, 80);
 
-            _SpiceLib.DPFMT(&dc[1], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
-            Concat(outlin, 80).Add(_text + 15008 /* "  ETIME " */, 8).Add(number, 80).Pad();
+            _SpiceLib.DPFMT(&dc[1], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+            Concat(outlin, 80).Add(_text + 15000 /* "  ETIME " */, 8).Add(number, 80).Pad();
             _SpiceLib.TOSTDO(outlin, 80);
 
             //
@@ -264,24 +264,24 @@ public unsafe partial class MsopCKMain
                     _SpiceLib.CKGR01(handle, sum, j, record);
                     j_value = *j;
 
-                    Assign(outlin, 80, _text + 15024 /* "T(#)" */, 4);
+                    Assign(outlin, 80, _text + 15016 /* "T(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
-                    _SpiceLib.DPFMT(&record[0], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+                    _SpiceLib.DPFMT(&record[0], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
                     _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     _SpiceLib.TOSTDO(outlin, 80);
 
-                    Assign(outlin, 80, _text + 15032 /* "Q(#)" */, 4);
+                    Assign(outlin, 80, _text + 15024 /* "Q(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
                     for (i_value = 1; i_value <= 4; i_value += 1)
                     {
-                        _SpiceLib.DPFMT(&record[i_value + 1 - 1], _text + 15040 /* QPIC = "+0.xxxxxxxx" */, 11, number, 80);
-                        if (IsEqual(number, 11, _text + 15056 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15072 /* "-0.00000000" */, 11))
+                        _SpiceLib.DPFMT(&record[i_value + 1 - 1], _text + 15032 /* QPIC = "+0.xxxxxxxx" */, 11, number, 80);
+                        if (IsEqual(number, 11, _text + 15048 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15064 /* "-0.00000000" */, 11))
                         {
-                            Assign(number, 11, _text + 15088 /* " 0.00000000" */, 11);
+                            Assign(number, 11, _text + 15080 /* " 0.00000000" */, 11);
                         }
                         _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     }
@@ -289,16 +289,16 @@ public unsafe partial class MsopCKMain
 
                     if (ic[3] != 0)
                     {
-                        Assign(outlin, 80, _text + 15104 /* "R(#)" */, 4);
+                        Assign(outlin, 80, _text + 15096 /* "R(#)" */, 4);
                         *j = j_value;
-                        _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                        _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                         j_value = *j;
                         for (i_value = 1; i_value <= 3; i_value += 1)
                         {
-                            _SpiceLib.DPFMT(&record[i_value + 5 - 1], _text + 15040 /* RPIC = "+0.xxxxxxxx" */, 11, number, 80);
-                            if (IsEqual(number, 11, _text + 15056 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15072 /* "-0.00000000" */, 11))
+                            _SpiceLib.DPFMT(&record[i_value + 5 - 1], _text + 15032 /* RPIC = "+0.xxxxxxxx" */, 11, number, 80);
+                            if (IsEqual(number, 11, _text + 15048 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15064 /* "-0.00000000" */, 11))
                             {
-                                Assign(number, 11, _text + 15088 /* " 0.00000000" */, 11);
+                                Assign(number, 11, _text + 15080 /* " 0.00000000" */, 11);
                             }
                             _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                         }
@@ -324,55 +324,55 @@ public unsafe partial class MsopCKMain
                     _SpiceLib.CKGR02(handle, sum, j, record);
                     j_value = *j;
 
-                    Assign(outlin, 80, _text + 15112 /* "B(#)" */, 4);
+                    Assign(outlin, 80, _text + 15104 /* "B(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
-                    _SpiceLib.DPFMT(&record[0], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+                    _SpiceLib.DPFMT(&record[0], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
                     _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     _SpiceLib.TOSTDO(outlin, 80);
 
-                    Assign(outlin, 80, _text + 15120 /* "E(#)" */, 4);
+                    Assign(outlin, 80, _text + 15112 /* "E(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
-                    _SpiceLib.DPFMT(&record[1], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+                    _SpiceLib.DPFMT(&record[1], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
                     _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     _SpiceLib.TOSTDO(outlin, 80);
 
-                    Assign(outlin, 80, _text + 15128 /* "S(#)" */, 4);
+                    Assign(outlin, 80, _text + 15120 /* "S(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
-                    _SpiceLib.DPFMT(&record[2], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+                    _SpiceLib.DPFMT(&record[2], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
                     _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     _SpiceLib.TOSTDO(outlin, 80);
 
-                    Assign(outlin, 80, _text + 15032 /* "Q(#)" */, 4);
+                    Assign(outlin, 80, _text + 15024 /* "Q(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
                     for (i_value = 1; i_value <= 4; i_value += 1)
                     {
-                        _SpiceLib.DPFMT(&record[i_value + 3 - 1], _text + 15040 /* QPIC = "+0.xxxxxxxx" */, 11, number, 80);
-                        if (IsEqual(number, 11, _text + 15056 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15072 /* "-0.00000000" */, 11))
+                        _SpiceLib.DPFMT(&record[i_value + 3 - 1], _text + 15032 /* QPIC = "+0.xxxxxxxx" */, 11, number, 80);
+                        if (IsEqual(number, 11, _text + 15048 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15064 /* "-0.00000000" */, 11))
                         {
-                            Assign(number, 11, _text + 15088 /* " 0.00000000" */, 11);
+                            Assign(number, 11, _text + 15080 /* " 0.00000000" */, 11);
                         }
                         _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     }
                     _SpiceLib.TOSTDO(outlin, 80);
 
-                    Assign(outlin, 80, _text + 15104 /* "R(#)" */, 4);
+                    Assign(outlin, 80, _text + 15096 /* "R(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
                     for (i_value = 1; i_value <= 3; i_value += 1)
                     {
-                        _SpiceLib.DPFMT(&record[i_value + 7 - 1], _text + 15040 /* RPIC = "+0.xxxxxxxx" */, 11, number, 80);
-                        if (IsEqual(number, 11, _text + 15056 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15072 /* "-0.00000000" */, 11))
+                        _SpiceLib.DPFMT(&record[i_value + 7 - 1], _text + 15032 /* RPIC = "+0.xxxxxxxx" */, 11, number, 80);
+                        if (IsEqual(number, 11, _text + 15048 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15064 /* "-0.00000000" */, 11))
                         {
-                            Assign(number, 11, _text + 15088 /* " 0.00000000" */, 11);
+                            Assign(number, 11, _text + 15080 /* " 0.00000000" */, 11);
                         }
                         _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     }
@@ -397,24 +397,24 @@ public unsafe partial class MsopCKMain
                     _SpiceLib.CKGR03(handle, sum, j, record);
                     j_value = *j;
 
-                    Assign(outlin, 80, _text + 15024 /* "T(#)" */, 4);
+                    Assign(outlin, 80, _text + 15016 /* "T(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
-                    _SpiceLib.DPFMT(&record[0], _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+                    _SpiceLib.DPFMT(&record[0], _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
                     _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     _SpiceLib.TOSTDO(outlin, 80);
 
-                    Assign(outlin, 80, _text + 15032 /* "Q(#)" */, 4);
+                    Assign(outlin, 80, _text + 15024 /* "Q(#)" */, 4);
                     *j = j_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                     j_value = *j;
                     for (i_value = 1; i_value <= 4; i_value += 1)
                     {
-                        _SpiceLib.DPFMT(&record[i_value + 1 - 1], _text + 15040 /* QPIC = "+0.xxxxxxxx" */, 11, number, 80);
-                        if (IsEqual(number, 11, _text + 15056 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15072 /* "-0.00000000" */, 11))
+                        _SpiceLib.DPFMT(&record[i_value + 1 - 1], _text + 15032 /* QPIC = "+0.xxxxxxxx" */, 11, number, 80);
+                        if (IsEqual(number, 11, _text + 15048 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15064 /* "-0.00000000" */, 11))
                         {
-                            Assign(number, 11, _text + 15088 /* " 0.00000000" */, 11);
+                            Assign(number, 11, _text + 15080 /* " 0.00000000" */, 11);
                         }
                         _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     }
@@ -422,16 +422,16 @@ public unsafe partial class MsopCKMain
 
                     if (ic[3] != 0)
                     {
-                        Assign(outlin, 80, _text + 15104 /* "R(#)" */, 4);
+                        Assign(outlin, 80, _text + 15096 /* "R(#)" */, 4);
                         *j = j_value;
-                        _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, j, outlin, 80);
+                        _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, j, outlin, 80);
                         j_value = *j;
                         for (i_value = 1; i_value <= 3; i_value += 1)
                         {
-                            _SpiceLib.DPFMT(&record[i_value + 5 - 1], _text + 15040 /* RPIC = "+0.xxxxxxxx" */, 11, number, 80);
-                            if (IsEqual(number, 11, _text + 15056 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15072 /* "-0.00000000" */, 11))
+                            _SpiceLib.DPFMT(&record[i_value + 5 - 1], _text + 15032 /* RPIC = "+0.xxxxxxxx" */, 11, number, 80);
+                            if (IsEqual(number, 11, _text + 15048 /* "+0.00000000" */, 11) || IsEqual(number, 11, _text + 15064 /* "-0.00000000" */, 11))
                             {
-                                Assign(number, 11, _text + 15088 /* " 0.00000000" */, 11);
+                                Assign(number, 11, _text + 15080 /* " 0.00000000" */, 11);
                             }
                             _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                         }
@@ -454,11 +454,11 @@ public unsafe partial class MsopCKMain
                     _SpiceLib.DAFGDA(handle, addr, addr, intbeg);
                     intbeg_value = *intbeg;
 
-                    Assign(outlin, 80, _text + 15136 /* "I(#)" */, 4);
+                    Assign(outlin, 80, _text + 15128 /* "I(#)" */, 4);
                     *i = i_value;
-                    _SpiceLib.REPMI(outlin, 80, _text + 1232 /* "#" */, 1, i, outlin, 80);
+                    _SpiceLib.REPMI(outlin, 80, _text + 1224 /* "#" */, 1, i, outlin, 80);
                     i_value = *i;
-                    _SpiceLib.DPFMT(intbeg, _text + 14968 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
+                    _SpiceLib.DPFMT(intbeg, _text + 14960 /* TIMPIC = "xxxxxxxxxxxxxx.xxx" */, 18, number, 80);
                     intbeg_value = *intbeg;
                     _SpiceLib.SUFFIX(number, 80, Arg(&_i1, 1), outlin, 80);
                     _SpiceLib.TOSTDO(outlin, 80);
@@ -466,7 +466,7 @@ public unsafe partial class MsopCKMain
             }
             else
             {
-                Assign(outlin, 80, _text + 15144 /* "Dump for this segment type is not supported." */, 44);
+                Assign(outlin, 80, _text + 15136 /* "Dump for this segment type is not supported." */, 44);
                 _SpiceLib.TOSTDO(outlin, 80);
             }
 
@@ -483,7 +483,7 @@ public unsafe partial class MsopCKMain
         //
         // Check in.
         //
-        _SpiceLib.CHKOUT(_text + 14872 /* "ZZMCKDMP" */, 8);
+        _SpiceLib.CHKOUT(_text + 14864 /* "ZZMCKDMP" */, 8);
 
         *i = i_value;
         *j = j_value;

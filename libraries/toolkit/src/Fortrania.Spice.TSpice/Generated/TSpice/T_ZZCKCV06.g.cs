@@ -285,18 +285,18 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 637672 /* "T_ZZCKCV06" */, 10);
+        _SpiceLib.CHKIN(_text + 637696 /* "T_ZZCKCV06" */, 10);
 
         //
         // Check tolerance value.
         //
         if (tol_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 630256 /* "Tolerance must be non-negative; actual value was #." */, 51);
+            _SpiceLib.SETMSG(_text + 630280 /* "Tolerance must be non-negative; actual value was #." */, 51);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, tol);
             tol_value = *tol;
             _SpiceLib.SIGERR(_text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 637672 /* "T_ZZCKCV06" */, 10);
+            _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
             return;
         }
 
@@ -312,10 +312,10 @@ public unsafe partial class TSpiceMain
         {
             if (!_SpiceLib.EQSTR(timsys, timsys_len, _text + 1584 /* "SCLK" */, 4))
             {
-                _SpiceLib.SETMSG(_text + 631240 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
+                _SpiceLib.SETMSG(_text + 631264 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, timsys, timsys_len);
                 _SpiceLib.SIGERR(_text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
-                _SpiceLib.CHKOUT(_text + 637672 /* "T_ZZCKCV06" */, 10);
+                _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
                 return;
             }
         }
@@ -349,7 +349,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 637672 /* "T_ZZCKCV06" */, 10);
+                _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
                 return;
             }
 
@@ -394,7 +394,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 637672 /* "T_ZZCKCV06" */, 10);
+                    _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
                     return;
                 }
             }
@@ -408,13 +408,13 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 637672 /* "T_ZZCKCV06" */, 10);
+                    _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
                     return;
                 }
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 637672 /* "T_ZZCKCV06" */, 10);
+        _SpiceLib.CHKOUT(_text + 637696 /* "T_ZZCKCV06" */, 10);
         return;
     }
 

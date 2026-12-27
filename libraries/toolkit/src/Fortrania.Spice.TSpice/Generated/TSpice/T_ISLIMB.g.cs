@@ -126,7 +126,7 @@ public unsafe partial class TSpiceMain
         {
             level = (Pow(elpt[i * 3 - 3], 2) / (scla * scla)) + (Pow(elpt[i * 3 - 2], 2) / (sclb * sclb)) + (Pow(elpt[i * 3 - 1], 2) / (sclc * sclc));
 
-            _TestUtil._CHCKSD_core(_text + 633224 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+            _TestUtil._CHCKSD_core(_text + 633248 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
             ok_value = *ok;
 
             if (!(ok_value != 0))

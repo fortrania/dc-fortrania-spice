@@ -41,25 +41,25 @@ public unsafe partial class TSpiceMain
         byte* vdef = _state + 3312;
         Assign(corr, 200, _text + 179936 /* "None" */, 4);
         Assign(corr + 200, 200, _text + 235784 /* "Lt" */, 2);
-        Assign(corr + 400, 200, _text + 521448 /* "cN" */, 2);
+        Assign(corr + 400, 200, _text + 521472 /* "cN" */, 2);
         Assign(corr + 600, 200, _text + 349304 /* "XlT" */, 3);
-        Assign(corr + 800, 200, _text + 521456 /* "xCn" */, 3);
-        Assign(corr + 1000, 200, _text + 521464 /* "LT + s" */, 6);
-        Assign(corr + 1200, 200, _text + 521472 /* "xLt+ S" */, 6);
-        Assign(corr + 1400, 200, _text + 521456 /* "xCn" */, 3);
-        Assign(corr + 1600, 200, _text + 521480 /* " XcN +s" */, 7);
-        Assign(cnam, 32, _text + 516128 /* "Longitude" */, 9);
-        Assign(cnam + 32, 32, _text + 521488 /* "Right  ascension" */, 16);
+        Assign(corr + 800, 200, _text + 521480 /* "xCn" */, 3);
+        Assign(corr + 1000, 200, _text + 521488 /* "LT + s" */, 6);
+        Assign(corr + 1200, 200, _text + 521496 /* "xLt+ S" */, 6);
+        Assign(corr + 1400, 200, _text + 521480 /* "xCn" */, 3);
+        Assign(corr + 1600, 200, _text + 521504 /* " XcN +s" */, 7);
+        Assign(cnam, 32, _text + 516152 /* "Longitude" */, 9);
+        Assign(cnam + 32, 32, _text + 521512 /* "Right  ascension" */, 16);
         for (var _k = 2; _k < 6; _k++)
         {
-            Assign(cnam + _k * 32, 32, _text + 516128 /* "Longitude" */, 9);
+            Assign(cnam + _k * 32, 32, _text + 516152 /* "Longitude" */, 9);
         }
-        Assign(csys, 32, _text + 513328 /* "Latitudinal" */, 11);
-        Assign(csys + 32, 32, _text + 521512 /* "Ra / Dec" */, 8);
-        Assign(csys + 64, 32, _text + 521528 /* "Cylindrical" */, 11);
-        Assign(csys + 96, 32, _text + 515936 /* "Geodetic" */, 8);
-        Assign(csys + 128, 32, _text + 521544 /* "Planetographic" */, 14);
-        Assign(csys + 160, 32, _text + 521560 /* "Spherical" */, 9);
+        Assign(csys, 32, _text + 513352 /* "Latitudinal" */, 11);
+        Assign(csys + 32, 32, _text + 521536 /* "Ra / Dec" */, 8);
+        Assign(csys + 64, 32, _text + 521552 /* "Cylindrical" */, 11);
+        Assign(csys + 96, 32, _text + 515960 /* "Geodetic" */, 8);
+        Assign(csys + 128, 32, _text + 521568 /* "Planetographic" */, 14);
+        Assign(csys + 160, 32, _text + 521584 /* "Spherical" */, 9);
         Assign(vdef, 32, _text + 173832 /* "POSITION" */, 8);
         Assign(vdef + 32, 32, _text + 228984 /* "SUB-OBSERVER POINT" */, 18);
         Assign(vdef + 64, 32, _text + 232800 /* "SURFACE INTERCEPT POINT" */, 23);
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
         *vi = vi_value;
         *uselt = uselt_value;
         *xmit = xmit_value;
-        _TestUtil.TOPEN(_text + 521576 /* "F_ZZGFLNG2" */, 10);
+        _TestUtil.TOPEN(_text + 521600 /* "F_ZZGFLNG2" */, 10);
         et1_value = *et1;
         finish_value = *finish;
         ltoff_value = *ltoff;
@@ -486,12 +486,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 521344 /* PCK = "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 521368 /* PCK = "zzgflong.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 521360 /* SPK = "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 521384 /* SPK = "zzgflong.bsp" */, 12, Arg(&_i1, 1), handle);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -591,7 +591,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 521592 /* "2000 JAN 1 12:04 TDB" */, 20, et0);
+        _SpiceLib.STR2ET(_text + 521616 /* "2000 JAN 1 12:04 TDB" */, 20, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -619,7 +619,7 @@ public unsafe partial class TSpiceMain
         xmit_value = *xmit;
 
         *et1 = et1_value;
-        _SpiceLib.STR2ET(_text + 521616 /* "2000 JAN 1 12:06 TDB" */, 20, et1);
+        _SpiceLib.STR2ET(_text + 521640 /* "2000 JAN 1 12:06 TDB" */, 20, et1);
         et1_value = *et1;
         *et1 = et1_value;
         *ltoff = ltoff_value;
@@ -765,7 +765,7 @@ public unsafe partial class TSpiceMain
                 //
                 Assign(abcorr, 200, corr + (ac_value - 1) * 200, 200);
 
-                Assign(title, 200, _text + 521640 /* "Sun-Beta vector crosses the ALPHA_VIEW_XY prime meridian. #; #; #" */, 65);
+                Assign(title, 200, _text + 521664 /* "Sun-Beta vector crosses the ALPHA_VIEW_XY prime meridian. #; #; #" */, 65);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdnam, 32, title, 200);
@@ -961,7 +961,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                    Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -992,7 +992,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                    Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -1097,7 +1097,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.RECLAT(state, r, lon, lat);
 
-                    Assign(qname, 200, _text + 515768 /* "Longitude # (0)" */, 15);
+                    Assign(qname, 200, _text + 515792 /* "Longitude # (0)" */, 15);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -1223,7 +1223,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 521736 /* "2000 JAN 1 17:59 TDB" */, 20, et0);
+        _SpiceLib.STR2ET(_text + 521760 /* "2000 JAN 1 17:59 TDB" */, 20, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -1251,7 +1251,7 @@ public unsafe partial class TSpiceMain
         xmit_value = *xmit;
 
         *et1 = et1_value;
-        _SpiceLib.STR2ET(_text + 521760 /* "2000 JAN 2 18:01 TDB" */, 20, et1);
+        _SpiceLib.STR2ET(_text + 521784 /* "2000 JAN 2 18:01 TDB" */, 20, et1);
         et1_value = *et1;
         *et1 = et1_value;
         *ltoff = ltoff_value;
@@ -1407,7 +1407,7 @@ public unsafe partial class TSpiceMain
                     // or position vector. It's easiest to
                     // switch observer and target for this case.
                     //
-                    Assign(dscstr, 200, _text + 521784 /* "Alpha-Gamma position" */, 20);
+                    Assign(dscstr, 200, _text + 521808 /* "Alpha-Gamma position" */, 20);
                     Assign(obsrvr, 36, _text + 219176 /* "ALPHA" */, 5);
                     Assign(target, 36, _text + 227632 /* "GAMMA" */, 5);
                     Assign(@ref, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
@@ -1418,7 +1418,7 @@ public unsafe partial class TSpiceMain
                 }
                 else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                 {
-                    Assign(dscstr, 200, _text + 521808 /* "Sub-Gamma point" */, 15);
+                    Assign(dscstr, 200, _text + 521832 /* "Sub-Gamma point" */, 15);
                     Assign(target, 36, _text + 219176 /* "ALPHA" */, 5);
                     Assign(obsrvr, 36, _text + 227632 /* "GAMMA" */, 5);
                     Assign(@ref, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
@@ -1432,7 +1432,7 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        Assign(method, 80, _text + 521824 /* "Intercept: ellipsoid" */, 20);
+                        Assign(method, 80, _text + 521848 /* "Intercept: ellipsoid" */, 20);
                     }
 
                     Assign(dref, 32, _text + 1072 /* " " */, 1);
@@ -1440,13 +1440,13 @@ public unsafe partial class TSpiceMain
                 }
                 else if (IsEqual(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23))
                 {
-                    Assign(dscstr, 200, _text + 521848 /* "Gamma-Alpha ray intercept" */, 25);
+                    Assign(dscstr, 200, _text + 521872 /* "Gamma-Alpha ray intercept" */, 25);
                     Assign(target, 36, _text + 219176 /* "ALPHA" */, 5);
                     Assign(obsrvr, 36, _text + 227632 /* "GAMMA" */, 5);
                     Assign(@ref, 32, _text + 223632 /* "ALPHAFIXED" */, 10);
 
                     Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-                    Assign(dref, 32, _text + 521880 /* "gammafixed" */, 10);
+                    Assign(dref, 32, _text + 521904 /* "gammafixed" */, 10);
 
                     //
                     // The pointing direction is along the gammafixed
@@ -1459,9 +1459,9 @@ public unsafe partial class TSpiceMain
                     //
                     // This is a backstop case.
                     //
-                    _SpiceLib.SETMSG(_text + 521896 /* "VECDEF = #" */, 10);
+                    _SpiceLib.SETMSG(_text + 521920 /* "VECDEF = #" */, 10);
                     _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, vecdef, 32);
-                    _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                    _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                     *et1 = et1_value;
                     *ltoff = ltoff_value;
                     *t1 = t1_value;
@@ -1493,7 +1493,7 @@ public unsafe partial class TSpiceMain
                 // --- Case: ------------------------------------------------------
                 //
 
-                Assign(title, 200, _text + 521936 /* "# on Alpha 0 meridian. #; #; #; #; #" */, 36);
+                Assign(title, 200, _text + 521960 /* "# on Alpha 0 meridian. #; #; #; #; #" */, 36);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dscstr, 200, title, 200);
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
@@ -1665,7 +1665,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                    Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -1696,7 +1696,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                    Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -1817,7 +1817,7 @@ public unsafe partial class TSpiceMain
 
                     _SpiceLib.RECLAT(pos, r, lon, lat);
 
-                    Assign(qname, 200, _text + 515768 /* "Longitude # (0)" */, 15);
+                    Assign(qname, 200, _text + 515792 /* "Longitude # (0)" */, 15);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -1937,7 +1937,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 521736 /* "2000 JAN 1 17:59 TDB" */, 20, et0);
+        _SpiceLib.STR2ET(_text + 521760 /* "2000 JAN 1 17:59 TDB" */, 20, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -1966,9 +1966,9 @@ public unsafe partial class TSpiceMain
 
         Assign(@ref, 32, _text + 214480 /* "alphafixed" */, 10);
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
-        Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
-        Assign(dscstr, 200, _text + 521784 /* "Alpha-Gamma position" */, 20);
+        Assign(obsrvr, 36, _text + 522000 /* "Alpha" */, 5);
+        Assign(target, 36, _text + 522008 /* "Gamma" */, 5);
+        Assign(dscstr, 200, _text + 521808 /* "Alpha-Gamma position" */, 20);
         Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -2072,7 +2072,7 @@ public unsafe partial class TSpiceMain
                 // --- Case: ------------------------------------------------------
                 //
 
-                Assign(title, 200, _text + 521992 /* "# on Alpha # (deg) meridian. #; #" */, 33);
+                Assign(title, 200, _text + 522016 /* "# on Alpha # (deg) meridian. #; #" */, 33);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dscstr, 200, title, 200);
                 _SpiceLib.REPMF(title, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, *refval * _SpiceLib.DPR()), Arg(&_i1, 6), _text + 103200 /* "F" */, 1, title, 200);
@@ -2285,7 +2285,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                    Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -2316,7 +2316,7 @@ public unsafe partial class TSpiceMain
                     uselt_value = *uselt;
                     xmit_value = *xmit;
 
-                    Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                    Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -2434,7 +2434,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.RECLAT(pos, r, lon, lat);
                     }
 
-                    Assign(qname, 200, _text + 522032 /* "Longitude # (deg)" */, 17);
+                    Assign(qname, 200, _text + 522056 /* "Longitude # (deg)" */, 17);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -2569,7 +2569,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 522056 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
+        _SpiceLib.STR2ET(_text + 522080 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -2598,9 +2598,9 @@ public unsafe partial class TSpiceMain
 
         Assign(@ref, 32, _text + 214480 /* "alphafixed" */, 10);
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
-        Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
-        Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
+        Assign(obsrvr, 36, _text + 522000 /* "Alpha" */, 5);
+        Assign(target, 36, _text + 522008 /* "Gamma" */, 5);
+        Assign(dscstr, 200, _text + 522104 /* "Alpha-Gamma position longitude" */, 30);
         Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -2714,7 +2714,7 @@ public unsafe partial class TSpiceMain
                 // --- Case: ------------------------------------------------------
                 //
 
-                Assign(title, 200, _text + 522112 /* "# less than # (deg) #; #; 2-sec CONFINE" */, 39);
+                Assign(title, 200, _text + 522136 /* "# less than # (deg) #; #; 2-sec CONFINE" */, 39);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dscstr, 200, title, 200);
                 _SpiceLib.REPMF(title, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, *refval * _SpiceLib.DPR()), Arg(&_i1, 6), _text + 103200 /* "F" */, 1, title, 200);
@@ -3090,7 +3090,7 @@ public unsafe partial class TSpiceMain
                             // The stop time should be T2; the start time should
                             // be the time of the reference meridian crossing.
                             //
-                            Assign(qname, 200, _text + 522152 /* "Interval start  # (0)" */, 21);
+                            Assign(qname, 200, _text + 522176 /* "Interval start  # (0)" */, 21);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -3119,7 +3119,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 522176 /* "Interval stop # (0)" */, 19);
+                            Assign(qname, 200, _text + 522200 /* "Interval stop # (0)" */, 19);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -3168,7 +3168,7 @@ public unsafe partial class TSpiceMain
                             // of the reference meridian crossing.
                             //
                             //
-                            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -3197,7 +3197,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                            Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             if (Math.Cos(*refval) == 1.0)
@@ -3254,7 +3254,7 @@ public unsafe partial class TSpiceMain
                             // of the reference meridian crossing.
                             //
                             //
-                            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -3283,7 +3283,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                            Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             if (Math.Cos(*refval) == -1.0)
@@ -3326,9 +3326,9 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 514784 /* "Unexpected system: #" */, 20);
+                        _SpiceLib.SETMSG(_text + 514808 /* "Unexpected system: #" */, 20);
                         _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
-                        _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                        _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                         *et1 = et1_value;
                         *ltoff = ltoff_value;
                         *t1 = t1_value;
@@ -3446,7 +3446,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.RECLAT(pos, r, lon, lat);
                     }
 
-                    Assign(qname, 200, _text + 522032 /* "Longitude # (deg)" */, 17);
+                    Assign(qname, 200, _text + 522056 /* "Longitude # (deg)" */, 17);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -3577,7 +3577,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 522056 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
+        _SpiceLib.STR2ET(_text + 522080 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -3606,9 +3606,9 @@ public unsafe partial class TSpiceMain
 
         Assign(@ref, 32, _text + 214480 /* "alphafixed" */, 10);
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
-        Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
-        Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
+        Assign(obsrvr, 36, _text + 522000 /* "Alpha" */, 5);
+        Assign(target, 36, _text + 522008 /* "Gamma" */, 5);
+        Assign(dscstr, 200, _text + 522104 /* "Alpha-Gamma position longitude" */, 30);
         Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -3722,7 +3722,7 @@ public unsafe partial class TSpiceMain
                 // --- Case: ------------------------------------------------------
                 //
 
-                Assign(title, 200, _text + 522200 /* "# less than # (deg) #; #; fixed CNFINE start" */, 44);
+                Assign(title, 200, _text + 522224 /* "# less than # (deg) #; #; fixed CNFINE start" */, 44);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dscstr, 200, title, 200);
                 _SpiceLib.REPMF(title, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, *refval * _SpiceLib.DPR()), Arg(&_i1, 6), _text + 103200 /* "F" */, 1, title, 200);
@@ -4209,7 +4209,7 @@ public unsafe partial class TSpiceMain
                             // The stop time should be T2; the start time should
                             // be the time of the reference meridian crossing.
                             //
-                            Assign(qname, 200, _text + 522152 /* "Interval start  # (0)" */, 21);
+                            Assign(qname, 200, _text + 522176 /* "Interval start  # (0)" */, 21);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -4238,7 +4238,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 522176 /* "Interval stop # (0)" */, 19);
+                            Assign(qname, 200, _text + 522200 /* "Interval stop # (0)" */, 19);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -4276,14 +4276,14 @@ public unsafe partial class TSpiceMain
                             // We don't expect to have more than one
                             // interval for this case.
                             //
-                            _SpiceLib.SETMSG(_text + 522248 /* "Unexpected interval count: #; VI = #" */, 36);
+                            _SpiceLib.SETMSG(_text + 522272 /* "Unexpected interval count: #; VI = #" */, 36);
                             *n = n_value;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
                             n_value = *n;
                             *vi = vi_value;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, vi);
                             vi_value = *vi;
-                            _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                             *et1 = et1_value;
                             *ltoff = ltoff_value;
                             *t1 = t1_value;
@@ -4327,7 +4327,7 @@ public unsafe partial class TSpiceMain
                             // of the reference meridian crossing.
                             //
                             //
-                            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -4356,7 +4356,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                            Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             if (Math.Cos(*refval) == 1.0)
@@ -4421,7 +4421,7 @@ public unsafe partial class TSpiceMain
                             // Otherwise, the first interval should be the
                             // singleton [ET0, ET0].
                             //
-                            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             if (Math.Sin(*refval) > 0.0)
@@ -4485,7 +4485,7 @@ public unsafe partial class TSpiceMain
                             //    WRITE (*,*) 'VI = ', VI
                             // END IF
 
-                            Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                            Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             if (Math.Cos(*refval) == -1.0)
@@ -4531,14 +4531,14 @@ public unsafe partial class TSpiceMain
                             // We don't expect to have more than one
                             // interval for this case.
                             //
-                            _SpiceLib.SETMSG(_text + 522248 /* "Unexpected interval count: #; VI = #" */, 36);
+                            _SpiceLib.SETMSG(_text + 522272 /* "Unexpected interval count: #; VI = #" */, 36);
                             *n = n_value;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
                             n_value = *n;
                             *vi = vi_value;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, vi);
                             vi_value = *vi;
-                            _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                             *et1 = et1_value;
                             *ltoff = ltoff_value;
                             *t1 = t1_value;
@@ -4568,9 +4568,9 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 514784 /* "Unexpected system: #" */, 20);
+                        _SpiceLib.SETMSG(_text + 514808 /* "Unexpected system: #" */, 20);
                         _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
-                        _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                        _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                         *et1 = et1_value;
                         *ltoff = ltoff_value;
                         *t1 = t1_value;
@@ -4688,7 +4688,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.RECLAT(pos, r, lon, lat);
                     }
 
-                    Assign(qname, 200, _text + 522032 /* "Longitude # (deg)" */, 17);
+                    Assign(qname, 200, _text + 522056 /* "Longitude # (deg)" */, 17);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -4827,7 +4827,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 522056 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
+        _SpiceLib.STR2ET(_text + 522080 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -4856,9 +4856,9 @@ public unsafe partial class TSpiceMain
 
         Assign(@ref, 32, _text + 214480 /* "alphafixed" */, 10);
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
-        Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
-        Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
+        Assign(obsrvr, 36, _text + 522000 /* "Alpha" */, 5);
+        Assign(target, 36, _text + 522008 /* "Gamma" */, 5);
+        Assign(dscstr, 200, _text + 522104 /* "Alpha-Gamma position longitude" */, 30);
         Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -4972,7 +4972,7 @@ public unsafe partial class TSpiceMain
                 // --- Case: ------------------------------------------------------
                 //
 
-                Assign(title, 200, _text + 522288 /* "# greater than # (deg) #; #; 2-sec CONFINE" */, 42);
+                Assign(title, 200, _text + 522312 /* "# greater than # (deg) #; #; 2-sec CONFINE" */, 42);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dscstr, 200, title, 200);
                 _SpiceLib.REPMF(title, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, *refval * _SpiceLib.DPR()), Arg(&_i1, 6), _text + 103200 /* "F" */, 1, title, 200);
@@ -5337,7 +5337,7 @@ public unsafe partial class TSpiceMain
                             // The start time should be T1; the stop time should
                             // be the time of the reference meridian crossing.
                             //
-                            Assign(qname, 200, _text + 522152 /* "Interval start  # (0)" */, 21);
+                            Assign(qname, 200, _text + 522176 /* "Interval start  # (0)" */, 21);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -5366,7 +5366,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 522176 /* "Interval stop # (0)" */, 19);
+                            Assign(qname, 200, _text + 522200 /* "Interval stop # (0)" */, 19);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et = finish_value;
@@ -5426,7 +5426,7 @@ public unsafe partial class TSpiceMain
                                 *xet = xtime_value;
                             }
 
-                            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et = start_value;
@@ -5457,7 +5457,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                            Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -5500,7 +5500,7 @@ public unsafe partial class TSpiceMain
                             // The start time should be XTIME. The stop time
                             // should be T2.
                             //
-                            Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                            Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et = start_value;
@@ -5532,7 +5532,7 @@ public unsafe partial class TSpiceMain
                             uselt_value = *uselt;
                             xmit_value = *xmit;
 
-                            Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                            Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                             *et1 = et1_value;
@@ -5564,9 +5564,9 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 514784 /* "Unexpected system: #" */, 20);
+                        _SpiceLib.SETMSG(_text + 514808 /* "Unexpected system: #" */, 20);
                         _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
-                        _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                        _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                         *et1 = et1_value;
                         *ltoff = ltoff_value;
                         *t1 = t1_value;
@@ -5684,7 +5684,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.RECLAT(pos, r, lon, lat);
                     }
 
-                    Assign(qname, 200, _text + 522032 /* "Longitude # (deg)" */, 17);
+                    Assign(qname, 200, _text + 522056 /* "Longitude # (deg)" */, 17);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -5814,7 +5814,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.STR2ET(_text + 522056 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
+        _SpiceLib.STR2ET(_text + 522080 /* "2000 JAN 1 18:00:00 TDB" */, 23, et0);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;
@@ -5845,9 +5845,9 @@ public unsafe partial class TSpiceMain
 
         Assign(@ref, 32, _text + 214480 /* "alphafixed" */, 10);
         Assign(abcorr, 200, _text + 5248 /* "NONE" */, 4);
-        Assign(obsrvr, 36, _text + 521976 /* "Alpha" */, 5);
-        Assign(target, 36, _text + 521984 /* "Gamma" */, 5);
-        Assign(dscstr, 200, _text + 522080 /* "Alpha-Gamma position longitude" */, 30);
+        Assign(obsrvr, 36, _text + 522000 /* "Alpha" */, 5);
+        Assign(target, 36, _text + 522008 /* "Gamma" */, 5);
+        Assign(dscstr, 200, _text + 522104 /* "Alpha-Gamma position longitude" */, 30);
         Assign(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8);
         Assign(dref, 32, _text + 1072 /* " " */, 1);
         _SpiceLib.CLEARD(Arg(&_i1, 3), dvec);
@@ -5956,7 +5956,7 @@ public unsafe partial class TSpiceMain
                 // --- Case: ------------------------------------------------------
                 //
 
-                Assign(title, 200, _text + 522336 /* "# greater than # (deg) #; #; fixed CNFINE stop" */, 46);
+                Assign(title, 200, _text + 522360 /* "# greater than # (deg) #; #; fixed CNFINE stop" */, 46);
 
                 _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, dscstr, 200, title, 200);
                 _SpiceLib.REPMF(title, 200, _text + 1000 /* "#" */, 1, Arg(&_d1, *refval * _SpiceLib.DPR()), Arg(&_i1, 6), _text + 103200 /* "F" */, 1, title, 200);
@@ -6368,7 +6368,7 @@ public unsafe partial class TSpiceMain
                                 // is considered to be met on the entire
                                 // confinement window.
                                 //
-                                Assign(qname, 200, _text + 522152 /* "Interval start  # (0)" */, 21);
+                                Assign(qname, 200, _text + 522176 /* "Interval start  # (0)" */, 21);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6400,7 +6400,7 @@ public unsafe partial class TSpiceMain
                                 *xet = t2_value;
                                 *et = finish_value;
 
-                                Assign(qname, 200, _text + 522176 /* "Interval stop # (0)" */, 19);
+                                Assign(qname, 200, _text + 522200 /* "Interval stop # (0)" */, 19);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6436,7 +6436,7 @@ public unsafe partial class TSpiceMain
                                 // should be the time of the reference meridian
                                 // crossing.
 
-                                Assign(qname, 200, _text + 522152 /* "Interval start  # (0)" */, 21);
+                                Assign(qname, 200, _text + 522176 /* "Interval start  # (0)" */, 21);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6468,7 +6468,7 @@ public unsafe partial class TSpiceMain
                                 *xet = xtime_value;
                                 *et = finish_value;
 
-                                Assign(qname, 200, _text + 522176 /* "Interval stop # (0)" */, 19);
+                                Assign(qname, 200, _text + 522200 /* "Interval stop # (0)" */, 19);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6504,14 +6504,14 @@ public unsafe partial class TSpiceMain
                             // We don't expect to have more than one
                             // interval for this case.
                             //
-                            _SpiceLib.SETMSG(_text + 522248 /* "Unexpected interval count: #; VI = #" */, 36);
+                            _SpiceLib.SETMSG(_text + 522272 /* "Unexpected interval count: #; VI = #" */, 36);
                             *n = n_value;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
                             n_value = *n;
                             *vi = vi_value;
                             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, vi);
                             vi_value = *vi;
-                            _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                             *et1 = et1_value;
                             *ltoff = ltoff_value;
                             *t1 = t1_value;
@@ -6559,7 +6559,7 @@ public unsafe partial class TSpiceMain
                                 *xet = t1_value;
                                 *et = start_value;
 
-                                Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                                Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6588,7 +6588,7 @@ public unsafe partial class TSpiceMain
                                 uselt_value = *uselt;
                                 xmit_value = *xmit;
 
-                                Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                                Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6626,7 +6626,7 @@ public unsafe partial class TSpiceMain
                                 *xet = xtime_value;
                                 *et = start_value;
 
-                                Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                                Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6655,7 +6655,7 @@ public unsafe partial class TSpiceMain
                                 uselt_value = *uselt;
                                 xmit_value = *xmit;
 
-                                Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                                Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6710,7 +6710,7 @@ public unsafe partial class TSpiceMain
                                 // time should be T2 (the end of the confinement
                                 // window).
                                 //
-                                Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                                Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *xet = xtime_value;
@@ -6742,7 +6742,7 @@ public unsafe partial class TSpiceMain
                                 uselt_value = *uselt;
                                 xmit_value = *xmit;
 
-                                Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                                Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 if (Math.Sin(*refval) >= 0.0)
@@ -6808,14 +6808,14 @@ public unsafe partial class TSpiceMain
                                 // We don't expect to have more than one
                                 // interval for this case.
                                 //
-                                _SpiceLib.SETMSG(_text + 522248 /* "Unexpected interval count: #; VI = #" */, 36);
+                                _SpiceLib.SETMSG(_text + 522272 /* "Unexpected interval count: #; VI = #" */, 36);
                                 *n = n_value;
                                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
                                 n_value = *n;
                                 *vi = vi_value;
                                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, vi);
                                 vi_value = *vi;
-                                _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                                _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                                 *et1 = et1_value;
                                 *ltoff = ltoff_value;
                                 *t1 = t1_value;
@@ -6852,7 +6852,7 @@ public unsafe partial class TSpiceMain
                             //
                             if (i_value == 1)
                             {
-                                Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                                Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6881,7 +6881,7 @@ public unsafe partial class TSpiceMain
                                 uselt_value = *uselt;
                                 xmit_value = *xmit;
 
-                                Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                                Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *xet = *et0;
@@ -6921,7 +6921,7 @@ public unsafe partial class TSpiceMain
                                 // when REFVAL is 0 and VI is 17. The second
                                 // interval should cover from ET0+12h to ET0+24h.
                                 //
-                                Assign(qname, 200, _text + 515344 /* "Interval start # (0)" */, 20);
+                                Assign(qname, 200, _text + 515368 /* "Interval start # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *et1 = et1_value;
@@ -6950,7 +6950,7 @@ public unsafe partial class TSpiceMain
                                 uselt_value = *uselt;
                                 xmit_value = *xmit;
 
-                                Assign(qname, 200, _text + 521712 /* "Interval stop  # (0)" */, 20);
+                                Assign(qname, 200, _text + 521736 /* "Interval stop  # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 200);
 
                                 *xet = *et0 + _SpiceLib.SPD();
@@ -6989,14 +6989,14 @@ public unsafe partial class TSpiceMain
                                 // We don't expect to have more than two
                                 // intervals for this case.
                                 //
-                                _SpiceLib.SETMSG(_text + 522248 /* "Unexpected interval count: #; VI = #" */, 36);
+                                _SpiceLib.SETMSG(_text + 522272 /* "Unexpected interval count: #; VI = #" */, 36);
                                 *n = n_value;
                                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, n);
                                 n_value = *n;
                                 *vi = vi_value;
                                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, vi);
                                 vi_value = *vi;
-                                _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                                _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                                 *et1 = et1_value;
                                 *ltoff = ltoff_value;
                                 *t1 = t1_value;
@@ -7027,9 +7027,9 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 514784 /* "Unexpected system: #" */, 20);
+                        _SpiceLib.SETMSG(_text + 514808 /* "Unexpected system: #" */, 20);
                         _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
-                        _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+                        _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
                         *et1 = et1_value;
                         *ltoff = ltoff_value;
                         *t1 = t1_value;
@@ -7147,7 +7147,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.RECLAT(pos, r, lon, lat);
                     }
 
-                    Assign(qname, 200, _text + 522032 /* "Longitude # (deg)" */, 17);
+                    Assign(qname, 200, _text + 522056 /* "Longitude # (deg)" */, 17);
                     *i = i_value;
                     _SpiceLib.REPMI(qname, 200, _text + 1000 /* "#" */, 1, i, qname, 200);
                     i_value = *i;
@@ -7295,7 +7295,7 @@ public unsafe partial class TSpiceMain
         uselt_value = *uselt;
         xmit_value = *xmit;
 
-        _SpiceLib.DELFIL(_text + 521360 /* SPK = "zzgflong.bsp" */, 12);
+        _SpiceLib.DELFIL(_text + 521384 /* SPK = "zzgflong.bsp" */, 12);
         *et1 = et1_value;
         *ltoff = ltoff_value;
         *t1 = t1_value;

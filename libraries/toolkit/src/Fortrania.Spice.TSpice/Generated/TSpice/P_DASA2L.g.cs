@@ -771,14 +771,14 @@ public unsafe partial class TSpiceMain
 
         if ((type_value < @char) || (type_value > @int))
         {
-            _SpiceLib.CHKIN(_text + 625112 /* "P_DASA2L" */, 8);
+            _SpiceLib.CHKIN(_text + 625136 /* "P_DASA2L" */, 8);
             _SpiceLib.DASHLU(handle, unit);
-            _SpiceLib.SETMSG(_text + 625128 /* "Invalid data type: #. File was #" */, 32);
+            _SpiceLib.SETMSG(_text + 625152 /* "Invalid data type: #. File was #" */, 32);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
             type_value = *type;
             _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
             _SpiceLib.SIGERR(_text + 109536 /* "SPICE(DASINVALIDTYPE)" */, 21);
-            _SpiceLib.CHKOUT(_text + 625112 /* "P_DASA2L" */, 8);
+            _SpiceLib.CHKOUT(_text + 625136 /* "P_DASA2L" */, 8);
             *clbase = clbase_value;
             *clsize = clsize_value;
             *baserc = baserc_value;
@@ -1128,9 +1128,9 @@ public unsafe partial class TSpiceMain
             //
             tbhan[fidx_value - 1] = 0;
 
-            _SpiceLib.CHKIN(_text + 625112 /* "P_DASA2L" */, 8);
+            _SpiceLib.CHKIN(_text + 625136 /* "P_DASA2L" */, 8);
             _SpiceLib.DASHLU(handle, unit);
-            _SpiceLib.SETMSG(_text + 625168 /* "ADDRSS was #; valid range for type # is # to #.  File was #" */, 59);
+            _SpiceLib.SETMSG(_text + 625192 /* "ADDRSS was #; valid range for type # is # to #.  File was #" */, 59);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
             addrss_value = *addrss;
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
@@ -1139,7 +1139,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, mxaddr);
             _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
             _SpiceLib.SIGERR(_text + 109584 /* "SPICE(DASNOSUCHADDRESS)" */, 23);
-            _SpiceLib.CHKOUT(_text + 625112 /* "P_DASA2L" */, 8);
+            _SpiceLib.CHKOUT(_text + 625136 /* "P_DASA2L" */, 8);
             *clbase = clbase_value;
             *clsize = clsize_value;
             *baserc = baserc_value;
@@ -1348,8 +1348,8 @@ public unsafe partial class TSpiceMain
                     //
                     tbhan[fidx_value - 1] = 0;
 
-                    _SpiceLib.CHKIN(_text + 625112 /* "P_DASA2L" */, 8);
-                    _SpiceLib.SETMSG(_text + 625232 /* "Directory record # in DAS file with handle # is probably corrupted. No high cluster address at or above the input address # was found, though it should have been. High address was #. Data type was #." */, 199);
+                    _SpiceLib.CHKIN(_text + 625136 /* "P_DASA2L" */, 8);
+                    _SpiceLib.SETMSG(_text + 625256 /* "Directory record # in DAS file with handle # is probably corrupted. No high cluster address at or above the input address # was found, though it should have been. High address was #. Data type was #." */, 199);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, nrec);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, handle);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, addrss);
@@ -1360,7 +1360,7 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, type);
                     type_value = *type;
                     _SpiceLib.SIGERR(_text + 109944 /* "SPICE(BADDASDIRECTORY)" */, 22);
-                    _SpiceLib.CHKOUT(_text + 625112 /* "P_DASA2L" */, 8);
+                    _SpiceLib.CHKOUT(_text + 625136 /* "P_DASA2L" */, 8);
                     *clbase = clbase_value;
                     *clsize = clsize_value;
                     *baserc = baserc_value;

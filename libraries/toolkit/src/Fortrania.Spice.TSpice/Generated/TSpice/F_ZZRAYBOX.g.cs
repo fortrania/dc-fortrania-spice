@@ -241,7 +241,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TOPEN(_text + 561296 /* "F_ZZRAYBOX" */, 10);
+        _TestUtil.TOPEN(_text + 561320 /* "F_ZZRAYBOX" */, 10);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -630,7 +630,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561312 /* "Vertex is inside box." */, 21);
+        _TestUtil.TCASE(_text + 561336 /* "Vertex is inside box." */, 21);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -776,7 +776,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561336 /* "Simple non-intersection case. Vertices are outside the bounding sphere." */, 71);
+        _TestUtil.TCASE(_text + 561360 /* "Simple non-intersection case. Vertices are outside the bounding sphere." */, 71);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -886,7 +886,7 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561408 /* "FOUND # #" */, 9);
+                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561424 /* "Simple non-intersection case. Vertices are inside the bounding sphere." */, 70);
+        _TestUtil.TCASE(_text + 561448 /* "Simple non-intersection case. Vertices are inside the bounding sphere." */, 70);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1057,7 +1057,7 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561408 /* "FOUND # #" */, 9);
+                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
@@ -1117,7 +1117,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561496 /* "Simple intersection case" */, 24);
+        _TestUtil.TCASE(_text + 561520 /* "Simple intersection case" */, 24);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561408 /* "FOUND # #" */, 9);
+                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.VEQU(center, xxpt);
                     xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                    Assign(label, 50, _text + 561528 /* "XPT # #" */, 7);
+                    Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
                     *i = i_value;
                     _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                     i_value = *i;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
         *v2 = v2_value;
         *out1 = out1_value;
         *out2 = out2_value;
-        _TestUtil.TCASE(_text + 561536 /* "Simple intersection case; vertex is inside the bounding sphere." */, 63);
+        _TestUtil.TCASE(_text + 561560 /* "Simple intersection case; vertex is inside the bounding sphere." */, 63);
         bigrad_value = *bigrad;
         medrad_value = *medrad;
         s_value = *s;
@@ -1448,7 +1448,7 @@ public unsafe partial class TSpiceMain
                 out1_value = *out1;
                 out2_value = *out2;
 
-                Assign(label, 50, _text + 561408 /* "FOUND # #" */, 9);
+                Assign(label, 50, _text + 561432 /* "FOUND # #" */, 9);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                 i_value = *i;
@@ -1493,7 +1493,7 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.VEQU(center, xxpt);
                     xxpt[i_value - 1] = center[i_value - 1] + s_value * extent[i_value - 1] / 2;
 
-                    Assign(label, 50, _text + 561528 /* "XPT # #" */, 7);
+                    Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
                     *i = i_value;
                     _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                     i_value = *i;
@@ -1643,7 +1643,7 @@ public unsafe partial class TSpiceMain
                         // --- Case: ------------------------------------------------------
                         //
 
-                        Assign(title, 320, _text + 561600 /* "Medium range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 54);
+                        Assign(title, 320, _text + 561624 /* "Medium range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 54);
                         *i = i_value;
                         _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
@@ -1767,7 +1767,7 @@ public unsafe partial class TSpiceMain
                         out1_value = *out1;
                         out2_value = *out2;
 
-                        Assign(label, 50, _text + 561656 /* "FOUND # # # #" */, 13);
+                        Assign(label, 50, _text + 561680 /* "FOUND # # # #" */, 13);
                         *i = i_value;
                         _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                         i_value = *i;
@@ -1847,7 +1847,7 @@ public unsafe partial class TSpiceMain
 
                         if (found_value != 0)
                         {
-                            Assign(label, 50, _text + 561528 /* "XPT # #" */, 7);
+                            Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
                             *i = i_value;
                             _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                             i_value = *i;
@@ -1996,7 +1996,7 @@ public unsafe partial class TSpiceMain
                         // --- Case: ------------------------------------------------------
                         //
 
-                        Assign(title, 320, _text + 561672 /* "Long range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 52);
+                        Assign(title, 320, _text + 561696 /* "Long range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 52);
                         *i = i_value;
                         _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
@@ -2120,7 +2120,7 @@ public unsafe partial class TSpiceMain
                         out1_value = *out1;
                         out2_value = *out2;
 
-                        Assign(label, 50, _text + 561656 /* "FOUND # # # #" */, 13);
+                        Assign(label, 50, _text + 561680 /* "FOUND # # # #" */, 13);
                         *i = i_value;
                         _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                         i_value = *i;
@@ -2200,7 +2200,7 @@ public unsafe partial class TSpiceMain
 
                         if (found_value != 0)
                         {
-                            Assign(label, 50, _text + 561528 /* "XPT # #" */, 7);
+                            Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
                             *i = i_value;
                             _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                             i_value = *i;
@@ -2345,7 +2345,7 @@ public unsafe partial class TSpiceMain
                         // --- Case: ------------------------------------------------------
                         //
 
-                        Assign(title, 320, _text + 561728 /* "short range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 53);
+                        Assign(title, 320, _text + 561752 /* "short range intercept: I =  #; J = #; H1 =  #; H2 = #" */, 53);
                         *i = i_value;
                         _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
                         i_value = *i;
@@ -2470,7 +2470,7 @@ public unsafe partial class TSpiceMain
                         out1_value = *out1;
                         out2_value = *out2;
 
-                        Assign(label, 50, _text + 561656 /* "FOUND # # # #" */, 13);
+                        Assign(label, 50, _text + 561680 /* "FOUND # # # #" */, 13);
                         *i = i_value;
                         _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                         i_value = *i;
@@ -2550,7 +2550,7 @@ public unsafe partial class TSpiceMain
 
                         if (found_value != 0)
                         {
-                            Assign(label, 50, _text + 561528 /* "XPT # #" */, 7);
+                            Assign(label, 50, _text + 561552 /* "XPT # #" */, 7);
                             *i = i_value;
                             _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                             i_value = *i;
@@ -2735,7 +2735,7 @@ public unsafe partial class TSpiceMain
                                     // --- Case: ------------------------------------------------------
                                     //
 
-                                    Assign(title, 320, _text + 561784 /* "non-intercept: I =  #; J = #; H1 =  #; H2 = #; V1 = #; V2 = #" */, 61);
+                                    Assign(title, 320, _text + 561808 /* "non-intercept: I =  #; J = #; H1 =  #; H2 = #; V1 = #; V2 = #" */, 61);
 
                                     *i = i_value;
                                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, i, title, 320);
@@ -2862,7 +2862,7 @@ public unsafe partial class TSpiceMain
                                     out1_value = *out1;
                                     out2_value = *out2;
 
-                                    Assign(label, 50, _text + 561848 /* "FOUND # # # # # #" */, 17);
+                                    Assign(label, 50, _text + 561872 /* "FOUND # # # # # #" */, 17);
                                     *i = i_value;
                                     _SpiceLib.REPMI(label, 50, _text + 1000 /* "#" */, 1, i, label, 50);
                                     i_value = *i;

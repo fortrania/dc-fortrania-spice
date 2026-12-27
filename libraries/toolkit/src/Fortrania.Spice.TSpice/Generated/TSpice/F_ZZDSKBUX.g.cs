@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TOPEN(_text + 498016 /* "F_ZZDSKBUX" */, 10);
+        _TestUtil.TOPEN(_text + 498040 /* "F_ZZDSKBUX" */, 10);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -457,7 +457,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498032 /* "Create topocentric kernels." */, 27);
+        _TestUtil.TCASE(_text + 498056 /* "Create topocentric kernels." */, 27);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -497,9 +497,9 @@ public unsafe partial class TSpiceMain
         //
         // We'll need a generic text PCK. Keep the file after loading it.
         //
-        if (_SpiceLib.EXISTS(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18))
+        if (_SpiceLib.EXISTS(_text + 498088 /* PCK0 = "zzdskbux_test0.tpc" */, 18))
         {
-            _SpiceLib.DELFIL(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18);
+            _SpiceLib.DELFIL(_text + 498088 /* PCK0 = "zzdskbux_test0.tpc" */, 18);
             *ctrlat = ctrlat_value;
             *ctrlon = ctrlon_value;
             *dfrlat = dfrlat_value;
@@ -564,7 +564,7 @@ public unsafe partial class TSpiceMain
             vix_value = *vix;
         }
 
-        _TestUtil.TSTPCK(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 498088 /* PCK0 = "zzdskbux_test0.tpc" */, 18, Arg(&_i1, 1), Arg(&_i2, 1));
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -643,13 +643,13 @@ public unsafe partial class TSpiceMain
         {
             if (i_value == 1)
             {
-                Assign(topfk, 255, _text + 498088 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
-                Assign(topspk, 255, _text + 498112 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
+                Assign(topfk, 255, _text + 498112 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
+                Assign(topspk, 255, _text + 498136 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
             }
             else
             {
-                Assign(topfk, 255, _text + 498136 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
-                Assign(topspk, 255, _text + 498160 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
+                Assign(topfk, 255, _text + 498160 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
+                Assign(topspk, 255, _text + 498184 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
             }
 
             Assign(target, 32, targs + (i_value - 1) * 32, 32);
@@ -664,7 +664,7 @@ public unsafe partial class TSpiceMain
                 {
                     lat_value = _SpiceLib.HALFPI() - (*h - 0.5) * dfrlat_value;
 
-                    Assign(sitnms + (*h + *w * 2 + i_value * 8 - 11) * 32, 32, _text + 498192 /* "#_H#_W#" */, 7);
+                    Assign(sitnms + (*h + *w * 2 + i_value * 8 - 11) * 32, 32, _text + 498216 /* "#_H#_W#" */, 7);
                     _SpiceLib.REPMC(sitnms + (*h + *w * 2 + i_value * 8 - 11) * 32, 32, _text + 1000 /* "#" */, 1, target, 32, sitnms + (*h + *w * 2 + i_value * 8 - 11) * 32, 32);
                     *ctrlat = ctrlat_value;
                     *ctrlon = ctrlon_value;
@@ -859,7 +859,7 @@ public unsafe partial class TSpiceMain
 
                     sitids[*h + *w * 2 + i_value * 8 - 11] = 1000 * bodyid_value + *h + (*w - 1) * maxfh;
                     Assign(sitfnm + (*h + *w * 2 + i_value * 8 - 11) * 32, 32, sitnms + (*h + *w * 2 + i_value * 8 - 11) * 32, 32);
-                    _SpiceLib.SUFFIX(_text + 498200 /* "_TOPO" */, 5, Arg(&_i1, 0), sitfnm + (*h + *w * 2 + i_value * 8 - 11) * 32, 32);
+                    _SpiceLib.SUFFIX(_text + 498224 /* "_TOPO" */, 5, Arg(&_i1, 0), sitfnm + (*h + *w * 2 + i_value * 8 - 11) * 32, 32);
 
                     sitfid[*h + *w * 2 + i_value * 8 - 11] = sitids[*h + *w * 2 + i_value * 8 - 11];
 
@@ -1145,7 +1145,7 @@ public unsafe partial class TSpiceMain
         //
         // Load the topocentric kernels.
         //
-        _SpiceLib.FURNSH(_text + 498088 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
+        _SpiceLib.FURNSH(_text + 498112 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1209,7 +1209,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.FURNSH(_text + 498112 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
+        _SpiceLib.FURNSH(_text + 498136 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.FURNSH(_text + 498136 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
+        _SpiceLib.FURNSH(_text + 498160 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1337,7 +1337,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.FURNSH(_text + 498160 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
+        _SpiceLib.FURNSH(_text + 498184 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -1434,7 +1434,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498208 /* "Create DSKs." */, 12);
+        _TestUtil.TCASE(_text + 498232 /* "Create DSKs." */, 12);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -1590,7 +1590,7 @@ public unsafe partial class TSpiceMain
                 {
                     for (*h = 1; *h <= ntileh; *h += 1)
                     {
-                        Assign(tildsk + (*h + *w * 3 + *layrix * 18 + targix_value * 54 - 76) * 255, 255, _text + 498224 /* "zzdskbux_#_h#_w#_layer#.bds" */, 27);
+                        Assign(tildsk + (*h + *w * 3 + *layrix * 18 + targix_value * 54 - 76) * 255, 255, _text + 498248 /* "zzdskbux_#_h#_w#_layer#.bds" */, 27);
 
                         _SpiceLib.REPMC(tildsk + (*h + *w * 3 + *layrix * 18 + targix_value * 54 - 76) * 255, 255, _text + 1000 /* "#" */, 1, targs + (targix_value - 1) * 32, 32, tildsk + (*h + *w * 3 + *layrix * 18 + targix_value * 54 - 76) * 255, 255);
                         *ctrlat = ctrlat_value;
@@ -2322,7 +2322,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498256 /* "Simple Mars intercept case. Use layers 1 and 2." */, 47);
+        _TestUtil.TCASE(_text + 498280 /* "Simple Mars intercept case. Use layers 1 and 2." */, 47);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -2639,7 +2639,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -2776,7 +2776,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -2978,7 +2978,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKSL(_text + 498336 /* "ZZSBFXRI FOUND (layer 2)" */, 24, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 498360 /* "ZZSBFXRI FOUND (layer 2)" */, 24, found, Arg(&_i1, 1), ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3041,7 +3041,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKAD(_text + 498368 /* "ZZSBFXRI XPT" */, 12, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(_text + 498392 /* "ZZSBFXRI XPT" */, 12, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3175,7 +3175,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKSL(_text + 498336 /* "ZZSBFXRI FOUND (layer 2)" */, 24, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 498360 /* "ZZSBFXRI FOUND (layer 2)" */, 24, found, Arg(&_i1, 1), ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3238,7 +3238,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKAD(_text + 498368 /* "ZZSBFXRI XPT" */, 12, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(_text + 498392 /* "ZZSBFXRI XPT" */, 12, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3672,7 +3672,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKSL(_text + 498384 /* "DSKX02 FOUND" */, 12, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 498408 /* "DSKX02 FOUND" */, 12, found, Arg(&_i1, 1), ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3737,7 +3737,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKAD(_text + 498400 /* "ZZDSKXRI XPT (2)" */, 16, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
+            _TestUtil.CHCKAD(_text + 498424 /* "ZZDSKXRI XPT (2)" */, 16, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), tol, ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3804,7 +3804,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKSI(_text + 498424 /* "IC(1)" */, 5, &ic[0], _text + 1192 /* "=" */, 1, plid, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSI(_text + 498448 /* "IC(1)" */, 5, &ic[0], _text + 1192 /* "=" */, 1, plid, Arg(&_i1, 0), ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -3871,7 +3871,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498432 /* "Simple Saturn intercept case. Use layers 1 and 2." */, 49);
+        _TestUtil.TCASE(_text + 498456 /* "Simple Saturn intercept case. Use layers 1 and 2." */, 49);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4103,7 +4103,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4240,7 +4240,7 @@ public unsafe partial class TSpiceMain
             *nsurf = nsurf_value;
             *targix = targix_value;
             *vix = vix_value;
-            _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
             ctrlat_value = *ctrlat;
             ctrlon_value = *ctrlon;
             dfrlat_value = *dfrlat;
@@ -4372,7 +4372,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498488 /* "Simple Mars intercept case. Ray's vertex is inside layers 1 and 2 but outside layer 3." */, 86);
+        _TestUtil.TCASE(_text + 498512 /* "Simple Mars intercept case. Ray's vertex is inside layers 1 and 2 but outside layer 3." */, 86);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4508,7 +4508,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4651,7 +4651,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498576 /* "FOUND (small vertex)" */, 20, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 498600 /* "FOUND (small vertex)" */, 20, found, Arg(&_i1, 1), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4789,7 +4789,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498600 /* "Simple Mars non-intercept case. Ray points away from the target. Use all layers." */, 80);
+        _TestUtil.TCASE(_text + 498624 /* "Simple Mars non-intercept case. Ray points away from the target. Use all layers." */, 80);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4923,7 +4923,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498688 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 498712 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -4989,7 +4989,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498704 /* "Simple Mars non-intercept case. Ray emanates from the target center. Use all layers." */, 84);
+        _TestUtil.TCASE(_text + 498728 /* "Simple Mars non-intercept case. Ray emanates from the target center. Use all layers." */, 84);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5125,7 +5125,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498688 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 498712 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5200,7 +5200,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498792 /* "Simple Mars non-intercept case. Time is too early for all segments. Use all layers." */, 83);
+        _TestUtil.TCASE(_text + 498816 /* "Simple Mars non-intercept case. Time is too early for all segments. Use all layers." */, 83);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5337,7 +5337,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498688 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 498712 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5403,7 +5403,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498880 /* "Simple Mars non-intercept case. Time is too late for all segments. Use all layers." */, 82);
+        _TestUtil.TCASE(_text + 498904 /* "Simple Mars non-intercept case. Time is too late for all segments. Use all layers." */, 82);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5540,7 +5540,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 498688 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 498712 /* "FOUND (all)" */, 11, found, Arg(&_i1, 0), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5611,7 +5611,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 498968 /* "Simple Saturn non-intercept case. The selected surfaces don't cover the potential intercept coordinates." */, 104);
+        _TestUtil.TCASE(_text + 498992 /* "Simple Saturn non-intercept case. The selected surfaces don't cover the potential intercept coordinates." */, 104);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5745,7 +5745,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKSL(_text + 499080 /* "FOUND (surface ID 1)" */, 20, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 499104 /* "FOUND (surface ID 1)" */, 20, found, Arg(&_i1, 0), ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -5820,7 +5820,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499104 /* "Mars spear case. Compare results using layers 1 and 2." */, 54);
+        _TestUtil.TCASE(_text + 499128 /* "Mars spear case. Compare results using layers 1 and 2." */, 54);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -6042,7 +6042,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -6173,7 +6173,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -6208,7 +6208,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -6376,7 +6376,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499176 /* "Saturn spear case. Compare results using layers 1 and 2." */, 56);
+        _TestUtil.TCASE(_text + 499200 /* "Saturn spear case. Compare results using layers 1 and 2." */, 56);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -6598,7 +6598,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -6729,7 +6729,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -6764,7 +6764,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -6932,7 +6932,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499240 /* "Mars spear case. Compare results using layers 1 and 2. This time, load DSK kernels for the different layers in reverse order." */, 125);
+        _TestUtil.TCASE(_text + 499264 /* "Mars spear case. Compare results using layers 1 and 2. This time, load DSK kernels for the different layers in reverse order." */, 125);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -7226,7 +7226,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -7357,7 +7357,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -7392,7 +7392,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -7560,7 +7560,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499368 /* "Saturn spear case. Compare results using layers 1 and 2. This time, load DSK kernels for the different layers in reverse order." */, 127);
+        _TestUtil.TCASE(_text + 499392 /* "Saturn spear case. Compare results using layers 1 and 2. This time, load DSK kernels for the different layers in reverse order." */, 127);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -7854,7 +7854,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -7985,7 +7985,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -8020,7 +8020,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -8188,7 +8188,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499496 /* "Mars spear case. Compare results using layer 1 against results obtained using all layers." */, 89);
+        _TestUtil.TCASE(_text + 499520 /* "Mars spear case. Compare results using layer 1 against results obtained using all layers." */, 89);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -8414,7 +8414,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -8543,7 +8543,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 499592 /* "FOUND (all layers)" */, 18, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 499616 /* "FOUND (all layers)" */, 18, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -8578,7 +8578,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -8746,7 +8746,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499616 /* "Saturn spear case. Compare results using layer 1 against results obtained using all layers." */, 91);
+        _TestUtil.TCASE(_text + 499640 /* "Saturn spear case. Compare results using layer 1 against results obtained using all layers." */, 91);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -8972,7 +8972,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -9101,7 +9101,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 499592 /* "FOUND (all layers)" */, 18, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 499616 /* "FOUND (all layers)" */, 18, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -9136,7 +9136,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -9304,7 +9304,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499712 /* "Mars greedy spear case. Deliberately hit segment boundaries on meridians and parallels." */, 87);
+        _TestUtil.TCASE(_text + 499736 /* "Mars greedy spear case. Deliberately hit segment boundaries on meridians and parallels." */, 87);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -9526,7 +9526,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -9657,7 +9657,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -9692,7 +9692,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -9860,7 +9860,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499800 /* "Saturn greedy spear case. Deliberately hit segment boundaries on meridians and parallels." */, 89);
+        _TestUtil.TCASE(_text + 499824 /* "Saturn greedy spear case. Deliberately hit segment boundaries on meridians and parallels." */, 89);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -10082,7 +10082,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498304 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498328 /* "FOUND (layer 1)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -10213,7 +10213,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -10248,7 +10248,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 499160 /* "XPT I=@ J=@" */, 11);
+                Assign(label, 40, _text + 499184 /* "XPT I=@ J=@" */, 11);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -10422,7 +10422,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 499896 /* "Simple Saturn non-intercept case. No DSK data are available for the specified surfaces. Use all layers for Mars and Saturn. This is an error case." */, 146);
+        _TestUtil.TCASE(_text + 499920 /* "Simple Saturn non-intercept case. No DSK data are available for the specified surfaces. Use all layers for Mars and Saturn. This is an error case." */, 146);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -10490,7 +10490,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500048 /* "SPICE(DSKDATANOTFOUND)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500072 /* "SPICE(DSKDATANOTFOUND)" */, 22, ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -10556,7 +10556,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 500072 /* "Simple Venus non-intercept case. No DSK data are available for Venus. Use all layers for Mars and Saturn. This is an error case." */, 128);
+        _TestUtil.TCASE(_text + 500096 /* "Simple Venus non-intercept case. No DSK data are available for Venus. Use all layers for Mars and Saturn. This is an error case." */, 128);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -10624,7 +10624,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500208 /* "SPICE(NODSKSEGMENTS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 500232 /* "SPICE(NODSKSEGMENTS)" */, 20, ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -10711,7 +10711,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 500232 /* "Mars case: find outward normals on every plate of layer 1. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 131);
+        _TestUtil.TCASE(_text + 500256 /* "Mars case: find outward normals on every plate of layer 1. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 131);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -11021,7 +11021,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -11198,7 +11198,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500368 /* "layer 1 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 500392 /* "layer 1 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -11401,7 +11401,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -11569,7 +11569,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 500416 /* "Saturn case: find outward normals on every plate of layer 1. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 133);
+        _TestUtil.TCASE(_text + 500440 /* "Saturn case: find outward normals on every plate of layer 1. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 133);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -11799,7 +11799,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -11976,7 +11976,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500368 /* "layer 1 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 500392 /* "layer 1 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -12179,7 +12179,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -12347,7 +12347,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 500552 /* "Mars case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 138);
+        _TestUtil.TCASE(_text + 500576 /* "Mars case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 138);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -12577,7 +12577,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -12752,7 +12752,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500368 /* "layer 1 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 500392 /* "layer 1 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -12955,7 +12955,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -13123,7 +13123,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 500696 /* "Saturn case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 140);
+        _TestUtil.TCASE(_text + 500720 /* "Saturn case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges." */, 140);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -13353,7 +13353,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -13528,7 +13528,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500368 /* "layer 1 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 500392 /* "layer 1 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -13731,7 +13731,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -13899,7 +13899,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 500840 /* "Mars case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges. Load DSKs so as to reverse the order of the layers." */, 190);
+        _TestUtil.TCASE(_text + 500864 /* "Mars case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges. Load DSKs so as to reverse the order of the layers." */, 190);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -14208,7 +14208,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -14454,7 +14454,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500368 /* "layer 1 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 500392 /* "layer 1 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -14657,7 +14657,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -14825,7 +14825,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 501032 /* "Saturn case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges. DSKs have been reloaded so as to reverse the order of the layers." */, 206);
+        _TestUtil.TCASE(_text + 501056 /* "Saturn case: find outward normals on every plate, using all layers. Compare to normals on layer 2. Choose points so as to avoid plate edges. DSKs have been reloaded so as to reverse the order of the layers." */, 206);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -15058,7 +15058,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -15304,7 +15304,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500368 /* "layer 1 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 500392 /* "layer 1 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -15507,7 +15507,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -15675,7 +15675,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 501240 /* "Mars case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges." */, 131);
+        _TestUtil.TCASE(_text + 501264 /* "Mars case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges." */, 131);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -15905,7 +15905,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -16089,7 +16089,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 501376 /* "layer 3 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 501400 /* "layer 3 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -16292,7 +16292,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -16460,7 +16460,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 501400 /* "Saturn case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges." */, 133);
+        _TestUtil.TCASE(_text + 501424 /* "Saturn case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges." */, 133);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -16690,7 +16690,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -16874,7 +16874,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 501376 /* "layer 3 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 501400 /* "layer 3 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -17077,7 +17077,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -17245,7 +17245,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 501536 /* "Mars case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges. Select layers by time rather than surface ID." */, 177);
+        _TestUtil.TCASE(_text + 501560 /* "Mars case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges. Select layers by time rather than surface ID." */, 177);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -17479,7 +17479,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -17664,7 +17664,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 501376 /* "layer 3 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 501400 /* "layer 3 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -17867,7 +17867,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -18035,7 +18035,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 501720 /* "Saturn case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges. Select layers by time rather than surface ID." */, 179);
+        _TestUtil.TCASE(_text + 501744 /* "Saturn case: find outward normals on every plate of layer 1. Compare to normals on layer 3. Choose points so as to avoid plate edges. Select layers by time rather than surface ID." */, 179);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -18269,7 +18269,7 @@ public unsafe partial class TSpiceMain
                 *nsurf = nsurf_value;
                 *targix = targix_value;
                 *vix = vix_value;
-                _TestUtil.CHCKSL(_text + 498320 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 498344 /* "FOUND (layer 2)" */, 15, found, Arg(&_i1, 1), ok);
                 ctrlat_value = *ctrlat;
                 ctrlon_value = *ctrlon;
                 dfrlat_value = *dfrlat;
@@ -18454,7 +18454,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 501376 /* "layer 3 NORMAL I=@ J=@" */, 22);
+                Assign(label, 40, _text + 501400 /* "layer 3 NORMAL I=@ J=@" */, 22);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -18657,7 +18657,7 @@ public unsafe partial class TSpiceMain
 
                 *tol = tight;
 
-                Assign(label, 40, _text + 500392 /* "DSKN02 NORMAL I=@ J=@" */, 21);
+                Assign(label, 40, _text + 500416 /* "DSKN02 NORMAL I=@ J=@" */, 21);
                 *i = i_value;
                 _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                 i_value = *i;
@@ -18831,7 +18831,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 501904 /* "Mars error case: non-existent surface. Use all layers for Mars and Saturn." */, 74);
+        _TestUtil.TCASE(_text + 501928 /* "Mars error case: non-existent surface. Use all layers for Mars and Saturn." */, 74);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -19040,7 +19040,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 501984 /* "SPICE(POINTNOTINSEGMENT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 502008 /* "SPICE(POINTNOTINSEGMENT)" */, 24, ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -19106,7 +19106,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 502016 /* "Mars error case: point outside all segments." */, 44);
+        _TestUtil.TCASE(_text + 502040 /* "Mars error case: point outside all segments." */, 44);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -19176,7 +19176,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 501984 /* "SPICE(POINTNOTINSEGMENT)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 502008 /* "SPICE(POINTNOTINSEGMENT)" */, 24, ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -19242,7 +19242,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.TCASE(_text + 502064 /* "Mars error case: point inside segment, but too far from any plate." */, 66);
+        _TestUtil.TCASE(_text + 502088 /* "Mars error case: point inside segment, but too far from any plate." */, 66);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -19591,7 +19591,7 @@ public unsafe partial class TSpiceMain
         *nsurf = nsurf_value;
         *targix = targix_value;
         *vix = vix_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 502136 /* "SPICE(POINTOFFSURFACE)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 502160 /* "SPICE(POINTOFFSURFACE)" */, 22, ok);
         ctrlat_value = *ctrlat;
         ctrlon_value = *ctrlon;
         dfrlat_value = *dfrlat;
@@ -19760,7 +19760,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498064 /* PCK0 = "zzdskbux_test0.tpc" */, 18);
+        _SpiceLib.DELFIL(_text + 498088 /* PCK0 = "zzdskbux_test0.tpc" */, 18);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19824,7 +19824,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498088 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
+        _SpiceLib.DELFIL(_text + 498112 /* TOPFK0 = "zzdskbux_mars_topo.tf" */, 21);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19888,7 +19888,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498136 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
+        _SpiceLib.DELFIL(_text + 498160 /* TOPFK1 = "zzdskbux_saturn_topo.tf" */, 23);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -19952,7 +19952,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498112 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
+        _SpiceLib.DELFIL(_text + 498136 /* TOPSP0 = "zzdskbux_mars_topo.bsp" */, 22);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;
@@ -20016,7 +20016,7 @@ public unsafe partial class TSpiceMain
         targix_value = *targix;
         vix_value = *vix;
 
-        _SpiceLib.DELFIL(_text + 498160 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
+        _SpiceLib.DELFIL(_text + 498184 /* TOPSP1 = "zzdskbux_saturn_topo.bsp" */, 24);
         *ctrlat = ctrlat_value;
         *ctrlon = ctrlon_value;
         *dfrlat = dfrlat_value;

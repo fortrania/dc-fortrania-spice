@@ -683,18 +683,18 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 630248 /* "T_CKCOV" */, 7);
+        _SpiceLib.CHKIN(_text + 630272 /* "T_CKCOV" */, 7);
 
         //
         // Check tolerance value.
         //
         if (tol_value < 0.0)
         {
-            _SpiceLib.SETMSG(_text + 630256 /* "Tolerance must be non-negative; actual value was #." */, 51);
+            _SpiceLib.SETMSG(_text + 630280 /* "Tolerance must be non-negative; actual value was #." */, 51);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, tol);
             tol_value = *tol;
             _SpiceLib.SIGERR(_text + 2024 /* "SPICE(VALUEOUTOFRANGE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -709,12 +709,12 @@ public unsafe partial class TSpiceMain
         //
         if (!(seglvl != 0 || _SpiceLib.EQSTR(level, level_len, _text + 96648 /* KWINTV = "INTERVAL" */, 8)))
         {
-            _SpiceLib.SETMSG(_text + 630312 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
+            _SpiceLib.SETMSG(_text + 630336 /* "Allowed values of LEVEL are # and #; actual value was #." */, 56);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96192 /* KWSEG = "SEGMENT" */, 7);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 96648 /* KWINTV = "INTERVAL" */, 8);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, level, level_len);
             _SpiceLib.SIGERR(_text + 6360 /* "SPICE(INVALIDOPTION)" */, 20);
-            _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -723,31 +723,31 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.GETFAT(ck, ck_len, arch, 80, kertyp, 80);
 
-        if (IsEqual(arch, 80, _text + 630376 /* "XFR" */, 3))
+        if (IsEqual(arch, 80, _text + 630400 /* "XFR" */, 3))
         {
-            _SpiceLib.SETMSG(_text + 630384 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  If the input file is an CK file in transfer format, run TOBIN on the file to convert it to binary format." */, 205);
+            _SpiceLib.SETMSG(_text + 630408 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  If the input file is an CK file in transfer format, run TOBIN on the file to convert it to binary format." */, 205);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, ck, ck_len);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, arch, 80);
             _SpiceLib.SIGERR(_text + 97224 /* "SPICE(INVALIDFORMAT)" */, 20);
-            _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
         else if (!IsEqual(arch, 80, _text + 114992 /* "DAF" */, 3))
         {
-            _SpiceLib.SETMSG(_text + 630592 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  Binary CK files have DAF architecture.  If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 340);
+            _SpiceLib.SETMSG(_text + 630616 /* "Input file # has architecture #. The file must be a binary CK file to be readable by this routine.  Binary CK files have DAF architecture.  If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 340);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, ck, ck_len);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, arch, 80);
             _SpiceLib.SIGERR(_text + 97376 /* "SPICE(INVALIDARCHTYPE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
         else if (!IsEqual(kertyp, 80, _text + 88960 /* "CK" */, 2))
         {
-            _SpiceLib.SETMSG(_text + 630936 /* "Input file # has file type #. The file must be a binary CK file to be readable by this routine. If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 296);
+            _SpiceLib.SETMSG(_text + 630960 /* "Input file # has file type #. The file must be a binary CK file to be readable by this routine. If you expected the file to be a binary CK file, the problem may be due to the file being an old non-native file lacking binary file format information. It's also possible the file has been corrupted." */, 296);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, ck, ck_len);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, kertyp, 80);
             _SpiceLib.SIGERR(_text + 97304 /* "SPICE(INVALIDFILETYPE)" */, 22);
-            _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -763,10 +763,10 @@ public unsafe partial class TSpiceMain
         {
             if (!_SpiceLib.EQSTR(timsys, timsys_len, _text + 1584 /* "SCLK" */, 4))
             {
-                _SpiceLib.SETMSG(_text + 631240 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
+                _SpiceLib.SETMSG(_text + 631264 /* "Time system spec TIMSYS was #; allowed values are SCLK and TDB." */, 63);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, timsys, timsys_len);
                 _SpiceLib.SIGERR(_text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
-                _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+                _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
                 return;
             }
         }
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+                _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
                 return;
             }
         }
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+            _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
             return;
         }
 
@@ -919,10 +919,10 @@ public unsafe partial class TSpiceMain
                     }
                     else
                     {
-                        _SpiceLib.SETMSG(_text + 631304 /* "Supported CK data types are 1, 2, 3, 4, 5.  Data type of segment: #. This problem may indicate that you need to update your SPICE Toolkit." */, 138);
+                        _SpiceLib.SETMSG(_text + 631328 /* "Supported CK data types are 1, 2, 3, 4, 5.  Data type of segment: #. This problem may indicate that you need to update your SPICE Toolkit." */, 138);
                         _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &dtype);
                         _SpiceLib.SIGERR(_text + 97040 /* "SPICE(NOTSUPPORTED)" */, 19);
-                        _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+                        _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
                         return;
                     }
                 }
@@ -932,7 +932,7 @@ public unsafe partial class TSpiceMain
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+                _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
                 return;
             }
         }
@@ -946,7 +946,7 @@ public unsafe partial class TSpiceMain
         //
         _SpiceLib.DAFCLS(&handle);
 
-        _SpiceLib.CHKOUT(_text + 630248 /* "T_CKCOV" */, 7);
+        _SpiceLib.CHKOUT(_text + 630272 /* "T_CKCOV" */, 7);
         return;
     }
 

@@ -255,7 +255,7 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12360 /* "LSTMID" */, 6);
+            _SpiceLib.CHKIN(_text + 12352 /* "LSTMID" */, 6);
         }
 
         et = *inpet;
@@ -266,8 +266,8 @@ public unsafe partial class ChronosMain
         //
         if (secoff_value < 0 || secoff_value > intspd)
         {
-            _SpiceLib.SETMSG(_text + 12368 /* "Input offset expressed as count of local seconds must be between 0 and 86400." */, 77);
-            _SpiceLib.SIGERR(_text + 12448 /* "SPICE(BADTIMEOFFSET)" */, 20);
+            _SpiceLib.SETMSG(_text + 12360 /* "Input offset expressed as count of local seconds must be between 0 and 86400." */, 77);
+            _SpiceLib.SIGERR(_text + 12440 /* "SPICE(BADTIMEOFFSET)" */, 20);
         }
 
         //
@@ -298,7 +298,7 @@ public unsafe partial class ChronosMain
 
             et = et - scrate_value * lsecs;
         }
-        else if (IsEqual(mntype, mntype_len, _text + 12472 /* "NEXT" */, 4))
+        else if (IsEqual(mntype, mntype_len, _text + 12464 /* "NEXT" */, 4))
         {
             //
             // Adjust current ET by the number of ET second between current
@@ -319,9 +319,9 @@ public unsafe partial class ChronosMain
             //
             // Unrecognizable MNTYPE. Complain and exit.
             //
-            _SpiceLib.SETMSG(_text + 12480 /* "Cannot recognize specification of the kind of local midnight to compute '#'. Recognizable values are 'NEAREST', 'PREVIOUS' and 'NEXT'." */, 134);
+            _SpiceLib.SETMSG(_text + 12472 /* "Cannot recognize specification of the kind of local midnight to compute '#'. Recognizable values are 'NEAREST', 'PREVIOUS' and 'NEXT'." */, 134);
             _SpiceLib.ERRCH(_text + 416 /* "#" */, 1, mntype, mntype_len);
-            _SpiceLib.SIGERR(_text + 12616 /* "SPICE(BADMIDNIGHTTYPE)" */, 22);
+            _SpiceLib.SIGERR(_text + 12608 /* "SPICE(BADMIDNIGHTTYPE)" */, 22);
         }
 
         //
@@ -388,9 +388,9 @@ public unsafe partial class ChronosMain
                 }
                 else
                 {
-                    _SpiceLib.SETMSG(_text + 12640 /* "More than # iterations in the loop determining local solar time midnight ET." */, 76);
+                    _SpiceLib.SETMSG(_text + 12632 /* "More than # iterations in the loop determining local solar time midnight ET." */, 76);
                     _SpiceLib.ERRINT(_text + 416 /* "#" */, 1, Arg(&_i1, maxitr));
-                    _SpiceLib.SIGERR(_text + 12720 /* "SPICE(TOOMANYITERATIONS)" */, 24);
+                    _SpiceLib.SIGERR(_text + 12712 /* "SPICE(TOOMANYITERATIONS)" */, 24);
                 }
             }
         }
@@ -400,7 +400,7 @@ public unsafe partial class ChronosMain
         //
         *mnet = et;
 
-        _SpiceLib.CHKOUT(_text + 12360 /* "LSTMID" */, 6);
+        _SpiceLib.CHKOUT(_text + 12352 /* "LSTMID" */, 6);
         return;
     }
 

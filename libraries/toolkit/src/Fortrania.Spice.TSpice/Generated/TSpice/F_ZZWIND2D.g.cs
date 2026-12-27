@@ -186,7 +186,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *j = j_value;
         *m = m_value;
-        _TestUtil.TOPEN(_text + 624456 /* "F_ZZWIND2D" */, 10);
+        _TestUtil.TOPEN(_text + 624480 /* "F_ZZWIND2D" */, 10);
         theta_value = *theta;
         j_value = *j;
         m_value = *m;
@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
         *theta = theta_value;
         *j = j_value;
         *m = m_value;
-        _TestUtil.TCASE(_text + 624472 /* "Number of vertices is less than 3." */, 34);
+        _TestUtil.TCASE(_text + 624496 /* "Number of vertices is less than 3." */, 34);
         theta_value = *theta;
         j_value = *j;
         m_value = *m;
@@ -250,7 +250,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624512 /* "Positively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
+            Assign(title, 80, _text + 624536 /* "Positively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624592 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
+            Assign(title, 80, _text + 624616 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -350,7 +350,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624592 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
+            Assign(title, 80, _text + 624616 /* "Negatively oriented, regular polygon. Number of vertices is #; POINT is origin." */, 79);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624672 /* "Positively oriented, regular polygon. N verts is #; POINT is not origin." */, 72);
+            Assign(title, 80, _text + 624696 /* "Positively oriented, regular polygon. N verts is #; POINT is not origin." */, 72);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -449,7 +449,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624752 /* "Negatively oriented, regular polygon. N verts = #; POINT is not origin." */, 71);
+            Assign(title, 80, _text + 624776 /* "Negatively oriented, regular polygon. N verts = #; POINT is not origin." */, 71);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -501,7 +501,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624824 /* "Positively oriented, regular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 76);
+            Assign(title, 80, _text + 624848 /* "Positively oriented, regular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 76);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -557,7 +557,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624904 /* "Negatively oriented, irregular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 78);
+            Assign(title, 80, _text + 624928 /* "Negatively oriented, irregular polygon. Wrap > 1. N verts = #; POINT is not 0." */, 78);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 
@@ -616,7 +616,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 624984 /* "Negatively oriented, irregular polygon. Wrap < -1. N verts = #; exterior POINT." */, 79);
+            Assign(title, 80, _text + 625008 /* "Negatively oriented, irregular polygon. Wrap < -1. N verts = #; exterior POINT." */, 79);
 
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
 

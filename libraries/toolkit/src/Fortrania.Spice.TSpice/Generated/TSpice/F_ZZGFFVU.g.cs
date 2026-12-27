@@ -262,7 +262,7 @@ public unsafe partial class TSpiceMain
         // Begin every test family with an open call.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 517296 /* "F_ZZGFFVU" */, 9);
+        _TestUtil.TOPEN(_text + 517320 /* "F_ZZGFFVU" */, 9);
         i_value = *i;
 
         //
@@ -500,7 +500,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517312 /* "Blank reference frame TFRAME for ray target" */, 43);
+        _TestUtil.TCASE(_text + 517336 /* "Blank reference frame TFRAME for ray target" */, 43);
         i_value = *i;
 
         Assign(tshape, 9, _text + 179600 /* "RAY" */, 3);
@@ -694,7 +694,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517360 /* "Bad ray direction vector RAYDIR" */, 31);
+        _TestUtil.TCASE(_text + 517384 /* "Bad ray direction vector RAYDIR" */, 31);
         i_value = *i;
 
         Assign(tshape, 9, _text + 179600 /* "RAY" */, 3);
@@ -1090,7 +1090,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517392 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed at the Moon. Verify that ZZGFFVIN doesn't create an ellipsoid that intersects the Moon." */, 175);
+        _TestUtil.TCASE(_text + 517416 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed at the Moon. Verify that ZZGFFVIN doesn't create an ellipsoid that intersects the Moon." */, 175);
         i_value = *i;
 
         //
@@ -1100,7 +1100,7 @@ public unsafe partial class TSpiceMain
         // all three Moon radii to 1737.400 km. This test case relies on the
         // 2m difference.
         //
-        Assign(obsrvr, 36, _text + 517568 /* "301001" */, 6);
+        Assign(obsrvr, 36, _text + 517592 /* "301001" */, 6);
         Assign(target, 36, _text + 368776 /* "Moon" */, 4);
         Assign(tshape, 9, _text + 5024 /* "ELLIPSOID" */, 9);
         Assign(fixref, 32, _text + 6640 /* "IAU_MOON" */, 8);
@@ -1132,17 +1132,17 @@ public unsafe partial class TSpiceMain
 
         *obsid = 301001;
         *tfrmid = 1301001;
-        Assign(tframe, 32, _text + 517576 /* "TRANQUILITY_INST" */, 16);
+        Assign(tframe, 32, _text + 517600 /* "TRANQUILITY_INST" */, 16);
 
         //
         // Set the first instrument name and ID. Add the name-ID mapping
         // to the kernel pool.
         //
         *instid = 301001000;
-        Assign(inst, 36, _text + 517600 /* "INST_#" */, 6);
+        Assign(inst, 36, _text + 517624 /* "INST_#" */, 6);
         _SpiceLib.REPMI(inst, 36, _text + 1000 /* "#" */, 1, instid, inst, 36);
 
-        Assign(txtbuf, 200, _text + 517608 /* "NAIF_BODY_NAME += '#'" */, 21);
+        Assign(txtbuf, 200, _text + 517632 /* "NAIF_BODY_NAME += '#'" */, 21);
         _SpiceLib.REPMC(txtbuf, 200, _text + 1000 /* "#" */, 1, inst, 36, txtbuf, 200);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1159,7 +1159,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517632 /* "FRAME_#" */, 7);
+        Assign(kvname, 32, _text + 517656 /* "FRAME_#" */, 7);
         _SpiceLib.REPMC(kvname, 32, _text + 1000 /* "#" */, 1, tframe, 32, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1169,7 +1169,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517640 /* "FRAME_#_NAME" */, 12);
+        Assign(kvname, 32, _text + 517664 /* "FRAME_#_NAME" */, 12);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1179,7 +1179,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517656 /* "FRAME_#_CLASS" */, 13);
+        Assign(kvname, 32, _text + 517680 /* "FRAME_#_CLASS" */, 13);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1189,7 +1189,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517672 /* "FRAME_#_CLASS_ID" */, 16);
+        Assign(kvname, 32, _text + 517696 /* "FRAME_#_CLASS_ID" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1199,7 +1199,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517696 /* "FRAME_#_CENTER" */, 14);
+        Assign(kvname, 32, _text + 517720 /* "FRAME_#_CENTER" */, 14);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1209,7 +1209,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517712 /* "TKFRAME_#_RELATIVE" */, 18);
+        Assign(kvname, 32, _text + 517736 /* "TKFRAME_#_RELATIVE" */, 18);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1219,7 +1219,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517736 /* "TKFRAME_#_SPEC" */, 14);
+        Assign(kvname, 32, _text + 517760 /* "TKFRAME_#_SPEC" */, 14);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1229,7 +1229,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         i_value = *i;
 
-        Assign(kvname, 32, _text + 517752 /* "TKFRAME_#_MATRIX" */, 16);
+        Assign(kvname, 32, _text + 517776 /* "TKFRAME_#_MATRIX" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, tfrmid, kvname, 32);
         *i = i_value;
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1332,14 +1332,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517784 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed away from the Moon. Verify that the target is outside of the FOV." */, 153);
+        _TestUtil.TCASE(_text + 517808 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon, aimed away from the Moon. Verify that the target is outside of the FOV." */, 153);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1384,14 +1384,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 517944 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly less than twice the angular radius of the FOV and verify the target intersects the FOV cone." */, 243);
+        _TestUtil.TCASE(_text + 517968 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly less than twice the angular radius of the FOV and verify the target intersects the FOV cone." */, 243);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1440,14 +1440,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 518192 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly more than twice the angular radius of the FOV and verify the target does not intersect the FOV cone." */, 251);
+        _TestUtil.TCASE(_text + 518216 /* "Create instrument with near-180 degree circular FOV, centered 2 m above the Moon. Rotate the instrument boresight from the nadir direction by slightly more than twice the angular radius of the FOV and verify the target does not intersect the FOV cone." */, 251);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1496,7 +1496,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
         i_value = *i;
 
         //
@@ -1507,7 +1507,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 518448 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Point the instrument at the target." */, 216);
+        _TestUtil.TCASE(_text + 518472 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Point the instrument at the target." */, 216);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1565,14 +1565,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 518672 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target is not in the FOV cone." */, 425);
+        _TestUtil.TCASE(_text + 518696 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target is not in the FOV cone." */, 425);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1632,14 +1632,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 519104 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects FOV cone." */, 424);
+        _TestUtil.TCASE(_text + 519128 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the X axis, in the direction of the semi-minor axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects FOV cone." */, 424);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1699,14 +1699,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 519536 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target does not intersect the FOV cone." */, 434);
+        _TestUtil.TCASE(_text + 519560 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly more than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target does not intersect the FOV cone." */, 434);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1766,14 +1766,14 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 0), ok);
         i_value = *i;
 
         //
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 519976 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects the FOV cone." */, 428);
+        _TestUtil.TCASE(_text + 520000 /* "Create instrument elliptical FOV. Make the angular size corresponding to the semi-major axis nearly 90 degrees and make the angular size corresponding to semi-minor axis half that. Rotate the FOV from the nadir direction, about the Y axis, in the direction of the semi-major axis, by slightly *less* than the sum of the FOV angular radius in that direction and the limb angular radius. Verify the target intersects the FOV cone." */, 428);
         i_value = *i;
 
         Assign(kvname, 32, _text + 179072 /* "INS#_BORESIGHT" */, 14);
@@ -1833,7 +1833,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSL(_text + 517776 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 517800 /* "VISTAT" */, 6, vistat, Arg(&_i1, 1), ok);
         i_value = *i;
 
         //

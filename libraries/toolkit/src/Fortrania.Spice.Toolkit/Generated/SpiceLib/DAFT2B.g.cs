@@ -419,9 +419,9 @@ public unsafe partial class SpiceLib
         // We should be positioned and ready to read the file ID word from
         // the text file, so let's try it.
         //
-        _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-        _io.Read(idword, 8);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        _reader1.Read(idword, 8);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -451,11 +451,11 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-        _io.Read(&nd);
-        _io.Read(&ni);
-        _io.Read(ifname, 60);
-        iostat = _io.EndRead();
+        var _reader2 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        _reader2.Read(&nd);
+        _reader2.Read(&ni);
+        _reader2.Read(ifname, 60);
+        iostat = _reader2.End();
 
         if (iostat != 0)
         {
@@ -494,9 +494,9 @@ public unsafe partial class SpiceLib
         lsize = nd + (ni - 1) / 2 + 1;
         isize = lsize * 8;
 
-        _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-        _io.Read(&more);
-        iostat = _io.EndRead();
+        var _reader3 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        _reader3.Read(&more);
+        iostat = _reader3.End();
 
         if (iostat != 0)
         {
@@ -512,9 +512,9 @@ public unsafe partial class SpiceLib
 
         while (more > 0)
         {
-            _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-            _io.Read(name, isize);
-            iostat = _io.EndRead();
+            var _reader4 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            _reader4.Read(name, isize);
+            iostat = _reader4.End();
 
             if (iostat != 0)
             {
@@ -528,13 +528,13 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
+            var _reader5 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
             int _last1 = nd;
             for (i = 1; i <= _last1; i += 1)
             {
-                _io.Read(&dc[i - 1]);
+                _reader5.Read(&dc[i - 1]);
             }
-            iostat = _io.EndRead();
+            iostat = _reader5.End();
 
             if (iostat != 0)
             {
@@ -548,13 +548,13 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
+            var _reader6 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
             int _last2 = ni - 2;
             for (i = 1; i <= _last2; i += 1)
             {
-                _io.Read(&ic[i - 1]);
+                _reader6.Read(&ic[i - 1]);
             }
-            iostat = _io.EndRead();
+            iostat = _reader6.End();
 
             if (iostat != 0)
             {
@@ -577,9 +577,9 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-            _io.Read(&chunk);
-            iostat = _io.EndRead();
+            var _reader7 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            _reader7.Read(&chunk);
+            iostat = _reader7.End();
 
             if (iostat != 0)
             {
@@ -606,13 +606,13 @@ public unsafe partial class SpiceLib
                 }
                 else
                 {
-                    _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
+                    var _reader8 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
                     int _last3 = chunk;
                     for (i = 1; i <= _last3; i += 1)
                     {
-                        _io.Read(&buffer[i - 1]);
+                        _reader8.Read(&buffer[i - 1]);
                     }
-                    iostat = _io.EndRead();
+                    iostat = _reader8.End();
 
                     if (iostat != 0)
                     {
@@ -635,9 +635,9 @@ public unsafe partial class SpiceLib
                     }
                 }
 
-                _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-                _io.Read(&chunk);
-                iostat = _io.EndRead();
+                var _reader9 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+                _reader9.Read(&chunk);
+                iostat = _reader9.End();
 
                 if (iostat != 0)
                 {
@@ -652,9 +652,9 @@ public unsafe partial class SpiceLib
                 }
             }
 
-            _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-            _io.Read(name + 1 * 1000, isize);
-            iostat = _io.EndRead();
+            var _reader10 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            _reader10.Read(name + 1 * 1000, isize);
+            iostat = _reader10.End();
 
             if (iostat != 0)
             {
@@ -689,9 +689,9 @@ public unsafe partial class SpiceLib
                 }
             }
 
-            _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-            _io.Read(&more);
-            iostat = _io.EndRead();
+            var _reader11 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+            _reader11.Read(&more);
+            iostat = _reader11.End();
 
             if (iostat != 0)
             {
@@ -711,9 +711,9 @@ public unsafe partial class SpiceLib
         // be last: the internal file name brings up the rear. If it doesn't
         // match the one at the front, complain.
         //
-        _io.ReadList(ProgramUnits.DAFT2B.Value, text_value);
-        _io.Read(ifname + 1 * 60, 60);
-        iostat = _io.EndRead();
+        var _reader12 = _io.BeginListRead(ProgramUnits.DAFT2B.Value, text_value);
+        _reader12.Read(ifname + 1 * 60, 60);
+        iostat = _reader12.End();
 
         if (iostat != 0)
         {

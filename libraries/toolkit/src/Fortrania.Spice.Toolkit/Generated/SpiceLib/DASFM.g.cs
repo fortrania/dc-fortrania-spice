@@ -3362,9 +3362,9 @@ public unsafe partial class SpiceLib
         //
         CLEARI(Arg(&_i1, nwi), dirrec);
 
-        _io.WriteUnformatted(ProgramUnits.DASFM.Value, *number, record: ncomr_value + 2);
-        _io.Put(dirrec, 1024, 4);
-        iostat_value = _io.EndWrite();
+        var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.DASFM.Value, *number, record: ncomr_value + 2);
+        _writer1.Write(dirrec, 1024, 4);
+        iostat_value = _writer1.End();
 
         if (iostat_value != 0)
         {
@@ -6116,16 +6116,16 @@ public unsafe partial class SpiceLib
                 //
                 // Read the file record.
                 //
-                _io.ReadUnformatted(ProgramUnits.DASFM.Value, *number, record: 1);
-                _io.Get(idword, 8, 1);
-                _io.Get(locifn, 60, 1);
-                _io.Get(locrrc, 4, 4);
-                _io.Get(locrch, 4, 4);
-                _io.Get(loccrc, 4, 4);
-                _io.Get(loccch, 4, 4);
-                _io.Get(locfmt, 8, 1);
-                _io.Get(tail, 932, 1);
-                iostat_value = _io.EndRead();
+                var _reader2 = _io.BeginUnformattedRead(ProgramUnits.DASFM.Value, *number, record: 1);
+                _reader2.Read(idword, 8, 1);
+                _reader2.Read(locifn, 60, 1);
+                _reader2.Read(locrrc, 4, 4);
+                _reader2.Read(locrch, 4, 4);
+                _reader2.Read(loccrc, 4, 4);
+                _reader2.Read(loccch, 4, 4);
+                _reader2.Read(locfmt, 8, 1);
+                _reader2.Read(tail, 932, 1);
+                iostat_value = _reader2.End();
 
                 if (iostat_value != 0)
                 {
@@ -6144,16 +6144,16 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                _io.WriteUnformatted(ProgramUnits.DASFM.Value, *number, record: 1);
-                _io.Put(idword, 8, 1);
-                _io.Put(locifn, 60, 1);
-                _io.Put(nresvr, 4, 4);
-                _io.Put(nresvc, 4, 4);
-                _io.Put(ncomr, 4, 4);
-                _io.Put(ncomc, 4, 4);
-                _io.Put(locfmt, 8, 1);
-                _io.Put(tail, 932, 1);
-                iostat_value = _io.EndWrite();
+                var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.DASFM.Value, *number, record: 1);
+                _writer3.Write(idword, 8, 1);
+                _writer3.Write(locifn, 60, 1);
+                _writer3.Write(nresvr, 4, 4);
+                _writer3.Write(nresvc, 4, 4);
+                _writer3.Write(ncomr, 4, 4);
+                _writer3.Write(ncomc, 4, 4);
+                _writer3.Write(locfmt, 8, 1);
+                _writer3.Write(tail, 932, 1);
+                iostat_value = _writer3.End();
 
                 if (iostat_value != 0)
                 {

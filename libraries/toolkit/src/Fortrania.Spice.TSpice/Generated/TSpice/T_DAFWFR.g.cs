@@ -261,7 +261,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 632616 /* "T_DAFWFR" */, 8);
+            _SpiceLib.CHKIN(_text + 632640 /* "T_DAFWFR" */, 8);
         }
 
         //
@@ -288,10 +288,10 @@ public unsafe partial class TSpiceMain
 
             if (natbff_value == 0)
             {
-                _SpiceLib.SETMSG(_text + 632160 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
+                _SpiceLib.SETMSG(_text + 632184 /* "The binary file format, '#', is not supported by this version of the toolkit. This is a serious problem, contact NAIF." */, 118);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, tmpstr, 8);
                 _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-                _SpiceLib.CHKOUT(_text + 632616 /* "T_DAFWFR" */, 8);
+                _SpiceLib.CHKOUT(_text + 632640 /* "T_DAFWFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -316,10 +316,10 @@ public unsafe partial class TSpiceMain
         //
         if ((*outbff < 1) || (*outbff > numbff))
         {
-            _SpiceLib.SETMSG(_text + 632280 /* "The integer code used to indicate the binary file format of the input integers, #, is out of range.  This error should never occur." */, 131);
+            _SpiceLib.SETMSG(_text + 632304 /* "The integer code used to indicate the binary file format of the input integers, #, is out of range.  This error should never occur." */, 131);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, outbff);
             _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
-            _SpiceLib.CHKOUT(_text + 632616 /* "T_DAFWFR" */, 8);
+            _SpiceLib.CHKOUT(_text + 632640 /* "T_DAFWFR" */, 8);
             *natbff = natbff_value;
             *first = first_value;
             return;
@@ -343,41 +343,41 @@ public unsafe partial class TSpiceMain
 
             if (addftp_value != 0)
             {
-                _io.WriteUnformatted(ProgramUnits.T_DAFWFR.Value, *unit, record: 1);
-                _io.Put(locidw, 8, 1);
-                _io.Put(nd, 4, 4);
-                _io.Put(ni, 4, 4);
-                _io.Put(locifn, 60, 1);
-                _io.Put(fward, 4, 4);
-                _io.Put(bward, 4, 4);
-                _io.Put(free, 4, 4);
-                _io.Put(locfmt, 8, 1);
-                _io.Put(prespc, 603, 1);
-                _io.Put(ftpstr, 28, 1);
-                _io.Put(record, 297, 1);
-                iostat = _io.EndWrite();
+                var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.T_DAFWFR.Value, *unit, record: 1);
+                _writer1.Write(locidw, 8, 1);
+                _writer1.Write(nd, 4, 4);
+                _writer1.Write(ni, 4, 4);
+                _writer1.Write(locifn, 60, 1);
+                _writer1.Write(fward, 4, 4);
+                _writer1.Write(bward, 4, 4);
+                _writer1.Write(free, 4, 4);
+                _writer1.Write(locfmt, 8, 1);
+                _writer1.Write(prespc, 603, 1);
+                _writer1.Write(ftpstr, 28, 1);
+                _writer1.Write(record, 297, 1);
+                iostat = _writer1.End();
             }
             else
             {
-                _io.WriteUnformatted(ProgramUnits.T_DAFWFR.Value, *unit, record: 1);
-                _io.Put(locidw, 8, 1);
-                _io.Put(nd, 4, 4);
-                _io.Put(ni, 4, 4);
-                _io.Put(locifn, 60, 1);
-                _io.Put(fward, 4, 4);
-                _io.Put(bward, 4, 4);
-                _io.Put(free, 4, 4);
-                _io.Put(record, 936, 1);
-                iostat = _io.EndWrite();
+                var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.T_DAFWFR.Value, *unit, record: 1);
+                _writer2.Write(locidw, 8, 1);
+                _writer2.Write(nd, 4, 4);
+                _writer2.Write(ni, 4, 4);
+                _writer2.Write(locifn, 60, 1);
+                _writer2.Write(fward, 4, 4);
+                _writer2.Write(bward, 4, 4);
+                _writer2.Write(free, 4, 4);
+                _writer2.Write(record, 936, 1);
+                iostat = _writer2.End();
             }
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 632552 /* "Unable to write to #. IOSTAT was #" */, 34);
+                _SpiceLib.SETMSG(_text + 632576 /* "Unable to write to #. IOSTAT was #" */, 34);
                 _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 632592 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _SpiceLib.CHKOUT(_text + 632616 /* "T_DAFWFR" */, 8);
+                _SpiceLib.SIGERR(_text + 632616 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _SpiceLib.CHKOUT(_text + 632640 /* "T_DAFWFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
@@ -434,24 +434,24 @@ public unsafe partial class TSpiceMain
             //
             // Dump the record to the file.
             //
-            _io.WriteUnformatted(ProgramUnits.T_DAFWFR.Value, *unit, record: 1);
-            _io.Put(record, 1024, 1);
-            iostat = _io.EndWrite();
+            var _writer3 = _io.BeginUnformattedWrite(ProgramUnits.T_DAFWFR.Value, *unit, record: 1);
+            _writer3.Write(record, 1024, 1);
+            iostat = _writer3.End();
 
             if (iostat != 0)
             {
-                _SpiceLib.SETMSG(_text + 632552 /* "Unable to write to #. IOSTAT was #" */, 34);
+                _SpiceLib.SETMSG(_text + 632576 /* "Unable to write to #. IOSTAT was #" */, 34);
                 _SpiceLib.ERRFNM(_text + 1000 /* "#" */, 1, unit);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &iostat);
-                _SpiceLib.SIGERR(_text + 632592 /* "SPICE(FILEWRITEFAILED)" */, 22);
-                _SpiceLib.CHKOUT(_text + 632616 /* "T_DAFWFR" */, 8);
+                _SpiceLib.SIGERR(_text + 632616 /* "SPICE(FILEWRITEFAILED)" */, 22);
+                _SpiceLib.CHKOUT(_text + 632640 /* "T_DAFWFR" */, 8);
                 *natbff = natbff_value;
                 *first = first_value;
                 return;
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 632616 /* "T_DAFWFR" */, 8);
+        _SpiceLib.CHKOUT(_text + 632640 /* "T_DAFWFR" */, 8);
         *natbff = natbff_value;
         *first = first_value;
         return;

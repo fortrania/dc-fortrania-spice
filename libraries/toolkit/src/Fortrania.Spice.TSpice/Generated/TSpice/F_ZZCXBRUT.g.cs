@@ -187,12 +187,12 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 491432 /* "F_ZZCXBRUT" */, 10);
+        _TestUtil.TOPEN(_text + 491456 /* "F_ZZCXBRUT" */, 10);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491448 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone." */, 82);
+        _TestUtil.TCASE(_text + 491472 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone." */, 82);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -211,12 +211,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491544 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is inside cone." */, 81);
+        _TestUtil.TCASE(_text + 491568 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is inside cone." */, 81);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -236,12 +236,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491632 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is outside cone." */, 79);
+        _TestUtil.TCASE(_text + 491656 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is outside cone." */, 79);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -261,12 +261,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491712 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is inside cone." */, 78);
+        _TestUtil.TCASE(_text + 491736 /* "AXIS is +Z; line segment is parallel to Z axis. First endpoint is inside cone." */, 78);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -286,12 +286,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491792 /* "AXIS is +Z; line segment is parallel to Z axis; first endpoint is far below X-Y plane." */, 86);
+        _TestUtil.TCASE(_text + 491816 /* "AXIS is +Z; line segment is parallel to Z axis; first endpoint is far below X-Y plane." */, 86);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -311,12 +311,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491880 /* "AXIS is +Z; line segment is on the Z axis;first endpoint is below X-Y plane." */, 76);
+        _TestUtil.TCASE(_text + 491904 /* "AXIS is +Z; line segment is on the Z axis;first endpoint is below X-Y plane." */, 76);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -340,12 +340,12 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 252000 /* "~~" */, 2, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 491960 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2." */, 96);
+        _TestUtil.TCASE(_text + 491984 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2." */, 96);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -364,12 +364,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492064 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
+        _TestUtil.TCASE(_text + 492088 /* "AXIS is +Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), apex);
@@ -388,12 +388,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492184 /* "AXIS is -Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
+        _TestUtil.TCASE(_text + 492208 /* "AXIS is -Z; line segment is parallel to X-Y plane. First endpoint is outside cone. Angle > pi/2. APEX is non-zero." */, 114);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, -1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 3.0), Arg(&_d2, 4.0), Arg(&_d3, 5.0), apex);
@@ -412,12 +412,12 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKAD_core(_text + 136264 /* "XPT" */, 3, xpt, _text + 3584 /* "~~/" */, 3, xxpt, Arg(&_i1, 3), &tol, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 1), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492304 /* "Root is not bracketed." */, 22);
+        _TestUtil.TCASE(_text + 492328 /* "Root is not bracketed." */, 22);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);
@@ -430,12 +430,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZCXBRUT(apex, axis, &angle, endpt1, endpt2, xpt, &isbrck);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSL_core(_text + 491536 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 491560 /* "ISBRCK" */, 6, &isbrck, Arg(&_i1, 0), ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 492328 /* "Error: axis is zero vector." */, 27);
+        _TestUtil.TCASE(_text + 492352 /* "Error: axis is zero vector." */, 27);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), apex);

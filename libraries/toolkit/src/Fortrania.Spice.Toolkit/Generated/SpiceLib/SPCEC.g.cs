@@ -361,9 +361,9 @@ public unsafe partial class SpiceLib
         int _last1 = nrr;
         for (rec = 1; rec <= _last1; rec += 1)
         {
-            _io.ReadUnformatted(ProgramUnits.SPCEC.Value, dafu, record: rec + 1);
-            _io.Get(record, 1000, 1);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCEC.Value, dafu, record: rec + 1);
+            _reader1.Read(record, 1000, 1);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
@@ -396,14 +396,14 @@ public unsafe partial class SpiceLib
 
                     if (pos == 0)
                     {
-                        _io.WriteList(ProgramUnits.SPCEC.Value, unit_value);
-                        iostat = _io.EndWrite();
+                        var _writer2 = _io.BeginListWrite(ProgramUnits.SPCEC.Value, unit_value);
+                        iostat = _writer2.End();
                     }
                     else
                     {
-                        _io.WriteFormatted(ProgramUnits.SPCEC.Value, unit_value, "(A)"u8);
-                        _io.Write(line, pos);
-                        iostat = _io.EndWrite();
+                        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.SPCEC.Value, unit_value, "(A)"u8);
+                        _writer3.Write(line, pos);
+                        iostat = _writer3.End();
                     }
 
                     if (iostat != 0)

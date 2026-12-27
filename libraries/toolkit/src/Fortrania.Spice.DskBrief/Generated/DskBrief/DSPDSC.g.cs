@@ -641,19 +641,19 @@ public unsafe partial class DskBriefMain
                 Concat(outlin, 132).Add(_text + 3144 /* "  Start time:                       " */, 36).Add(begtim, 35).Pad();
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                _io.WriteFormatted(outlin, 132, 1, "(A,(1PE24.16))"u8);
-                _io.Write(_text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
-                _io.Write(dskdsc[22]);
-                _io.Require(_io.EndWrite());
+                var _writer1 = _io.BeginFormattedWrite(outlin, 132, 1, "(A,(1PE24.16))"u8);
+                _writer1.Write(_text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
+                _writer1.Write(dskdsc[22]);
+                _io.Require(_writer1.End());
                 _SpiceLib.TOSTDO(outlin, 132);
 
                 Concat(outlin, 132).Add(_text + 3232 /* "  Stop time:                        " */, 36).Add(endtim, 35).Pad();
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                _io.WriteFormatted(outlin, 132, 1, "(A,(1PE24.16))"u8);
-                _io.Write(_text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
-                _io.Write(dskdsc[23]);
-                _io.Require(_io.EndWrite());
+                var _writer2 = _io.BeginFormattedWrite(outlin, 132, 1, "(A,(1PE24.16))"u8);
+                _writer2.Write(_text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
+                _writer2.Write(dskdsc[23]);
+                _io.Require(_writer2.End());
                 _SpiceLib.TOSTDO(outlin, 132);
             }
         }

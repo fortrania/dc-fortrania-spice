@@ -210,7 +210,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 527352 /* "F_ZZGFRRU" */, 9);
+        _TestUtil.TOPEN(_text + 527376 /* "F_ZZGFRRU" */, 9);
 
         //
         // Case 1: Invalid body names.
@@ -223,7 +223,7 @@ public unsafe partial class TSpiceMain
             Assign(targ, 36, target + (i - 1) * 36, 36);
             Assign(obs, 36, obsrvr + (i - 1) * 36, 36);
 
-            Assign(txt, 160, _text + 527368 /* "Invalid body name test. TARG = #, OBS = #" */, 41);
+            Assign(txt, 160, _text + 527392 /* "Invalid body name test. TARG = #, OBS = #" */, 41);
             _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
             _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
@@ -243,7 +243,7 @@ public unsafe partial class TSpiceMain
         Assign(targ, 36, target + (i - 1) * 36, 36);
         Assign(obs, 36, obsrvr + (i - 1) * 36, 36);
 
-        Assign(txt, 160, _text + 527416 /* "Not distinct body name test. TARG = #, OBS = #" */, 46);
+        Assign(txt, 160, _text + 527440 /* "Not distinct body name test. TARG = #, OBS = #" */, 46);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
 
@@ -261,7 +261,7 @@ public unsafe partial class TSpiceMain
         Assign(targ, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obs, 36, _text + 5056 /* "MOON" */, 4);
 
-        Assign(txt, 160, _text + 527464 /* "Delta value zero" */, 16);
+        Assign(txt, 160, _text + 527488 /* "Delta value zero" */, 16);
 
         _TestUtil.TCASE(txt, 160);
 
@@ -283,7 +283,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.BODS2C(obs, 36, &yobs, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        Assign(txt, 160, _text + 527488 /* "Initialize then check saved values in ZZGFRRIN. TARG = #, OBS = #, ABCORR = #, DT = #" */, 85);
+        Assign(txt, 160, _text + 527512 /* "Initialize then check saved values in ZZGFRRIN. TARG = #, OBS = #, ABCORR = #, DT = #" */, 85);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, targ, 36, txt, 160);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, obs, 36, txt, 160);
         _SpiceLib.REPMC(txt, 160, _text + 1000 /* "#" */, 1, abcorr, 5, txt, 160);
@@ -296,13 +296,13 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZGFRRX(&xtarg, xabcor, 5, &xobs, &xdt);
 
-        _TestUtil._CHCKSI_core(_text + 524024 /* "TARG X vs Y" */, 11, &xtarg, _text + 1192 /* "=" */, 1, &ytarg, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 524056 /* "OBS X vs Y" */, 10, &xobs, _text + 1192 /* "=" */, 1, &yobs, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 524048 /* "TARG X vs Y" */, 11, &xtarg, _text + 1192 /* "=" */, 1, &ytarg, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 524080 /* "OBS X vs Y" */, 10, &xobs, _text + 1192 /* "=" */, 1, &yobs, Arg(&_i1, 0), ok);
 
         _SpiceLib.UCASE(abcorr, 5, abcorr, 5);
-        _TestUtil._CHCKSC_core(_text + 524072 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
+        _TestUtil._CHCKSC_core(_text + 524096 /* "ABCORR vs XABCORR" */, 17, xabcor, 5, _text + 1192 /* "=" */, 1, abcorr, 5, ok);
 
-        _TestUtil._CHCKSD_core(_text + 527576 /* "DT vs XDT" */, 9, &dt, _text + 1192 /* "=" */, 1, &xdt, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 527600 /* "DT vs XDT" */, 9, &dt, _text + 1192 /* "=" */, 1, &xdt, Arg(&_d1, 0.0), ok);
 
         _TestUtil.T_SUCCESS(ok);
 

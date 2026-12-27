@@ -732,9 +732,9 @@ public unsafe partial class SpiceLib
         //
         // This is the easy part. Read the next line from the file.
         //
-        _io.ReadFormatted(ProgramUnits.RDTEXT.Value, lstunt_value, "(A)"u8);
-        _io.Read(line, line_len);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginFormattedRead(ProgramUnits.RDTEXT.Value, lstunt_value, "(A)"u8);
+        _reader1.Read(line, line_len);
+        iostat = _reader1.End();
 
         //
         // Well, what happened? An end-of-file condition is indicated by

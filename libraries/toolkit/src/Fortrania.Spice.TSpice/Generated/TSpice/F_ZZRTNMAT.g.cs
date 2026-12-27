@@ -212,7 +212,7 @@ public unsafe partial class TSpiceMain
         *lon = lon_value;
         *nlat = nlat_value;
         *nlon = nlon_value;
-        _TestUtil.TOPEN(_text + 561952 /* "F_ZZRTNMAT" */, 10);
+        _TestUtil.TOPEN(_text + 561976 /* "F_ZZRTNMAT" */, 10);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         lat_value = *lat;
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         *lon = lon_value;
         *nlat = nlat_value;
         *nlon = nlon_value;
-        _TestUtil.TCASE(_text + 561968 /* "Input position is on the Z axis" */, 31);
+        _TestUtil.TCASE(_text + 561992 /* "Input position is on the Z axis" */, 31);
         deltla_value = *deltla;
         deltlo_value = *deltlo;
         lat_value = *lat;
@@ -307,7 +307,7 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 562000 /* "lat #(deg); lon #(deg); " */, 24);
+                Assign(title, 80, _text + 562024 /* "lat #(deg); lon #(deg); " */, 24);
 
                 _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPR() * lat_value), Arg(&_i1, 3), title, 80);
                 _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DPR() * lon_value), Arg(&_i1, 3), title, 80);

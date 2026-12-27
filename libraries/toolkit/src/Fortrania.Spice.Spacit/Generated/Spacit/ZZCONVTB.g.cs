@@ -408,9 +408,9 @@ public unsafe partial class SpacitMain
             // So, we need to look out for and deal with each of these
             // possibilities.
             //
-            _io.ReadFormatted(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
-            _io.Read(line, 255);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
+            _reader1.Read(line, 255);
+            iostat = _reader1.End();
 
             if (iostat > 0)
             {
@@ -488,9 +488,9 @@ public unsafe partial class SpacitMain
 
             while (!(eoc != 0))
             {
-                _io.ReadFormatted(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
-                _io.Read(line, 255);
-                iostat = _io.EndRead();
+                var _reader2 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, "(A)"u8);
+                _reader2.Read(line, 255);
+                iostat = _reader2.End();
 
                 if (iostat != 0)
                 {
@@ -516,9 +516,9 @@ public unsafe partial class SpacitMain
                 //
                 if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 7840 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
                 {
-                    _io.WriteFormatted(ProgramUnits.ZZCONVTB.Value, scrlun, "(A)"u8);
-                    _io.Write(line, _SpiceLib.RTRIM(line, 255));
-                    iostat = _io.EndWrite();
+                    var _writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZCONVTB.Value, scrlun, "(A)"u8);
+                    _writer3.Write(line, _SpiceLib.RTRIM(line, 255));
+                    iostat = _writer3.End();
 
                     if (iostat != 0)
                     {

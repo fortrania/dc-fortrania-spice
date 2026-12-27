@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 586776 /* "F_ZZSPKFUN" */, 10);
+        _TestUtil.TOPEN(_text + 586800 /* "F_ZZSPKFUN" */, 10);
 
         // *****************************************************************
         // *                                                               *
@@ -299,16 +299,16 @@ public unsafe partial class TSpiceMain
         //
         // Create and load SPK and PCK.
         //
-        _TestUtil.TCASE(_text + 586792 /* "Create kernels." */, 15);
+        _TestUtil.TCASE(_text + 586816 /* "Create kernels." */, 15);
 
-        _TestUtil.KILFIL(_text + 485680 /* "spkfun.bsp" */, 10);
-        _TestUtil.KILFIL(_text + 485696 /* "spkfun.ker" */, 10);
+        _TestUtil.KILFIL(_text + 485704 /* "spkfun.bsp" */, 10);
+        _TestUtil.KILFIL(_text + 485720 /* "spkfun.ker" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTSPK_core(_text + 485680 /* "spkfun.bsp" */, 10, Arg(&_i1, 1), &handle);
+        _TestUtil._TSTSPK_core(_text + 485704 /* "spkfun.bsp" */, 10, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 485696 /* "spkfun.ker" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil._TSTPCK_core(_text + 485720 /* "spkfun.ker" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 320);
@@ -322,7 +322,7 @@ public unsafe partial class TSpiceMain
         // Exercise the test utility routines located at the bottom
         // of this file.
         //
-        _TestUtil.TCASE(_text + 586808 /* "Exercise the local SPK set/get utilities." */, 41);
+        _TestUtil.TCASE(_text + 586832 /* "Exercise the local SPK set/get utilities." */, 41);
 
         trgcde = 399;
         ctrcde = 3;
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586856 /* "Error case: bad aberration correction." */, 38);
+        _TestUtil.TCASE(_text + 586880 /* "Error case: bad aberration correction." */, 38);
 
         trgcde = 399;
         ctrcde = 3;
@@ -381,7 +381,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586896 /* "Error case: bad frame name" */, 26);
+        _TestUtil.TCASE(_text + 586920 /* "Error case: bad frame name" */, 26);
 
         trgcde = 399;
         ctrcde = 3;
@@ -401,7 +401,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586928 /* "Error case: no target data." */, 27);
+        _TestUtil.TCASE(_text + 586952 /* "Error case: no target data." */, 27);
 
         trgcde = 777;
         ctrcde = 3;
@@ -421,7 +421,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586960 /* "Error case: no target center data." */, 34);
+        _TestUtil.TCASE(_text + 586984 /* "Error case: no target center data." */, 34);
 
         trgcde = 7;
         ctrcde = 777;
@@ -441,7 +441,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587000 /* "Error case: no observer data." */, 29);
+        _TestUtil.TCASE(_text + 587024 /* "Error case: no observer data." */, 29);
 
         trgcde = 5;
         ctrcde = 3;
@@ -467,7 +467,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587032 /* "Check ZZSPKFZT for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
+        _TestUtil.TCASE(_text + 587056 /* "Check ZZSPKFZT for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
 
         trgcde = 399;
         ctrcde = 3;
@@ -489,7 +489,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 587168 /* "ZZSPKFZT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 587192 /* "ZZSPKFZT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -538,7 +538,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587232 /* "Check ZZSPKFZT: change observer, target, and center, and repeat previous tests." */, 79);
+        _TestUtil.TCASE(_text + 587256 /* "Check ZZSPKFZT: change observer, target, and center, and repeat previous tests." */, 79);
 
         trgcde = 599;
         ctrcde = 5;
@@ -560,7 +560,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 587168 /* "ZZSPKFZT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 587192 /* "ZZSPKFZT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586856 /* "Error case: bad aberration correction." */, 38);
+        _TestUtil.TCASE(_text + 586880 /* "Error case: bad aberration correction." */, 38);
 
         trgcde = 399;
         ctrcde = 3;
@@ -637,7 +637,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586896 /* "Error case: bad frame name" */, 26);
+        _TestUtil.TCASE(_text + 586920 /* "Error case: bad frame name" */, 26);
 
         trgcde = 399;
         ctrcde = 3;
@@ -650,14 +650,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
+        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 5536 /* "SPICE(UNKNOWNFRAME)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586928 /* "Error case: no target data." */, 27);
+        _TestUtil.TCASE(_text + 586952 /* "Error case: no target data." */, 27);
 
         trgcde = 777;
         ctrcde = 3;
@@ -670,14 +670,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
+        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587000 /* "Error case: no observer data." */, 29);
+        _TestUtil.TCASE(_text + 587024 /* "Error case: no observer data." */, 29);
 
         trgcde = 5;
         ctrcde = 3;
@@ -690,14 +690,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
+        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587320 /* "Error case: no observer center data." */, 36);
+        _TestUtil.TCASE(_text + 587344 /* "Error case: no observer center data." */, 36);
 
         trgcde = 5;
         ctrcde = 455;
@@ -710,7 +710,7 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
+        _SpiceLib.ZZSPKFZO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
@@ -723,7 +723,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587360 /* "Check ZZSPKFZO for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
+        _TestUtil.TCASE(_text + 587384 /* "Check ZZSPKFZO for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
 
         trgcde = 399;
         ctrcde = 3;
@@ -745,7 +745,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 587496 /* "ZZSPKFZO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 587520 /* "ZZSPKFZO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -794,7 +794,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587560 /* "Check ZZSPKFZO: change observer, target, and center, and repeat previous tests." */, 79);
+        _TestUtil.TCASE(_text + 587584 /* "Check ZZSPKFZO: change observer, target, and center, and repeat previous tests." */, 79);
 
         trgcde = 599;
         ctrcde = 5;
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 587496 /* "ZZSPKFZO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 587520 /* "ZZSPKFZO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -873,7 +873,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586856 /* "Error case: bad aberration correction." */, 38);
+        _TestUtil.TCASE(_text + 586880 /* "Error case: bad aberration correction." */, 38);
 
         trgcde = 399;
         ctrcde = 3;
@@ -893,7 +893,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586896 /* "Error case: bad frame name" */, 26);
+        _TestUtil.TCASE(_text + 586920 /* "Error case: bad frame name" */, 26);
 
         trgcde = 399;
         ctrcde = 3;
@@ -913,7 +913,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587640 /* "Error case: non-inertial frame" */, 30);
+        _TestUtil.TCASE(_text + 587664 /* "Error case: non-inertial frame" */, 30);
 
         trgcde = 399;
         ctrcde = 3;
@@ -933,7 +933,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586928 /* "Error case: no target data." */, 27);
+        _TestUtil.TCASE(_text + 586952 /* "Error case: no target data." */, 27);
 
         trgcde = 777;
         ctrcde = 3;
@@ -953,7 +953,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586960 /* "Error case: no target center data." */, 34);
+        _TestUtil.TCASE(_text + 586984 /* "Error case: no target center data." */, 34);
 
         trgcde = 7;
         ctrcde = 777;
@@ -973,7 +973,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587000 /* "Error case: no observer data." */, 29);
+        _TestUtil.TCASE(_text + 587024 /* "Error case: no observer data." */, 29);
 
         trgcde = 5;
         ctrcde = 3;
@@ -999,7 +999,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587672 /* "Check ZZSPKFAT for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
+        _TestUtil.TCASE(_text + 587696 /* "Check ZZSPKFAT for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1024,7 +1024,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 587808 /* "ZZSPKFAT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 587832 /* "ZZSPKFAT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1055,7 +1055,7 @@ public unsafe partial class TSpiceMain
 
                     _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 587872 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(_text + 587896 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
                 }
 
                 //
@@ -1075,7 +1075,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587888 /* "Check ZZSPKFAT: change observer, target, and center, and repeat previous tests." */, 79);
+        _TestUtil.TCASE(_text + 587912 /* "Check ZZSPKFAT: change observer, target, and center, and repeat previous tests." */, 79);
 
         trgcde = 599;
         ctrcde = 5;
@@ -1100,7 +1100,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 587808 /* "ZZSPKFAT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 587832 /* "ZZSPKFAT: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1131,7 +1131,7 @@ public unsafe partial class TSpiceMain
 
                     _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 587872 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(_text + 587896 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
                 }
 
                 //
@@ -1159,7 +1159,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586856 /* "Error case: bad aberration correction." */, 38);
+        _TestUtil.TCASE(_text + 586880 /* "Error case: bad aberration correction." */, 38);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1179,7 +1179,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586896 /* "Error case: bad frame name" */, 26);
+        _TestUtil.TCASE(_text + 586920 /* "Error case: bad frame name" */, 26);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1192,14 +1192,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
+        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587968 /* "Error case: non-inertial frame." */, 31);
+        _TestUtil.TCASE(_text + 587992 /* "Error case: non-inertial frame." */, 31);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1212,14 +1212,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
+        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 156656 /* "SPICE(BADFRAME)" */, 15, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586928 /* "Error case: no target data." */, 27);
+        _TestUtil.TCASE(_text + 586952 /* "Error case: no target data." */, 27);
 
         trgcde = 777;
         ctrcde = 3;
@@ -1232,14 +1232,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
+        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587000 /* "Error case: no observer data." */, 29);
+        _TestUtil.TCASE(_text + 587024 /* "Error case: no observer data." */, 29);
 
         trgcde = 5;
         ctrcde = 3;
@@ -1252,14 +1252,14 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
+        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587320 /* "Error case: no observer center data." */, 36);
+        _TestUtil.TCASE(_text + 587344 /* "Error case: no observer center data." */, 36);
 
         trgcde = 5;
         ctrcde = 455;
@@ -1272,7 +1272,7 @@ public unsafe partial class TSpiceMain
 
         et = _SpiceLib.JYEAR();
 
-        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587312 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
+        _SpiceLib.ZZSPKFAO(&trgcde, &et, @ref, 32, _text + 587336 /* "Lt+S" */, 4, &_F_ZZSPKFUN_passes_F_ZZSPKGET, this, state, &lt, &dlt);
 
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 6432 /* "SPICE(SPKINSUFFDATA)" */, 20, ok);
 
@@ -1285,7 +1285,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 588000 /* "Check ZZSPKFAO for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
+        _TestUtil.TCASE(_text + 588024 /* "Check ZZSPKFAO for every aberration correction. Use different frames. Target = Earth. Center = Earth-Moon barycenter. Observer = Mars." */, 134);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1310,7 +1310,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 588136 /* "ZZSPKFAO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 588160 /* "ZZSPKFAO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1341,7 +1341,7 @@ public unsafe partial class TSpiceMain
 
                     _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 587872 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(_text + 587896 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
                 }
 
                 //
@@ -1361,7 +1361,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 588200 /* "Check ZZSPKFAO: change observer, target, and center, and repeat previous tests." */, 79);
+        _TestUtil.TCASE(_text + 588224 /* "Check ZZSPKFAO: change observer, target, and center, and repeat previous tests." */, 79);
 
         trgcde = 599;
         ctrcde = 5;
@@ -1386,7 +1386,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 588136 /* "ZZSPKFAO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
+                    Assign(title, 320, _text + 588160 /* "ZZSPKFAO: Target = #; Observer = #; Ref = # Abcorr = #; ET = #." */, 63);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1417,7 +1417,7 @@ public unsafe partial class TSpiceMain
 
                     _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 587872 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(_text + 587896 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
                 }
 
                 //
@@ -1445,7 +1445,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586856 /* "Error case: bad aberration correction." */, 38);
+        _TestUtil.TCASE(_text + 586880 /* "Error case: bad aberration correction." */, 38);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1470,7 +1470,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586896 /* "Error case: bad frame name" */, 26);
+        _TestUtil.TCASE(_text + 586920 /* "Error case: bad frame name" */, 26);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1493,7 +1493,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 587640 /* "Error case: non-inertial frame" */, 30);
+        _TestUtil.TCASE(_text + 587664 /* "Error case: non-inertial frame" */, 30);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1516,7 +1516,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586928 /* "Error case: no target data." */, 27);
+        _TestUtil.TCASE(_text + 586952 /* "Error case: no target data." */, 27);
 
         trgcde = 777;
         ctrcde = 3;
@@ -1539,7 +1539,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586960 /* "Error case: no target center data." */, 34);
+        _TestUtil.TCASE(_text + 586984 /* "Error case: no target center data." */, 34);
 
         trgcde = 5;
         ctrcde = 333;
@@ -1568,7 +1568,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 588280 /* "Check ZZSPKFAP for every aberration correction. Use the J2000 frame. Target = Earth. Center = Moon. Observer = Jupiter barycenter." */, 130);
+        _TestUtil.TCASE(_text + 588304 /* "Check ZZSPKFAP for every aberration correction. Use the J2000 frame. Target = Earth. Center = Moon. Observer = Jupiter barycenter." */, 130);
 
         trgcde = 399;
         ctrcde = 301;
@@ -1593,7 +1593,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 588416 /* "ZZSPKFAP: Target = #; Observer = #; Center = #; Ref = # Abcorr = #; ET = #." */, 75);
+                    Assign(title, 320, _text + 588440 /* "ZZSPKFAP: Target = #; Observer = #; Center = #; Ref = # Abcorr = #; ET = #." */, 75);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1650,7 +1650,7 @@ public unsafe partial class TSpiceMain
 
                     _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 587872 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(_text + 587896 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
                 }
 
                 //
@@ -1678,7 +1678,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586856 /* "Error case: bad aberration correction." */, 38);
+        _TestUtil.TCASE(_text + 586880 /* "Error case: bad aberration correction." */, 38);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1701,7 +1701,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586896 /* "Error case: bad frame name" */, 26);
+        _TestUtil.TCASE(_text + 586920 /* "Error case: bad frame name" */, 26);
 
         trgcde = 399;
         ctrcde = 3;
@@ -1724,7 +1724,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586928 /* "Error case: no target data." */, 27);
+        _TestUtil.TCASE(_text + 586952 /* "Error case: no target data." */, 27);
 
         trgcde = 777;
         ctrcde = 3;
@@ -1747,7 +1747,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586960 /* "Error case: no target center data." */, 34);
+        _TestUtil.TCASE(_text + 586984 /* "Error case: no target center data." */, 34);
 
         trgcde = 5;
         ctrcde = 333;
@@ -1776,7 +1776,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 588496 /* "Check ZZSPKFLT for every aberration correction. Use the J2000 frame. Target = Earth. Center = Moon. Observer = Jupiter barycenter." */, 130);
+        _TestUtil.TCASE(_text + 588520 /* "Check ZZSPKFLT for every aberration correction. Use the J2000 frame. Target = Earth. Center = Moon. Observer = Jupiter barycenter." */, 130);
 
         trgcde = 399;
         ctrcde = 301;
@@ -1801,7 +1801,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 320, _text + 588632 /* "ZZSPKFLT: Target = #; Observer = #; Center = #; Ref = # Abcorr = #; ET = #." */, 75);
+                    Assign(title, 320, _text + 588656 /* "ZZSPKFLT: Target = #; Observer = #; Center = #; Ref = # Abcorr = #; ET = #." */, 75);
 
                     _SpiceLib.REPMI(title, 320, _text + 1000 /* "#" */, 1, &trgcde, title, 320);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1845,7 +1845,7 @@ public unsafe partial class TSpiceMain
 
                     _TestUtil._CHCKSD_core(_text + 5160 /* "Light time" */, 10, &lt, _text + 3440 /* "~/" */, 2, &xlt, Arg(&_d1, tight), ok);
 
-                    _TestUtil._CHCKSD_core(_text + 587872 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
+                    _TestUtil._CHCKSD_core(_text + 587896 /* "Light time rate" */, 15, &dlt, _text + 3440 /* "~/" */, 2, &xdlt, Arg(&_d1, tight), ok);
                 }
 
                 //
@@ -1873,7 +1873,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 588712 /* "Make sure that SPKEZ returns the same thing as SPKACS when an inertial frame is the requested output frame. Converged Newtonian plus stellar aberration. Reception case." */, 168);
+        _TestUtil.TCASE(_text + 588736 /* "Make sure that SPKEZ returns the same thing as SPKACS when an inertial frame is the requested output frame. Converged Newtonian plus stellar aberration. Reception case." */, 168);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, _text + 141664 /* "CN+S" */, 4, Arg(&_i2, 399001), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1887,7 +1887,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 588888 /* "Make sure that SPKEZ returns the same thing as SPKACS when an inertial frame is the requested output frame. Converged Newtonian plus stellar aberration. Transmission case." */, 171);
+        _TestUtil.TCASE(_text + 588912 /* "Make sure that SPKEZ returns the same thing as SPKACS when an inertial frame is the requested output frame. Converged Newtonian plus stellar aberration. Transmission case." */, 171);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 301001), &et, _text /* "J2000" */, 5, _text + 141680 /* "XCN+S" */, 5, Arg(&_i2, 399001), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1900,7 +1900,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 589064 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is not target or observer. CN+S correction. Reception case." */, 177);
+        _TestUtil.TCASE(_text + 589088 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is not target or observer. CN+S correction. Reception case." */, 177);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141664 /* "CN+S" */, 4, Arg(&_i2, 301001), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1936,7 +1936,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 589248 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is not target or observer. CN+S correction. Transmission case." */, 180);
+        _TestUtil.TCASE(_text + 589272 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is not target or observer. CN+S correction. Transmission case." */, 180);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 401001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141680 /* "XCN+S" */, 5, Arg(&_i2, 301001), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -1972,7 +1972,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 589432 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is target. CN+S correction. Reception case." */, 161);
+        _TestUtil.TCASE(_text + 589456 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is target. CN+S correction. Reception case." */, 161);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 399), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141664 /* "CN+S" */, 4, Arg(&_i2, 301001), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2004,7 +2004,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 589600 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is target. CN+S correction. Transmission case." */, 164);
+        _TestUtil.TCASE(_text + 589624 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is target. CN+S correction. Transmission case." */, 164);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 399), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141680 /* "XCN+S" */, 5, Arg(&_i2, 301001), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2036,7 +2036,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 589768 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is observer. CN+S correction. Reception case." */, 163);
+        _TestUtil.TCASE(_text + 589792 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is observer. CN+S correction. Reception case." */, 163);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 301001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141664 /* "CN+S" */, 4, Arg(&_i2, 399), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2056,7 +2056,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 589936 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is observer. CN+S correction. Transmission case." */, 166);
+        _TestUtil.TCASE(_text + 589960 /* "Perform an independent test to see if \"apparent\" positions in non-inertial frames are properly computed. Frame center is observer. CN+S correction. Transmission case." */, 166);
 
         _SpiceLib.SPKEZ(Arg(&_i1, 301001), &et, _text + 4456 /* "IAU_EARTH" */, 9, _text + 141680 /* "XCN+S" */, 5, Arg(&_i2, 399), state, &lt);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -2076,7 +2076,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SPKUEF(&handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.KILFIL(_text + 485680 /* "spkfun.bsp" */, 10);
+        _TestUtil.KILFIL(_text + 485704 /* "spkfun.bsp" */, 10);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil.T_SUCCESS(ok);

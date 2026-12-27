@@ -283,7 +283,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TOPEN(_text + 581256 /* "F_ZZSC01" */, 8);
+        _TestUtil.TOPEN(_text + 581280 /* "F_ZZSC01" */, 8);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -754,7 +754,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581272 /* "Initialize the database." */, 24);
+        _TestUtil.TCASE(_text + 581296 /* "Initialize the database." */, 24);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -798,7 +798,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581304 /* "PRVSC" */, 5, prvsc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581328 /* "PRVSC" */, 5, prvsc, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -822,7 +822,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581312 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581336 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -841,7 +841,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581320 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581344 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -865,7 +865,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAI(_text + 581328 /* "CLKLST" */, 6, clklst, _text + 1192 /* "=" */, 1, xibuff, Arg(&_i1, mxnclk), ok);
+        _TestUtil.CHCKAI(_text + 581352 /* "CLKLST" */, 6, clklst, _text + 1192 /* "=" */, 1, xibuff, Arg(&_i1, mxnclk), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -888,7 +888,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAI(_text + 581336 /* "HDSCLK" */, 6, hdsclk, _text + 1192 /* "=" */, 1, xibuff, Arg(&_i1, mxnclk), ok);
+        _TestUtil.CHCKAI(_text + 581360 /* "HDSCLK" */, 6, hdsclk, _text + 1192 /* "=" */, 1, xibuff, Arg(&_i1, mxnclk), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -933,7 +933,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581344 /* "NSCAVL" */, 6, nscavl, _text + 1192 /* "=" */, 1, Arg(&_i1, mxnclk), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581368 /* "NSCAVL" */, 6, nscavl, _text + 1192 /* "=" */, 1, Arg(&_i1, mxnclk), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -956,7 +956,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581352 /* "Add data for clock -9 to the database." */, 38);
+        _TestUtil.TCASE(_text + 581376 /* "Add data for clock -9 to the database." */, 38);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1085,7 +1085,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581392 /* "STARTS" */, 6, &dpbuff[*strbas + 1 - 1], _text + 3432 /* "~" */, 1, xstart, nparts, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581416 /* "STARTS" */, 6, &dpbuff[*strbas + 1 - 1], _text + 3432 /* "~" */, 1, xstart, nparts, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1107,7 +1107,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581400 /* "STOPS" */, 5, &dpbuff[*endbas + 1 - 1], _text + 3432 /* "~" */, 1, xstop, nparts, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581424 /* "STOPS" */, 5, &dpbuff[*endbas + 1 - 1], _text + 3432 /* "~" */, 1, xstop, nparts, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1130,7 +1130,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581408 /* "NCOEFF" */, 6, ncoeff, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581432 /* "NCOEFF" */, 6, ncoeff, _text + 1192 /* "=" */, 1, Arg(&_i1, 3), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1146,7 +1146,7 @@ public unsafe partial class TSpiceMain
         //
         coeffs[0] = 0.0;
 
-        _SpiceLib.STR2ET(_text + 581416 /* "1-JAN-1980 TDB" */, 14, &coeffs[1]);
+        _SpiceLib.STR2ET(_text + 581440 /* "1-JAN-1980 TDB" */, 14, &coeffs[1]);
         *delta = delta_value;
         *et = et_value;
         *et0 = et0_value;
@@ -1179,7 +1179,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581432 /* "COEFFS" */, 6, &dpbuff[*cofbas + 1 - 1], _text + 3440 /* "~/" */, 2, coeffs, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581456 /* "COEFFS" */, 6, &dpbuff[*cofbas + 1 - 1], _text + 3440 /* "~/" */, 2, coeffs, Arg(&_i1, 3), Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1202,7 +1202,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581440 /* "NFIELD" */, 6, nfield, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581464 /* "NFIELD" */, 6, nfield, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581448 /* "MODULI" */, 6, &dpbuff[*modbas + 1 - 1], _text + 1192 /* "=" */, 1, xmod, nfield, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581472 /* "MODULI" */, 6, &dpbuff[*modbas + 1 - 1], _text + 1192 /* "=" */, 1, xmod, nfield, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1254,7 +1254,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581456 /* "OFFSETS" */, 7, &dpbuff[*offbas + 1 - 1], _text + 1192 /* "=" */, 1, xoff, nfield, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581480 /* "OFFSETS" */, 7, &dpbuff[*offbas + 1 - 1], _text + 1192 /* "=" */, 1, xoff, nfield, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1277,7 +1277,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581464 /* "TIMSYS" */, 6, timsys, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581488 /* "TIMSYS" */, 6, timsys, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1300,7 +1300,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581472 /* "DELCDE" */, 6, delcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581496 /* "DELCDE" */, 6, delcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1326,7 +1326,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581320 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, 11), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581344 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, 11), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1346,7 +1346,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581312 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, *ncoeff + (2 * *nparts) + (2 * *nfield) + 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581336 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, *ncoeff + (2 * *nparts) + (2 * *nfield) + 1), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1375,7 +1375,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581480 /* "Add data for clock -99 to the database." */, 39);
+        _TestUtil.TCASE(_text + 581504 /* "Add data for clock -99 to the database." */, 39);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1485,7 +1485,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581392 /* "STARTS" */, 6, &dpbuff[*strbas + 1 - 1], _text + 1192 /* "=" */, 1, xstart, nparts, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581416 /* "STARTS" */, 6, &dpbuff[*strbas + 1 - 1], _text + 1192 /* "=" */, 1, xstart, nparts, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1505,7 +1505,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581400 /* "STOPS" */, 5, &dpbuff[*endbas + 1 - 1], _text + 1192 /* "=" */, 1, xstop, nparts, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581424 /* "STOPS" */, 5, &dpbuff[*endbas + 1 - 1], _text + 1192 /* "=" */, 1, xstop, nparts, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1528,7 +1528,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581408 /* "NCOEFF" */, 6, ncoeff, _text + 1192 /* "=" */, 1, Arg(&_i1, 12003), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581432 /* "NCOEFF" */, 6, ncoeff, _text + 1192 /* "=" */, 1, Arg(&_i1, 12003), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1556,7 +1556,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581448 /* "MODULI" */, 6, &dpbuff[*modbas + 1 - 1], _text + 1192 /* "=" */, 1, xmod, nfield, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581472 /* "MODULI" */, 6, &dpbuff[*modbas + 1 - 1], _text + 1192 /* "=" */, 1, xmod, nfield, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1598,7 +1598,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581432 /* "COEFFS" */, 6, &dpbuff[*cofbas + 1 - 1], _text + 3440 /* "~/" */, 2, coeffs, ncoeff, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581456 /* "COEFFS" */, 6, &dpbuff[*cofbas + 1 - 1], _text + 3440 /* "~/" */, 2, coeffs, ncoeff, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1621,7 +1621,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581440 /* "NFIELD" */, 6, nfield, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581464 /* "NFIELD" */, 6, nfield, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1646,7 +1646,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581456 /* "OFFSETS" */, 7, &dpbuff[*offbas + 1 - 1], _text + 1192 /* "=" */, 1, xoff, nfield, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581480 /* "OFFSETS" */, 7, &dpbuff[*offbas + 1 - 1], _text + 1192 /* "=" */, 1, xoff, nfield, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1669,7 +1669,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581464 /* "TIMSYS" */, 6, timsys, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581488 /* "TIMSYS" */, 6, timsys, _text + 1192 /* "=" */, 1, Arg(&_i1, 1), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1692,7 +1692,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581472 /* "DELCDE" */, 6, delcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581496 /* "DELCDE" */, 6, delcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1718,7 +1718,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581320 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, *istart + 10), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581344 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, *istart + 10), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1738,7 +1738,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581312 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, *dstart + *ncoeff + (2 * *nparts) + (2 * *nfield)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581336 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, *dstart + *ncoeff + (2 * *nparts) + (2 * *nfield)), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1767,7 +1767,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581520 /* "Add data for clock -999 to the database." */, 40);
+        _TestUtil.TCASE(_text + 581544 /* "Add data for clock -999 to the database." */, 40);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1888,7 +1888,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581392 /* "STARTS" */, 6, &dpbuff[*strbas + 1 - 1], _text + 3440 /* "~/" */, 2, xstart, nparts, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581416 /* "STARTS" */, 6, &dpbuff[*strbas + 1 - 1], _text + 3440 /* "~/" */, 2, xstart, nparts, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1908,7 +1908,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581400 /* "STOPS" */, 5, &dpbuff[*endbas + 1 - 1], _text + 3440 /* "~/" */, 2, xstop, nparts, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581424 /* "STOPS" */, 5, &dpbuff[*endbas + 1 - 1], _text + 3440 /* "~/" */, 2, xstop, nparts, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1931,7 +1931,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581408 /* "NCOEFF" */, 6, ncoeff, _text + 1192 /* "=" */, 1, Arg(&_i1, 48), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581432 /* "NCOEFF" */, 6, ncoeff, _text + 1192 /* "=" */, 1, Arg(&_i1, 48), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -1959,7 +1959,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581448 /* "MODULI" */, 6, &dpbuff[*modbas + 1 - 1], _text + 1192 /* "=" */, 1, xmod, nfield, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581472 /* "MODULI" */, 6, &dpbuff[*modbas + 1 - 1], _text + 1192 /* "=" */, 1, xmod, nfield, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2001,7 +2001,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581432 /* "COEFFS" */, 6, &dpbuff[*cofbas + 1 - 1], _text + 3440 /* "~/" */, 2, coeffs, ncoeff, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKAD(_text + 581456 /* "COEFFS" */, 6, &dpbuff[*cofbas + 1 - 1], _text + 3440 /* "~/" */, 2, coeffs, ncoeff, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2024,7 +2024,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581440 /* "NFIELD" */, 6, nfield, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581464 /* "NFIELD" */, 6, nfield, _text + 1192 /* "=" */, 1, Arg(&_i1, 4), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2052,7 +2052,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKAD(_text + 581456 /* "OFFSETS" */, 7, &dpbuff[*offbas + 1 - 1], _text + 1192 /* "=" */, 1, xoff, nfield, Arg(&_d1, 0.0), ok);
+        _TestUtil.CHCKAD(_text + 581480 /* "OFFSETS" */, 7, &dpbuff[*offbas + 1 - 1], _text + 1192 /* "=" */, 1, xoff, nfield, Arg(&_d1, 0.0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2075,7 +2075,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581464 /* "TIMSYS" */, 6, timsys, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581488 /* "TIMSYS" */, 6, timsys, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2098,7 +2098,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581472 /* "DELCDE" */, 6, delcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581496 /* "DELCDE" */, 6, delcde, _text + 1192 /* "=" */, 1, Arg(&_i1, 2), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2124,7 +2124,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581320 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, *istart + 10), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581344 /* "IFREE" */, 5, ifree, _text + 1192 /* "=" */, 1, Arg(&_i1, *istart + 10), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2144,7 +2144,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSI(_text + 581312 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, *dstart + *ncoeff + (2 * *nparts) + (2 * *nfield)), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 581336 /* "DPFREE" */, 6, dpfree, _text + 1192 /* "=" */, 1, Arg(&_i1, *dstart + *ncoeff + (2 * *nparts) + (2 * *nfield)), Arg(&_i2, 0), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2171,7 +2171,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581568 /* "Interleave calls to SCE2C and SCT2E using clocks -9, -99, and -999." */, 67);
+        _TestUtil.TCASE(_text + 581592 /* "Interleave calls to SCE2C and SCT2E using clocks -9, -99, and -999." */, 67);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2308,7 +2308,7 @@ public unsafe partial class TSpiceMain
                     // This code is unreachable unless the SCE2C call above
                     // failed.
                     //
-                    Assign(label, 80, _text + 581640 /* "SCLKDP(#,#)" */, 11);
+                    Assign(label, 80, _text + 581664 /* "SCLKDP(#,#)" */, 11);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
 
@@ -2362,7 +2362,7 @@ public unsafe partial class TSpiceMain
                     // This code is unreachable unless the SCT2E call above
                     // failed.
                     //
-                    Assign(label, 80, _text + 581656 /* "ET(#,#)" */, 7);
+                    Assign(label, 80, _text + 581680 /* "ET(#,#)" */, 7);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
 
@@ -2401,7 +2401,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581664 /* "Interleave calls to SCE2T and SCT2E using clocks -9, -99, and -999." */, 67);
+        _TestUtil.TCASE(_text + 581688 /* "Interleave calls to SCE2T and SCT2E using clocks -9, -99, and -999." */, 67);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2498,7 +2498,7 @@ public unsafe partial class TSpiceMain
                     // This code is unreachable unless the SCE2T call above
                     // failed.
                     //
-                    Assign(label, 80, _text + 581640 /* "SCLKDP(#,#)" */, 11);
+                    Assign(label, 80, _text + 581664 /* "SCLKDP(#,#)" */, 11);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
 
@@ -2537,7 +2537,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581736 /* "Interleave calls to SCDECD and SCENCD using clocks -9, -99, and -999." */, 69);
+        _TestUtil.TCASE(_text + 581760 /* "Interleave calls to SCDECD and SCENCD using clocks -9, -99, and -999." */, 69);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2637,7 +2637,7 @@ public unsafe partial class TSpiceMain
                     // This code is unreachable unless the SCENCD or SCDECD
                     // calls above failed.
                     //
-                    Assign(label, 80, _text + 581808 /* "TICKS(#,#)" */, 10);
+                    Assign(label, 80, _text + 581832 /* "TICKS(#,#)" */, 10);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
 
@@ -2676,7 +2676,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581824 /* "Interleave calls to SCS2E and SCE2S using clocks -9, -99, and -999." */, 67);
+        _TestUtil.TCASE(_text + 581848 /* "Interleave calls to SCS2E and SCE2S using clocks -9, -99, and -999." */, 67);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2822,7 +2822,7 @@ public unsafe partial class TSpiceMain
                     // This code is unreachable unless the sequence of calls
                     // above failed.
                     //
-                    Assign(label, 80, _text + 581808 /* "TICKS(#,#)" */, 10);
+                    Assign(label, 80, _text + 581832 /* "TICKS(#,#)" */, 10);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, j, label, 80);
                     _SpiceLib.REPMI(label, 80, _text + 1000 /* "#" */, 1, i, label, 80);
 
@@ -2861,7 +2861,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 581896 /* "Buffer and use the maximum number of clocks." */, 44);
+        _TestUtil.TCASE(_text + 581920 /* "Buffer and use the maximum number of clocks." */, 44);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -2880,7 +2880,7 @@ public unsafe partial class TSpiceMain
         {
             sc_value = -(10000 * *i);
 
-            Assign(kvname, 32, _text + 581944 /* "SCLK_DATA_TYPE_#" */, 16);
+            Assign(kvname, 32, _text + 581968 /* "SCLK_DATA_TYPE_#" */, 16);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -2923,7 +2923,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 581968 /* "SCLK01_TIME_SYSTEM_#" */, 20);
+            Assign(kvname, 32, _text + 581992 /* "SCLK01_TIME_SYSTEM_#" */, 20);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -2966,7 +2966,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 581992 /* "SCLK01_N_FIELDS_#" */, 17);
+            Assign(kvname, 32, _text + 582016 /* "SCLK01_N_FIELDS_#" */, 17);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3011,7 +3011,7 @@ public unsafe partial class TSpiceMain
 
             *maxmod = 1000000.0;
 
-            Assign(kvname, 32, _text + 582016 /* "SCLK01_MODULI_#" */, 15);
+            Assign(kvname, 32, _text + 582040 /* "SCLK01_MODULI_#" */, 15);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3054,7 +3054,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 582032 /* "SCLK01_OFFSETS_#" */, 16);
+            Assign(kvname, 32, _text + 582056 /* "SCLK01_OFFSETS_#" */, 16);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3097,7 +3097,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 582056 /* "SCLK01_OUTPUT_DELIM_#" */, 21);
+            Assign(kvname, 32, _text + 582080 /* "SCLK01_OUTPUT_DELIM_#" */, 21);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3140,7 +3140,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 582080 /* "SCLK_PARTITION_START_#" */, 22);
+            Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_START_#" */, 22);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3183,7 +3183,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_END_#" */, 20);
+            Assign(kvname, 32, _text + 582128 /* "SCLK_PARTITION_END_#" */, 20);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3226,7 +3226,7 @@ public unsafe partial class TSpiceMain
             niter_value = *niter;
             sc_value = *sc;
 
-            Assign(kvname, 32, _text + 582128 /* "SCLK01_COEFFICIENTS_#" */, 21);
+            Assign(kvname, 32, _text + 582152 /* "SCLK01_COEFFICIENTS_#" */, 21);
             _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
             *delta = delta_value;
             *et = et_value;
@@ -3432,7 +3432,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 582152 /* "Draw in data for another clock, when data for the maximum number of clocks are already in the database." */, 103);
+        _TestUtil.TCASE(_text + 582176 /* "Draw in data for another clock, when data for the maximum number of clocks are already in the database." */, 103);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -3550,7 +3550,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 582256 /* "Buffer and use data for a clock using more than half the maximum number of d.p. values." */, 87);
+        _TestUtil.TCASE(_text + 582280 /* "Buffer and use data for a clock using more than half the maximum number of d.p. values." */, 87);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -3583,7 +3583,7 @@ public unsafe partial class TSpiceMain
 
         *ncoeff = 3 * *nrec;
 
-        Assign(kvname, 32, _text + 582128 /* "SCLK01_COEFFICIENTS_#" */, 21);
+        Assign(kvname, 32, _text + 582152 /* "SCLK01_COEFFICIENTS_#" */, 21);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -3742,7 +3742,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 582344 /* "Buffer and use data for clock that has the maximum number of coefficients, partitions, and fields." */, 98);
+        _TestUtil.TCASE(_text + 582368 /* "Buffer and use data for clock that has the maximum number of coefficients, partitions, and fields." */, 98);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -3782,7 +3782,7 @@ public unsafe partial class TSpiceMain
         //
         // Insert the clock definition into the kernel pool.
         //
-        Assign(kvname, 32, _text + 581944 /* "SCLK_DATA_TYPE_#" */, 16);
+        Assign(kvname, 32, _text + 581968 /* "SCLK_DATA_TYPE_#" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -3825,7 +3825,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 581968 /* "SCLK01_TIME_SYSTEM_#" */, 20);
+        Assign(kvname, 32, _text + 581992 /* "SCLK01_TIME_SYSTEM_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -3871,7 +3871,7 @@ public unsafe partial class TSpiceMain
         //
         // The clock has 10 fields, each with modulus 2.
         //
-        Assign(kvname, 32, _text + 581992 /* "SCLK01_N_FIELDS_#" */, 17);
+        Assign(kvname, 32, _text + 582016 /* "SCLK01_N_FIELDS_#" */, 17);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -3915,7 +3915,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582016 /* "SCLK01_MODULI_#" */, 15);
+        Assign(kvname, 32, _text + 582040 /* "SCLK01_MODULI_#" */, 15);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -3965,7 +3965,7 @@ public unsafe partial class TSpiceMain
         //
         // The offsets are all zero.
         //
-        Assign(kvname, 32, _text + 582032 /* "SCLK01_OFFSETS_#" */, 16);
+        Assign(kvname, 32, _text + 582056 /* "SCLK01_OFFSETS_#" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -4010,7 +4010,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582056 /* "SCLK01_OUTPUT_DELIM_#" */, 21);
+        Assign(kvname, 32, _text + 582080 /* "SCLK01_OUTPUT_DELIM_#" */, 21);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -4076,7 +4076,7 @@ public unsafe partial class TSpiceMain
 
         *ncoeff = 3 * *nrec;
 
-        Assign(kvname, 32, _text + 582128 /* "SCLK01_COEFFICIENTS_#" */, 21);
+        Assign(kvname, 32, _text + 582152 /* "SCLK01_COEFFICIENTS_#" */, 21);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -4133,7 +4133,7 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = 10240.0;
         }
 
-        Assign(kvname, 32, _text + 582080 /* "SCLK_PARTITION_START_#" */, 22);
+        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_START_#" */, 22);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -4176,7 +4176,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_END_#" */, 20);
+        Assign(kvname, 32, _text + 582128 /* "SCLK_PARTITION_END_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -4222,7 +4222,7 @@ public unsafe partial class TSpiceMain
         //
         // Perform a sequence of time conversions for the clock.
         //
-        Assign(clkstr, 40, _text + 582448 /* "9999/9:3:1:1:1:1:1:1:1:1" */, 24);
+        Assign(clkstr, 40, _text + 582472 /* "9999/9:3:1:1:1:1:1:1:1:1" */, 24);
 
         *sc = sc_value;
         _SpiceLib.SCENCD(sc, clkstr, 40, sclkdp);
@@ -4298,7 +4298,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSC(_text + 582480 /* "CLKSTR (A)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
+        _TestUtil.CHCKSC(_text + 582504 /* "CLKSTR (A)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4342,7 +4342,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582496 /* "ET (A)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582520 /* "ET (A)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4387,7 +4387,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582504 /* "SCLKDP (AC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582528 /* "SCLKDP (AC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4431,7 +4431,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582520 /* "SCLKDP (AT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582544 /* "SCLKDP (AT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4442,7 +4442,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(clkstr, 40, _text + 582536 /* "1/0:0:0:0:0:0:0:0:0:0" */, 21);
+        Assign(clkstr, 40, _text + 582560 /* "1/0:0:0:0:0:0:0:0:0:0" */, 21);
         *sc = sc_value;
         _SpiceLib.SCENCD(sc, clkstr, 40, sclkdp);
         sc_value = *sc;
@@ -4517,7 +4517,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSC(_text + 582560 /* "CLKSTR (B)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
+        _TestUtil.CHCKSC(_text + 582584 /* "CLKSTR (B)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4561,7 +4561,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582576 /* "ET (B)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582600 /* "ET (B)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4606,7 +4606,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582584 /* "SCLKDP (BC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582608 /* "SCLKDP (BC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4650,7 +4650,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582600 /* "SCLKDP (BT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582624 /* "SCLKDP (BT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4661,7 +4661,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(clkstr, 40, _text + 582616 /* "1/9:3:1:1:1:1:1:1:1:1" */, 21);
+        Assign(clkstr, 40, _text + 582640 /* "1/9:3:1:1:1:1:1:1:1:1" */, 21);
         *sc = sc_value;
         _SpiceLib.SCENCD(sc, clkstr, 40, sclkdp);
         sc_value = *sc;
@@ -4736,7 +4736,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSC(_text + 582640 /* "CLKSTR (C)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
+        _TestUtil.CHCKSC(_text + 582664 /* "CLKSTR (C)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4780,7 +4780,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582656 /* "ET (C)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582680 /* "ET (C)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4825,7 +4825,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582664 /* "SCLKDP (CC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582688 /* "SCLKDP (CC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4869,7 +4869,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582680 /* "SCLKDP (CT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582704 /* "SCLKDP (CT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4880,7 +4880,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(clkstr, 40, _text + 582696 /* "2/0:0:0:0:0:0:0:0:0:0" */, 21);
+        Assign(clkstr, 40, _text + 582720 /* "2/0:0:0:0:0:0:0:0:0:0" */, 21);
         *sc = sc_value;
         _SpiceLib.SCENCD(sc, clkstr, 40, sclkdp);
         sc_value = *sc;
@@ -4955,7 +4955,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSC(_text + 582720 /* "CLKSTR (D)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
+        _TestUtil.CHCKSC(_text + 582744 /* "CLKSTR (D)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -4999,7 +4999,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582736 /* "ET (D)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582760 /* "ET (D)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5044,7 +5044,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582744 /* "SCLKDP (DC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582768 /* "SCLKDP (DC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5088,7 +5088,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582760 /* "SCLKDP (DT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582784 /* "SCLKDP (DT)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5099,7 +5099,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(clkstr, 40, _text + 582776 /* "9999/0:0:0:0:0:0:0:0:0:0" */, 24);
+        Assign(clkstr, 40, _text + 582800 /* "9999/0:0:0:0:0:0:0:0:0:0" */, 24);
         *sc = sc_value;
         _SpiceLib.SCENCD(sc, clkstr, 40, sclkdp);
         sc_value = *sc;
@@ -5174,7 +5174,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSC(_text + 582808 /* "CLKSTR (E)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
+        _TestUtil.CHCKSC(_text + 582832 /* "CLKSTR (E)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5218,7 +5218,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582824 /* "ET (E)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582848 /* "ET (E)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5263,7 +5263,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582832 /* "SCLKDP (EC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582856 /* "SCLKDP (EC)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5307,7 +5307,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582848 /* "SCLKDP (ET)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582872 /* "SCLKDP (ET)" */, 11, sclkdp, _text + 3440 /* "~/" */, 2, xclkdp, Arg(&_d1, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5330,7 +5330,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 582864 /* "Force ZZSCAD01 to make room in the d.p. buffer." */, 47);
+        _TestUtil.TCASE(_text + 582888 /* "Force ZZSCAD01 to make room in the d.p. buffer." */, 47);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5365,7 +5365,7 @@ public unsafe partial class TSpiceMain
         //
         // Populate the database for the "big" clock -30000.
         //
-        Assign(clkstr, 40, _text + 582616 /* "1/9:3:1:1:1:1:1:1:1:1" */, 21);
+        Assign(clkstr, 40, _text + 582640 /* "1/9:3:1:1:1:1:1:1:1:1" */, 21);
         *sc = sc_value;
         _SpiceLib.SCENCD(sc, clkstr, 40, sclkdp);
         sc_value = *sc;
@@ -5440,7 +5440,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSC(_text + 582640 /* "CLKSTR (C)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
+        _TestUtil.CHCKSC(_text + 582664 /* "CLKSTR (C)" */, 10, clkstr, 40, _text + 1192 /* "=" */, 1, xclkst, 40, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5484,7 +5484,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKSD(_text + 582656 /* "ET (C)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
+        _TestUtil.CHCKSD(_text + 582680 /* "ET (C)" */, 6, et, _text + 3440 /* "~/" */, 2, Arg(&_d1, *sclkdp / 32), Arg(&_d2, vtight), ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5539,7 +5539,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 582912 /* "Fetch type of non-type-1 SCLK." */, 30);
+        _TestUtil.TCASE(_text + 582936 /* "Fetch type of non-type-1 SCLK." */, 30);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5552,7 +5552,7 @@ public unsafe partial class TSpiceMain
 
         sc_value = -999999;
 
-        Assign(kvname, 32, _text + 581944 /* "SCLK_DATA_TYPE_#" */, 16);
+        Assign(kvname, 32, _text + 581968 /* "SCLK_DATA_TYPE_#" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -5633,7 +5633,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 582944 /* "ZZSCAD01: use a clock data set that lacks a time system kernel variable. This is not an error case." */, 99);
+        _TestUtil.TCASE(_text + 582968 /* "ZZSCAD01: use a clock data set that lacks a time system kernel variable. This is not an error case." */, 99);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5676,7 +5676,7 @@ public unsafe partial class TSpiceMain
 
         sc_value = -9;
 
-        Assign(kvname, 32, _text + 581968 /* "SCLK01_TIME_SYSTEM_#" */, 20);
+        Assign(kvname, 32, _text + 581992 /* "SCLK01_TIME_SYSTEM_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -5723,7 +5723,7 @@ public unsafe partial class TSpiceMain
         // Do a conversion that requires the associated time system.
         //
         *xet = xet_value;
-        _SpiceLib.STR2ET(_text + 583048 /* "1980 JAN 1 00:00:01 TDB" */, 23, xet);
+        _SpiceLib.STR2ET(_text + 583072 /* "1980 JAN 1 00:00:01 TDB" */, 23, xet);
         xet_value = *xet;
         *delta = delta_value;
         *et = et_value;
@@ -5745,7 +5745,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(clkstr, 40, _text + 583072 /* "1/000000001:0000" */, 16);
+        Assign(clkstr, 40, _text + 583096 /* "1/000000001:0000" */, 16);
 
         *et = et_value;
         *sc = sc_value;
@@ -5836,7 +5836,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583096 /* "Try to use SCLK with too many coefficients." */, 43);
+        _TestUtil.TCASE(_text + 583120 /* "Try to use SCLK with too many coefficients." */, 43);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -5867,7 +5867,7 @@ public unsafe partial class TSpiceMain
 
         *ncoeff = 3 * *nrec;
 
-        Assign(kvname, 32, _text + 582128 /* "SCLK01_COEFFICIENTS_#" */, 21);
+        Assign(kvname, 32, _text + 582152 /* "SCLK01_COEFFICIENTS_#" */, 21);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -5913,7 +5913,7 @@ public unsafe partial class TSpiceMain
         //
         // Set the rest of the SCLK parameters.
         //
-        Assign(kvname, 32, _text + 581944 /* "SCLK_DATA_TYPE_#" */, 16);
+        Assign(kvname, 32, _text + 581968 /* "SCLK_DATA_TYPE_#" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -5956,7 +5956,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 581968 /* "SCLK01_TIME_SYSTEM_#" */, 20);
+        Assign(kvname, 32, _text + 581992 /* "SCLK01_TIME_SYSTEM_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -5999,7 +5999,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 581992 /* "SCLK01_N_FIELDS_#" */, 17);
+        Assign(kvname, 32, _text + 582016 /* "SCLK01_N_FIELDS_#" */, 17);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6044,7 +6044,7 @@ public unsafe partial class TSpiceMain
 
         *maxmod = 1000000.0;
 
-        Assign(kvname, 32, _text + 582016 /* "SCLK01_MODULI_#" */, 15);
+        Assign(kvname, 32, _text + 582040 /* "SCLK01_MODULI_#" */, 15);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6087,7 +6087,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582032 /* "SCLK01_OFFSETS_#" */, 16);
+        Assign(kvname, 32, _text + 582056 /* "SCLK01_OFFSETS_#" */, 16);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6130,7 +6130,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582056 /* "SCLK01_OUTPUT_DELIM_#" */, 21);
+        Assign(kvname, 32, _text + 582080 /* "SCLK01_OUTPUT_DELIM_#" */, 21);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6173,7 +6173,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582080 /* "SCLK_PARTITION_START_#" */, 22);
+        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_START_#" */, 22);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6216,7 +6216,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_END_#" */, 20);
+        Assign(kvname, 32, _text + 582128 /* "SCLK_PARTITION_END_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6276,7 +6276,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583144 /* "SPICE(TOOMANYCOEFFS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583168 /* "SPICE(TOOMANYCOEFFS)" */, 20, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6299,7 +6299,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583168 /* "Try to use SCLK with mismatched partition start time and stop time counts." */, 74);
+        _TestUtil.TCASE(_text + 583192 /* "Try to use SCLK with mismatched partition start time and stop time counts." */, 74);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6366,7 +6366,7 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = (double)*i;
         }
 
-        Assign(kvname, 32, _text + 582080 /* "SCLK_PARTITION_START_#" */, 22);
+        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_START_#" */, 22);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6409,7 +6409,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_END_#" */, 20);
+        Assign(kvname, 32, _text + 582128 /* "SCLK_PARTITION_END_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6469,7 +6469,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583248 /* "SPICE(NUMPARTSUNEQUAL)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583272 /* "SPICE(NUMPARTSUNEQUAL)" */, 22, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6492,7 +6492,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583272 /* "ZZSCAD01: partition starts not found." */, 37);
+        _TestUtil.TCASE(_text + 583296 /* "ZZSCAD01: partition starts not found." */, 37);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6605,7 +6605,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583312 /* "ZZSCAD01: partition stops not found." */, 36);
+        _TestUtil.TCASE(_text + 583336 /* "ZZSCAD01: partition stops not found." */, 36);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6718,7 +6718,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583352 /* "ZZSCAD01: moduli not found." */, 27);
+        _TestUtil.TCASE(_text + 583376 /* "ZZSCAD01: moduli not found." */, 27);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6731,7 +6731,7 @@ public unsafe partial class TSpiceMain
 
         sc_value = -99;
 
-        Assign(kvname, 32, _text + 583384 /* "SCLK01_MODULI_99" */, 16);
+        Assign(kvname, 32, _text + 583408 /* "SCLK01_MODULI_99" */, 16);
 
         _SpiceLib.DVPOOL(kvname, 32);
         *delta = delta_value;
@@ -6810,7 +6810,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583408 /* "ZZSCAD01: offsets not found." */, 28);
+        _TestUtil.TCASE(_text + 583432 /* "ZZSCAD01: offsets not found." */, 28);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6823,7 +6823,7 @@ public unsafe partial class TSpiceMain
 
         sc_value = -99;
 
-        Assign(kvname, 32, _text + 583440 /* "SCLK01_OFFSETS_99" */, 17);
+        Assign(kvname, 32, _text + 583464 /* "SCLK01_OFFSETS_99" */, 17);
 
         _SpiceLib.DVPOOL(kvname, 32);
         *delta = delta_value;
@@ -6902,7 +6902,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583464 /* "ZZSCAD01: clock has too many partitions." */, 40);
+        _TestUtil.TCASE(_text + 583488 /* "ZZSCAD01: clock has too many partitions." */, 40);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -6933,7 +6933,7 @@ public unsafe partial class TSpiceMain
             xstop[*i - 1] = 10240.0;
         }
 
-        Assign(kvname, 32, _text + 582080 /* "SCLK_PARTITION_START_#" */, 22);
+        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_START_#" */, 22);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -6976,7 +6976,7 @@ public unsafe partial class TSpiceMain
         niter_value = *niter;
         sc_value = *sc;
 
-        Assign(kvname, 32, _text + 582104 /* "SCLK_PARTITION_END_#" */, 20);
+        Assign(kvname, 32, _text + 582128 /* "SCLK_PARTITION_END_#" */, 20);
         _SpiceLib.REPMI(kvname, 32, _text + 1000 /* "#" */, 1, Arg(&_i1, -sc_value), kvname, 32);
         *delta = delta_value;
         *et = et_value;
@@ -7031,7 +7031,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583512 /* "SPICE(TOOMANYPARTITIONS)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583536 /* "SPICE(TOOMANYPARTITIONS)" */, 24, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -7078,7 +7078,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583544 /* "ZZSCAD01: moduli kernel variable too large." */, 43);
+        _TestUtil.TCASE(_text + 583568 /* "ZZSCAD01: moduli kernel variable too large." */, 43);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -7091,7 +7091,7 @@ public unsafe partial class TSpiceMain
 
         sc_value = -99;
 
-        Assign(kvname, 32, _text + 583384 /* "SCLK01_MODULI_99" */, 16);
+        Assign(kvname, 32, _text + 583408 /* "SCLK01_MODULI_99" */, 16);
 
         _SpiceLib.FILLD(Arg(&_d1, 10.0), Arg(&_i1, dvalsz), dvals);
         *delta = delta_value;
@@ -7147,7 +7147,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583592 /* "SPICE(KERNELVARTOOLARGE)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 583616 /* "SPICE(KERNELVARTOOLARGE)" */, 24, ok);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -7191,7 +7191,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583624 /* "ZZSCAD01: moduli kernel variable is non-numeric" */, 47);
+        _TestUtil.TCASE(_text + 583648 /* "ZZSCAD01: moduli kernel variable is non-numeric" */, 47);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -7204,7 +7204,7 @@ public unsafe partial class TSpiceMain
 
         sc_value = -99;
 
-        Assign(kvname, 32, _text + 583384 /* "SCLK01_MODULI_99" */, 16);
+        Assign(kvname, 32, _text + 583408 /* "SCLK01_MODULI_99" */, 16);
 
         _SpiceLib.PCPOOL(kvname, 32, Arg(&_i1, 1), _text + 5376 /* "XYZ" */, 3);
         *delta = delta_value;
@@ -7283,7 +7283,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583672 /* "ZZSCAD01: IFREE out of range" */, 28);
+        _TestUtil.TCASE(_text + 583696 /* "ZZSCAD01: IFREE out of range" */, 28);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -7384,7 +7384,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583704 /* "ZZSCAD01: DPFREE out of range" */, 29);
+        _TestUtil.TCASE(_text + 583728 /* "ZZSCAD01: DPFREE out of range" */, 29);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;
@@ -7485,7 +7485,7 @@ public unsafe partial class TSpiceMain
         *xet = xet_value;
         *niter = niter_value;
         *sc = sc_value;
-        _TestUtil.TCASE(_text + 583736 /* "ZZSCAD01: return on entry." */, 26);
+        _TestUtil.TCASE(_text + 583760 /* "ZZSCAD01: return on entry." */, 26);
         delta_value = *delta;
         et_value = *et;
         et0_value = *et0;

@@ -372,12 +372,12 @@ public unsafe partial class SpiceLib
             // numbers from the file.  The packed integers will be
             // processed properly by the READ.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDAFGSR.Value, lun, record: recno_value);
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGSR.Value, lun, record: recno_value);
             for (i = 1; i <= 128; i += 1)
             {
-                _io.Get(&dpbuf[i - 1], 8, 8);
+                _reader1.Read(&dpbuf[i - 1], 8, 8);
             }
-            iostat = _io.EndRead();
+            iostat = _reader1.End();
 
             //
             // Since this routine does not signal any IOSTAT based
@@ -400,9 +400,9 @@ public unsafe partial class SpiceLib
             //
             // Read the record as characters.
             //
-            _io.ReadUnformatted(ProgramUnits.ZZDAFGSR.Value, lun, record: recno_value);
-            _io.Get(chrbuf, 1024, 1);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDAFGSR.Value, lun, record: recno_value);
+            _reader2.Read(chrbuf, 1024, 1);
+            iostat = _reader2.End();
 
             //
             // Again, since this routine does not signal any IOSTAT

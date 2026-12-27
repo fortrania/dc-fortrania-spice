@@ -170,7 +170,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 493480 /* "F_ZZDDHNFC" */, 10);
+        _TestUtil.TOPEN(_text + 493504 /* "F_ZZDDHNFC" */, 10);
 
         // ***********************************************************************
         //
@@ -181,7 +181,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493496 /* "Fetch the integer BFF code for the host system." */, 47);
+        _TestUtil.TCASE(_text + 493520 /* "Fetch the integer BFF code for the host system." */, 47);
 
         //
         // Look up the BFF integer code.
@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZPLATFM(_text + 114776 /* "FILE_FORMAT" */, 11, fmtstr, 80);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSC(_text + 493544 /* "BFFSTR" */, 6, bffstr, 80, _text + 1192 /* "=" */, 1, fmtstr, 80, ok);
+        _TestUtil.CHCKSC(_text + 493568 /* "BFFSTR" */, 6, bffstr, 80, _text + 1192 /* "=" */, 1, fmtstr, 80, ok);
 
         // *********************************************************************
         // *

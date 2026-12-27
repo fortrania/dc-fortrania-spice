@@ -624,9 +624,9 @@ public unsafe partial class Support
         //
         // Keep trying to read until we run out of files.
         //
-        _io.ReadFormatted(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
-        _io.Read(command, command_len);
-        iostat_value = _io.EndRead();
+        var _reader1 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+        _reader1.Read(command, command_len);
+        iostat_value = _reader1.End();
 
         while (iostat_value != 0 && nest_value > 0)
         {
@@ -635,9 +635,9 @@ public unsafe partial class Support
 
             if (nest_value >= 1)
             {
-                _io.ReadFormatted(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
-                _io.Read(command, command_len);
-                iostat_value = _io.EndRead();
+                var _reader2 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+                _reader2.Read(command, command_len);
+                iostat_value = _reader2.End();
             }
         }
 
@@ -672,9 +672,9 @@ public unsafe partial class Support
             *(command + j_value - 1) = (byte)' ';
             j_value = j_value + 1;
 
-            _io.ReadFormatted(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
-            _io.Read(command + j_value - 1, command_len - j_value + 1);
-            iostat_value = _io.EndRead();
+            var _reader3 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+            _reader3.Read(command + j_value - 1, command_len - j_value + 1);
+            iostat_value = _reader3.End();
 
             PUTBUF(command + j_value - 1, command_len - j_value + 1);
             i_value = Index(command, command_len, delim, 1);

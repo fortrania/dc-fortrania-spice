@@ -286,7 +286,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 527968 /* "F_ZZGFSPU" */, 9);
+        _TestUtil.TOPEN(_text + 527992 /* "F_ZZGFSPU" */, 9);
 
         //
         // Case 1: Create kernels, load same.
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
             Assign(of + 1 * 80, 80, targt2 + (i - 1) * 25, 25);
             Assign(from, 80, obsrvr + (i - 1) * 25, 25);
 
-            Assign(txt, 80, _text + 527984 /* "Invalid body name test. OF(1) = #, OF(2) = #, FROM = #" */, 54);
+            Assign(txt, 80, _text + 528008 /* "Invalid body name test. OF(1) = #, OF(2) = #, FROM = #" */, 54);
             _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of, 80, txt, 80);
             _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of + 1 * 80, 80, txt, 80);
             _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, from, 80, txt, 80);
@@ -373,7 +373,7 @@ public unsafe partial class TSpiceMain
             Assign(of + 1 * 80, 80, targt2 + (i - 1) * 25, 25);
             Assign(from, 80, obsrvr + (i - 1) * 25, 25);
 
-            Assign(txt, 80, _text + 528040 /* "Not distinct body name test. OF(1) = #, OF(2) = #, FROM = #" */, 59);
+            Assign(txt, 80, _text + 528064 /* "Not distinct body name test. OF(1) = #, OF(2) = #, FROM = #" */, 59);
             _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of, 80, txt, 80);
             _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, of + 1 * 80, 80, txt, 80);
             _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, from, 80, txt, 80);
@@ -396,7 +396,7 @@ public unsafe partial class TSpiceMain
         Assign(of + 1 * 80, 80, targt2 + 1 * 25, 25);
         Assign(from, 80, obsrvr, 25);
 
-        Assign(txt, 80, _text + 528104 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
+        Assign(txt, 80, _text + 528128 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
         _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape, 80, txt, 80);
         _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape + 1 * 80, 80, txt, 80);
 
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
         Assign(shape, 80, shapes, 80);
         Assign(shape + 1 * 80, 80, _text + 102184 /* "X" */, 1);
 
-        Assign(txt, 80, _text + 528104 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
+        Assign(txt, 80, _text + 528128 /* "Invalid shape. SHAPE(1) = #, SHAPE(2) = #" */, 41);
         _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape, 80, txt, 80);
         _SpiceLib.REPMC(txt, 80, _text + 1000 /* "#" */, 1, shape + 1 * 80, 80, txt, 80);
 
@@ -421,7 +421,7 @@ public unsafe partial class TSpiceMain
         // Case 5: Confirm initialized values are correctly saved.
         //
         Assign(of, 80, _text + 237144 /* "1000" */, 4);
-        Assign(of + 1 * 80, 80, _text + 528152 /* "2000" */, 4);
+        Assign(of + 1 * 80, 80, _text + 528176 /* "2000" */, 4);
         Assign(from, 80, _text + 138264 /* "SUN" */, 3);
         Assign(frame, 25, _text + 456 /* "ECLIPJ2000" */, 10);
         Assign(frame + 1 * 25, 25, _text + 456 /* "ECLIPJ2000" */, 10);
@@ -436,7 +436,7 @@ public unsafe partial class TSpiceMain
                     Assign(shape, 80, shapes + (i - 1) * 80, 80);
                     Assign(shape + 1 * 80, 80, shapes + (j - 1) * 80, 80);
 
-                    _SpiceLib.REPMC(_text + 528160 /* "ZZGFSPX #1 #2 #3" */, 16, _text + 227768 /* "#1" */, 2, abcorr, 25, txt, 80);
+                    _SpiceLib.REPMC(_text + 528184 /* "ZZGFSPX #1 #2 #3" */, 16, _text + 227768 /* "#1" */, 2, abcorr, 25, txt, 80);
                     _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, shape, 80, txt, 80);
                     _SpiceLib.REPMC(txt, 80, _text + 455808 /* "#3" */, 2, shape + 1 * 80, 80, txt, 80);
 
@@ -452,44 +452,44 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.UCASE(abcorr, 25, abcorr, 25);
                     _SpiceLib.CMPRSS(_text + 1072 /* " " */, 1, Arg(&_i1, 0), abcorr, 25, abcorr, 25);
 
-                    _TestUtil._CHCKSC_core(_text + 528184 /* "XABCR" */, 5, xabcr, 25, _text + 1192 /* "=" */, 1, abcorr, 25, ok);
+                    _TestUtil._CHCKSC_core(_text + 528208 /* "XABCR" */, 5, xabcr, 25, _text + 1192 /* "=" */, 1, abcorr, 25, ok);
 
                     //
                     // Check IDs for target bodies array.
                     //
-                    _TestUtil._CHCKSI_core(_text + 528192 /* "XBOD 1" */, 6, &xbod[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1000), Arg(&_i2, 0), ok);
-                    _TestUtil._CHCKSI_core(_text + 528200 /* "XBOD 2" */, 6, &xbod[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 2000), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(_text + 528216 /* "XBOD 1" */, 6, &xbod[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1000), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(_text + 528224 /* "XBOD 2" */, 6, &xbod[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 2000), Arg(&_i2, 0), ok);
 
                     //
                     // All calculations use J2000 frame.
                     //
-                    _TestUtil._CHCKSC_core(_text + 528208 /* "YREF" */, 4, yref, 25, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
+                    _TestUtil._CHCKSC_core(_text + 528232 /* "YREF" */, 4, yref, 25, _text + 1192 /* "=" */, 1, _text /* "J2000" */, 5, ok);
 
-                    _TestUtil._CHCKSC_core(_text + 528216 /* "XREF(1)" */, 7, xref, 25, _text + 1192 /* "=" */, 1, frame, 25, ok);
-                    _TestUtil._CHCKSC_core(_text + 528224 /* "XREF(2)" */, 7, xref + 1 * 25, 25, _text + 1192 /* "=" */, 1, frame + 1 * 25, 25, ok);
+                    _TestUtil._CHCKSC_core(_text + 528240 /* "XREF(1)" */, 7, xref, 25, _text + 1192 /* "=" */, 1, frame, 25, ok);
+                    _TestUtil._CHCKSC_core(_text + 528248 /* "XREF(2)" */, 7, xref + 1 * 25, 25, _text + 1192 /* "=" */, 1, frame + 1 * 25, 25, ok);
 
                     //
                     // Check ID for observer body.
                     //
-                    _TestUtil._CHCKSI_core(_text + 528232 /* "XOBS" */, 4, &xobs, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
+                    _TestUtil._CHCKSI_core(_text + 528256 /* "XOBS" */, 4, &xobs, _text + 1192 /* "=" */, 1, Arg(&_i1, 10), Arg(&_i2, 0), ok);
 
                     //
                     // Check Index for SHAPES array.
                     //
-                    _TestUtil._CHCKSI_core(_text + 528240 /* "XSHP 1" */, 6, &xshp[0], _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
-                    _TestUtil._CHCKSI_core(_text + 528248 /* "XSHP 2" */, 6, &xshp[1], _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
+                    _TestUtil._CHCKSI_core(_text + 528264 /* "XSHP 1" */, 6, &xshp[0], _text + 1192 /* "=" */, 1, &i, Arg(&_i1, 0), ok);
+                    _TestUtil._CHCKSI_core(_text + 528272 /* "XSHP 2" */, 6, &xshp[1], _text + 1192 /* "=" */, 1, &j, Arg(&_i1, 0), ok);
 
                     //
                     // Check radii for spherical body, XSHP(I) = 2
                     //
                     if (xshp[0] == 2)
                     {
-                        _TestUtil._CHCKSD_core(_text + 528256 /* "RAD 1" */, 5, &xrad[0], _text + 1192 /* "=" */, 1, &rada, Arg(&_d1, 0.0), ok);
+                        _TestUtil._CHCKSD_core(_text + 528280 /* "RAD 1" */, 5, &xrad[0], _text + 1192 /* "=" */, 1, &rada, Arg(&_d1, 0.0), ok);
                     }
 
                     if (xshp[1] == 2)
                     {
-                        _TestUtil._CHCKSD_core(_text + 528264 /* "RAD 2" */, 5, &xrad[1], _text + 1192 /* "=" */, 1, &radb, Arg(&_d1, 0.0), ok);
+                        _TestUtil._CHCKSD_core(_text + 528288 /* "RAD 2" */, 5, &xrad[1], _text + 1192 /* "=" */, 1, &radb, Arg(&_d1, 0.0), ok);
                     }
                 }
             }
@@ -518,7 +518,7 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528272 /* "ZZSEPQ Sphere/Sphere #1, ABCORR #2" */, 34, _text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMI(_text + 528296 /* "ZZSEPQ Sphere/Sphere #1, ABCORR #2" */, 34, _text + 227768 /* "#1" */, 2, &i, txt, 80);
                 _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
@@ -531,7 +531,7 @@ public unsafe partial class TSpiceMain
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528312 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -544,7 +544,7 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528320 /* "ZZSEPQ Point/Sphere #1, ABCORR #2" */, 33, _text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMI(_text + 528344 /* "ZZSEPQ Point/Sphere #1, ABCORR #2" */, 33, _text + 227768 /* "#1" */, 2, &i, txt, 80);
                 _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
@@ -557,7 +557,7 @@ public unsafe partial class TSpiceMain
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528312 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -571,7 +571,7 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528360 /* "ZZSEPQ Sphere/Point #1, ABCORR #2" */, 33, _text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMI(_text + 528384 /* "ZZSEPQ Sphere/Point #1, ABCORR #2" */, 33, _text + 227768 /* "#1" */, 2, &i, txt, 80);
                 _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
@@ -584,7 +584,7 @@ public unsafe partial class TSpiceMain
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528312 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
 
                 et = et + 60.0;
             }
@@ -598,7 +598,7 @@ public unsafe partial class TSpiceMain
 
             for (i = 1; i <= 1440; i += 1)
             {
-                _SpiceLib.REPMI(_text + 528400 /* "ZZSEPQ Point/Point #1, ABCORR #2" */, 32, _text + 227768 /* "#1" */, 2, &i, txt, 80);
+                _SpiceLib.REPMI(_text + 528424 /* "ZZSEPQ Point/Point #1, ABCORR #2" */, 32, _text + 227768 /* "#1" */, 2, &i, txt, 80);
                 _SpiceLib.REPMC(txt, 80, _text + 227776 /* "#2" */, 2, abcorr, 25, txt, 80);
                 _TestUtil.TCASE(txt, 80);
 
@@ -611,7 +611,7 @@ public unsafe partial class TSpiceMain
                 hangb = Math.Asin(radb / _SpiceLib.VNORM(posb));
 
                 theta = _SpiceLib.VSEP(posa, posb) - (hanga + hangb);
-                _TestUtil._CHCKSD_core(_text + 528312 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
+                _TestUtil._CHCKSD_core(_text + 528336 /* "ZZSEPQ" */, 6, &sep, _text + 3432 /* "~" */, 1, &theta, Arg(&_d1, vtight), ok);
 
                 et = et + 60.0;
             }

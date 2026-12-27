@@ -316,12 +316,12 @@ public unsafe partial class TSpiceMain
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 493552 /* "F_ZZDGDR" */, 8);
+        _TestUtil.TOPEN(_text + 493576 /* "F_ZZDGDR" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493568 /* "F_ZZDGDR Initialization" */, 23);
+        _TestUtil.TCASE(_text + 493592 /* "F_ZZDGDR Initialization" */, 23);
 
         //
         // Retrieve the native format and other related information.
@@ -331,15 +331,15 @@ public unsafe partial class TSpiceMain
         //
         // Setup the filename template.
         //
-        Assign(fnmtmp, 255, _text + 493592 /* "daf#.daf" */, 8);
+        Assign(fnmtmp, 255, _text + 493616 /* "daf#.daf" */, 8);
 
         //
         // Construct the contents of the DAF to create.
         //
-        Assign(idword, 8, _text + 493608 /* "DAF/TEST" */, 8);
+        Assign(idword, 8, _text + 493632 /* "DAF/TEST" */, 8);
         nd = 2;
         ni = 6;
-        Assign(ifname, 60, _text + 493624 /* "TSPICE Test DAF" */, 15);
+        Assign(ifname, 60, _text + 493648 /* "TSPICE Test DAF" */, 15);
         fward = 2;
         bward = 2;
         free = 4 * 128 + 1;
@@ -417,9 +417,9 @@ public unsafe partial class TSpiceMain
             //
             // Insert a blank name record for completeness.
             //
-            _io.WriteUnformatted(ProgramUnits.F_ZZDGDR.Value, unit, record: 3);
-            _io.Put(name, 1024, 1);
-            iostat = _io.EndWrite();
+            var _writer1 = _io.BeginUnformattedWrite(ProgramUnits.F_ZZDGDR.Value, unit, record: 3);
+            _writer1.Write(name, 1024, 1);
+            iostat = _writer1.End();
             _TestUtil._CHCKSI_core(_text + 114584 /* "IOSTAT" */, 6, &iostat, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
             //
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
         int _last3 = numsup;
         for (i = 1; i <= _last3; i += 1)
         {
-            Assign(casenm, 80, _text + 493640 /* "# reading # data." */, 17);
+            Assign(casenm, 80, _text + 493664 /* "# reading # data." */, 17);
             _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (natbff - 1) * 8, 8, casenm, 80);
             _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (supbff[i - 1] - 1) * 8, 8, casenm, 80);
 
@@ -475,7 +475,7 @@ public unsafe partial class TSpiceMain
             //
             _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
 
-            _TestUtil._CHCKAD_core(_text + 493664 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
+            _TestUtil._CHCKAD_core(_text + 493688 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
         }
 
         //
@@ -492,7 +492,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493672 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
+        _TestUtil.TCASE(_text + 493696 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
 
         //
         // Setup outputs.
@@ -521,14 +521,14 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493704 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493728 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
 
         //
         // Check outputs. FOUND should be FALSE, and RDREC should be
         // untouched.
         //
         _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 0), ok);
-        _TestUtil._CHCKAD_core(_text + 493664 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKAD_core(_text + 493688 /* "RDREC" */, 5, rdrec, _text + 1192 /* "=" */, 1, data, Arg(&_i1, 128), Arg(&_d1, 0.0), ok);
 
         //
         // Close out the test family.

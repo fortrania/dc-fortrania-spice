@@ -97,7 +97,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 511072 /* "F_ZZGETELM" */, 10);
+        _TestUtil.TOPEN(_text + 511096 /* "F_ZZGETELM" */, 10);
 
         //
         // Create and load  leapseconds kernel.
@@ -114,13 +114,13 @@ public unsafe partial class TSpiceMain
         // Check for a positive process on a correct TLE set.
         //
 
-        _TestUtil.TCASE(_text + 511088 /* "Confirm processing of a good TLE" */, 32);
+        _TestUtil.TCASE(_text + 511112 /* "Confirm processing of a good TLE" */, 32);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511200 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511224 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511272 /* "OK 1" */, 4, &errsig, Arg(&_i1, 1), ok);
+        _TestUtil._CHCKSL_core(_text + 511296 /* "OK 1" */, 4, &errsig, Arg(&_i1, 1), ok);
 
         //
         // Call the user level routine. Expect no errors.
@@ -131,30 +131,30 @@ public unsafe partial class TSpiceMain
         //
         // Now test the error checks. Too long. Longest allowed line: 69.
         //
-        _TestUtil.TCASE(_text + 511280 /* "TLE too long" */, 12);
+        _TestUtil.TCASE(_text + 511304 /* "TLE too long" */, 12);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511296 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 16.05443269       101" */, 73);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511320 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 16.05443269       101" */, 73);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511376 /* "OK 3" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511400 /* "OK 3" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         //
         // Now test the error checks. Too short. Shortest allowed line: 68.
         //
-        _TestUtil.TCASE(_text + 511400 /* "TLE too short" */, 13);
+        _TestUtil.TCASE(_text + 511424 /* "TLE too short" */, 13);
 
-        Assign(lines, 80, _text + 511416 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0 84" */, 66);
-        Assign(lines + 1 * 80, 80, _text + 511488 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 16.05443269 101" */, 67);
+        Assign(lines, 80, _text + 511440 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0 84" */, 66);
+        Assign(lines + 1 * 80, 80, _text + 511512 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 16.05443269 101" */, 67);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511376 /* "OK 3" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511400 /* "OK 3" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         //
         // Check bounds on numerical values.
@@ -163,127 +163,127 @@ public unsafe partial class TSpiceMain
         //
         // Inclination [0,180]
         //
-        _TestUtil.TCASE(_text + 511560 /* "Inclination low" */, 15);
+        _TestUtil.TCASE(_text + 511584 /* "Inclination low" */, 15);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511576 /* "2 25544 -51.5947 165.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
-
-        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
-
-        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
-
-        _TestUtil.TCASE(_text + 511656 /* "Inclination high" */, 16);
-
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511680 /* "2 25544 181.5947 165.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511600 /* "2 25544 -51.5947 165.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511752 /* "OK 5" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
+
+        _TestUtil.TCASE(_text + 511680 /* "Inclination high" */, 16);
+
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511704 /* "2 25544 181.5947 165.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
+
+        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
+        _TestUtil._CHCKSL_core(_text + 511776 /* "OK 5" */, 4, &errsig, Arg(&_i1, 0), ok);
+
+        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         //
         // RA ascending node [0,360)
         //
-        _TestUtil.TCASE(_text + 511760 /* "RA node low" */, 11);
+        _TestUtil.TCASE(_text + 511784 /* "RA node low" */, 11);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511776 /* "2 25544  51.5947 -65.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
-
-        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
-
-        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
-
-        _TestUtil.TCASE(_text + 511848 /* "RA node high" */, 12);
-
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511864 /* "2 25544  51.5947 365.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511800 /* "2 25544  51.5947 -65.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
+
+        _TestUtil.TCASE(_text + 511872 /* "RA node high" */, 12);
+
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511888 /* "2 25544  51.5947 365.1012 0122649  89.2072 272.3014 16.05443269   101" */, 69);
+
+        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+
+        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         //
         // Arg periapsis [0,360)
         //
-        _TestUtil.TCASE(_text + 511936 /* "Arg periapsis low" */, 17);
+        _TestUtil.TCASE(_text + 511960 /* "Arg periapsis low" */, 17);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 511960 /* "2 25544  51.5947  65.1012 0122649 -89.2072 272.3014 16.05443269   101" */, 69);
-
-        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
-
-        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
-
-        _TestUtil.TCASE(_text + 512032 /* "Arg periapsis high" */, 18);
-
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 512056 /* "2 25544  51.5947  65.1012 0122649 389.2072 272.3014 16.05443269   101" */, 69);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 511984 /* "2 25544  51.5947  65.1012 0122649 -89.2072 272.3014 16.05443269   101" */, 69);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
+
+        _TestUtil.TCASE(_text + 512056 /* "Arg periapsis high" */, 18);
+
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 512080 /* "2 25544  51.5947  65.1012 0122649 389.2072 272.3014 16.05443269   101" */, 69);
+
+        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+
+        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         //
         // Mean anomoly [0,360)
         //
-        _TestUtil.TCASE(_text + 512128 /* "Mean anomoly low" */, 16);
+        _TestUtil.TCASE(_text + 512152 /* "Mean anomoly low" */, 16);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 512152 /* "2 25544  51.5947 165.1012 0122649  89.2072 -72.3014 16.05443269   101" */, 69);
-
-        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
-
-        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
-
-        _TestUtil.TCASE(_text + 512224 /* "Mean anomoly high" */, 17);
-
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 512248 /* "2 25544  51.5947 165.1012 0122649  89.2072 360.3014 16.05443269   101" */, 69);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 512176 /* "2 25544  51.5947 165.1012 0122649  89.2072 -72.3014 16.05443269   101" */, 69);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
+
+        _TestUtil.TCASE(_text + 512248 /* "Mean anomoly high" */, 17);
+
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 512272 /* "2 25544  51.5947 165.1012 0122649  89.2072 360.3014 16.05443269   101" */, 69);
+
+        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+
+        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         //
         // Mean motion (0,20)
         //
-        _TestUtil.TCASE(_text + 512320 /* "Mean motion low" */, 15);
+        _TestUtil.TCASE(_text + 512344 /* "Mean motion low" */, 15);
 
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 512336 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 -16.05443269   101" */, 70);
-
-        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
-
-        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
-
-        _TestUtil.TCASE(_text + 512408 /* "Mean motion high" */, 16);
-
-        Assign(lines, 80, _text + 511128 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
-        Assign(lines + 1 * 80, 80, _text + 512432 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 20.05443269   101" */, 69);
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 512360 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 -16.05443269   101" */, 70);
 
         _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
-        _TestUtil._CHCKSL_core(_text + 511648 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
 
         _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511384 /* "SPICE(BADTLE)" */, 13, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
+
+        _TestUtil.TCASE(_text + 512432 /* "Mean motion high" */, 16);
+
+        Assign(lines, 80, _text + 511152 /* "1 25544U 98067A   98324.89267077  .00616830  11572-4  29139-3 0    84" */, 69);
+        Assign(lines + 1 * 80, 80, _text + 512456 /* "2 25544  51.5947 165.1012 0122649  89.2072 272.3014 20.05443269   101" */, 69);
+
+        _SpiceLib.ZZGETELM(&frstyr, lines, 80, &epoch, elems, &errsig, error, 128);
+        _TestUtil._CHCKSL_core(_text + 511672 /* "OK 4" */, 4, &errsig, Arg(&_i1, 0), ok);
+
+        _SpiceLib.GETELM(&frstyr, lines, 80, &epoch, elems);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 511408 /* "SPICE(BADTLE)" */, 13, ok);
 
         _TestUtil.T_SUCCESS(ok);
         return;

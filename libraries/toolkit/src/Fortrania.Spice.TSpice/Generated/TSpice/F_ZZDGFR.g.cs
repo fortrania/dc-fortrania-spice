@@ -198,12 +198,12 @@ public unsafe partial class TSpiceMain
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 493728 /* "F_ZZDGFR" */, 8);
+        _TestUtil.TOPEN(_text + 493752 /* "F_ZZDGFR" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493744 /* "F_ZZDGFR Initialization" */, 23);
+        _TestUtil.TCASE(_text + 493768 /* "F_ZZDGFR Initialization" */, 23);
 
         //
         // Retrieve the native format and other related information.
@@ -213,15 +213,15 @@ public unsafe partial class TSpiceMain
         //
         // Setup the filename template.
         //
-        Assign(fnmtmp, 255, _text + 493592 /* "daf#.daf" */, 8);
+        Assign(fnmtmp, 255, _text + 493616 /* "daf#.daf" */, 8);
 
         //
         // Construct the contents of the DAF to create.
         //
-        Assign(idword, 8, _text + 493608 /* "DAF/TEST" */, 8);
+        Assign(idword, 8, _text + 493632 /* "DAF/TEST" */, 8);
         nd = 12;
         ni = 16;
-        Assign(ifname, 60, _text + 493768 /* "TSPICE Test DAF Striving for 60 Characters Going Once Twice." */, 60);
+        Assign(ifname, 60, _text + 493792 /* "TSPICE Test DAF Striving for 60 Characters Going Once Twice." */, 60);
         fward = -4;
         bward = 12;
         free = 4 * 128 + 1;
@@ -270,7 +270,7 @@ public unsafe partial class TSpiceMain
         int _last2 = numsup;
         for (i = 1; i <= _last2; i += 1)
         {
-            Assign(casenm, 80, _text + 493832 /* "# reading # file record data." */, 29);
+            Assign(casenm, 80, _text + 493856 /* "# reading # file record data." */, 29);
             _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (natbff - 1) * 8, 8, casenm, 80);
             _SpiceLib.REPMC(casenm, 80, _text + 1000 /* "#" */, 1, strbff + (supbff[i - 1] - 1) * 8, 8, casenm, 80);
 
@@ -306,13 +306,13 @@ public unsafe partial class TSpiceMain
 
             _TestUtil._CHCKSC_core(_text + 114592 /* "IDWORD" */, 6, rdidw, 8, _text + 1192 /* "=" */, 1, idword, 8, ok);
 
-            _TestUtil._CHCKSI_core(_text + 493864 /* "ND" */, 2, &rdnd, _text + 1192 /* "=" */, 1, &nd, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 493872 /* "NI" */, 2, &rdni, _text + 1192 /* "=" */, 1, &ni, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 493888 /* "ND" */, 2, &rdnd, _text + 1192 /* "=" */, 1, &nd, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 493896 /* "NI" */, 2, &rdni, _text + 1192 /* "=" */, 1, &ni, Arg(&_i1, 0), ok);
 
             _TestUtil._CHCKSC_core(_text + 114600 /* "IFNAME" */, 6, rdifn, 60, _text + 1192 /* "=" */, 1, ifname, 60, ok);
 
-            _TestUtil._CHCKSI_core(_text + 493880 /* "FWARD" */, 5, &rdfwd, _text + 1192 /* "=" */, 1, &fward, Arg(&_i1, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 493888 /* "BWARD" */, 5, &rdbwd, _text + 1192 /* "=" */, 1, &bward, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 493904 /* "FWARD" */, 5, &rdfwd, _text + 1192 /* "=" */, 1, &fward, Arg(&_i1, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 493912 /* "BWARD" */, 5, &rdbwd, _text + 1192 /* "=" */, 1, &bward, Arg(&_i1, 0), ok);
             _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &rdfre, _text + 1192 /* "=" */, 1, &free, Arg(&_i1, 0), ok);
         }
 
@@ -330,7 +330,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 493672 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
+        _TestUtil.TCASE(_text + 493696 /* "SPICE(HANDLENOTFOUND) Exception" */, 31);
 
         //
         // Setup outputs.
@@ -354,7 +354,7 @@ public unsafe partial class TSpiceMain
         //
         // Check for the presence of an exception.
         //
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493704 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 493728 /* "SPICE(HANDLENOTFOUND)" */, 21, ok);
 
         //
         // Check outputs. FOUND should be FALSE, and RDREC should be
@@ -364,13 +364,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSC_core(_text + 114592 /* "IDWORD" */, 6, rdidw, 8, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 493864 /* "ND" */, 2, &rdnd, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 493872 /* "NI" */, 2, &rdni, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 493888 /* "ND" */, 2, &rdnd, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 493896 /* "NI" */, 2, &rdni, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         _TestUtil._CHCKSC_core(_text + 114600 /* "IFNAME" */, 6, rdifn, 60, _text + 1192 /* "=" */, 1, _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSI_core(_text + 493880 /* "FWARD" */, 5, &rdfwd, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSI_core(_text + 493888 /* "BWARD" */, 5, &rdbwd, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 493904 /* "FWARD" */, 5, &rdfwd, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+        _TestUtil._CHCKSI_core(_text + 493912 /* "BWARD" */, 5, &rdbwd, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         _TestUtil._CHCKSI_core(_text + 1400 /* "FREE" */, 4, &rdfre, _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
 
         //

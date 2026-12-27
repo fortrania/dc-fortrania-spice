@@ -310,9 +310,9 @@ public unsafe partial class Support
             // declared to have enough room for any allowed numbers of
             // significant digits. We should not get any errors.
             //
-            _io.WriteFormatted(numstr, 40, 1, new(fmtstr, 10));
-            _io.Write(*x);
-            iostat = _io.EndWrite();
+            var _writer1 = _io.BeginFormattedWrite(numstr, 40, 1, new(fmtstr, 10));
+            _writer1.Write(*x);
+            iostat = _writer1.End();
 
             //
             // This is fail safe check. Since we made the format string

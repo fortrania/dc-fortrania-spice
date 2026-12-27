@@ -362,9 +362,9 @@ public unsafe partial class SpiceLib
         // between a text file and the standard output unit, so no leading
         // vertical spacing character is required.
         //
-        _io.WriteFormatted(ProgramUnits.WRITLN.Value, *unit, "(A)"u8);
-        _io.Write(line, RTRIM(line, line_len));
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRITLN.Value, *unit, "(A)"u8);
+        _writer1.Write(line, RTRIM(line, line_len));
+        iostat = _writer1.End();
 
         //
         // Check to see if we got a write error, and signal it if we did.

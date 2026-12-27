@@ -403,16 +403,16 @@ public unsafe partial class SpiceLib
         // buffers. The values of the LOCxxx variables are simply
         // ignored, since the caller passes new values in for updates.
         //
-        _io.ReadUnformatted(ProgramUnits.DASWFR.Value, unit, record: 1);
-        _io.Get(locidw, 8, 1);
-        _io.Get(locifn, 60, 1);
-        _io.Get(&locnvr, 4, 4);
-        _io.Get(&locnvc, 4, 4);
-        _io.Get(&locncr, 4, 4);
-        _io.Get(&locncc, 4, 4);
-        _io.Get(format, 8, 1);
-        _io.Get(tail, 932, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DASWFR.Value, unit, record: 1);
+        _reader1.Read(locidw, 8, 1);
+        _reader1.Read(locifn, 60, 1);
+        _reader1.Read(&locnvr, 4, 4);
+        _reader1.Read(&locnvc, 4, 4);
+        _reader1.Read(&locncr, 4, 4);
+        _reader1.Read(&locncc, 4, 4);
+        _reader1.Read(format, 8, 1);
+        _reader1.Read(tail, 932, 1);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -431,16 +431,16 @@ public unsafe partial class SpiceLib
         Assign(ifn, 60, ifname, ifname_len);
         Assign(locidw, 8, idword, idword_len);
 
-        _io.WriteUnformatted(ProgramUnits.DASWFR.Value, unit, record: 1);
-        _io.Put(locidw, 8, 1);
-        _io.Put(ifn, 60, 1);
-        _io.Put(nresvr, 4, 4);
-        _io.Put(nresvc, 4, 4);
-        _io.Put(ncomr, 4, 4);
-        _io.Put(ncomc, 4, 4);
-        _io.Put(format, 8, 1);
-        _io.Put(tail, 932, 1);
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginUnformattedWrite(ProgramUnits.DASWFR.Value, unit, record: 1);
+        _writer2.Write(locidw, 8, 1);
+        _writer2.Write(ifn, 60, 1);
+        _writer2.Write(nresvr, 4, 4);
+        _writer2.Write(nresvc, 4, 4);
+        _writer2.Write(ncomr, 4, 4);
+        _writer2.Write(ncomc, 4, 4);
+        _writer2.Write(format, 8, 1);
+        _writer2.Write(tail, 932, 1);
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {

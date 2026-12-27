@@ -612,9 +612,9 @@ public unsafe partial class SpiceLib
         }
         else if (IsEqual(tmpnam, 255, _text + 54544 /* "SCREEN" */, 6))
         {
-            _io.WriteFormatted(ProgramUnits.WRLINE.Value, 6, "(A)"u8);
-            _io.Write(line, RTRIM(line, line_len));
-            iostat = _io.EndWrite();
+            var _writer1 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, 6, "(A)"u8);
+            _writer1.Write(line, RTRIM(line, line_len));
+            iostat = _writer1.End();
             return;
         }
 
@@ -633,15 +633,15 @@ public unsafe partial class SpiceLib
             // This is weird.  How can an INQUIRE statement fail,
             // if the syntax is correct?  But just in case...
             //
-            _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-            _io.Write(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-            _io.Write(_text + 149336 /* "WRLINE: File = " */, 15);
-            _io.Write(device, device_len);
-            _io.Write(_text + 149352 /* "IOSTAT = " */, 9);
-            _io.Write(iostat);
-            _io.Require(_io.EndWrite());
+            var _writer2 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            _writer2.Write(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            _io.Require(_writer2.End());
+            var _writer3 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            _writer3.Write(_text + 149336 /* "WRLINE: File = " */, 15);
+            _writer3.Write(device, device_len);
+            _writer3.Write(_text + 149352 /* "IOSTAT = " */, 9);
+            _writer3.Write(iostat);
+            _io.Require(_writer3.End());
             return;
         }
 
@@ -655,15 +655,15 @@ public unsafe partial class SpiceLib
 
             if (unit < 1)
             {
-                _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-                _io.Write(_text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24);
-                _io.Require(_io.EndWrite());
-                _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-                _io.Write(_text + 488 /* " " */, 1);
-                _io.Require(_io.EndWrite());
-                _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-                _io.Write(_text + 149368 /* "WRLINE: Maximum number of logical units that can be allocated by SPICELIB has already been reached" */, 98);
-                _io.Require(_io.EndWrite());
+                var _writer4 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                _writer4.Write(_text + 58464 /* "SPICE(NOFREELOGICALUNIT)" */, 24);
+                _io.Require(_writer4.End());
+                var _writer5 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                _writer5.Write(_text + 488 /* " " */, 1);
+                _io.Require(_writer5.End());
+                var _writer6 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                _writer6.Write(_text + 149368 /* "WRLINE: Maximum number of logical units that can be allocated by SPICELIB has already been reached" */, 98);
+                _io.Require(_writer6.End());
                 return;
             }
 
@@ -680,12 +680,12 @@ public unsafe partial class SpiceLib
 
             if (iostat != 0)
             {
-                _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-                _io.Write(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
-                _io.Require(_io.EndWrite());
-                _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-                _io.Write(_text + 488 /* " " */, 1);
-                _io.Require(_io.EndWrite());
+                var _writer7 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                _writer7.Write(_text + 27072 /* "SPICE(FILEOPENFAILED)" */, 21);
+                _io.Require(_writer7.End());
+                var _writer8 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                _writer8.Write(_text + 488 /* " " */, 1);
+                _io.Require(_writer8.End());
 
                 Assign(error, 240, _text + 149472 /* "WRLINE: An error occurred while attempting to open" */, 50);
 
@@ -697,9 +697,9 @@ public unsafe partial class SpiceLib
                 SUFFIX(errstr, 11, Arg(&_i1, 1), error, 240);
                 SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 240);
 
-                _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-                _io.Write(error, 240);
-                _io.Require(_io.EndWrite());
+                var _writer9 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+                _writer9.Write(error, 240);
+                _io.Require(_writer9.End());
                 return;
             }
 
@@ -714,9 +714,9 @@ public unsafe partial class SpiceLib
         //
         // This is the easy part. Write the next line to the file.
         //
-        _io.WriteFormatted(ProgramUnits.WRLINE.Value, unit, "(A)"u8);
-        _io.Write(line, RTRIM(line, line_len));
-        iostat = _io.EndWrite();
+        var _writer10 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, unit, "(A)"u8);
+        _writer10.Write(line, RTRIM(line, line_len));
+        iostat = _writer10.End();
 
         //
         // Well, what happened? Any non-zero value for IOSTAT indicates
@@ -734,9 +734,9 @@ public unsafe partial class SpiceLib
             SUFFIX(errstr, 11, Arg(&_i1, 1), error, 240);
             SUFFIX(_text + 2680 /* "." */, 1, Arg(&_i1, 0), error, 240);
 
-            _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-            _io.Write(error, 240);
-            _io.Require(_io.EndWrite());
+            var _writer11 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            _writer11.Write(error, 240);
+            _io.Require(_writer11.End());
 
             return;
         }
@@ -959,15 +959,15 @@ public unsafe partial class SpiceLib
             // This is weird.  How can an INQUIRE statement fail,
             // if the syntax is correct?  But just in case...
             //
-            _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-            _io.Write(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.WRLINE.Value, 6);
-            _io.Write(_text + 149584 /* "CLLINE:  File = " */, 16);
-            _io.Write(device, device_len);
-            _io.Write(_text + 149352 /* "IOSTAT = " */, 9);
-            _io.Write(iostat);
-            _io.Require(_io.EndWrite());
+            var _writer12 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            _writer12.Write(_text + 28424 /* "SPICE(INQUIREFAILED)" */, 20);
+            _io.Require(_writer12.End());
+            var _writer13 = _io.BeginListWrite(ProgramUnits.WRLINE.Value, 6);
+            _writer13.Write(_text + 149584 /* "CLLINE:  File = " */, 16);
+            _writer13.Write(device, device_len);
+            _writer13.Write(_text + 149352 /* "IOSTAT = " */, 9);
+            _writer13.Write(iostat);
+            _io.Require(_writer13.End());
             return;
         }
 

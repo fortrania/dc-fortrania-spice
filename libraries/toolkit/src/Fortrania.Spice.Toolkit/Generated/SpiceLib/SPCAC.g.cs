@@ -558,9 +558,9 @@ public unsafe partial class SpiceLib
                 // sync with the exit conditions.
                 //
                 i = i - 1;
-                _io.ReadUnformatted(ProgramUnits.SPCAC.Value, dafu, record: i);
-                _io.Get(record, 1000, 1);
-                iostat = _io.EndRead();
+                var _reader1 = _io.BeginUnformattedRead(ProgramUnits.SPCAC.Value, dafu, record: i);
+                _reader1.Read(record, 1000, 1);
+                iostat = _reader1.End();
 
                 if (iostat != 0)
                 {
@@ -683,9 +683,9 @@ public unsafe partial class SpiceLib
         int _last1 = bline - 1;
         for (l = 1; l <= _last1; l += 1)
         {
-            _io.ReadFormatted(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
-            _io.Read(line, 1000);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
+            _reader2.Read(line, 1000);
+            iostat = _reader2.End();
 
             if (iostat != 0)
             {
@@ -707,9 +707,9 @@ public unsafe partial class SpiceLib
         int _last2 = lines;
         for (l = 1; l <= _last2; l += 1)
         {
-            _io.ReadFormatted(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
-            _io.Read(line, 1000);
-            iostat = _io.EndRead();
+            var _reader3 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, "(A)"u8);
+            _reader3.Read(line, 1000);
+            iostat = _reader3.End();
 
             if (iostat != 0)
             {
@@ -753,9 +753,9 @@ public unsafe partial class SpiceLib
                 if (pos == maxcpr)
                 {
                     rec = rec + 1;
-                    _io.WriteUnformatted(ProgramUnits.SPCAC.Value, dafu, record: rec);
-                    _io.Put(record, 1000, 1);
-                    iostat = _io.EndWrite();
+                    var _writer4 = _io.BeginUnformattedWrite(ProgramUnits.SPCAC.Value, dafu, record: rec);
+                    _writer4.Write(record, 1000, 1);
+                    iostat = _writer4.End();
 
                     if (iostat == 0)
                     {
@@ -786,9 +786,9 @@ public unsafe partial class SpiceLib
         // Write the final record to the DAF.
         //
         rec = rec + 1;
-        _io.WriteUnformatted(ProgramUnits.SPCAC.Value, dafu, record: rec);
-        _io.Put(record, 1000, 1);
-        iostat = _io.EndWrite();
+        var _writer5 = _io.BeginUnformattedWrite(ProgramUnits.SPCAC.Value, dafu, record: rec);
+        _writer5.Write(record, 1000, 1);
+        iostat = _writer5.End();
 
         if (iostat != 0)
         {

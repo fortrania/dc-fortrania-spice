@@ -239,60 +239,60 @@ public unsafe partial class TSpiceMain
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 508504 /* "F_ZZFDAT" */, 8);
+        _TestUtil.TOPEN(_text + 508528 /* "F_ZZFDAT" */, 8);
 
         //
         // Set expected values.
         //
-        Assign(atname, 32, _text + 508520 /* "IAU_MERCURY_BARYCENTER" */, 22);
+        Assign(atname, 32, _text + 508544 /* "IAU_MERCURY_BARYCENTER" */, 22);
         atcode[0] = 10001;
         atcent[0] = 1;
         atclss[0] = 1;
         attype[0] = pck;
 
-        Assign(atname + 1 * 32, 32, _text + 508544 /* "IAU_VENUS_BARYCENTER" */, 20);
+        Assign(atname + 1 * 32, 32, _text + 508568 /* "IAU_VENUS_BARYCENTER" */, 20);
         atcode[1] = 10002;
         atcent[1] = 2;
         atclss[1] = 2;
         attype[1] = pck;
 
-        Assign(atname + 2 * 32, 32, _text + 508568 /* "IAU_EARTH_BARYCENTER" */, 20);
+        Assign(atname + 2 * 32, 32, _text + 508592 /* "IAU_EARTH_BARYCENTER" */, 20);
         atcode[2] = 10003;
         atcent[2] = 3;
         atclss[2] = 3;
         attype[2] = pck;
 
-        Assign(atname + 3 * 32, 32, _text + 508592 /* "IAU_MARS_BARYCENTER" */, 19);
+        Assign(atname + 3 * 32, 32, _text + 508616 /* "IAU_MARS_BARYCENTER" */, 19);
         atcode[3] = 10004;
         atcent[3] = 4;
         atclss[3] = 4;
         attype[3] = pck;
 
-        Assign(atname + 4 * 32, 32, _text + 508616 /* "IAU_JUPITER_BARYCENTER" */, 22);
+        Assign(atname + 4 * 32, 32, _text + 508640 /* "IAU_JUPITER_BARYCENTER" */, 22);
         atcode[4] = 10005;
         atcent[4] = 5;
         atclss[4] = 5;
         attype[4] = pck;
 
-        Assign(atname + 5 * 32, 32, _text + 508640 /* "IAU_SATURN_BARYCENTER" */, 21);
+        Assign(atname + 5 * 32, 32, _text + 508664 /* "IAU_SATURN_BARYCENTER" */, 21);
         atcode[5] = 10006;
         atcent[5] = 6;
         atclss[5] = 6;
         attype[5] = pck;
 
-        Assign(atname + 6 * 32, 32, _text + 508664 /* "IAU_URANUS_BARYCENTER" */, 21);
+        Assign(atname + 6 * 32, 32, _text + 508688 /* "IAU_URANUS_BARYCENTER" */, 21);
         atcode[6] = 10007;
         atcent[6] = 7;
         atclss[6] = 7;
         attype[6] = pck;
 
-        Assign(atname + 7 * 32, 32, _text + 508688 /* "IAU_NEPTUNE_BARYCENTER" */, 22);
+        Assign(atname + 7 * 32, 32, _text + 508712 /* "IAU_NEPTUNE_BARYCENTER" */, 22);
         atcode[7] = 10008;
         atcent[7] = 8;
         atclss[7] = 8;
         attype[7] = pck;
 
-        Assign(atname + 8 * 32, 32, _text + 508712 /* "IAU_PLUTO_BARYCENTER" */, 20);
+        Assign(atname + 8 * 32, 32, _text + 508736 /* "IAU_PLUTO_BARYCENTER" */, 20);
         atcode[8] = 10009;
         atcent[8] = 9;
         atclss[8] = 9;
@@ -400,103 +400,103 @@ public unsafe partial class TSpiceMain
         atclss[25] = 504;
         attype[25] = pck;
 
-        Assign(atname + 26 * 32, 32, _text + 508736 /* "IAU_AMALTHEA" */, 12);
+        Assign(atname + 26 * 32, 32, _text + 508760 /* "IAU_AMALTHEA" */, 12);
         atcode[26] = 10027;
         atcent[26] = 505;
         atclss[26] = 505;
         attype[26] = pck;
 
-        Assign(atname + 27 * 32, 32, _text + 508752 /* "IAU_HIMALIA" */, 11);
+        Assign(atname + 27 * 32, 32, _text + 508776 /* "IAU_HIMALIA" */, 11);
         atcode[27] = 10028;
         atcent[27] = 506;
         atclss[27] = 506;
         attype[27] = pck;
 
-        Assign(atname + 28 * 32, 32, _text + 508768 /* "IAU_ELARA" */, 9);
+        Assign(atname + 28 * 32, 32, _text + 508792 /* "IAU_ELARA" */, 9);
         atcode[28] = 10029;
         atcent[28] = 507;
         atclss[28] = 507;
         attype[28] = pck;
 
-        Assign(atname + 29 * 32, 32, _text + 508784 /* "IAU_PASIPHAE" */, 12);
+        Assign(atname + 29 * 32, 32, _text + 508808 /* "IAU_PASIPHAE" */, 12);
         atcode[29] = 10030;
         atcent[29] = 508;
         atclss[29] = 508;
         attype[29] = pck;
 
-        Assign(atname + 30 * 32, 32, _text + 508800 /* "IAU_SINOPE" */, 10);
+        Assign(atname + 30 * 32, 32, _text + 508824 /* "IAU_SINOPE" */, 10);
         atcode[30] = 10031;
         atcent[30] = 509;
         atclss[30] = 509;
         attype[30] = pck;
 
-        Assign(atname + 31 * 32, 32, _text + 508816 /* "IAU_LYSITHEA" */, 12);
+        Assign(atname + 31 * 32, 32, _text + 508840 /* "IAU_LYSITHEA" */, 12);
         atcode[31] = 10032;
         atcent[31] = 510;
         atclss[31] = 510;
         attype[31] = pck;
 
-        Assign(atname + 32 * 32, 32, _text + 508832 /* "IAU_CARME" */, 9);
+        Assign(atname + 32 * 32, 32, _text + 508856 /* "IAU_CARME" */, 9);
         atcode[32] = 10033;
         atcent[32] = 511;
         atclss[32] = 511;
         attype[32] = pck;
 
-        Assign(atname + 33 * 32, 32, _text + 508848 /* "IAU_ANANKE" */, 10);
+        Assign(atname + 33 * 32, 32, _text + 508872 /* "IAU_ANANKE" */, 10);
         atcode[33] = 10034;
         atcent[33] = 512;
         atclss[33] = 512;
         attype[33] = pck;
 
-        Assign(atname + 34 * 32, 32, _text + 508864 /* "IAU_LEDA" */, 8);
+        Assign(atname + 34 * 32, 32, _text + 508888 /* "IAU_LEDA" */, 8);
         atcode[34] = 10035;
         atcent[34] = 513;
         atclss[34] = 513;
         attype[34] = pck;
 
-        Assign(atname + 35 * 32, 32, _text + 508880 /* "IAU_THEBE" */, 9);
+        Assign(atname + 35 * 32, 32, _text + 508904 /* "IAU_THEBE" */, 9);
         atcode[35] = 10036;
         atcent[35] = 514;
         atclss[35] = 514;
         attype[35] = pck;
 
-        Assign(atname + 36 * 32, 32, _text + 508896 /* "IAU_ADRASTEA" */, 12);
+        Assign(atname + 36 * 32, 32, _text + 508920 /* "IAU_ADRASTEA" */, 12);
         atcode[36] = 10037;
         atcent[36] = 515;
         atclss[36] = 515;
         attype[36] = pck;
 
-        Assign(atname + 37 * 32, 32, _text + 508912 /* "IAU_METIS" */, 9);
+        Assign(atname + 37 * 32, 32, _text + 508936 /* "IAU_METIS" */, 9);
         atcode[37] = 10038;
         atcent[37] = 516;
         atclss[37] = 516;
         attype[37] = pck;
 
-        Assign(atname + 38 * 32, 32, _text + 508928 /* "IAU_MIMAS" */, 9);
+        Assign(atname + 38 * 32, 32, _text + 508952 /* "IAU_MIMAS" */, 9);
         atcode[38] = 10039;
         atcent[38] = 601;
         atclss[38] = 601;
         attype[38] = pck;
 
-        Assign(atname + 39 * 32, 32, _text + 508944 /* "IAU_ENCELADUS" */, 13);
+        Assign(atname + 39 * 32, 32, _text + 508968 /* "IAU_ENCELADUS" */, 13);
         atcode[39] = 10040;
         atcent[39] = 602;
         atclss[39] = 602;
         attype[39] = pck;
 
-        Assign(atname + 40 * 32, 32, _text + 508960 /* "IAU_TETHYS" */, 10);
+        Assign(atname + 40 * 32, 32, _text + 508984 /* "IAU_TETHYS" */, 10);
         atcode[40] = 10041;
         atcent[40] = 603;
         atclss[40] = 603;
         attype[40] = pck;
 
-        Assign(atname + 41 * 32, 32, _text + 508976 /* "IAU_DIONE" */, 9);
+        Assign(atname + 41 * 32, 32, _text + 509000 /* "IAU_DIONE" */, 9);
         atcode[41] = 10042;
         atcent[41] = 604;
         atclss[41] = 604;
         attype[41] = pck;
 
-        Assign(atname + 42 * 32, 32, _text + 508992 /* "IAU_RHEA" */, 8);
+        Assign(atname + 42 * 32, 32, _text + 509016 /* "IAU_RHEA" */, 8);
         atcode[42] = 10043;
         atcent[42] = 605;
         atclss[42] = 605;
@@ -508,67 +508,67 @@ public unsafe partial class TSpiceMain
         atclss[43] = 606;
         attype[43] = pck;
 
-        Assign(atname + 44 * 32, 32, _text + 509008 /* "IAU_HYPERION" */, 12);
+        Assign(atname + 44 * 32, 32, _text + 509032 /* "IAU_HYPERION" */, 12);
         atcode[44] = 10045;
         atcent[44] = 607;
         atclss[44] = 607;
         attype[44] = pck;
 
-        Assign(atname + 45 * 32, 32, _text + 509024 /* "IAU_IAPETUS" */, 11);
+        Assign(atname + 45 * 32, 32, _text + 509048 /* "IAU_IAPETUS" */, 11);
         atcode[45] = 10046;
         atcent[45] = 608;
         atclss[45] = 608;
         attype[45] = pck;
 
-        Assign(atname + 46 * 32, 32, _text + 509040 /* "IAU_PHOEBE" */, 10);
+        Assign(atname + 46 * 32, 32, _text + 509064 /* "IAU_PHOEBE" */, 10);
         atcode[46] = 10047;
         atcent[46] = 609;
         atclss[46] = 609;
         attype[46] = pck;
 
-        Assign(atname + 47 * 32, 32, _text + 509056 /* "IAU_JANUS" */, 9);
+        Assign(atname + 47 * 32, 32, _text + 509080 /* "IAU_JANUS" */, 9);
         atcode[47] = 10048;
         atcent[47] = 610;
         atclss[47] = 610;
         attype[47] = pck;
 
-        Assign(atname + 48 * 32, 32, _text + 509072 /* "IAU_EPIMETHEUS" */, 14);
+        Assign(atname + 48 * 32, 32, _text + 509096 /* "IAU_EPIMETHEUS" */, 14);
         atcode[48] = 10049;
         atcent[48] = 611;
         atclss[48] = 611;
         attype[48] = pck;
 
-        Assign(atname + 49 * 32, 32, _text + 509088 /* "IAU_HELENE" */, 10);
+        Assign(atname + 49 * 32, 32, _text + 509112 /* "IAU_HELENE" */, 10);
         atcode[49] = 10050;
         atcent[49] = 612;
         atclss[49] = 612;
         attype[49] = pck;
 
-        Assign(atname + 50 * 32, 32, _text + 509104 /* "IAU_TELESTO" */, 11);
+        Assign(atname + 50 * 32, 32, _text + 509128 /* "IAU_TELESTO" */, 11);
         atcode[50] = 10051;
         atcent[50] = 613;
         atclss[50] = 613;
         attype[50] = pck;
 
-        Assign(atname + 51 * 32, 32, _text + 509120 /* "IAU_CALYPSO" */, 11);
+        Assign(atname + 51 * 32, 32, _text + 509144 /* "IAU_CALYPSO" */, 11);
         atcode[51] = 10052;
         atcent[51] = 614;
         atclss[51] = 614;
         attype[51] = pck;
 
-        Assign(atname + 52 * 32, 32, _text + 509136 /* "IAU_ATLAS" */, 9);
+        Assign(atname + 52 * 32, 32, _text + 509160 /* "IAU_ATLAS" */, 9);
         atcode[52] = 10053;
         atcent[52] = 615;
         atclss[52] = 615;
         attype[52] = pck;
 
-        Assign(atname + 53 * 32, 32, _text + 509152 /* "IAU_PROMETHEUS" */, 14);
+        Assign(atname + 53 * 32, 32, _text + 509176 /* "IAU_PROMETHEUS" */, 14);
         atcode[53] = 10054;
         atcent[53] = 616;
         atclss[53] = 616;
         attype[53] = pck;
 
-        Assign(atname + 54 * 32, 32, _text + 509168 /* "IAU_PANDORA" */, 11);
+        Assign(atname + 54 * 32, 32, _text + 509192 /* "IAU_PANDORA" */, 11);
         atcode[54] = 10055;
         atcent[54] = 617;
         atclss[54] = 617;
@@ -604,49 +604,49 @@ public unsafe partial class TSpiceMain
         atclss[59] = 705;
         attype[59] = pck;
 
-        Assign(atname + 60 * 32, 32, _text + 509184 /* "IAU_CORDELIA" */, 12);
+        Assign(atname + 60 * 32, 32, _text + 509208 /* "IAU_CORDELIA" */, 12);
         atcode[60] = 10061;
         atcent[60] = 706;
         atclss[60] = 706;
         attype[60] = pck;
 
-        Assign(atname + 61 * 32, 32, _text + 509200 /* "IAU_OPHELIA" */, 11);
+        Assign(atname + 61 * 32, 32, _text + 509224 /* "IAU_OPHELIA" */, 11);
         atcode[61] = 10062;
         atcent[61] = 707;
         atclss[61] = 707;
         attype[61] = pck;
 
-        Assign(atname + 62 * 32, 32, _text + 509216 /* "IAU_BIANCA" */, 10);
+        Assign(atname + 62 * 32, 32, _text + 509240 /* "IAU_BIANCA" */, 10);
         atcode[62] = 10063;
         atcent[62] = 708;
         atclss[62] = 708;
         attype[62] = pck;
 
-        Assign(atname + 63 * 32, 32, _text + 509232 /* "IAU_CRESSIDA" */, 12);
+        Assign(atname + 63 * 32, 32, _text + 509256 /* "IAU_CRESSIDA" */, 12);
         atcode[63] = 10064;
         atcent[63] = 709;
         atclss[63] = 709;
         attype[63] = pck;
 
-        Assign(atname + 64 * 32, 32, _text + 509248 /* "IAU_DESDEMONA" */, 13);
+        Assign(atname + 64 * 32, 32, _text + 509272 /* "IAU_DESDEMONA" */, 13);
         atcode[64] = 10065;
         atcent[64] = 710;
         atclss[64] = 710;
         attype[64] = pck;
 
-        Assign(atname + 65 * 32, 32, _text + 509264 /* "IAU_JULIET" */, 10);
+        Assign(atname + 65 * 32, 32, _text + 509288 /* "IAU_JULIET" */, 10);
         atcode[65] = 10066;
         atcent[65] = 711;
         atclss[65] = 711;
         attype[65] = pck;
 
-        Assign(atname + 66 * 32, 32, _text + 509280 /* "IAU_PORTIA" */, 10);
+        Assign(atname + 66 * 32, 32, _text + 509304 /* "IAU_PORTIA" */, 10);
         atcode[66] = 10067;
         atcent[66] = 712;
         atclss[66] = 712;
         attype[66] = pck;
 
-        Assign(atname + 67 * 32, 32, _text + 509296 /* "IAU_ROSALIND" */, 12);
+        Assign(atname + 67 * 32, 32, _text + 509320 /* "IAU_ROSALIND" */, 12);
         atcode[67] = 10068;
         atcent[67] = 713;
         atclss[67] = 713;
@@ -658,7 +658,7 @@ public unsafe partial class TSpiceMain
         atclss[68] = 714;
         attype[68] = pck;
 
-        Assign(atname + 69 * 32, 32, _text + 509312 /* "IAU_PUCK" */, 8);
+        Assign(atname + 69 * 32, 32, _text + 509336 /* "IAU_PUCK" */, 8);
         atcode[69] = 10070;
         atcent[69] = 715;
         atclss[69] = 715;
@@ -670,43 +670,43 @@ public unsafe partial class TSpiceMain
         atclss[70] = 801;
         attype[70] = pck;
 
-        Assign(atname + 71 * 32, 32, _text + 509328 /* "IAU_NEREID" */, 10);
+        Assign(atname + 71 * 32, 32, _text + 509352 /* "IAU_NEREID" */, 10);
         atcode[71] = 10072;
         atcent[71] = 802;
         atclss[71] = 802;
         attype[71] = pck;
 
-        Assign(atname + 72 * 32, 32, _text + 509344 /* "IAU_NAIAD" */, 9);
+        Assign(atname + 72 * 32, 32, _text + 509368 /* "IAU_NAIAD" */, 9);
         atcode[72] = 10073;
         atcent[72] = 803;
         atclss[72] = 803;
         attype[72] = pck;
 
-        Assign(atname + 73 * 32, 32, _text + 509360 /* "IAU_THALASSA" */, 12);
+        Assign(atname + 73 * 32, 32, _text + 509384 /* "IAU_THALASSA" */, 12);
         atcode[73] = 10074;
         atcent[73] = 804;
         atclss[73] = 804;
         attype[73] = pck;
 
-        Assign(atname + 74 * 32, 32, _text + 509376 /* "IAU_DESPINA" */, 11);
+        Assign(atname + 74 * 32, 32, _text + 509400 /* "IAU_DESPINA" */, 11);
         atcode[74] = 10075;
         atcent[74] = 805;
         atclss[74] = 805;
         attype[74] = pck;
 
-        Assign(atname + 75 * 32, 32, _text + 509392 /* "IAU_GALATEA" */, 11);
+        Assign(atname + 75 * 32, 32, _text + 509416 /* "IAU_GALATEA" */, 11);
         atcode[75] = 10076;
         atcent[75] = 806;
         atclss[75] = 806;
         attype[75] = pck;
 
-        Assign(atname + 76 * 32, 32, _text + 509408 /* "IAU_LARISSA" */, 11);
+        Assign(atname + 76 * 32, 32, _text + 509432 /* "IAU_LARISSA" */, 11);
         atcode[76] = 10077;
         atcent[76] = 807;
         atclss[76] = 807;
         attype[76] = pck;
 
-        Assign(atname + 77 * 32, 32, _text + 509424 /* "IAU_PROTEUS" */, 11);
+        Assign(atname + 77 * 32, 32, _text + 509448 /* "IAU_PROTEUS" */, 11);
         atcode[77] = 10078;
         atcent[77] = 808;
         atclss[77] = 808;
@@ -730,7 +730,7 @@ public unsafe partial class TSpiceMain
         atclss[80] = 10081;
         attype[80] = tk;
 
-        Assign(atname + 81 * 32, 32, _text + 509440 /* "IAU_PAN" */, 7);
+        Assign(atname + 81 * 32, 32, _text + 509464 /* "IAU_PAN" */, 7);
         atcode[81] = 10082;
         atcent[81] = 618;
         atclss[81] = 618;
@@ -742,247 +742,247 @@ public unsafe partial class TSpiceMain
         atclss[82] = 9511010;
         attype[82] = pck;
 
-        Assign(atname + 83 * 32, 32, _text + 509448 /* "IAU_IDA" */, 7);
+        Assign(atname + 83 * 32, 32, _text + 509472 /* "IAU_IDA" */, 7);
         atcode[83] = 10084;
         atcent[83] = 2431010;
         atclss[83] = 2431010;
         attype[83] = pck;
 
-        Assign(atname + 84 * 32, 32, _text + 509456 /* "IAU_EROS" */, 8);
+        Assign(atname + 84 * 32, 32, _text + 509480 /* "IAU_EROS" */, 8);
         atcode[84] = 10085;
         atcent[84] = 2000433;
         atclss[84] = 2000433;
         attype[84] = pck;
 
-        Assign(atname + 85 * 32, 32, _text + 509472 /* "IAU_CALLIRRHOE" */, 14);
+        Assign(atname + 85 * 32, 32, _text + 509496 /* "IAU_CALLIRRHOE" */, 14);
         atcode[85] = 10086;
         atcent[85] = 517;
         atclss[85] = 517;
         attype[85] = pck;
 
-        Assign(atname + 86 * 32, 32, _text + 509488 /* "IAU_THEMISTO" */, 12);
+        Assign(atname + 86 * 32, 32, _text + 509512 /* "IAU_THEMISTO" */, 12);
         atcode[86] = 10087;
         atcent[86] = 518;
         atclss[86] = 518;
         attype[86] = pck;
 
-        Assign(atname + 87 * 32, 32, _text + 509504 /* "IAU_MEGACLITE" */, 13);
+        Assign(atname + 87 * 32, 32, _text + 509528 /* "IAU_MEGACLITE" */, 13);
         atcode[87] = 10088;
         atcent[87] = 519;
         atclss[87] = 519;
         attype[87] = pck;
 
-        Assign(atname + 88 * 32, 32, _text + 509520 /* "IAU_TAYGETE" */, 11);
+        Assign(atname + 88 * 32, 32, _text + 509544 /* "IAU_TAYGETE" */, 11);
         atcode[88] = 10089;
         atcent[88] = 520;
         atclss[88] = 520;
         attype[88] = pck;
 
-        Assign(atname + 89 * 32, 32, _text + 509536 /* "IAU_CHALDENE" */, 12);
+        Assign(atname + 89 * 32, 32, _text + 509560 /* "IAU_CHALDENE" */, 12);
         atcode[89] = 10090;
         atcent[89] = 521;
         atclss[89] = 521;
         attype[89] = pck;
 
-        Assign(atname + 90 * 32, 32, _text + 509552 /* "IAU_HARPALYKE" */, 13);
+        Assign(atname + 90 * 32, 32, _text + 509576 /* "IAU_HARPALYKE" */, 13);
         atcode[90] = 10091;
         atcent[90] = 522;
         atclss[90] = 522;
         attype[90] = pck;
 
-        Assign(atname + 91 * 32, 32, _text + 509568 /* "IAU_KALYKE" */, 10);
+        Assign(atname + 91 * 32, 32, _text + 509592 /* "IAU_KALYKE" */, 10);
         atcode[91] = 10092;
         atcent[91] = 523;
         atclss[91] = 523;
         attype[91] = pck;
 
-        Assign(atname + 92 * 32, 32, _text + 509584 /* "IAU_IOCASTE" */, 11);
+        Assign(atname + 92 * 32, 32, _text + 509608 /* "IAU_IOCASTE" */, 11);
         atcode[92] = 10093;
         atcent[92] = 524;
         atclss[92] = 524;
         attype[92] = pck;
 
-        Assign(atname + 93 * 32, 32, _text + 509600 /* "IAU_ERINOME" */, 11);
+        Assign(atname + 93 * 32, 32, _text + 509624 /* "IAU_ERINOME" */, 11);
         atcode[93] = 10094;
         atcent[93] = 525;
         atclss[93] = 525;
         attype[93] = pck;
 
-        Assign(atname + 94 * 32, 32, _text + 509616 /* "IAU_ISONOE" */, 10);
+        Assign(atname + 94 * 32, 32, _text + 509640 /* "IAU_ISONOE" */, 10);
         atcode[94] = 10095;
         atcent[94] = 526;
         atclss[94] = 526;
         attype[94] = pck;
 
-        Assign(atname + 95 * 32, 32, _text + 509632 /* "IAU_PRAXIDIKE" */, 13);
+        Assign(atname + 95 * 32, 32, _text + 509656 /* "IAU_PRAXIDIKE" */, 13);
         atcode[95] = 10096;
         atcent[95] = 527;
         atclss[95] = 527;
         attype[95] = pck;
 
-        Assign(atname + 96 * 32, 32, _text + 509648 /* "IAU_BORRELLY" */, 12);
+        Assign(atname + 96 * 32, 32, _text + 509672 /* "IAU_BORRELLY" */, 12);
         atcode[96] = 10097;
         atcent[96] = 1000005;
         atclss[96] = 1000005;
         attype[96] = pck;
 
-        Assign(atname + 97 * 32, 32, _text + 509664 /* "IAU_TEMPEL_1" */, 12);
+        Assign(atname + 97 * 32, 32, _text + 509688 /* "IAU_TEMPEL_1" */, 12);
         atcode[97] = 10098;
         atcent[97] = 1000093;
         atclss[97] = 1000093;
         attype[97] = pck;
 
-        Assign(atname + 98 * 32, 32, _text + 509680 /* "IAU_VESTA" */, 9);
+        Assign(atname + 98 * 32, 32, _text + 509704 /* "IAU_VESTA" */, 9);
         atcode[98] = 10099;
         atcent[98] = 2000004;
         atclss[98] = 2000004;
         attype[98] = pck;
 
-        Assign(atname + 99 * 32, 32, _text + 509696 /* "IAU_ITOKAWA" */, 11);
+        Assign(atname + 99 * 32, 32, _text + 509720 /* "IAU_ITOKAWA" */, 11);
         atcode[99] = 10100;
         atcent[99] = 2025143;
         atclss[99] = 2025143;
         attype[99] = pck;
 
-        Assign(atname + 100 * 32, 32, _text + 509712 /* "IAU_CERES" */, 9);
+        Assign(atname + 100 * 32, 32, _text + 509736 /* "IAU_CERES" */, 9);
         atcode[100] = 10101;
         atcent[100] = 2000001;
         atclss[100] = 2000001;
         attype[100] = pck;
 
-        Assign(atname + 101 * 32, 32, _text + 509728 /* "IAU_PALLAS" */, 10);
+        Assign(atname + 101 * 32, 32, _text + 509752 /* "IAU_PALLAS" */, 10);
         atcode[101] = 10102;
         atcent[101] = 2000002;
         atclss[101] = 2000002;
         attype[101] = pck;
 
-        Assign(atname + 102 * 32, 32, _text + 509744 /* "IAU_LUTETIA" */, 11);
+        Assign(atname + 102 * 32, 32, _text + 509768 /* "IAU_LUTETIA" */, 11);
         atcode[102] = 10103;
         atcent[102] = 2000021;
         atclss[102] = 2000021;
         attype[102] = pck;
 
-        Assign(atname + 103 * 32, 32, _text + 509760 /* "IAU_DAVIDA" */, 10);
+        Assign(atname + 103 * 32, 32, _text + 509784 /* "IAU_DAVIDA" */, 10);
         atcode[103] = 10104;
         atcent[103] = 2000511;
         atclss[103] = 2000511;
         attype[103] = pck;
 
-        Assign(atname + 104 * 32, 32, _text + 509776 /* "IAU_STEINS" */, 10);
+        Assign(atname + 104 * 32, 32, _text + 509800 /* "IAU_STEINS" */, 10);
         atcode[104] = 10105;
         atcent[104] = 2002867;
         atclss[104] = 2002867;
         attype[104] = pck;
 
-        Assign(atname + 105 * 32, 32, _text + 509792 /* "IAU_BENNU" */, 9);
+        Assign(atname + 105 * 32, 32, _text + 509816 /* "IAU_BENNU" */, 9);
         atcode[105] = 10106;
         atcent[105] = 2101955;
         atclss[105] = 2101955;
         attype[105] = pck;
 
-        Assign(atname + 106 * 32, 32, _text + 509808 /* "IAU_52_EUROPA" */, 13);
+        Assign(atname + 106 * 32, 32, _text + 509832 /* "IAU_52_EUROPA" */, 13);
         atcode[106] = 10107;
         atcent[106] = 2000052;
         atclss[106] = 2000052;
         attype[106] = pck;
 
-        Assign(atname + 107 * 32, 32, _text + 509824 /* "IAU_NIX" */, 7);
+        Assign(atname + 107 * 32, 32, _text + 509848 /* "IAU_NIX" */, 7);
         atcode[107] = 10108;
         atcent[107] = 902;
         atclss[107] = 902;
         attype[107] = pck;
 
-        Assign(atname + 108 * 32, 32, _text + 509832 /* "IAU_HYDRA" */, 9);
+        Assign(atname + 108 * 32, 32, _text + 509856 /* "IAU_HYDRA" */, 9);
         atcode[108] = 10109;
         atcent[108] = 903;
         atclss[108] = 903;
         attype[108] = pck;
 
-        Assign(atname + 109 * 32, 32, _text + 509848 /* "IAU_RYUGU" */, 9);
+        Assign(atname + 109 * 32, 32, _text + 509872 /* "IAU_RYUGU" */, 9);
         atcode[109] = 10110;
         atcent[109] = 2162173;
         atclss[109] = 2162173;
         attype[109] = pck;
 
-        Assign(atname + 110 * 32, 32, _text + 509864 /* "IAU_ARROKOTH" */, 12);
+        Assign(atname + 110 * 32, 32, _text + 509888 /* "IAU_ARROKOTH" */, 12);
         atcode[110] = 10111;
         atcent[110] = 2486958;
         atclss[110] = 2486958;
         attype[110] = pck;
 
-        Assign(atname + 111 * 32, 32, _text + 509880 /* "IAU_DIDYMOS_BARYCENTER" */, 22);
+        Assign(atname + 111 * 32, 32, _text + 509904 /* "IAU_DIDYMOS_BARYCENTER" */, 22);
         atcode[111] = 10112;
         atcent[111] = 20065803;
         atclss[111] = 20065803;
         attype[111] = pck;
 
-        Assign(atname + 112 * 32, 32, _text + 509904 /* "IAU_DIDYMOS" */, 11);
+        Assign(atname + 112 * 32, 32, _text + 509928 /* "IAU_DIDYMOS" */, 11);
         atcode[112] = 10113;
         atcent[112] = 920065803;
         atclss[112] = 920065803;
         attype[112] = pck;
 
-        Assign(atname + 113 * 32, 32, _text + 509920 /* "IAU_DIMORPHOS" */, 13);
+        Assign(atname + 113 * 32, 32, _text + 509944 /* "IAU_DIMORPHOS" */, 13);
         atcode[113] = 10114;
         atcent[113] = 120065803;
         atclss[113] = 120065803;
         attype[113] = pck;
 
-        Assign(atname + 114 * 32, 32, _text + 509936 /* "IAU_DONALDJOHANSON" */, 18);
+        Assign(atname + 114 * 32, 32, _text + 509960 /* "IAU_DONALDJOHANSON" */, 18);
         atcode[114] = 10115;
         atcent[114] = 20052246;
         atclss[114] = 20052246;
         attype[114] = pck;
 
-        Assign(atname + 115 * 32, 32, _text + 509960 /* "IAU_EURYBATES" */, 13);
+        Assign(atname + 115 * 32, 32, _text + 509984 /* "IAU_EURYBATES" */, 13);
         atcode[115] = 10116;
         atcent[115] = 920003548;
         atclss[115] = 920003548;
         attype[115] = pck;
 
-        Assign(atname + 116 * 32, 32, _text + 509976 /* "IAU_EURYBATES_BARYCENTER" */, 24);
+        Assign(atname + 116 * 32, 32, _text + 510000 /* "IAU_EURYBATES_BARYCENTER" */, 24);
         atcode[116] = 10117;
         atcent[116] = 20003548;
         atclss[116] = 20003548;
         attype[116] = pck;
 
-        Assign(atname + 117 * 32, 32, _text + 510008 /* "IAU_QUETA" */, 9);
+        Assign(atname + 117 * 32, 32, _text + 510032 /* "IAU_QUETA" */, 9);
         atcode[117] = 10118;
         atcent[117] = 120003548;
         atclss[117] = 120003548;
         attype[117] = pck;
 
-        Assign(atname + 118 * 32, 32, _text + 510024 /* "IAU_POLYMELE" */, 12);
+        Assign(atname + 118 * 32, 32, _text + 510048 /* "IAU_POLYMELE" */, 12);
         atcode[118] = 10119;
         atcent[118] = 20015094;
         atclss[118] = 20015094;
         attype[118] = pck;
 
-        Assign(atname + 119 * 32, 32, _text + 510040 /* "IAU_LEUCUS" */, 10);
+        Assign(atname + 119 * 32, 32, _text + 510064 /* "IAU_LEUCUS" */, 10);
         atcode[119] = 10120;
         atcent[119] = 20011351;
         atclss[119] = 20011351;
         attype[119] = pck;
 
-        Assign(atname + 120 * 32, 32, _text + 510056 /* "IAU_ORUS" */, 8);
+        Assign(atname + 120 * 32, 32, _text + 510080 /* "IAU_ORUS" */, 8);
         atcode[120] = 10121;
         atcent[120] = 20021900;
         atclss[120] = 20021900;
         attype[120] = pck;
 
-        Assign(atname + 121 * 32, 32, _text + 510072 /* "IAU_PATROCLUS_BARYCENTER" */, 24);
+        Assign(atname + 121 * 32, 32, _text + 510096 /* "IAU_PATROCLUS_BARYCENTER" */, 24);
         atcode[121] = 10122;
         atcent[121] = 20000617;
         atclss[121] = 20000617;
         attype[121] = pck;
 
-        Assign(atname + 122 * 32, 32, _text + 510104 /* "IAU_PATROCLUS" */, 13);
+        Assign(atname + 122 * 32, 32, _text + 510128 /* "IAU_PATROCLUS" */, 13);
         atcode[122] = 10123;
         atcent[122] = 920000617;
         atclss[122] = 920000617;
         attype[122] = pck;
 
-        Assign(atname + 123 * 32, 32, _text + 510120 /* "IAU_MENOETIUS" */, 13);
+        Assign(atname + 123 * 32, 32, _text + 510144 /* "IAU_MENOETIUS" */, 13);
         atcode[123] = 10124;
         atcent[123] = 120000617;
         atclss[123] = 120000617;
@@ -999,7 +999,7 @@ public unsafe partial class TSpiceMain
             //
             // Set test case name.
             //
-            _TestUtil.TCASE(Concat(_s1, 51).Add(_text + 510136 /* "ZZFDAT Entries for " */, 19).Add(atname + (i - 1) * 32, 32).End(&_i1), _i1);
+            _TestUtil.TCASE(Concat(_s1, 51).Add(_text + 510160 /* "ZZFDAT Entries for " */, 19).Add(atname + (i - 1) * 32, 32).End(&_i1), _i1);
 
             //
             // Check NAME to CODE and CODE to NAME mappings.
@@ -1042,7 +1042,7 @@ public unsafe partial class TSpiceMain
                 //
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
                 _TestUtil._CHCKSL_core(_text + 8536 /* "FOUND" */, 5, &found, Arg(&_i1, 1), ok);
-                _TestUtil._CHCKSI_core(_text + 510160 /* "BCODE" */, 5, &bcode, _text + 1192 /* "=" */, 1, &atcent[i - 1], Arg(&_i1, 0), ok);
+                _TestUtil._CHCKSI_core(_text + 510184 /* "BCODE" */, 5, &bcode, _text + 1192 /* "=" */, 1, &atcent[i - 1], Arg(&_i1, 0), ok);
             }
         }
 

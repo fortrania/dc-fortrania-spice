@@ -176,12 +176,12 @@ public unsafe partial class TSpiceMain
         //
         // Start the test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 560264 /* "F_ZZPLAT" */, 8);
+        _TestUtil.TOPEN(_text + 560288 /* "F_ZZPLAT" */, 8);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 560280 /* "Binary File Format Consistency Check" */, 36);
+        _TestUtil.TCASE(_text + 560304 /* "Binary File Format Consistency Check" */, 36);
 
         //
         // Fetch the binary file format ID string.
@@ -208,27 +208,27 @@ public unsafe partial class TSpiceMain
         //
         if (_SpiceLib.EQSTR(bffid, 8, _text + 117408 /* "BIG-IEEE" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560320 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1072693248), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560336 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 1072693248), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         }
         else if (_SpiceLib.EQSTR(bffid, 8, _text + 117440 /* "LTL-IEEE" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560320 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560336 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1072693248), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 1072693248), Arg(&_i2, 0), ok);
         }
         else if (_SpiceLib.EQSTR(bffid, 8, _text + 117472 /* "VAX-GFLT" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560320 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 16400), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560336 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 16400), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         }
         else if (_SpiceLib.EQSTR(bffid, 8, _text + 117504 /* "VAX-DFLT" */, 8))
         {
-            _TestUtil._CHCKSI_core(_text + 560320 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 16512), Arg(&_i2, 0), ok);
-            _TestUtil._CHCKSI_core(_text + 560336 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560344 /* "IEQUIV(1)" */, 9, &iequiv[0], _text + 1192 /* "=" */, 1, Arg(&_i1, 16512), Arg(&_i2, 0), ok);
+            _TestUtil._CHCKSI_core(_text + 560360 /* "IEQUIV(2)" */, 9, &iequiv[1], _text + 1192 /* "=" */, 1, Arg(&_i1, 0), Arg(&_i2, 0), ok);
         }
         else
         {
-            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 560352 /* "This test does not support this format." */, 39);
+            _TestUtil.TSTMSG(_text + 1000 /* "#" */, 1, _text + 560376 /* "This test does not support this format." */, 39);
             _TestUtil._CHCKSI_core(_text + 170696 /* "ERROR" */, 5, Arg(&_i1, 0), _text + 1192 /* "=" */, 1, Arg(&_i2, 1), Arg(&_i3, 0), ok);
         }
 

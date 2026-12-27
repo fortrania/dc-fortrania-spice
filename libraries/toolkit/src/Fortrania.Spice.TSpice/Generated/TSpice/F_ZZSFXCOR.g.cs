@@ -368,7 +368,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 584360 /* "F_ZZSFXCOR" */, 10);
+        _TestUtil.TOPEN(_text + 584384 /* "F_ZZSFXCOR" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
@@ -506,7 +506,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 584376 /* "Top of main loop." */, 17);
+        _TestUtil.TCASE(_text + 584400 /* "Top of main loop." */, 17);
 
         //
         // Loop over every choice of observer.
@@ -1319,7 +1319,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.ZZSFXCOR(&_F_ZZSFXCOR_passes_ZZRAYNP, _SpiceLib, &_F_ZZSFXCOR_passes_ZZMAXRAD, _SpiceLib, &_F_ZZSFXCOR_passes_ZZRAYSFX, _SpiceLib, &obscde, &et, abcorr, 10, &uselt, &usecn, &usestl, &xmit, fixref, 32, &obscde, &drefid, &dclass, &dcentr, dvec, spoint, &trgepc, srfvec, &found);
 
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 584400 /* "SPICE(NOSEPARATION)" */, 19, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 584424 /* "SPICE(NOSEPARATION)" */, 19, ok);
 
         //
         // --- Case: ------------------------------------------------------

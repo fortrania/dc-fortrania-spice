@@ -223,7 +223,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 530752 /* "F_ZZHULLAX" */, 10);
+        _TestUtil.TOPEN(_text + 530776 /* "F_ZZHULLAX" */, 10);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -242,7 +242,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510616 /* "Too few boundary vectors" */, 24);
+        _TestUtil.TCASE(_text + 510640 /* "Too few boundary vectors" */, 24);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -250,7 +250,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.CLEARD(Arg(&_i1, 3 * maxvrt), bounds);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, Arg(&_i1, 2), bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, Arg(&_i1, 2), bounds, axis);
 
         *delta = delta_value;
         *s = s_value;
@@ -269,7 +269,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 530768 /* "Linearly dependent consecutive boundary vectors" */, 47);
+        _TestUtil.TCASE(_text + 530792 /* "Linearly dependent consecutive boundary vectors" */, 47);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -279,7 +279,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &bounds[3]);
         _SpiceLib.VPACK(Arg(&_d1, 2.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &bounds[6]);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, Arg(&_i1, 3), bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, Arg(&_i1, 3), bounds, axis);
 
         *delta = delta_value;
         *s = s_value;
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510656 /* "FOV region too close to half-space." */, 35);
+        _TestUtil.TCASE(_text + 510680 /* "FOV region too close to half-space." */, 35);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -312,7 +312,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), e, &bounds[6]);
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, -1.0), e, &bounds[9]);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, Arg(&_i1, 4), bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, Arg(&_i1, 4), bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -336,7 +336,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510696 /* "Narrow square FOV" */, 17);
+        _TestUtil.TCASE(_text + 510720 /* "Narrow square FOV" */, 17);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -350,7 +350,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, -*e), Arg(&_d2, -*e), Arg(&_d3, 1.0), &bounds[6]);
         _SpiceLib.VPACK(e, Arg(&_d1, -*e), Arg(&_d2, 1.0), &bounds[9]);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -369,7 +369,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -392,7 +392,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510736 /* "Narrow square FOV, boundary order reversed" */, 42);
+        _TestUtil.TCASE(_text + 510760 /* "Narrow square FOV, boundary order reversed" */, 42);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -406,7 +406,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, -*e), Arg(&_d2, -*e), Arg(&_d3, 1.0), &bounds[3]);
         _SpiceLib.VPACK(e, Arg(&_d1, -*e), Arg(&_d2, 1.0), &bounds[0]);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -425,7 +425,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -448,7 +448,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510784 /* "Long, narrow rectangular FOV" */, 28);
+        _TestUtil.TCASE(_text + 510808 /* "Long, narrow rectangular FOV" */, 28);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -464,7 +464,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, -*l), Arg(&_d2, -*e), Arg(&_d3, 1.0), &bounds[6]);
         _SpiceLib.VPACK(l, Arg(&_d1, -*e), Arg(&_d2, 1.0), &bounds[9]);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -483,7 +483,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -506,7 +506,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510816 /* "Pentagonal FOV consisting of \"dented\" rectangle" */, 47);
+        _TestUtil.TCASE(_text + 510840 /* "Pentagonal FOV consisting of \"dented\" rectangle" */, 47);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -521,7 +521,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, -*e), Arg(&_d2, -*e), Arg(&_d3, 1.0), &bounds[9]);
         _SpiceLib.VPACK(e, Arg(&_d1, -*e), Arg(&_d2, 1.0), &bounds[12]);
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -540,7 +540,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -563,7 +563,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510864 /* "5-pointed star" */, 14);
+        _TestUtil.TCASE(_text + 510888 /* "5-pointed star" */, 14);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -595,7 +595,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, s_value * Math.Cos(theta_value)), Arg(&_d2, s_value * Math.Sin(theta_value)), Arg(&_d3, 1.0), &bounds[*i * 3 - 3]);
         }
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -614,7 +614,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -637,7 +637,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510880 /* "5-pointed star, reversed boundary order" */, 39);
+        _TestUtil.TCASE(_text + 510904 /* "5-pointed star, reversed boundary order" */, 39);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -671,7 +671,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, s_value * Math.Cos(theta_value)), Arg(&_d2, s_value * Math.Sin(theta_value)), Arg(&_d3, 1.0), &bounds[j_value * 3 - 3]);
         }
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -690,7 +690,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -713,7 +713,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510920 /* "50-gon star with 5 points" */, 25);
+        _TestUtil.TCASE(_text + 510944 /* "50-gon star with 5 points" */, 25);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -745,7 +745,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, s_value * Math.Cos(theta_value)), Arg(&_d2, s_value * Math.Sin(theta_value)), Arg(&_d3, 1.0), &bounds[*i * 3 - 3]);
         }
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -764,7 +764,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -787,7 +787,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510952 /* "50-gon star with 5 points, wide FOV" */, 35);
+        _TestUtil.TCASE(_text + 510976 /* "50-gon star with 5 points, wide FOV" */, 35);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -819,7 +819,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(Arg(&_d1, s_value * Math.Cos(theta_value)), Arg(&_d2, s_value * Math.Sin(theta_value)), Arg(&_d3, 1.0), &bounds[*i * 3 - 3]);
         }
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -838,7 +838,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -861,7 +861,7 @@ public unsafe partial class TSpiceMain
         *s = s_value;
         *theta = theta_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 510992 /* "Random vectors, constrained within rectangle" */, 44);
+        _TestUtil.TCASE(_text + 511016 /* "Random vectors, constrained within rectangle" */, 44);
         delta_value = *delta;
         s_value = *s;
         theta_value = *theta;
@@ -887,7 +887,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.VPACK(x, y, Arg(&_d1, 1.0), &bounds[*i * 3 - 3]);
         }
 
-        _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+        _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
         *delta = delta_value;
         *s = s_value;
         *theta = theta_value;
@@ -906,7 +906,7 @@ public unsafe partial class TSpiceMain
         {
             *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-            Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+            Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *limit = _SpiceLib.HALFPI() - anglim;
@@ -943,7 +943,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 80, _text + 511040 /* "Regular polygon: N = #; E = #" */, 29);
+            Assign(title, 80, _text + 511064 /* "Regular polygon: N = #; E = #" */, 29);
             _SpiceLib.REPMI(title, 80, _text + 1000 /* "#" */, 1, n, title, 80);
             _SpiceLib.REPMD(title, 80, _text + 1000 /* "#" */, 1, e, Arg(&_i1, 6), title, 80);
 
@@ -969,7 +969,7 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.MXV(xform, v, &bounds[*i * 3 - 3]);
             }
 
-            _SpiceLib.ZZHULLAX(_text + 510648 /* "Test" */, 4, n, bounds, axis);
+            _SpiceLib.ZZHULLAX(_text + 510672 /* "Test" */, 4, n, bounds, axis);
             *delta = delta_value;
             *s = s_value;
             *theta = theta_value;
@@ -988,7 +988,7 @@ public unsafe partial class TSpiceMain
             {
                 *sep = _SpiceLib.VSEP(&bounds[*i * 3 - 3], axis);
 
-                Assign(qname, 80, _text + 510720 /* "Boundary # sep" */, 14);
+                Assign(qname, 80, _text + 510744 /* "Boundary # sep" */, 14);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *limit = _SpiceLib.HALFPI() - anglim;

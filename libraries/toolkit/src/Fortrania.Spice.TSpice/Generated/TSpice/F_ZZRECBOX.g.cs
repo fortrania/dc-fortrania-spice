@@ -184,7 +184,7 @@ public unsafe partial class TSpiceMain
         // Open the test family.
         //
         *i = i_value;
-        _TestUtil.TOPEN(_text + 561872 /* "F_ZZRECBOX" */, 10);
+        _TestUtil.TOPEN(_text + 561896 /* "F_ZZRECBOX" */, 10);
         i_value = *i;
 
         // ***********************************************************************
@@ -197,7 +197,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 561888 /* "Box includes origin." */, 20);
+        _TestUtil.TCASE(_text + 561912 /* "Box includes origin." */, 20);
         i_value = *i;
 
         bounds[0] = -1.0;
@@ -232,13 +232,13 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561912 /* "LX" */, 2, lx, _text + 3432 /* "~" */, 1, xlx, tol, ok);
+        _TestUtil.CHCKSD(_text + 561936 /* "LX" */, 2, lx, _text + 3432 /* "~" */, 1, xlx, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561920 /* "LY" */, 2, ly, _text + 3432 /* "~" */, 1, xly, tol, ok);
+        _TestUtil.CHCKSD(_text + 561944 /* "LY" */, 2, ly, _text + 3432 /* "~" */, 1, xly, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
         i_value = *i;
 
         *i = i_value;
@@ -249,7 +249,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 561928 /* "Box excludes origin." */, 20);
+        _TestUtil.TCASE(_text + 561952 /* "Box excludes origin." */, 20);
         i_value = *i;
 
         bounds[0] = 3.0;
@@ -284,13 +284,13 @@ public unsafe partial class TSpiceMain
         i_value = *i;
 
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561912 /* "LX" */, 2, lx, _text + 3432 /* "~" */, 1, xlx, tol, ok);
+        _TestUtil.CHCKSD(_text + 561936 /* "LX" */, 2, lx, _text + 3432 /* "~" */, 1, xlx, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 561920 /* "LY" */, 2, ly, _text + 3432 /* "~" */, 1, xly, tol, ok);
+        _TestUtil.CHCKSD(_text + 561944 /* "LY" */, 2, ly, _text + 3432 /* "~" */, 1, xly, tol, ok);
         i_value = *i;
         *i = i_value;
-        _TestUtil.CHCKSD(_text + 536792 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
+        _TestUtil.CHCKSD(_text + 536816 /* "LZ" */, 2, lz, _text + 3432 /* "~" */, 1, xlz, tol, ok);
         i_value = *i;
 
         *i = i_value;
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
         // --- Case: ------------------------------------------------------
         //
         *i = i_value;
-        _TestUtil.TCASE(_text + 535656 /* "Error: invalid rectangular coordinate bounds." */, 45);
+        _TestUtil.TCASE(_text + 535680 /* "Error: invalid rectangular coordinate bounds." */, 45);
         i_value = *i;
 
         bounds[0] = 1.0;

@@ -721,9 +721,9 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 634312 /* "T_SBSR" */, 6);
+        _SpiceLib.CHKIN(_text + 634336 /* "T_SBSR" */, 6);
         _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 634312 /* "T_SBSR" */, 6);
+        _SpiceLib.CHKOUT(_text + 634336 /* "T_SBSR" */, 6);
 
         return;
     }
@@ -1042,7 +1042,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 634320 /* "T_SLEF" */, 6);
+            _SpiceLib.CHKIN(_text + 634344 /* "T_SLEF" */, 6);
         }
 
         //
@@ -1088,7 +1088,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 634320 /* "T_SLEF" */, 6);
+            _SpiceLib.CHKOUT(_text + 634344 /* "T_SLEF" */, 6);
             *nft = nft_value;
             *next = next_value;
             *nbt = nbt_value;
@@ -1212,10 +1212,10 @@ public unsafe partial class TSpiceMain
                 _SpiceLib.DAFCLS(handle);
                 handle_value = *handle;
 
-                _SpiceLib.SETMSG(_text + 634328 /* "The internal file table is already full, with # entries." */, 56);
+                _SpiceLib.SETMSG(_text + 634352 /* "The internal file table is already full, with # entries." */, 56);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, Arg(&_i1, ftsize));
                 _SpiceLib.SIGERR(_text + 352424 /* "SPICE(SPKFILETABLEFULL)" */, 23);
-                _SpiceLib.CHKOUT(_text + 634320 /* "T_SLEF" */, 6);
+                _SpiceLib.CHKOUT(_text + 634344 /* "T_SLEF" */, 6);
                 *nft = nft_value;
                 *next = next_value;
                 *nbt = nbt_value;
@@ -1322,7 +1322,7 @@ public unsafe partial class TSpiceMain
         fthan[nft_value - 1] = handle_value;
         ftnum[nft_value - 1] = next_value;
 
-        _SpiceLib.CHKOUT(_text + 634320 /* "T_SLEF" */, 6);
+        _SpiceLib.CHKOUT(_text + 634344 /* "T_SLEF" */, 6);
         *nft = nft_value;
         *next = next_value;
         *nbt = nbt_value;
@@ -1612,7 +1612,7 @@ public unsafe partial class TSpiceMain
             return;
         }
 
-        _SpiceLib.CHKIN(_text + 634392 /* "T_SUEF" */, 6);
+        _SpiceLib.CHKIN(_text + 634416 /* "T_SUEF" */, 6);
 
         //
         // All of the stored segments from the file must be removed
@@ -1628,7 +1628,7 @@ public unsafe partial class TSpiceMain
 
         if (findex == 0)
         {
-            _SpiceLib.CHKOUT(_text + 634392 /* "T_SUEF" */, 6);
+            _SpiceLib.CHKOUT(_text + 634416 /* "T_SUEF" */, 6);
             *nft = nft_value;
             *nbt = nbt_value;
             return;
@@ -1728,7 +1728,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 634392 /* "T_SUEF" */, 6);
+        _SpiceLib.CHKOUT(_text + 634416 /* "T_SUEF" */, 6);
         *nft = nft_value;
         *nbt = nbt_value;
         return;
@@ -2143,7 +2143,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 634400 /* "T_SSFS" */, 6);
+            _SpiceLib.CHKIN(_text + 634424 /* "T_SSFS" */, 6);
         }
 
         //
@@ -2158,9 +2158,9 @@ public unsafe partial class TSpiceMain
         //
         if (nft_value == 0)
         {
-            _SpiceLib.SETMSG(_text + 634408 /* "At least one SPK file needs to be loaded by T_SLEF before beginning a search." */, 77);
+            _SpiceLib.SETMSG(_text + 634432 /* "At least one SPK file needs to be loaded by T_SLEF before beginning a search." */, 77);
             _SpiceLib.SIGERR(_text + 90912 /* "SPICE(NOLOADEDFILES)" */, 20);
-            _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+            _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
             *handle = handle_value;
             *nbt = nbt_value;
             return;
@@ -2289,7 +2289,7 @@ public unsafe partial class TSpiceMain
 
         if (bindex == 0)
         {
-            Assign(status, 15, _text + 634488 /* "NEW BODY" */, 8);
+            Assign(status, 15, _text + 634512 /* "NEW BODY" */, 8);
         }
         else
         {
@@ -2328,7 +2328,7 @@ public unsafe partial class TSpiceMain
 
                     *found = 1;
 
-                    _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                     *handle = handle_value;
                     *nbt = nbt_value;
                     return;
@@ -2371,7 +2371,7 @@ public unsafe partial class TSpiceMain
             Assign(status, 15, _text + 8008 /* "?" */, 1);
         }
 
-        while (!IsEqual(status, 15, _text + 628984 /* "HOPELESS" */, 8))
+        while (!IsEqual(status, 15, _text + 629008 /* "HOPELESS" */, 8))
         {
             //
             // If new files have been added, they have to be searched.
@@ -2392,14 +2392,14 @@ public unsafe partial class TSpiceMain
 
                 if (bthfs[bindex - 1] < ftnum[nft_value - 1])
                 {
-                    Assign(status, 15, _text + 629000 /* "NEW FILES" */, 9);
+                    Assign(status, 15, _text + 629024 /* "NEW FILES" */, 9);
                 }
                 else
                 {
-                    Assign(status, 15, _text + 629016 /* "CHECK LIST" */, 10);
+                    Assign(status, 15, _text + 629040 /* "CHECK LIST" */, 10);
                 }
             }
-            else if (IsEqual(status, 15, _text + 634488 /* "NEW BODY" */, 8))
+            else if (IsEqual(status, 15, _text + 634512 /* "NEW BODY" */, 8))
             {
                 //
                 // New bodies are added to the end of the body table. If the
@@ -2507,9 +2507,9 @@ public unsafe partial class TSpiceMain
                 // this body.  We start with the last-loaded files and
                 // work backwards.
                 //
-                Assign(status, 15, _text + 629032 /* "OLD FILES" */, 9);
+                Assign(status, 15, _text + 629056 /* "OLD FILES" */, 9);
             }
-            else if (IsEqual(status, 15, _text + 629000 /* "NEW FILES" */, 9))
+            else if (IsEqual(status, 15, _text + 629024 /* "NEW FILES" */, 9))
             {
                 //
                 // When new files exist, they should be searched in forward
@@ -2541,13 +2541,13 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                     *handle = handle_value;
                     *nbt = nbt_value;
                     return;
                 }
 
-                Assign(status, 15, _text + 629048 /* "NEW SEGMENTS" */, 12);
+                Assign(status, 15, _text + 629072 /* "NEW SEGMENTS" */, 12);
 
                 //
                 // The cost of the list contributed by the new file is
@@ -2555,7 +2555,7 @@ public unsafe partial class TSpiceMain
                 //
                 cost = 0;
             }
-            else if (IsEqual(status, 15, _text + 629048 /* "NEW SEGMENTS" */, 12))
+            else if (IsEqual(status, 15, _text + 629072 /* "NEW SEGMENTS" */, 12))
             {
                 //
                 // New files are searched in forward order. Segments, when
@@ -2572,7 +2572,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                     *handle = handle_value;
                     *nbt = nbt_value;
                     return;
@@ -2595,7 +2595,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                        _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                         *handle = handle_value;
                         *nbt = nbt_value;
                         return;
@@ -2603,15 +2603,15 @@ public unsafe partial class TSpiceMain
 
                     if ((icd[0] == body_value) && (dcd[0] <= dcd[1]))
                     {
-                        Assign(doing, 15, _text + 629048 /* "NEW SEGMENTS" */, 12);
-                        Assign(urgent, 15, _text + 629064 /* "ADD TO FRONT" */, 12);
-                        Assign(status, 15, _text + 629080 /* "SUSPEND" */, 7);
+                        Assign(doing, 15, _text + 629072 /* "NEW SEGMENTS" */, 12);
+                        Assign(urgent, 15, _text + 629088 /* "ADD TO FRONT" */, 12);
+                        Assign(status, 15, _text + 629104 /* "SUSPEND" */, 7);
                     }
 
                     cost = cost + 1;
                 }
             }
-            else if (IsEqual(status, 15, _text + 629032 /* "OLD FILES" */, 9))
+            else if (IsEqual(status, 15, _text + 629056 /* "OLD FILES" */, 9))
             {
                 //
                 // If we haven't reset the status, we'll return for another
@@ -2649,13 +2649,13 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                     *handle = handle_value;
                     *nbt = nbt_value;
                     return;
                 }
 
-                Assign(status, 15, _text + 629088 /* "OLD SEGMENTS" */, 12);
+                Assign(status, 15, _text + 629112 /* "OLD SEGMENTS" */, 12);
 
                 //
                 // The next thing we'll do is search through all the segments
@@ -2665,7 +2665,7 @@ public unsafe partial class TSpiceMain
                 //
                 cost = 0;
             }
-            else if (IsEqual(status, 15, _text + 629088 /* "OLD SEGMENTS" */, 12))
+            else if (IsEqual(status, 15, _text + 629112 /* "OLD SEGMENTS" */, 12))
             {
                 //
                 // Old files are searched in backward order. Segments, when
@@ -2684,7 +2684,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                    _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                     *handle = handle_value;
                     *nbt = nbt_value;
                     return;
@@ -2699,7 +2699,7 @@ public unsafe partial class TSpiceMain
                     //
                     btlfs[bindex - 1] = ftnum[findex - 1];
                     btexp[bindex - 1] = btexp[bindex - 1] + cost;
-                    Assign(status, 15, _text + 629016 /* "CHECK LIST" */, 10);
+                    Assign(status, 15, _text + 629040 /* "CHECK LIST" */, 10);
                 }
                 else
                 {
@@ -2708,7 +2708,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                        _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                         *handle = handle_value;
                         *nbt = nbt_value;
                         return;
@@ -2716,15 +2716,15 @@ public unsafe partial class TSpiceMain
 
                     if ((icd[0] == body_value) && (dcd[0] <= dcd[1]))
                     {
-                        Assign(doing, 15, _text + 629088 /* "OLD SEGMENTS" */, 12);
-                        Assign(urgent, 15, _text + 629104 /* "ADD TO END" */, 10);
-                        Assign(status, 15, _text + 629080 /* "SUSPEND" */, 7);
+                        Assign(doing, 15, _text + 629112 /* "OLD SEGMENTS" */, 12);
+                        Assign(urgent, 15, _text + 629128 /* "ADD TO END" */, 10);
+                        Assign(status, 15, _text + 629104 /* "SUSPEND" */, 7);
                     }
 
                     cost = cost + 1;
                 }
             }
-            else if (IsEqual(status, 15, _text + 629016 /* "CHECK LIST" */, 10))
+            else if (IsEqual(status, 15, _text + 629040 /* "CHECK LIST" */, 10))
             {
                 //
                 // If we haven't reset the status, we'll return for another
@@ -2794,7 +2794,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.MOVED(descr, Arg(&_i1, dscsiz), &btprvd[bindex * 5 - 5]);
                         btchkp[bindex - 1] = 1;
 
-                        _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                        _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                         *handle = handle_value;
                         *nbt = nbt_value;
                         return;
@@ -2816,14 +2816,14 @@ public unsafe partial class TSpiceMain
                 //
                 if (btlfs[bindex - 1] > ftnum[0])
                 {
-                    Assign(status, 15, _text + 629032 /* "OLD FILES" */, 9);
+                    Assign(status, 15, _text + 629056 /* "OLD FILES" */, 9);
                 }
                 else
                 {
-                    Assign(status, 15, _text + 628984 /* "HOPELESS" */, 8);
+                    Assign(status, 15, _text + 629008 /* "HOPELESS" */, 8);
                 }
             }
-            else if (IsEqual(status, 15, _text + 629120 /* "MAKE ROOM" */, 9))
+            else if (IsEqual(status, 15, _text + 629144 /* "MAKE ROOM" */, 9))
             {
                 //
                 // When adding a segment to a full segment table, one of
@@ -2890,13 +2890,13 @@ public unsafe partial class TSpiceMain
                     // depends on the task that was suspended before entering
                     // 'MAKE ROOM'.
                     //
-                    if (IsEqual(stack + (top - 1) * 15, 15, _text + 629104 /* "ADD TO END" */, 10))
+                    if (IsEqual(stack + (top - 1) * 15, 15, _text + 629128 /* "ADD TO END" */, 10))
                     {
                         //
                         // There's nothing left to do but search the remaining
                         // files and segments without buffering them.
                         //
-                        Assign(status, 15, _text + 629192 /* "SEARCH W/O BUFF" */, 15);
+                        Assign(status, 15, _text + 629216 /* "SEARCH W/O BUFF" */, 15);
                     }
                     else
                     {
@@ -2930,7 +2930,7 @@ public unsafe partial class TSpiceMain
                         btexp[bindex - 1] = 0;
                         bthfs[bindex - 1] = ftnum[nft_value - 1];
                         btlfs[bindex - 1] = ftnum[nft_value - 1] + 1;
-                        Assign(status, 15, _text + 629032 /* "OLD FILES" */, 9);
+                        Assign(status, 15, _text + 629056 /* "OLD FILES" */, 9);
                         top = 0;
                     }
                 }
@@ -2982,10 +2982,10 @@ public unsafe partial class TSpiceMain
                     // One less body now.
                     //
                     nbt_value = nbt_value - 1;
-                    Assign(status, 15, _text + 629160 /* "RESUME" */, 6);
+                    Assign(status, 15, _text + 629184 /* "RESUME" */, 6);
                 }
             }
-            else if (IsEqual(status, 15, _text + 629064 /* "ADD TO FRONT" */, 12))
+            else if (IsEqual(status, 15, _text + 629088 /* "ADD TO FRONT" */, 12))
             {
                 //
                 // Either we made room by freeing a non-empty segment list,
@@ -3009,9 +3009,9 @@ public unsafe partial class TSpiceMain
                     // There's no room left in the segment pool.  We must make
                     // room before continuing.
                     //
-                    Assign(doing, 15, _text + 629064 /* "ADD TO FRONT" */, 12);
-                    Assign(urgent, 15, _text + 629120 /* "MAKE ROOM" */, 9);
-                    Assign(status, 15, _text + 629080 /* "SUSPEND" */, 7);
+                    Assign(doing, 15, _text + 629088 /* "ADD TO FRONT" */, 12);
+                    Assign(urgent, 15, _text + 629144 /* "MAKE ROOM" */, 9);
+                    Assign(status, 15, _text + 629104 /* "SUSPEND" */, 7);
                 }
                 else
                 {
@@ -3027,7 +3027,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                        _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                         *handle = handle_value;
                         *nbt = nbt_value;
                         return;
@@ -3040,10 +3040,10 @@ public unsafe partial class TSpiceMain
                     _SpiceLib.LNKILB(&@new, &btbeg[bindex - 1], stpool);
                     btbeg[bindex - 1] = @new;
 
-                    Assign(status, 15, _text + 629160 /* "RESUME" */, 6);
+                    Assign(status, 15, _text + 629184 /* "RESUME" */, 6);
                 }
             }
-            else if (IsEqual(status, 15, _text + 629104 /* "ADD TO END" */, 10))
+            else if (IsEqual(status, 15, _text + 629128 /* "ADD TO END" */, 10))
             {
                 //
                 // The current segment information should be linked in at
@@ -3058,9 +3058,9 @@ public unsafe partial class TSpiceMain
                     // There's no room left in the segment pool.  We must make
                     // room before continuing.
                     //
-                    Assign(doing, 15, _text + 629104 /* "ADD TO END" */, 10);
-                    Assign(urgent, 15, _text + 629120 /* "MAKE ROOM" */, 9);
-                    Assign(status, 15, _text + 629080 /* "SUSPEND" */, 7);
+                    Assign(doing, 15, _text + 629128 /* "ADD TO END" */, 10);
+                    Assign(urgent, 15, _text + 629144 /* "MAKE ROOM" */, 9);
+                    Assign(status, 15, _text + 629104 /* "SUSPEND" */, 7);
                 }
                 else
                 {
@@ -3075,7 +3075,7 @@ public unsafe partial class TSpiceMain
 
                     if (_SpiceLib.FAILED())
                     {
-                        _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                        _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                         *handle = handle_value;
                         *nbt = nbt_value;
                         return;
@@ -3097,10 +3097,10 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.LNKILA(&tail, &@new, stpool);
                     }
 
-                    Assign(status, 15, _text + 629160 /* "RESUME" */, 6);
+                    Assign(status, 15, _text + 629184 /* "RESUME" */, 6);
                 }
             }
-            else if (IsEqual(status, 15, _text + 629192 /* "SEARCH W/O BUFF" */, 15))
+            else if (IsEqual(status, 15, _text + 629216 /* "SEARCH W/O BUFF" */, 15))
             {
                 //
                 // When the segment table is completely full, continue
@@ -3235,7 +3235,7 @@ public unsafe partial class TSpiceMain
                             tail = _SpiceLib.LNKTL(&crflbg, stpool);
                             _SpiceLib.LNKFSL(&p, &tail, stpool);
 
-                            _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                            _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                             *handle = handle_value;
                             *nbt = nbt_value;
                             return;
@@ -3281,7 +3281,7 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                            _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                             *handle = handle_value;
                             *nbt = nbt_value;
                             return;
@@ -3318,7 +3318,7 @@ public unsafe partial class TSpiceMain
 
                                 if (_SpiceLib.FAILED())
                                 {
-                                    _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                                    _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                                     *handle = handle_value;
                                     *nbt = nbt_value;
                                     return;
@@ -3348,7 +3348,7 @@ public unsafe partial class TSpiceMain
                                 //
                                 btexp[bindex - 1] = btexp[bindex - 1] + btruex[bindex - 1];
 
-                                _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                                _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                                 *handle = handle_value;
                                 *nbt = nbt_value;
                                 return;
@@ -3359,7 +3359,7 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                            _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                             *handle = handle_value;
                             *nbt = nbt_value;
                             return;
@@ -3378,7 +3378,7 @@ public unsafe partial class TSpiceMain
 
                         if (_SpiceLib.FAILED())
                         {
-                            _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+                            _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
                             *handle = handle_value;
                             *nbt = nbt_value;
                             return;
@@ -3390,9 +3390,9 @@ public unsafe partial class TSpiceMain
                 // If you get to here, sorry.
                 //
                 btruex[bindex - 1] = 0;
-                Assign(status, 15, _text + 628984 /* "HOPELESS" */, 8);
+                Assign(status, 15, _text + 629008 /* "HOPELESS" */, 8);
             }
-            else if (IsEqual(status, 15, _text + 629080 /* "SUSPEND" */, 7))
+            else if (IsEqual(status, 15, _text + 629104 /* "SUSPEND" */, 7))
             {
                 //
                 // When a task is suspended, the current activity is placed on
@@ -3404,7 +3404,7 @@ public unsafe partial class TSpiceMain
                 Assign(stack + (top - 1) * 15, 15, doing, 15);
                 Assign(status, 15, urgent, 15);
             }
-            else if (IsEqual(status, 15, _text + 629160 /* "RESUME" */, 6))
+            else if (IsEqual(status, 15, _text + 629184 /* "RESUME" */, 6))
             {
                 //
                 // Pop the status stack.
@@ -3425,7 +3425,7 @@ public unsafe partial class TSpiceMain
             btruex[bindex - 1] = 0;
         }
 
-        _SpiceLib.CHKOUT(_text + 634400 /* "T_SSFS" */, 6);
+        _SpiceLib.CHKOUT(_text + 634424 /* "T_SSFS" */, 6);
         *handle = handle_value;
         *nbt = nbt_value;
         return;

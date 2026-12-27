@@ -206,9 +206,9 @@ public unsafe partial class TestUtil
             return;
         }
 
-        _io.WriteFormatted(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
-        _io.Write(nv);
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
+        _writer1.Write(nv);
+        iostat = _writer1.End();
 
         if (iostat != 0)
         {
@@ -224,13 +224,13 @@ public unsafe partial class TestUtil
         {
             j = 3 * (i - 1);
 
-            _io.WriteFormatted(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I11,3E26.17)"u8);
-            _io.Write(i);
+            var _writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I11,3E26.17)"u8);
+            _writer2.Write(i);
             for (k = 1; k <= 3; k += 1)
             {
-                _io.Write(v1[j + k + 5]);
+                _writer2.Write(v1[j + k + 5]);
             }
-            iostat = _io.EndWrite();
+            iostat = _writer2.End();
 
             if (iostat != 0)
             {
@@ -243,9 +243,9 @@ public unsafe partial class TestUtil
             }
         }
 
-        _io.WriteFormatted(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
-        _io.Write(np);
-        iostat = _io.EndWrite();
+        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
+        _writer3.Write(np);
+        iostat = _writer3.End();
 
         if (iostat != 0)
         {
@@ -261,13 +261,13 @@ public unsafe partial class TestUtil
         {
             j = 3 * (i - 1);
 
-            _io.WriteFormatted(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,4I10)"u8);
-            _io.Write(i);
+            var _writer4 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,4I10)"u8);
+            _writer4.Write(i);
             for (k = 1; k <= 3; k += 1)
             {
-                _io.Write(p1[j + k + 5]);
+                _writer4.Write(p1[j + k + 5]);
             }
-            iostat = _io.EndWrite();
+            iostat = _writer4.End();
 
             if (iostat != 0)
             {

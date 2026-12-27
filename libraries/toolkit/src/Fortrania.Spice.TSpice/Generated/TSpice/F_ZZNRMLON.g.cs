@@ -182,7 +182,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 545808 /* "F_ZZNRMLON" */, 10);
+        _TestUtil.TOPEN(_text + 545832 /* "F_ZZNRMLON" */, 10);
 
         // ***********************************************************************
         //
@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545824 /* "INMIN = INMAX + <small>  < 0; ATOL = 0" */, 38);
+        _TestUtil.TCASE(_text + 545848 /* "INMIN = INMAX + <small>  < 0; ATOL = 0" */, 38);
 
         *small = 1E-14;
 
@@ -212,13 +212,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545880 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL = 0" */, 41);
+        _TestUtil.TCASE(_text + 545904 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL = 0" */, 41);
 
         *atol = 0.0;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -235,13 +235,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545928 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL > 0" */, 41);
+        _TestUtil.TCASE(_text + 545952 /* "-2 pi < INMIN < INMAX < -1.5 pi; ATOL > 0" */, 41);
 
         *atol = 1E-13;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -258,13 +258,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 545976 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL = 0" */, 38);
+        _TestUtil.TCASE(_text + 546000 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL = 0" */, 38);
 
         *atol = 0.0;
         *inmin = 1.6 * _SpiceLib.PI();
@@ -281,13 +281,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546016 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL > 0" */, 38);
+        _TestUtil.TCASE(_text + 546040 /* "1.5 pi < INMIN, INMAX < 2 pi; ATOL > 0" */, 38);
 
         *atol = 0.0;
         *inmin = 1.6 * _SpiceLib.PI();
@@ -304,13 +304,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546056 /* "1.5 pi < INMIN = INMAX - <small>  < 2 pi; ATOL = 0" */, 50);
+        _TestUtil.TCASE(_text + 546080 /* "1.5 pi < INMIN = INMAX - <small>  < 2 pi; ATOL = 0" */, 50);
 
         *small = 1E-14;
 
@@ -329,13 +329,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546112 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
+        _TestUtil.TCASE(_text + 546136 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
 
         //
         // The upper bound exceeds the lower bound by less than
@@ -357,13 +357,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546176 /* "0 < INMIN < INMAX < INMIN + ATOL < 1.5 pi; ATOL > 0" */, 51);
+        _TestUtil.TCASE(_text + 546200 /* "0 < INMIN < INMAX < INMIN + ATOL < 1.5 pi; ATOL > 0" */, 51);
 
         //
         // The upper bound exceeds the lower bound by less than
@@ -385,13 +385,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546112 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
+        _TestUtil.TCASE(_text + 546136 /* "-2 pi < INMIN < INMAX < INMIN + ATOL < -1.5 pi; ATOL > 0" */, 56);
 
         //
         // The upper bound exceeds the lower bound by a little more than
@@ -412,13 +412,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 1192 /* "=" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 1192 /* "=" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546232 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL = 0" */, 55);
+        _TestUtil.TCASE(_text + 546256 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL = 0" */, 55);
 
         //
         // The bounds are out of order. The magnitude of the difference
@@ -439,13 +439,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546288 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
+        _TestUtil.TCASE(_text + 546312 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
 
         //
         // The bounds are out of order. The upper bound is negative. The
@@ -467,13 +467,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546344 /* "INMAX < INMIN; INMAX > 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
+        _TestUtil.TCASE(_text + 546368 /* "INMAX < INMIN; INMAX > 0; |INMAX-INMIN| < 2pi; ATOL > 0" */, 55);
 
         //
         // The bounds are out of order. The upper bound is positive. The
@@ -496,13 +496,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546400 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| > 2pi; ATOL = 0." */, 56);
+        _TestUtil.TCASE(_text + 546424 /* "INMAX < INMIN; INMAX < 0; |INMAX-INMIN| > 2pi; ATOL = 0." */, 56);
 
         //
         // This case requires both bounds to be shifted.
@@ -522,13 +522,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546464 /* "INMIN + 2*pi < INMAX; ATOL = 0" */, 30);
+        _TestUtil.TCASE(_text + 546488 /* "INMIN + 2*pi < INMAX; ATOL = 0" */, 30);
 
         //
         // This case requires the upper bound to be shifted.
@@ -548,13 +548,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546496 /* "INMIN + 2*pi + ATOL < INMAX; ATOL > 0" */, 37);
+        _TestUtil.TCASE(_text + 546520 /* "INMIN + 2*pi + ATOL < INMAX; ATOL > 0" */, 37);
 
         //
         // This case requires the upper bound to be shifted.
@@ -574,13 +574,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546536 /* "INMIN + 2*pi < INMAX < INMIN + 2*pi + ATOL; ATOL > 0" */, 52);
+        _TestUtil.TCASE(_text + 546560 /* "INMIN + 2*pi < INMAX < INMIN + 2*pi + ATOL; ATOL > 0" */, 52);
 
         //
         // This case requires the upper bound to be left as is.
@@ -600,13 +600,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546592 /* "-2pi - ATOL < INMIN; ATOL > 0." */, 30);
+        _TestUtil.TCASE(_text + 546616 /* "-2pi - ATOL < INMIN; ATOL > 0." */, 30);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -629,13 +629,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546624 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
+        _TestUtil.TCASE(_text + 546648 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -658,13 +658,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546656 /* "-2pi - ATOL < INMIN; INMAX < INMIN; ATOL > 0." */, 45);
+        _TestUtil.TCASE(_text + 546680 /* "-2pi - ATOL < INMIN; INMAX < INMIN; ATOL > 0." */, 45);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -687,13 +687,13 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546624 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
+        _TestUtil.TCASE(_text + 546648 /* "INMAX < 2pi + ATOL; ATOL > 0." */, 29);
 
         //
         // This is a ridiculously large tolerance, but it is supposed
@@ -716,8 +716,8 @@ public unsafe partial class TSpiceMain
         //
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 545864 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
-        _TestUtil.CHCKSD(_text + 545872 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
+        _TestUtil.CHCKSD(_text + 545888 /* "OUTMIN" */, 6, outmin, _text + 3432 /* "~" */, 1, xomin, tol, ok);
+        _TestUtil.CHCKSD(_text + 545896 /* "OUTMAX" */, 6, outmax, _text + 3432 /* "~" */, 1, xomax, tol, ok);
 
         // ***********************************************************************
         //
@@ -728,7 +728,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546704 /* "Negative tolerance." */, 19);
+        _TestUtil.TCASE(_text + 546728 /* "Negative tolerance." */, 19);
 
         *atol = -1E-13;
         *inmin = -(1.0 * _SpiceLib.PI());
@@ -743,7 +743,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546728 /* "INMIN < -2pi - ATOL" */, 19);
+        _TestUtil.TCASE(_text + 546752 /* "INMIN < -2pi - ATOL" */, 19);
 
         *atol = 1E-13;
         *inmin = -_SpiceLib.TWOPI() - 1.1 * *atol;
@@ -755,7 +755,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546752 /* "INMIN >  2pi + ATOL" */, 19);
+        _TestUtil.TCASE(_text + 546776 /* "INMIN >  2pi + ATOL" */, 19);
 
         *atol = 1E-13;
         *inmin = _SpiceLib.TWOPI() + 1.1 * *atol;
@@ -767,7 +767,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546776 /* "INMAX < -2pi - ATOL" */, 19);
+        _TestUtil.TCASE(_text + 546800 /* "INMAX < -2pi - ATOL" */, 19);
 
         *atol = 1E-13;
         *inmax = -_SpiceLib.TWOPI() - 1.1 * *atol;
@@ -779,7 +779,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546800 /* "INMAX >  2pi + ATOL" */, 19);
+        _TestUtil.TCASE(_text + 546824 /* "INMAX >  2pi + ATOL" */, 19);
 
         *atol = 1E-13;
         *inmax = _SpiceLib.TWOPI() + 1.1 * *atol;
@@ -791,7 +791,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546824 /* "INMIN = INMAX < 0; ATOL = 0" */, 27);
+        _TestUtil.TCASE(_text + 546848 /* "INMIN = INMAX < 0; ATOL = 0" */, 27);
 
         *atol = 0.0;
         *inmin = -(1.7 * _SpiceLib.PI());
@@ -806,7 +806,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 546856 /* "-2 pi < INMIN = INMAX < -1.5 pi; ATOL = 0" */, 41);
+        _TestUtil.TCASE(_text + 546880 /* "-2 pi < INMIN = INMAX < -1.5 pi; ATOL = 0" */, 41);
 
         *atol = 0.0;
         *inmin = -(1.7 * _SpiceLib.PI());

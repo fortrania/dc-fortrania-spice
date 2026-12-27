@@ -309,9 +309,9 @@ public unsafe partial class Support
             // Read the information line to skip it. We already know the
             // architecture and type of the file.
             //
-            _io.ReadFormatted(ProgramUnits.CONVTB.Value, txtlun, "(A)"u8);
-            _io.Read(line, 255);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, "(A)"u8);
+            _reader1.Read(line, 255);
+            iostat = _reader1.End();
 
             if (iostat != 0)
             {
@@ -500,9 +500,9 @@ public unsafe partial class Support
             // So, we need to look out for and deal with each of these
             // possibilities.
             //
-            _io.ReadFormatted(ProgramUnits.CONVTB.Value, txtlun, "(A)"u8);
-            _io.Read(line, 255);
-            iostat = _io.EndRead();
+            var _reader2 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, "(A)"u8);
+            _reader2.Read(line, 255);
+            iostat = _reader2.End();
 
             if (iostat > 0)
             {
@@ -580,9 +580,9 @@ public unsafe partial class Support
 
             while (!(eoc != 0))
             {
-                _io.ReadFormatted(ProgramUnits.CONVTB.Value, txtlun, "(A)"u8);
-                _io.Read(line, 255);
-                iostat = _io.EndRead();
+                var _reader3 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, "(A)"u8);
+                _reader3.Read(line, 255);
+                iostat = _reader3.End();
 
                 if (iostat != 0)
                 {
@@ -608,9 +608,9 @@ public unsafe partial class Support
                 //
                 if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, _text + 3280 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
                 {
-                    _io.WriteFormatted(ProgramUnits.CONVTB.Value, scrlun, "(A)"u8);
-                    _io.Write(line, _SpiceLib.RTRIM(line, 255));
-                    iostat = _io.EndWrite();
+                    var _writer4 = _io.BeginFormattedWrite(ProgramUnits.CONVTB.Value, scrlun, "(A)"u8);
+                    _writer4.Write(line, _SpiceLib.RTRIM(line, 255));
+                    iostat = _writer4.End();
 
                     if (iostat != 0)
                     {

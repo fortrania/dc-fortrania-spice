@@ -220,7 +220,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 583768 /* "F_ZZSEGBOX" */, 10);
+        _TestUtil.TOPEN(_text + 583792 /* "F_ZZSEGBOX" */, 10);
         i_value = *i;
         j_value = *j;
 
@@ -235,7 +235,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 583784 /* "Check bounding sphere for segment using the Latitudinal coordinate system." */, 74);
+        _TestUtil.TCASE(_text + 583808 /* "Check bounding sphere for segment using the Latitudinal coordinate system." */, 74);
         i_value = *i;
         j_value = *j;
 
@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
         *makvtl = 0;
         *usepad = 1;
 
-        Assign(dsks, 255, _text + 583864 /* "zzsegbox_lat.bds" */, 16);
+        Assign(dsks, 255, _text + 583888 /* "zzsegbox_lat.bds" */, 16);
 
         if (_SpiceLib.EXISTS(dsks, 255))
         {
@@ -323,7 +323,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 583888 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 583912 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
@@ -374,7 +374,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 583912 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 583936 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -383,7 +383,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 583920 /* "Check bounding sphere for segment using the Planetodetic coordinate system." */, 75);
+        _TestUtil.TCASE(_text + 583944 /* "Check bounding sphere for segment using the Planetodetic coordinate system." */, 75);
         i_value = *i;
         j_value = *j;
 
@@ -435,7 +435,7 @@ public unsafe partial class TSpiceMain
         *makvtl = 0;
         *usepad = 0;
 
-        Assign(dsks + 1 * 255, 255, _text + 584000 /* "zzsegbox_pdt.bds" */, 16);
+        Assign(dsks + 1 * 255, 255, _text + 584024 /* "zzsegbox_pdt.bds" */, 16);
 
         if (_SpiceLib.EXISTS(dsks + 1 * 255, 255))
         {
@@ -476,7 +476,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 583888 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 583912 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
@@ -527,7 +527,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 583912 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 583936 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -536,7 +536,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 584024 /* "Check bounding sphere for segment using the Rectangular coordinate system." */, 74);
+        _TestUtil.TCASE(_text + 584048 /* "Check bounding sphere for segment using the Rectangular coordinate system." */, 74);
         i_value = *i;
         j_value = *j;
 
@@ -586,7 +586,7 @@ public unsafe partial class TSpiceMain
         *makvtl = 0;
         *usepad = 1;
 
-        Assign(dsks + 2 * 255, 255, _text + 584104 /* "zzsegbox_rec.bds" */, 16);
+        Assign(dsks + 2 * 255, 255, _text + 584128 /* "zzsegbox_rec.bds" */, 16);
 
         if (_SpiceLib.EXISTS(dsks + 2 * 255, 255))
         {
@@ -627,7 +627,7 @@ public unsafe partial class TSpiceMain
 
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKSL(_text + 583888 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 583912 /* "DLA segment found" */, 17, found, Arg(&_i1, 1), ok);
         i_value = *i;
         j_value = *j;
 
@@ -733,7 +733,7 @@ public unsafe partial class TSpiceMain
         j_value = *j;
         *i = i_value;
         *j = j_value;
-        _TestUtil.CHCKAD(_text + 583912 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
+        _TestUtil.CHCKAD(_text + 583936 /* "BOXCTR" */, 6, boxctr, _text + 3584 /* "~~/" */, 3, xctr, Arg(&_i1, 3), tol, ok);
         i_value = *i;
         j_value = *j;
 
@@ -748,7 +748,7 @@ public unsafe partial class TSpiceMain
         //
         *i = i_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 584128 /* "Error: try segment using cylindrical coordinates." */, 49);
+        _TestUtil.TCASE(_text + 584152 /* "Error: try segment using cylindrical coordinates." */, 49);
         i_value = *i;
         j_value = *j;
 

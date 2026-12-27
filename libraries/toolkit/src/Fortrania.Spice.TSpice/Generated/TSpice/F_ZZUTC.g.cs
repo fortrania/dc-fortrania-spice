@@ -111,11 +111,11 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 623304 /* "F_ZZUTC." */, 8);
+        _TestUtil.TOPEN(_text + 623328 /* "F_ZZUTC." */, 8);
 
-        _TestUtil.TCASE(_text + 623320 /* "Positive Hours only." */, 20);
+        _TestUtil.TCASE(_text + 623344 /* "Positive Hours only." */, 20);
 
-        Assign(@string, 80, _text + 623344 /* "Some ::UTC+10 hours" */, 19);
+        Assign(@string, 80, _text + 623368 /* "Some ::UTC+10 hours" */, 19);
         start = 6;
         exphof = 10.0;
         expmof = 0.0;
@@ -126,13 +126,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623384 /* "Negative Hours only." */, 20);
+        _TestUtil.TCASE(_text + 623408 /* "Negative Hours only." */, 20);
 
-        Assign(@string, 80, _text + 623408 /* "Some ::UTC-8 hours" */, 18);
+        Assign(@string, 80, _text + 623432 /* "Some ::UTC-8 hours" */, 18);
         start = 6;
         exphof = -8.0;
         expmof = 0.0;
@@ -143,13 +143,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 6), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623432 /* "Postive Hours and Minutes." */, 26);
+        _TestUtil.TCASE(_text + 623456 /* "Postive Hours and Minutes." */, 26);
 
-        Assign(@string, 80, _text + 623464 /* "An offset of ::UTC+11:17 hours and minutes" */, 42);
+        Assign(@string, 80, _text + 623488 /* "An offset of ::UTC+11:17 hours and minutes" */, 42);
 
         start = 14;
         exphof = 11.0;
@@ -161,13 +161,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623512 /* "Negative Hours and Minutes." */, 27);
+        _TestUtil.TCASE(_text + 623536 /* "Negative Hours and Minutes." */, 27);
 
-        Assign(@string, 80, _text + 623544 /* "An offset of ::UTC-05:33 hours and minutes" */, 42);
+        Assign(@string, 80, _text + 623568 /* "An offset of ::UTC-05:33 hours and minutes" */, 42);
 
         start = 14;
         exphof = -5.0;
@@ -179,13 +179,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623592 /* "Out of range Hours." */, 19);
+        _TestUtil.TCASE(_text + 623616 /* "Out of range Hours." */, 19);
 
-        Assign(@string, 80, _text + 623616 /* "An offset of ::UTC-15:33 hours and minutes" */, 42);
+        Assign(@string, 80, _text + 623640 /* "An offset of ::UTC-15:33 hours and minutes" */, 42);
 
         start = 14;
         exphof = 0.0;
@@ -197,13 +197,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623664 /* "Out of range Minutes." */, 21);
+        _TestUtil.TCASE(_text + 623688 /* "Out of range Minutes." */, 21);
 
-        Assign(@string, 80, _text + 623688 /* "An offset of ::UTC+05:63 hours and minutes" */, 42);
+        Assign(@string, 80, _text + 623712 /* "An offset of ::UTC+05:63 hours and minutes" */, 42);
 
         start = 14;
         exphof = 5.0;
@@ -215,13 +215,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623736 /* "Unparsable Hours." */, 17);
+        _TestUtil.TCASE(_text + 623760 /* "Unparsable Hours." */, 17);
 
-        Assign(@string, 80, _text + 623760 /* "An offset of ::UTC+ONE:33 hours and minutes" */, 43);
+        Assign(@string, 80, _text + 623784 /* "An offset of ::UTC+ONE:33 hours and minutes" */, 43);
 
         start = 14;
         exphof = 0.0;
@@ -233,13 +233,13 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
-        _TestUtil.TCASE(_text + 623808 /* "Unparsable Minutes." */, 19);
+        _TestUtil.TCASE(_text + 623832 /* "Unparsable Minutes." */, 19);
 
-        Assign(@string, 80, _text + 623832 /* "An offset of ::UTC+01:TWELVE hours and minutes" */, 46);
+        Assign(@string, 80, _text + 623856 /* "An offset of ::UTC+01:TWELVE hours and minutes" */, 46);
 
         start = 14;
         exphof = 1.0;
@@ -251,8 +251,8 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKSI_core(_text + 127960 /* "LAST" */, 4, &last, _text + 1192 /* "=" */, 1, &elast, Arg(&_i1, 0), ok);
         _TestUtil._CHCKSI_core(_text + 225768 /* "START" */, 5, &start, _text + 1192 /* "=" */, 1, Arg(&_i1, 14), Arg(&_i2, 0), ok);
-        _TestUtil._CHCKSD_core(_text + 623368 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
-        _TestUtil._CHCKSD_core(_text + 623376 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623392 /* "MOFF" */, 4, &moff, _text + 1192 /* "=" */, 1, &expmof, Arg(&_d1, 0.0), ok);
+        _TestUtil._CHCKSD_core(_text + 623400 /* "HOFF" */, 4, &hoff, _text + 1192 /* "=" */, 1, &exphof, Arg(&_d1, 0.0), ok);
         _TestUtil._CHCKSL_core(_text + 439392 /* "SUCCES" */, 6, &succes, &esucc, ok);
 
         _TestUtil.T_SUCCESS(ok);

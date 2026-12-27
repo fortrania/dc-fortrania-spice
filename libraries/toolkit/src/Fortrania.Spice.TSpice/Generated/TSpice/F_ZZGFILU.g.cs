@@ -229,7 +229,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 520408 /* "F_ZZGFILU" */, 9);
+        _TestUtil.TOPEN(_text + 520432 /* "F_ZZGFILU" */, 9);
 
         _TestUtil.TCASE(_text + 214352 /* "Setup: create and load SPK, PCK, LSK files." */, 43);
 
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520424 /* "ZZGFILDC: No SPK data for observer" */, 34);
+        _TestUtil.TCASE(_text + 520448 /* "ZZGFILDC: No SPK data for observer" */, 34);
 
         Assign(angtyp, 25, _text + 217528 /* "PHASE" */, 5);
 
@@ -542,7 +542,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520464 /* "ZZGFILDC: No SPK data for target" */, 32);
+        _TestUtil.TCASE(_text + 520488 /* "ZZGFILDC: No SPK data for target" */, 32);
 
         Assign(fixref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
 
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520504 /* "ZZGFILDC: No SPK data for illumination source" */, 45);
+        _TestUtil.TCASE(_text + 520528 /* "ZZGFILDC: No SPK data for illumination source" */, 45);
 
         Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
 
@@ -570,7 +570,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520552 /* "ZZGILDC: No PCK orientation data for target." */, 44);
+        _TestUtil.TCASE(_text + 520576 /* "ZZGILDC: No PCK orientation data for target." */, 44);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, _text + 179304 /* "ITRF93" */, 6, abcorr, 5, obsrvr, 36, spoint);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -587,7 +587,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520600 /* "ZZGFILGQ: No SPK data for observer" */, 34);
+        _TestUtil.TCASE(_text + 520624 /* "ZZGFILGQ: No SPK data for observer" */, 34);
 
         Assign(angtyp, 25, _text + 217528 /* "PHASE" */, 5);
 
@@ -601,7 +601,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520640 /* "ZZGFILGQ: No SPK data for target" */, 32);
+        _TestUtil.TCASE(_text + 520664 /* "ZZGFILGQ: No SPK data for target" */, 32);
 
         Assign(fixref, 32, _text + 180072 /* "IAU_GASPRA" */, 10);
 
@@ -615,7 +615,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520680 /* "ZZGFILGQ: No SPK data for illumination source" */, 45);
+        _TestUtil.TCASE(_text + 520704 /* "ZZGFILGQ: No SPK data for illumination source" */, 45);
 
         Assign(fixref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
 
@@ -629,7 +629,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520728 /* "ZZGILGQ: No PCK orientation data for target." */, 44);
+        _TestUtil.TCASE(_text + 520752 /* "ZZGILGQ: No PCK orientation data for target." */, 44);
 
         _SpiceLib.ZZGFILIN(method, 80, angtyp, 25, target, 36, illum, 36, _text + 179304 /* "ITRF93" */, 6, abcorr, 5, obsrvr, 36, spoint);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -646,7 +646,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520776 /* "ZZGFILDC: check slope of phase angle angles for a list of times." */, 64);
+        _TestUtil.TCASE(_text + 520800 /* "ZZGFILDC: check slope of phase angle angles for a list of times." */, 64);
 
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
@@ -696,7 +696,7 @@ public unsafe partial class TSpiceMain
             //
             // WRITE (*,*) XDEC
 
-            Assign(name, 80, _text + 520848 /* "Phase angle decreasing #*" */, 25);
+            Assign(name, 80, _text + 520872 /* "Phase angle decreasing #*" */, 25);
             _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSL_core(name, 80, &isdec, &xdec, ok);
@@ -705,7 +705,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520880 /* "ZZGFILDC: check slope of emission angle angles for a list of times." */, 67);
+        _TestUtil.TCASE(_text + 520904 /* "ZZGFILDC: check slope of emission angle angles for a list of times." */, 67);
 
         //
         // Emission angle:
@@ -744,7 +744,7 @@ public unsafe partial class TSpiceMain
             //
             // WRITE (*,*) XDEC
 
-            Assign(name, 80, _text + 520952 /* "Emission angle decreasing #*" */, 28);
+            Assign(name, 80, _text + 520976 /* "Emission angle decreasing #*" */, 28);
             _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSL_core(name, 80, &isdec, &xdec, ok);
@@ -753,7 +753,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 520984 /* "ZZGFILDC: check slope of incidence angle angles for a list of times." */, 68);
+        _TestUtil.TCASE(_text + 521008 /* "ZZGFILDC: check slope of incidence angle angles for a list of times." */, 68);
 
         //
         // Emission angle:
@@ -792,7 +792,7 @@ public unsafe partial class TSpiceMain
             //
             // WRITE (*,*) XDEC
 
-            Assign(name, 80, _text + 521056 /* "Incidence angle decreasing #*" */, 29);
+            Assign(name, 80, _text + 521080 /* "Incidence angle decreasing #*" */, 29);
             _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSL_core(name, 80, &isdec, &xdec, ok);
@@ -801,7 +801,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521088 /* "ZZGFILGQ: get illumination incidence angles for a list of times." */, 64);
+        _TestUtil.TCASE(_text + 521112 /* "ZZGFILGQ: get illumination incidence angles for a list of times." */, 64);
 
         Assign(method, 80, _text + 218264 /* "Ellipsoid" */, 9);
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ILLUMG(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, &trgepc, srfvec, &phase, &incdnc, &emissn);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 521160 /* "Illum incidence (*)" */, 19);
+            Assign(name, 80, _text + 521184 /* "Illum incidence (*)" */, 19);
             _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSD_core(name, 80, &angle, _text + 3440 /* "~/" */, 2, &incdnc, Arg(&_d1, angtol), ok);
@@ -843,7 +843,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521184 /* "ZZGFILGQ: get emission angles for a list of times." */, 50);
+        _TestUtil.TCASE(_text + 521208 /* "ZZGFILGQ: get emission angles for a list of times." */, 50);
 
         //
         // Illumination incidence angle:
@@ -865,7 +865,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ILLUMG(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, &trgepc, srfvec, &phase, &incdnc, &emissn);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 521240 /* "Emission angle #*" */, 17);
+            Assign(name, 80, _text + 521264 /* "Emission angle #*" */, 17);
             _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSD_core(name, 80, &angle, _text + 3440 /* "~/" */, 2, &emissn, Arg(&_d1, angtol), ok);
@@ -874,7 +874,7 @@ public unsafe partial class TSpiceMain
         //
         // ---- Case -------------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 521264 /* "ZZGFILGQ: get phase angles for a list of times." */, 47);
+        _TestUtil.TCASE(_text + 521288 /* "ZZGFILGQ: get phase angles for a list of times." */, 47);
 
         //
         // Phase angle:
@@ -896,7 +896,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.ILLUMG(method, 80, target, 36, illum, 36, &et, fixref, 32, abcorr, 5, obsrvr, 36, spoint, &trgepc, srfvec, &phase, &incdnc, &emissn);
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-            Assign(name, 80, _text + 521312 /* "Phase angle #*" */, 14);
+            Assign(name, 80, _text + 521336 /* "Phase angle #*" */, 14);
             _SpiceLib.REPMI(name, 80, _text + 84000 /* "*" */, 1, &i, name, 80);
 
             _TestUtil._CHCKSD_core(name, 80, &angle, _text + 3440 /* "~/" */, 2, &phase, Arg(&_d1, angtol), ok);

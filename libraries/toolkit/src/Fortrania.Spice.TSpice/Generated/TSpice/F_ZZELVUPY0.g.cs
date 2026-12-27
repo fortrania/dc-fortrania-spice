@@ -136,7 +136,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 507760 /* "F_ZZELVUPY0" */, 11);
+        _TestUtil.TOPEN(_text + 507784 /* "F_ZZELVUPY0" */, 11);
 
         //
         // Test all ellipse/FOV combinations.
@@ -277,7 +277,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507776 /* "Combo = #; geometric case = ellipse in FOV." */, 43);
+                    Assign(title, 255, _text + 507800 /* "Combo = #; geometric case = ellipse in FOV." */, 43);
 
                     _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -300,7 +300,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507824 /* "Combo = #; geometric case = ellipse is not contained in FOV but contains center of FOV." */, 87);
+                    Assign(title, 255, _text + 507848 /* "Combo = #; geometric case = ellipse is not contained in FOV but contains center of FOV." */, 87);
 
                     _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -338,7 +338,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507912 /* "Combo = #; geometric case = ellipse is chopped by FOV." */, 54);
+                    Assign(title, 255, _text + 507936 /* "Combo = #; geometric case = ellipse is chopped by FOV." */, 54);
 
                     _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -382,7 +382,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 507968 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are disjoint." */, 75);
+                    Assign(title, 255, _text + 507992 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are disjoint." */, 75);
 
                     _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -409,7 +409,7 @@ public unsafe partial class TSpiceMain
                     //
                     // --- Case: ------------------------------------------------------
                     //
-                    Assign(title, 255, _text + 508048 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are not disjoint, but there is no intersection." */, 109);
+                    Assign(title, 255, _text + 508072 /* "Combo = #; geometric case = bounding cones of ellipse and FOV are not disjoint, but there is no intersection." */, 109);
 
                     _SpiceLib.REPMI(title, 255, _text + 1000 /* "#" */, 1, &i, title, 255);
                     _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -490,14 +490,14 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.5), Arg(&_d3, 0.0), sminor);
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), center);
 
-        _TestUtil.TCASE(_text + 508160 /* "Axis is the zero vector." */, 24);
+        _TestUtil.TCASE(_text + 508184 /* "Axis is the zero vector." */, 24);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), axis);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508192 /* "Second and third boundary vectors are the same." */, 47);
+        _TestUtil.TCASE(_text + 508216 /* "Second and third boundary vectors are the same." */, 47);
 
         //
         // Restore the orginal axis vector.
@@ -507,16 +507,16 @@ public unsafe partial class TSpiceMain
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, 1.0), Arg(&_d3, -1.0), &fov[6]);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 508240 /* "SPICE(INVALIDFOV)" */, 17, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 508264 /* "SPICE(INVALIDFOV)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508264 /* "Third boundary vector is the zero vector." */, 41);
+        _TestUtil.TCASE(_text + 508288 /* "Third boundary vector is the zero vector." */, 41);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 0.0), &fov[6]);
 
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508312 /* "Ellipse generating vectors are linearly dependent.  The semi-minor axis is therefore zero." */, 90);
+        _TestUtil.TCASE(_text + 508336 /* "Ellipse generating vectors are linearly dependent.  The semi-minor axis is therefore zero." */, 90);
 
         n = 4;
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
@@ -533,7 +533,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZELVUPY(ellips, vertex, axis, &n, fov, &found);
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
-        _TestUtil.TCASE(_text + 508408 /* "Ellipse semi-minor axis is zero." */, 32);
+        _TestUtil.TCASE(_text + 508432 /* "Ellipse semi-minor axis is zero." */, 32);
 
         n = 4;
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);
@@ -551,7 +551,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 167424 /* "SPICE(ZEROVECTOR)" */, 17, ok);
 
         //
-        _TestUtil.TCASE(_text + 508448 /* "Ellipse semi-axes are both zero." */, 32);
+        _TestUtil.TCASE(_text + 508472 /* "Ellipse semi-axes are both zero." */, 32);
 
         n = 4;
         _SpiceLib.VPACK(Arg(&_d1, -1.0), Arg(&_d2, -1.0), Arg(&_d3, -1.0), &fov[0]);

@@ -321,10 +321,10 @@ public unsafe partial class SpiceLib
         // Read ID word string followed by NINTS integers from the first
         // record of the file.
         //
-        _io.ReadUnformatted(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
-        _io.Get(idword, 8, 1);
-        _io.Get(intarr, 80, 4);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
+        _reader1.Read(idword, 8, 1);
+        _reader1.Read(intarr, 80, 4);
+        iostat = _reader1.End();
 
         if (iostat == 0)
         {
@@ -390,10 +390,10 @@ public unsafe partial class SpiceLib
                     //
                     // Read the first record as characters and do translation.
                     //
-                    _io.ReadUnformatted(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
-                    _io.Get(idword, 8, 1);
-                    _io.Get(strbuf, 80, 1);
-                    iostat = _io.EndRead();
+                    var _reader2 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: 1);
+                    _reader2.Read(idword, 8, 1);
+                    _reader2.Read(strbuf, 80, 1);
+                    iostat = _reader2.End();
 
                     _ZZXLATEI_core(&bff, strbuf, 80, Arg(&_i1, nints), intarr);
 
@@ -418,9 +418,9 @@ public unsafe partial class SpiceLib
                 // record without regard to the file's binary format and,
                 // if successful, add them to the total.
                 //
-                _io.ReadUnformatted(ProgramUnits.ZZDDHMNM.Value, unit_value, record: intarr[17]);
-                _io.Get(intarr, 80, 4);
-                iostat = _io.EndRead();
+                var _reader3 = _io.BeginUnformattedRead(ProgramUnits.ZZDDHMNM.Value, unit_value, record: intarr[17]);
+                _reader3.Read(intarr, 80, 4);
+                iostat = _reader3.End();
 
                 if (iostat == 0)
                 {

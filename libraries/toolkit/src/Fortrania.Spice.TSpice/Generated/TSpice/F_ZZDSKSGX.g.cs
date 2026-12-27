@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 503472 /* "F_ZZDSKSGX" */, 10);
+        _TestUtil.TOPEN(_text + 503496 /* "F_ZZDSKSGX" */, 10);
 
         // **********************************************************************
         //
@@ -206,12 +206,12 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503488 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
+        _TestUtil.TCASE(_text + 503512 /* "Set-up: create tessellated ellipsoid DSK." */, 41);
 
         //
         // Create, load, and discard generic test PCK.
         //
-        _TestUtil.TSTPCK(_text + 503536 /* PCK0 = "zzdsksgx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 503560 /* PCK0 = "zzdsksgx.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -225,27 +225,27 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        if (_SpiceLib.EXISTS(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, frname, 32, nlon, nlat, _text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503568 /* "Mars segment: check intercept." */, 30);
+        _TestUtil.TCASE(_text + 503592 /* "Mars segment: check intercept." */, 30);
 
-        _SpiceLib.DASOPR(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14, handle);
+        _SpiceLib.DASOPR(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14, handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DLABFS(handle, dladsc, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503600 /* "Descr FOUND" */, 11, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 503624 /* "Descr FOUND" */, 11, found, Arg(&_i1, 1), ok);
 
         _SpiceLib.DSKGD(handle, dladsc, dskdsc);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -260,7 +260,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZDSKSGX(handle, dladsc, dtype, et, vertex, raydir, xpt, dc, ic, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503616 /* "xpt FOUND" */, 9, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 503640 /* "xpt FOUND" */, 9, found, Arg(&_i1, 1), ok);
 
         //
         // Compare results to those from DSKX02.
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DSKX02(handle, dladsc, vertex, raydir, plid, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503632 /* "xxpt FOUND" */, 10, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 503656 /* "xxpt FOUND" */, 10, found, Arg(&_i1, 1), ok);
 
         //
         // We expect an exact match for the intercept.
@@ -284,7 +284,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503648 /* "Mars segment: non-intercept case." */, 33);
+        _TestUtil.TCASE(_text + 503672 /* "Mars segment: non-intercept case." */, 33);
 
         //
         // Just point the ray away from the target.
@@ -292,7 +292,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZDSKSGX(handle, dladsc, dtype, et, vertex, vertex, xpt, dc, ic, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 503616 /* "xpt FOUND" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 503640 /* "xpt FOUND" */, 9, found, Arg(&_i1, 0), ok);
 
         // **********************************************************************
         //
@@ -303,7 +303,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 503688 /* "Invalid file handle" */, 19);
+        _TestUtil.TCASE(_text + 503712 /* "Invalid file handle" */, 19);
 
         _SpiceLib.ZZDSKSGX(Arg(&_i1, *handle + 1), dladsc, dtype, et, vertex, raydir, xpt, dc, ic, found);
         _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 104752 /* "SPICE(INVALIDHANDLE)" */, 20, ok);
@@ -314,7 +314,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.TCASE(_text + 109504 /* "Bad data type" */, 13);
 
         _SpiceLib.ZZDSKSGX(Arg(&_i1, *handle + 1), dladsc, Arg(&_i2, -1), et, vertex, raydir, xpt, dc, ic, found);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 503712 /* "SPICE(TYPENOTSUPPORTED)" */, 23, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 503736 /* "SPICE(TYPENOTSUPPORTED)" */, 23, ok);
 
         //
         // --- Case: ------------------------------------------------------
@@ -327,7 +327,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DASCLS(handle);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 503552 /* DSK0 = "zzdsksgx_0.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 503576 /* DSK0 = "zzdsksgx_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //

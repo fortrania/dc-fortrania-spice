@@ -431,9 +431,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.ReadUnformatted(ProgramUnits.DAFB2T.Value, daflun, record: 1);
-        _io.Get(idword, 8, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.DAFB2T.Value, daflun, record: 1);
+        _reader1.Read(idword, 8, 1);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {
@@ -458,9 +458,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-        _io.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer2 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        _writer2.Write(Concat(_s1, 10).Add(_text + 480 /* "'" */, 1).Add(idword, 8).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer2.End();
 
         if (iostat != 0)
         {
@@ -474,9 +474,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-        _io.Write(nd);
-        iostat = _io.EndWrite();
+        var _writer3 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        _writer3.Write(nd);
+        iostat = _writer3.End();
 
         if (iostat != 0)
         {
@@ -490,9 +490,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-        _io.Write(ni);
-        iostat = _io.EndWrite();
+        var _writer4 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        _writer4.Write(ni);
+        iostat = _writer4.End();
 
         if (iostat != 0)
         {
@@ -506,9 +506,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-        _io.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer5 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        _writer5.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer5.End();
 
         if (iostat != 0)
         {
@@ -556,9 +556,9 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-            _io.Write(_text + 22072 /* "1" */, 1);
-            iostat = _io.EndWrite();
+            var _writer6 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            _writer6.Write(_text + 22072 /* "1" */, 1);
+            iostat = _writer6.End();
 
             if (iostat != 0)
             {
@@ -572,9 +572,9 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-            _io.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, isize).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-            iostat = _io.EndWrite();
+            var _writer7 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            _writer7.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, isize).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+            iostat = _writer7.End();
 
             if (iostat != 0)
             {
@@ -588,13 +588,13 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
+            var _writer8 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
             int _last1 = nd;
             for (i = 1; i <= _last1; i += 1)
             {
-                _io.Write(dc[i - 1]);
+                _writer8.Write(dc[i - 1]);
             }
-            iostat = _io.EndWrite();
+            iostat = _writer8.End();
 
             if (iostat != 0)
             {
@@ -608,13 +608,13 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
+            var _writer9 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
             int _last2 = ni - 2;
             for (i = 1; i <= _last2; i += 1)
             {
-                _io.Write(ic[i - 1]);
+                _writer9.Write(ic[i - 1]);
             }
-            iostat = _io.EndWrite();
+            iostat = _writer9.End();
 
             if (iostat != 0)
             {
@@ -644,9 +644,9 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-                _io.Write(csize);
-                iostat = _io.EndWrite();
+                var _writer10 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+                _writer10.Write(csize);
+                iostat = _writer10.End();
 
                 if (iostat != 0)
                 {
@@ -660,13 +660,13 @@ public unsafe partial class SpiceLib
                     return;
                 }
 
-                _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
+                var _writer11 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
                 int _last3 = csize;
                 for (i = 1; i <= _last3; i += 1)
                 {
-                    _io.Write(buffer[i - 1]);
+                    _writer11.Write(buffer[i - 1]);
                 }
-                iostat = _io.EndWrite();
+                iostat = _writer11.End();
 
                 if (iostat != 0)
                 {
@@ -683,9 +683,9 @@ public unsafe partial class SpiceLib
                 begin = begin + bsize;
             }
 
-            _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-            _io.Write(_text + 22080 /* "0" */, 1);
-            iostat = _io.EndWrite();
+            var _writer12 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            _writer12.Write(_text + 22080 /* "0" */, 1);
+            iostat = _writer12.End();
 
             if (iostat != 0)
             {
@@ -699,9 +699,9 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-            _io.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, isize).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-            iostat = _io.EndWrite();
+            var _writer13 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+            _writer13.Write(Concat(_s1, 1002).Add(_text + 480 /* "'" */, 1).Add(name, isize).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+            iostat = _writer13.End();
 
             if (iostat != 0)
             {
@@ -728,9 +728,9 @@ public unsafe partial class SpiceLib
         // A final '0' indicates that no arrays remain. The first shall be
         // last: the internal file name brings up the rear.
         //
-        _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-        _io.Write(_text + 22080 /* "0" */, 1);
-        iostat = _io.EndWrite();
+        var _writer14 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        _writer14.Write(_text + 22080 /* "0" */, 1);
+        iostat = _writer14.End();
 
         if (iostat != 0)
         {
@@ -744,9 +744,9 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _io.WriteList(ProgramUnits.DAFB2T.Value, text_value);
-        _io.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
-        iostat = _io.EndWrite();
+        var _writer15 = _io.BeginListWrite(ProgramUnits.DAFB2T.Value, text_value);
+        _writer15.Write(Concat(_s1, 62).Add(_text + 480 /* "'" */, 1).Add(ifname, 60).Add(_text + 480 /* "'" */, 1).End(&_i1), _i1);
+        iostat = _writer15.End();
 
         if (iostat != 0)
         {

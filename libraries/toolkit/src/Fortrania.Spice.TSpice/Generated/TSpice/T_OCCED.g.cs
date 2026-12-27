@@ -503,7 +503,7 @@ public unsafe partial class TSpiceMain
             return t_occed;
         }
 
-        _SpiceLib.CHKIN(_text + 554192 /* "T_OCCED" */, 7);
+        _SpiceLib.CHKIN(_text + 554216 /* "T_OCCED" */, 7);
 
         //
         // Extract the radii of the targets from the semi-axis vectors.
@@ -532,11 +532,11 @@ public unsafe partial class TSpiceMain
         //
         if ((minrad[0] <= 0.0) || (minrad[1] <= 0.0))
         {
-            _SpiceLib.SETMSG(_text + 633384 /* "Minimum radii of bodies 1 and 2 are #, #. Target radii must be positive." */, 72);
+            _SpiceLib.SETMSG(_text + 633408 /* "Minimum radii of bodies 1 and 2 are #, #. Target radii must be positive." */, 72);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &minrad[0]);
             _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &minrad[1]);
             _SpiceLib.SIGERR(_text + 6040 /* "SPICE(BADAXISLENGTH)" */, 20);
-            _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -555,10 +555,10 @@ public unsafe partial class TSpiceMain
 
             if (dist[i - 1] == 0.0)
             {
-                _SpiceLib.SETMSG(_text + 633464 /* "Center of object # coincides with the viewing point." */, 52);
+                _SpiceLib.SETMSG(_text + 633488 /* "Center of object # coincides with the viewing point." */, 52);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
-                _SpiceLib.SIGERR(_text + 553992 /* "SPICE(NOTDISJOINT)" */, 18);
-                _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+                _SpiceLib.SIGERR(_text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
+                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
         }
@@ -572,11 +572,11 @@ public unsafe partial class TSpiceMain
         {
             if (!_SpiceLib.ISROT(&rmat[i * 9 - 9], Arg(&_d1, ntol), Arg(&_d2, dtol)))
             {
-                _SpiceLib.SETMSG(_text + 633520 /* "Matrix derived by unitizing columns of semi-axis matrix SEMAX# is not a rotation matrix.  The determinant of this matrix is #." */, 126);
+                _SpiceLib.SETMSG(_text + 633544 /* "Matrix derived by unitizing columns of semi-axis matrix SEMAX# is not a rotation matrix.  The determinant of this matrix is #." */, 126);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
                 _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, Arg(&_d1, _SpiceLib.DET(&rmat[i * 9 - 9])));
                 _SpiceLib.SIGERR(_text + 177744 /* "SPICE(NOTAROTATION)" */, 19);
-                _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
         }
@@ -593,9 +593,9 @@ public unsafe partial class TSpiceMain
         //
         if (ttdist <= (minrad[0] + minrad[1]))
         {
-            _SpiceLib.SETMSG(_text + 633648 /* "Targets must be non-intersecting, but  spheres inscribed in the targets intersect." */, 82);
-            _SpiceLib.SIGERR(_text + 553992 /* "SPICE(NOTDISJOINT)" */, 18);
-            _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+            _SpiceLib.SETMSG(_text + 633672 /* "Targets must be non-intersecting, but  spheres inscribed in the targets intersect." */, 82);
+            _SpiceLib.SIGERR(_text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
+            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -620,11 +620,11 @@ public unsafe partial class TSpiceMain
 
             if (level < 1.0)
             {
-                _SpiceLib.SETMSG(_text + 633736 /* "Viewpoint is inside target #; level surface parameter = #." */, 58);
+                _SpiceLib.SETMSG(_text + 633760 /* "Viewpoint is inside target #; level surface parameter = #." */, 58);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
                 _SpiceLib.ERRDP(_text + 1000 /* "#" */, 1, &level);
-                _SpiceLib.SIGERR(_text + 553992 /* "SPICE(NOTDISJOINT)" */, 18);
-                _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+                _SpiceLib.SIGERR(_text + 554016 /* "SPICE(NOTDISJOINT)" */, 18);
+                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
         }
@@ -652,7 +652,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.FAILED())
                 {
-                    _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+                    _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
                     return t_occed;
                 }
             }
@@ -877,11 +877,11 @@ public unsafe partial class TSpiceMain
         // limb of the small ellipsoid.  The output MINPT is the limb
         // point at which the minimum angular separation is attained.
         //
-        _SpiceLib.ZZASRYEL(_text + 470944 /* "MIN" */, 3, xlimb, xview, raydir, &minsep, minpt);
+        _SpiceLib.ZZASRYEL(_text + 470968 /* "MIN" */, 3, xlimb, xview, raydir, &minsep, minpt);
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -900,7 +900,7 @@ public unsafe partial class TSpiceMain
 
         if (_SpiceLib.FAILED())
         {
-            _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -918,7 +918,7 @@ public unsafe partial class TSpiceMain
             //
             t_occed = noocc;
 
-            _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+            _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
             return t_occed;
         }
 
@@ -1016,11 +1016,11 @@ public unsafe partial class TSpiceMain
             // emanating from the viewing point and passing through the
             // center of the sphere.
             //
-            _SpiceLib.ZZASRYEL(_text + 471176 /* "MAX" */, 3, xlimb, xview, raydir, &maxsep, maxpt);
+            _SpiceLib.ZZASRYEL(_text + 471200 /* "MAX" */, 3, xlimb, xview, raydir, &maxsep, maxpt);
 
             if (_SpiceLib.FAILED())
             {
-                _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+                _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
                 return t_occed;
             }
 
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         // T_OCCED has been set.
         //
 
-        _SpiceLib.CHKOUT(_text + 554192 /* "T_OCCED" */, 7);
+        _SpiceLib.CHKOUT(_text + 554216 /* "T_OCCED" */, 7);
         return t_occed;
     }
 

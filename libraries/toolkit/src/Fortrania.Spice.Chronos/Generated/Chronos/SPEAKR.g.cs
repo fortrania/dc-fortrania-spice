@@ -242,7 +242,7 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            Assign(line, line_len, _text + 12752 /* "OFF" */, 3);
+            Assign(line, line_len, _text + 12744 /* "OFF" */, 3);
         }
 
         return;
@@ -307,7 +307,7 @@ public unsafe partial class ChronosMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 12760 /* "SPEAK" */, 5);
+            _SpiceLib.CHKIN(_text + 12752 /* "SPEAK" */, 5);
         }
 
         //
@@ -318,7 +318,7 @@ public unsafe partial class ChronosMain
             _SpiceLib.TOSTDO(line, line_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 12760 /* "SPEAK" */, 5);
+        _SpiceLib.CHKOUT(_text + 12752 /* "SPEAK" */, 5);
 
         return;
     }

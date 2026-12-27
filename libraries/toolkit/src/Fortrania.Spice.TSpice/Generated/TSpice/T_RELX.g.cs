@@ -157,9 +157,9 @@ public unsafe partial class TSpiceMain
         //
 
         byte* _text = _textBlock;
-        _SpiceLib.CHKIN(_text + 634072 /* "T_RELX" */, 6);
+        _SpiceLib.CHKIN(_text + 634096 /* "T_RELX" */, 6);
         _SpiceLib.SIGERR(_text + 752 /* "SPICE(BOGUSENTRY)" */, 17);
-        _SpiceLib.CHKOUT(_text + 634072 /* "T_RELX" */, 6);
+        _SpiceLib.CHKOUT(_text + 634096 /* "T_RELX" */, 6);
         return;
     }
 
@@ -177,28 +177,28 @@ public unsafe partial class TSpiceMain
         byte* svfnam = _state + 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double et_value = *et;
-        _SpiceLib.CHKIN(_text + 634080 /* "T_GET" */, 5);
+        _SpiceLib.CHKIN(_text + 634104 /* "T_GET" */, 5);
 
         if (IsEqual(svfnam, 80, _text + 102184 /* "X" */, 1))
         {
             *value = et_value;
         }
-        else if (IsEqual(svfnam, 80, _text + 524312 /* "SIN(X)" */, 6))
+        else if (IsEqual(svfnam, 80, _text + 524336 /* "SIN(X)" */, 6))
         {
             *value = Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525072 /* "(X**2)*SIN(X)" */, 13))
+        else if (IsEqual(svfnam, 80, _text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
             *value = (et_value * et_value) * Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 524992 /* "D((X**2)*SIN(X))" */, 16))
+        else if (IsEqual(svfnam, 80, _text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // This is the derivative of (X**2)*SIN(X).
             //
             *value = 2 * et_value * Math.Sin(et_value) + (et_value * et_value) * Math.Cos(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525168 /* "D2((X**2)*SIN(X))" */, 17))
+        else if (IsEqual(svfnam, 80, _text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
             //
             // This is the 2nd derivative of (X**2)*SIN(X).
@@ -208,12 +208,12 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 634088 /* "Bad function; function name is #." */, 33);
+            _SpiceLib.SETMSG(_text + 634112 /* "Bad function; function name is #." */, 33);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, svfnam, 80);
-            _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
         }
 
-        _SpiceLib.CHKOUT(_text + 634080 /* "T_GET" */, 5);
+        _SpiceLib.CHKOUT(_text + 634104 /* "T_GET" */, 5);
         return;
     }
 
@@ -245,22 +245,22 @@ public unsafe partial class TSpiceMain
         {
             fval = et_value;
         }
-        else if (IsEqual(svfnam, 80, _text + 524312 /* "SIN(X)" */, 6))
+        else if (IsEqual(svfnam, 80, _text + 524336 /* "SIN(X)" */, 6))
         {
             fval = Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525072 /* "(X**2)*SIN(X)" */, 13))
+        else if (IsEqual(svfnam, 80, _text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
             fval = (et_value * et_value) * Math.Sin(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 524992 /* "D((X**2)*SIN(X))" */, 16))
+        else if (IsEqual(svfnam, 80, _text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // This is the derivative of (X**2)*SIN(X)
             //
             fval = 2 * et_value * Math.Sin(et_value) + (et_value * et_value) * Math.Cos(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525168 /* "D2((X**2)*SIN(X))" */, 17))
+        else if (IsEqual(svfnam, 80, _text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
             //
             // This is the 2nd derivative of (X**2)*SIN(X)
@@ -269,9 +269,9 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 634088 /* "Bad function; function name is #." */, 33);
+            _SpiceLib.SETMSG(_text + 634112 /* "Bad function; function name is #." */, 33);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, svfnam, 80);
-            _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
         }
 
         //
@@ -281,8 +281,8 @@ public unsafe partial class TSpiceMain
 
         if (!(ok != 0))
         {
-            _SpiceLib.SETMSG(_text + 634128 /* "ZZHOLDD GET failed. This indicates a logic error in the GF code due either to a failure to store the GF reference value or a post store reset of ZZHOLDD." */, 153);
-            _SpiceLib.SIGERR(_text + 634288 /* "SPICE(ZZHOLDDGETFAILED)" */, 23);
+            _SpiceLib.SETMSG(_text + 634152 /* "ZZHOLDD GET failed. This indicates a logic error in the GF code due either to a failure to store the GF reference value or a post store reset of ZZHOLDD." */, 153);
+            _SpiceLib.SIGERR(_text + 634312 /* "SPICE(ZZHOLDDGETFAILED)" */, 23);
             return;
         }
 
@@ -313,15 +313,15 @@ public unsafe partial class TSpiceMain
         {
             dfval = 1.0;
         }
-        else if (IsEqual(svfnam, 80, _text + 524312 /* "SIN(X)" */, 6))
+        else if (IsEqual(svfnam, 80, _text + 524336 /* "SIN(X)" */, 6))
         {
             dfval = Math.Cos(et_value);
         }
-        else if (IsEqual(svfnam, 80, _text + 525072 /* "(X**2)*SIN(X)" */, 13))
+        else if (IsEqual(svfnam, 80, _text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
             dfval = (2 * et_value * Math.Sin(et_value)) + ((et_value * et_value) * Math.Cos(et_value));
         }
-        else if (IsEqual(svfnam, 80, _text + 524992 /* "D((X**2)*SIN(X))" */, 16))
+        else if (IsEqual(svfnam, 80, _text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // The function is the derivative of (X**2)*SIN(X).
@@ -334,9 +334,9 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.SETMSG(_text + 634088 /* "Bad function; function name is #." */, 33);
+            _SpiceLib.SETMSG(_text + 634112 /* "Bad function; function name is #." */, 33);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, svfnam, 80);
-            _SpiceLib.SIGERR(_text + 521912 /* "SPICE(TSPICEBUG)" */, 16);
+            _SpiceLib.SIGERR(_text + 521936 /* "SPICE(TSPICEBUG)" */, 16);
         }
 
         *decres = dfval < 0.0 ? 1 : 0;

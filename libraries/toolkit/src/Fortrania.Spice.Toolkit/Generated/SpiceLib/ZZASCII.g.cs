@@ -433,9 +433,9 @@ public unsafe partial class SpiceLib
         //
         Assign(line, line_len, _text + 488 /* " " */, 1);
 
-        _io.ReadUnformatted(ProgramUnits.ZZASCII.Value, number, record: 1);
-        _io.Get(line, line_len, 1);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZASCII.Value, number, record: 1);
+        _reader1.Read(line, line_len, 1);
+        iostat = _reader1.End();
 
         if (iostat != 0)
         {

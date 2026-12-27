@@ -39,7 +39,7 @@ public unsafe partial class TSpiceMain
         int i = 0;
         int n = 0;
         int nm = 0;
-        _SpiceLib.CHKIN(_text + 633800 /* "T_PTHCMP" */, 8);
+        _SpiceLib.CHKIN(_text + 633824 /* "T_PTHCMP" */, 8);
 
         cp = _SpiceLib.CARDC(path, path_len);
         cx = _SpiceLib.CARDC(exppth, exppth_len);
@@ -59,7 +59,7 @@ public unsafe partial class TSpiceMain
 
         if (cp != cx)
         {
-            _SpiceLib.SETMSG(_text + 633816 /* "Path was expected to have length # but had length #. Last element of actual path was <#>. Last element common to both paths was <#>." */, 132);
+            _SpiceLib.SETMSG(_text + 633840 /* "Path was expected to have length # but had length #. Last element of actual path was <#>. Last element common to both paths was <#>." */, 132);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &cx);
             _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &cp);
 
@@ -69,7 +69,7 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 633952 /* "<empty>" */, 7);
+                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 633976 /* "<empty>" */, 7);
             }
 
             if (n > 0)
@@ -78,11 +78,11 @@ public unsafe partial class TSpiceMain
             }
             else
             {
-                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 633952 /* "<empty>" */, 7);
+                _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, _text + 633976 /* "<empty>" */, 7);
             }
 
-            _SpiceLib.SIGERR(_text + 633960 /* "SPICE(BADPATHLENGTH)" */, 20);
-            _SpiceLib.CHKOUT(_text + 633800 /* "T_PTHCMP" */, 8);
+            _SpiceLib.SIGERR(_text + 633984 /* "SPICE(BADPATHLENGTH)" */, 20);
+            _SpiceLib.CHKOUT(_text + 633824 /* "T_PTHCMP" */, 8);
             return;
         }
 
@@ -92,19 +92,19 @@ public unsafe partial class TSpiceMain
         {
             if (!IsEqual(path + (i + 5) * path_len, path_len, exppth + (i + 5) * exppth_len, exppth_len))
             {
-                _SpiceLib.SETMSG(_text + 633984 /* "Path element # was expected to be <#> but was <#>." */, 50);
+                _SpiceLib.SETMSG(_text + 634008 /* "Path element # was expected to be <#> but was <#>." */, 50);
                 _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, &i);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, exppth + (i + 5) * exppth_len, exppth_len);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, path + (i + 5) * path_len, path_len);
-                _SpiceLib.SIGERR(_text + 634040 /* "SPICE(BADPATH)" */, 14);
-                _SpiceLib.CHKOUT(_text + 633800 /* "T_PTHCMP" */, 8);
+                _SpiceLib.SIGERR(_text + 634064 /* "SPICE(BADPATH)" */, 14);
+                _SpiceLib.CHKOUT(_text + 633824 /* "T_PTHCMP" */, 8);
                 return;
             }
 
             i = i + 1;
         }
 
-        _SpiceLib.CHKOUT(_text + 633800 /* "T_PTHCMP" */, 8);
+        _SpiceLib.CHKOUT(_text + 633824 /* "T_PTHCMP" */, 8);
         return;
     }
 
@@ -115,7 +115,7 @@ public unsafe partial class TSpiceMain
     {
         byte* _text = _textBlock;
         int i = 0;
-        _SpiceLib.CHKIN(_text + 634056 /* "T_PTHDSP" */, 8);
+        _SpiceLib.CHKIN(_text + 634080 /* "T_PTHDSP" */, 8);
 
         int _last1 = _SpiceLib.CARDC(path, path_len);
         for (i = 1; i <= _last1; i += 1)
@@ -123,7 +123,7 @@ public unsafe partial class TSpiceMain
             _SpiceLib.TOSTDO(path + (i + 5) * path_len, path_len);
         }
 
-        _SpiceLib.CHKOUT(_text + 634056 /* "T_PTHDSP" */, 8);
+        _SpiceLib.CHKOUT(_text + 634080 /* "T_PTHDSP" */, 8);
         return;
     }
 }

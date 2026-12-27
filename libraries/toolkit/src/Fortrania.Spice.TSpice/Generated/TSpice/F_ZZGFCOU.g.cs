@@ -68,7 +68,7 @@ public unsafe partial class TSpiceMain
         Assign(crdnms + 160, 32, _text + 159352 /* "LATITUDE" */, 8);
         Assign(crdnms + 192, 32, _text + 3424 /* "RANGE" */, 5);
         Assign(crdnms + 224, 32, _text + 222520 /* "RIGHT ASCENSION" */, 15);
-        Assign(crdnms + 256, 32, _text + 512504 /* "DECLINATION" */, 11);
+        Assign(crdnms + 256, 32, _text + 512528 /* "DECLINATION" */, 11);
         Assign(crdnms + 288, 32, _text + 102360 /* "RADIUS" */, 6);
         Assign(crdnms + 320, 32, _text + 221248 /* "COLATITUDE" */, 10);
         Assign(crdnms + 352, 32, _text + 159368 /* "LONGITUDE" */, 9);
@@ -438,7 +438,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TOPEN(_text + 513248 /* "F_ZZGFCOU" */, 9);
+        _TestUtil.TOPEN(_text + 513272 /* "F_ZZGFCOU" */, 9);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -495,12 +495,12 @@ public unsafe partial class TSpiceMain
         //
         // Load a PCK.
         //
-        _TestUtil.TSTPCK(_text + 513264 /* PCK = "zzgfcou.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 513288 /* PCK = "zzgfcou.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
 
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 513280 /* SPK = "zzgfcou.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 513304 /* SPK = "zzgfcou.bsp" */, 11, Arg(&_i1, 1), handle);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;
@@ -549,7 +549,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513296 /* "Bad observer or target ID name." */, 31);
+        _TestUtil.TCASE(_text + 513320 /* "Bad observer or target ID name." */, 31);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -568,12 +568,12 @@ public unsafe partial class TSpiceMain
         Assign(@ref, 32, _text + 4456 /* "IAU_EARTH" */, 9);
         Assign(dref, 32, @ref, 32);
         *dctr = 399;
-        Assign(crdsys, 32, _text + 513328 /* "Latitudinal" */, 11);
-        Assign(crdnam, 32, _text + 513344 /* "Latitude" */, 8);
+        Assign(crdsys, 32, _text + 513352 /* "Latitudinal" */, 11);
+        Assign(crdnam, 32, _text + 513368 /* "Latitude" */, 8);
 
         _SpiceLib.VPACK(Arg(&_d1, 0.0), Arg(&_d2, 0.0), Arg(&_d3, 1.0), dvec);
 
-        Assign(timstr, 50, _text + 512592 /* "2008 MAY 1" */, 10);
+        Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
 
         _SpiceLib.STR2ET(timstr, 50, et);
         *delta = delta_value;
@@ -718,7 +718,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512664 /* "Bad vector definition" */, 21);
+        _TestUtil.TCASE(_text + 512688 /* "Bad vector definition" */, 21);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -732,9 +732,9 @@ public unsafe partial class TSpiceMain
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
         Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487016 /* "Near point" */, 10);
+        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
 
-        Assign(vecdef, 32, _text + 513360 /* "ACCELERATION" */, 12);
+        Assign(vecdef, 32, _text + 513384 /* "ACCELERATION" */, 12);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -766,7 +766,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512744 /* "Bad computation method" */, 22);
+        _TestUtil.TCASE(_text + 512768 /* "Bad computation method" */, 22);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -782,7 +782,7 @@ public unsafe partial class TSpiceMain
         //
         Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(abcorr, 200, _text + 179936 /* "None" */, 4);
-        Assign(method, 80, _text + 487016 /* "Near point" */, 10);
+        Assign(method, 80, _text + 487040 /* "Near point" */, 10);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -834,7 +834,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512704 /* "Bad aberration correction" */, 25);
+        _TestUtil.TCASE(_text + 512728 /* "Bad aberration correction" */, 25);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -850,7 +850,7 @@ public unsafe partial class TSpiceMain
         Assign(target, 36, _text + 5064 /* "EARTH" */, 5);
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
 
-        Assign(abcorr, 200, _text + 512736 /* "None." */, 5);
+        Assign(abcorr, 200, _text + 512760 /* "None." */, 5);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -882,7 +882,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512568 /* "Bad coordinate system" */, 21);
+        _TestUtil.TCASE(_text + 512592 /* "Bad coordinate system" */, 21);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -897,7 +897,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
         Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
 
-        Assign(crdsys, 32, _text + 512608 /* "GAUSSIAN" */, 8);
+        Assign(crdsys, 32, _text + 512632 /* "GAUSSIAN" */, 8);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -929,7 +929,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512624 /* "Bad coordinate name" */, 19);
+        _TestUtil.TCASE(_text + 512648 /* "Bad coordinate name" */, 19);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -977,7 +977,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513376 /* "Bad reference frame REF" */, 23);
+        _TestUtil.TCASE(_text + 513400 /* "Bad reference frame REF" */, 23);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -992,7 +992,7 @@ public unsafe partial class TSpiceMain
         Assign(obsrvr, 36, _text + 5056 /* "MOON" */, 4);
         Assign(abcorr, 200, _text + 141680 /* "XCN+S" */, 5);
 
-        Assign(crdsys, 32, _text + 513400 /* "cylindrical" */, 11);
+        Assign(crdsys, 32, _text + 513424 /* "cylindrical" */, 11);
         Assign(crdnam, 32, _text + 215936 /* "z" */, 1);
 
         Assign(@ref, 32, _text + 178816 /* "EME2000" */, 7);
@@ -1027,7 +1027,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513416 /* "Reference frame REF not centered on target when VECDEF requires it." */, 67);
+        _TestUtil.TCASE(_text + 513440 /* "Reference frame REF not centered on target when VECDEF requires it." */, 67);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1120,7 +1120,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513488 /* "Non-existent reference frame DREF" */, 33);
+        _TestUtil.TCASE(_text + 513512 /* "Non-existent reference frame DREF" */, 33);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1222,7 +1222,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513528 /* "Bad vector DVEC" */, 15);
+        _TestUtil.TCASE(_text + 513552 /* "Bad vector DVEC" */, 15);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1589,7 +1589,7 @@ public unsafe partial class TSpiceMain
         // Set the vector definition to sub-observer point.
         //
         Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(method, 80, _text + 513544 /* "Ellipsoid: near point" */, 21);
+        Assign(method, 80, _text + 513568 /* "Ellipsoid: near point" */, 21);
 
         _SpiceLib.VPACK(Arg(&_d1, 1.0), Arg(&_d2, 1.0), Arg(&_d3, 0.0), badrad);
         _SpiceLib.PDPOOL(_text + 5736 /* "BODY399_RADII" */, 13, Arg(&_i1, 3), badrad);
@@ -1798,7 +1798,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513568 /* "Unequal ellipsoid equatorial radii values with GEODETIC coordinates." */, 68);
+        _TestUtil.TCASE(_text + 513592 /* "Unequal ellipsoid equatorial radii values with GEODETIC coordinates." */, 68);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -1889,7 +1889,7 @@ public unsafe partial class TSpiceMain
         // Sub-observer computation:
         //
         Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(method, 80, _text + 513544 /* "Ellipsoid: near point" */, 21);
+        Assign(method, 80, _text + 513568 /* "Ellipsoid: near point" */, 21);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -2030,7 +2030,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513640 /* "Unequal ellipsoid equatorial radii values with PLANETOGRAPHIC coordinates." */, 74);
+        _TestUtil.TCASE(_text + 513664 /* "Unequal ellipsoid equatorial radii values with PLANETOGRAPHIC coordinates." */, 74);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2121,7 +2121,7 @@ public unsafe partial class TSpiceMain
         // Sub-observer computation:
         //
         Assign(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18);
-        Assign(method, 80, _text + 513544 /* "Ellipsoid: near point" */, 21);
+        Assign(method, 80, _text + 513568 /* "Ellipsoid: near point" */, 21);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -2262,7 +2262,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513720 /* "Unrecognized frame" */, 18);
+        _TestUtil.TCASE(_text + 513744 /* "Unrecognized frame" */, 18);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2275,7 +2275,7 @@ public unsafe partial class TSpiceMain
 
         Assign(vecdef, 32, _text + 232800 /* SINDEF = "SURFACE INTERCEPT POINT" */, 23);
         Assign(method, 80, _text + 179920 /* "ellipsoid" */, 9);
-        Assign(@ref, 32, _text + 513744 /* "ITRF95" */, 6);
+        Assign(@ref, 32, _text + 513768 /* "ITRF95" */, 6);
 
         _SpiceLib.ZZGFCOIN(vecdef, 32, method, 80, target, 36, @ref, 32, abcorr, 200, obsrvr, 36, dref, 32, dvec, crdsys, 32, crdnam, 32);
 
@@ -2521,7 +2521,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512808 /* "No DREF ephemeris data available" */, 32);
+        _TestUtil.TCASE(_text + 512832 /* "No DREF ephemeris data available" */, 32);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2590,7 +2590,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 512848 /* "No DREF orientation data available" */, 34);
+        _TestUtil.TCASE(_text + 512872 /* "No DREF orientation data available" */, 34);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2666,7 +2666,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513752 /* "ZZGFUDLT o ZZGFCOG: coordinate not computable" */, 45);
+        _TestUtil.TCASE(_text + 513776 /* "ZZGFUDLT o ZZGFCOG: coordinate not computable" */, 45);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2733,7 +2733,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2754,7 +2754,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513824 /* "ZZGFCODC: coordinate not computable" */, 35);
+        _TestUtil.TCASE(_text + 513848 /* "ZZGFCODC: coordinate not computable" */, 35);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2793,7 +2793,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2814,7 +2814,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513864 /* "ZZGFCOCG: coordinate not computable" */, 35);
+        _TestUtil.TCASE(_text + 513888 /* "ZZGFCOCG: coordinate not computable" */, 35);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2837,7 +2837,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2858,7 +2858,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513904 /* "ZZGFCOSG: coordinate not computable" */, 35);
+        _TestUtil.TCASE(_text + 513928 /* "ZZGFCOSG: coordinate not computable" */, 35);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2881,7 +2881,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2902,7 +2902,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513944 /* "ZZGFUDLT o ZZGFCOCG: coordinate not computable" */, 46);
+        _TestUtil.TCASE(_text + 513968 /* "ZZGFUDLT o ZZGFCOCG: coordinate not computable" */, 46);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2941,7 +2941,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -2962,7 +2962,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 513992 /* "ZZGFUDLT o ZZGFCOSG: coordinate not computable" */, 46);
+        _TestUtil.TCASE(_text + 514016 /* "ZZGFUDLT o ZZGFCOSG: coordinate not computable" */, 46);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -3001,7 +3001,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -3022,7 +3022,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514040 /* "ZZGFCOCD: coordinate not computable" */, 35);
+        _TestUtil.TCASE(_text + 514064 /* "ZZGFCOCD: coordinate not computable" */, 35);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -3061,7 +3061,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -3082,7 +3082,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514080 /* "ZZGFCOSD: coordinate not computable" */, 35);
+        _TestUtil.TCASE(_text + 514104 /* "ZZGFCOSD: coordinate not computable" */, 35);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -3121,7 +3121,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513800 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 513824 /* "SPICE(NOTCOMPUTABLE)" */, 20, ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -3201,7 +3201,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Loop over the set of sample times.
                     //
-                    Assign(timstr, 50, _text + 512592 /* "2008 MAY 1" */, 10);
+                    Assign(timstr, 50, _text + 512616 /* "2008 MAY 1" */, 10);
 
                     _SpiceLib.STR2ET(timstr, 50, et0);
                     et0_value = *et0;
@@ -3315,7 +3315,7 @@ public unsafe partial class TSpiceMain
                         *nd = nd_value;
                         *nf = nf_value;
                         *si = si_value;
-                        _TestUtil.CHCKSL(_text + 512992 /* "FRINFO FND" */, 10, fnd, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(_text + 513016 /* "FRINFO FND" */, 10, fnd, Arg(&_i1, 1), ok);
                         delta_value = *delta;
                         et0_value = *et0;
                         re_value = *re;
@@ -3384,7 +3384,7 @@ public unsafe partial class TSpiceMain
                         //
                         if (IsEqual(vecdef, 32, _text + 173832 /* POSDEF = "POSITION" */, 8))
                         {
-                            Assign(title, 200, _text + 514120 /* "#; #-# position; #; #; #" */, 24);
+                            Assign(title, 200, _text + 514144 /* "#; #-# position; #; #; #" */, 24);
 
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 200);
@@ -3394,7 +3394,7 @@ public unsafe partial class TSpiceMain
                         }
                         else if (IsEqual(vecdef, 32, _text + 228984 /* SOBDEF = "SUB-OBSERVER POINT" */, 18))
                         {
-                            Assign(title, 200, _text + 512912 /* "#; # sub # point on #; #; #" */, 27);
+                            Assign(title, 200, _text + 512936 /* "#; # sub # point on #; #; #" */, 27);
 
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, method, 80, title, 200);
@@ -3407,7 +3407,7 @@ public unsafe partial class TSpiceMain
                             nf_value = *ns % 4 + 1;
                             Assign(dref, 32, eframe + (nf_value - 1) * 32, 32);
 
-                            Assign(title, 200, _text + 512944 /* "#; # #-# intercept. #; DREF = #; #" */, 34);
+                            Assign(title, 200, _text + 512968 /* "#; # #-# intercept. #; DREF = #; #" */, 34);
 
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, crdsys, 32, title, 200);
                             _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, method, 80, title, 200);
@@ -3421,7 +3421,7 @@ public unsafe partial class TSpiceMain
                         _SpiceLib.ETCAL(et, timstr, 50);
                         _SpiceLib.REPMC(title, 200, _text + 1000 /* "#" */, 1, timstr, 50, title, 200);
 
-                        _SpiceLib.PREFIX(_text + 514152 /* "COIN/COG:" */, 9, Arg(&_i1, 1), title, 200);
+                        _SpiceLib.PREFIX(_text + 514176 /* "COIN/COG:" */, 9, Arg(&_i1, 1), title, 200);
 
                         *delta = delta_value;
                         *re = re_value;
@@ -3473,7 +3473,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSI(_text + 512984 /* "FRCODE " */, 7, frcode, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
+                            _TestUtil.CHCKSI(_text + 513008 /* "FRCODE " */, 7, frcode, _text + 75104 /* "!=" */, 2, Arg(&_i1, 0), Arg(&_i2, 0), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -3509,7 +3509,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSL(_text + 512992 /* "FRINFO FND" */, 10, fnd, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(_text + 513016 /* "FRINFO FND" */, 10, fnd, Arg(&_i1, 1), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -3597,7 +3597,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSL(_text + 513008 /* "intercept found" */, 15, found, Arg(&_i1, 1), ok);
+                            _TestUtil.CHCKSL(_text + 513032 /* "intercept found" */, 15, found, Arg(&_i1, 1), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -3646,7 +3646,7 @@ public unsafe partial class TSpiceMain
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 513024 /* "Unrecognized system #." */, 22);
+                            _SpiceLib.SETMSG(_text + 513048 /* "Unrecognized system #." */, 22);
                             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, crdsys, 32);
                             _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
                             *delta = delta_value;
@@ -3848,7 +3848,7 @@ public unsafe partial class TSpiceMain
                         }
                         else
                         {
-                            _SpiceLib.SETMSG(_text + 514168 /* "Bad coordinate system #" */, 23);
+                            _SpiceLib.SETMSG(_text + 514192 /* "Bad coordinate system #" */, 23);
                             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, sysnms + (si_value - 1) * 32, 32);
                             _SpiceLib.SIGERR(_text + 95808 /* "SPICE(BUG)" */, 10);
                             *delta = delta_value;
@@ -4037,7 +4037,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
 
-                            Assign(qname, 200, _text + 514192 /* "sin(#)" */, 6);
+                            Assign(qname, 200, _text + 514216 /* "sin(#)" */, 6);
                             _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
 
                             *delta = delta_value;
@@ -4081,7 +4081,7 @@ public unsafe partial class TSpiceMain
                             si_value = *si;
                             decres_value = *decres;
 
-                            Assign(qname, 200, _text + 514200 /* "cos(#)" */, 6);
+                            Assign(qname, 200, _text + 514224 /* "cos(#)" */, 6);
                             _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
 
                             *delta = delta_value;
@@ -4148,7 +4148,7 @@ public unsafe partial class TSpiceMain
                                 *xdecrs = xdcor[*ci - 1] < 0.0 ? 1 : 0;
 
                                 Assign(qname, 200, crdnam, 32);
-                                _SpiceLib.SUFFIX(_text + 514208 /* "is decreasing?" */, 14, Arg(&_i1, 1), qname, 200);
+                                _SpiceLib.SUFFIX(_text + 514232 /* "is decreasing?" */, 14, Arg(&_i1, 1), qname, 200);
 
                                 *delta = delta_value;
                                 *re = re_value;
@@ -4185,7 +4185,7 @@ public unsafe partial class TSpiceMain
                                 // signs of the rates of the sine and cosine of
                                 // the coordinate from the ZZGFCOU package.
                                 //
-                                if ((IsEqual(crdnam, 32, _text + 159352 /* LATCRD = "LATITUDE" */, 8)) || (IsEqual(crdnam, 32, _text + 159368 /* LONCRD = "LONGITUDE" */, 9)) || (IsEqual(crdnam, 32, _text + 222520 /* RACRD = "RIGHT ASCENSION" */, 15)) || (IsEqual(crdnam, 32, _text + 102184 /* XCRD = "X" */, 1)) || (IsEqual(crdnam, 32, _text + 145664 /* YCRD = "Y" */, 1)) || (IsEqual(crdnam, 32, _text + 102152 /* ZCRD = "Z" */, 1)) || (IsEqual(crdnam, 32, _text + 512504 /* DECCRD = "DECLINATION" */, 11)) || (IsEqual(crdnam, 32, _text + 221248 /* CLTCRD = "COLATITUDE" */, 10)))
+                                if ((IsEqual(crdnam, 32, _text + 159352 /* LATCRD = "LATITUDE" */, 8)) || (IsEqual(crdnam, 32, _text + 159368 /* LONCRD = "LONGITUDE" */, 9)) || (IsEqual(crdnam, 32, _text + 222520 /* RACRD = "RIGHT ASCENSION" */, 15)) || (IsEqual(crdnam, 32, _text + 102184 /* XCRD = "X" */, 1)) || (IsEqual(crdnam, 32, _text + 145664 /* YCRD = "Y" */, 1)) || (IsEqual(crdnam, 32, _text + 102152 /* ZCRD = "Z" */, 1)) || (IsEqual(crdnam, 32, _text + 512528 /* DECCRD = "DECLINATION" */, 11)) || (IsEqual(crdnam, 32, _text + 221248 /* CLTCRD = "COLATITUDE" */, 10)))
                                 {
                                     //
                                     // Check sign of sine rate.
@@ -4240,7 +4240,7 @@ public unsafe partial class TSpiceMain
                                         *csndec = 1;
                                     }
 
-                                    Assign(qname, 200, _text + 514224 /* "sin(#) is decreasing?" */, 21);
+                                    Assign(qname, 200, _text + 514248 /* "sin(#) is decreasing?" */, 21);
                                     _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
 
                                     *delta = delta_value;
@@ -4311,7 +4311,7 @@ public unsafe partial class TSpiceMain
                                         *ccndec = 1;
                                     }
 
-                                    Assign(qname, 200, _text + 514248 /* "cos(#) is decreasing?" */, 21);
+                                    Assign(qname, 200, _text + 514272 /* "cos(#) is decreasing?" */, 21);
                                     _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
 
                                     *delta = delta_value;
@@ -4451,7 +4451,7 @@ public unsafe partial class TSpiceMain
                                 nf_value = *nf;
                                 si_value = *si;
                                 decres_value = *decres;
-                                Assign(qname, 200, _text + 514272 /* "sin(#) is less than reference?" */, 30);
+                                Assign(qname, 200, _text + 514296 /* "sin(#) is less than reference?" */, 30);
                                 _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
                                 *delta = delta_value;
                                 *re = re_value;
@@ -4506,7 +4506,7 @@ public unsafe partial class TSpiceMain
                                 nf_value = *nf;
                                 si_value = *si;
                                 decres_value = *decres;
-                                Assign(qname, 200, _text + 514304 /* "cos(#) is less than reference?" */, 30);
+                                Assign(qname, 200, _text + 514328 /* "cos(#) is less than reference?" */, 30);
                                 _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
                                 *delta = delta_value;
                                 *re = re_value;
@@ -4638,7 +4638,7 @@ public unsafe partial class TSpiceMain
                                 nf_value = *nf;
                                 si_value = *si;
                                 decres_value = *decres;
-                                Assign(qname, 200, _text + 514272 /* "sin(#) is less than reference?" */, 30);
+                                Assign(qname, 200, _text + 514296 /* "sin(#) is less than reference?" */, 30);
                                 _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
                                 *delta = delta_value;
                                 *re = re_value;
@@ -4693,7 +4693,7 @@ public unsafe partial class TSpiceMain
                                 nf_value = *nf;
                                 si_value = *si;
                                 decres_value = *decres;
-                                Assign(qname, 200, _text + 514304 /* "cos(#) is less than reference?" */, 30);
+                                Assign(qname, 200, _text + 514328 /* "cos(#) is less than reference?" */, 30);
                                 _SpiceLib.REPMC(qname, 200, _text + 1000 /* "#" */, 1, crdnam, 32, qname, 200);
                                 *delta = delta_value;
                                 *re = re_value;
@@ -4732,7 +4732,7 @@ public unsafe partial class TSpiceMain
                             // Given the inputs above, make sure we do not find
                             // the state if we reverse the ray's direction.'
                             //
-                            _SpiceLib.PREFIX(_text + 513048 /* "Earth non-intersection case:" */, 28, Arg(&_i1, 1), title, 200);
+                            _SpiceLib.PREFIX(_text + 513072 /* "Earth non-intersection case:" */, 28, Arg(&_i1, 1), title, 200);
                             *delta = delta_value;
                             *re = re_value;
                             *fi = fi_value;
@@ -4830,7 +4830,7 @@ public unsafe partial class TSpiceMain
                                 *nd = nd_value;
                                 *nf = nf_value;
                                 *si = si_value;
-                                _TestUtil.CHCKSL(_text + 514336 /* "ZZGFCOEX found" */, 14, found, Arg(&_i1, 0), ok);
+                                _TestUtil.CHCKSL(_text + 514360 /* "ZZGFCOEX found" */, 14, found, Arg(&_i1, 0), ok);
                                 delta_value = *delta;
                                 et0_value = *et0;
                                 re_value = *re;
@@ -4879,7 +4879,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.TCASE(_text + 514352 /* "Check decreasing quantity coverage" */, 34);
+        _TestUtil.TCASE(_text + 514376 /* "Check decreasing quantity coverage" */, 34);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -4897,7 +4897,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKSL(_text + 514392 /* "CDEC" */, 4, cdec, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 514416 /* "CDEC" */, 4, cdec, Arg(&_i1, 1), ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -4914,7 +4914,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKSL(_text + 514400 /* "CNDEC" */, 5, cndec, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 514424 /* "CNDEC" */, 5, cndec, Arg(&_i1, 1), ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -4931,7 +4931,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKSL(_text + 514408 /* "CCDEC" */, 5, ccdec, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 514432 /* "CCDEC" */, 5, ccdec, Arg(&_i1, 1), ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -4948,7 +4948,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKSL(_text + 514416 /* "CCNDEC" */, 6, ccndec, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 514440 /* "CCNDEC" */, 6, ccndec, Arg(&_i1, 1), ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -4965,7 +4965,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKSL(_text + 514424 /* "CSDEC" */, 5, csdec, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 514448 /* "CSDEC" */, 5, csdec, Arg(&_i1, 1), ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -4982,7 +4982,7 @@ public unsafe partial class TSpiceMain
         *nd = nd_value;
         *nf = nf_value;
         *si = si_value;
-        _TestUtil.CHCKSL(_text + 514432 /* "CSNDEC" */, 6, csndec, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 514456 /* "CSNDEC" */, 6, csndec, Arg(&_i1, 1), ok);
         delta_value = *delta;
         et0_value = *et0;
         re_value = *re;
@@ -5033,7 +5033,7 @@ public unsafe partial class TSpiceMain
         si_value = *si;
         decres_value = *decres;
 
-        _SpiceLib.DELFIL(_text + 513280 /* SPK = "zzgfcou.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 513304 /* SPK = "zzgfcou.bsp" */, 11);
         *delta = delta_value;
         *re = re_value;
         *fi = fi_value;

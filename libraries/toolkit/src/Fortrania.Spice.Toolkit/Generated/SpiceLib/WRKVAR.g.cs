@@ -276,18 +276,18 @@ public unsafe partial class SpiceLib
                 if (vardim > 1)
                 {
                     *(line + margin - 1 - 1) = (byte)'(';
-                    _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
-                    _io.Write(line, margin);
-                    _io.Write(dvalue);
-                    _io.Write(_text + 92424 /* COMMA = ", " */, 2);
-                    iostat = _io.EndWrite();
+                    var _writer1 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                    _writer1.Write(line, margin);
+                    _writer1.Write(dvalue);
+                    _writer1.Write(_text + 92424 /* COMMA = ", " */, 2);
+                    iostat = _writer1.End();
                 }
                 else
                 {
-                    _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
-                    _io.Write(line, margin);
-                    _io.Write(dvalue);
-                    iostat = _io.EndWrite();
+                    var _writer2 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                    _writer2.Write(line, margin);
+                    _writer2.Write(dvalue);
+                    iostat = _writer2.End();
                 }
             }
             else if (i > 1 && i == vardim)
@@ -298,20 +298,20 @@ public unsafe partial class SpiceLib
                 //
 
                 Assign(line, 132, _text + 488 /* " " */, 1);
-                _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
-                _io.Write(line, margin);
-                _io.Write(dvalue);
-                _io.Write(_text + 149280 /* RPAREN = "  )" */, 3);
-                iostat = _io.EndWrite();
+                var _writer3 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                _writer3.Write(line, margin);
+                _writer3.Write(dvalue);
+                _writer3.Write(_text + 149280 /* RPAREN = "  )" */, 3);
+                iostat = _writer3.End();
             }
             else
             {
                 Assign(line, 132, _text + 488 /* " " */, 1);
-                _io.WriteList(ProgramUnits.WRKVAR.Value, unit_value);
-                _io.Write(line, margin);
-                _io.Write(dvalue);
-                _io.Write(_text + 92424 /* COMMA = ", " */, 2);
-                iostat = _io.EndWrite();
+                var _writer4 = _io.BeginListWrite(ProgramUnits.WRKVAR.Value, unit_value);
+                _writer4.Write(line, margin);
+                _writer4.Write(dvalue);
+                _writer4.Write(_text + 92424 /* COMMA = ", " */, 2);
+                iostat = _writer4.End();
             }
         }
 

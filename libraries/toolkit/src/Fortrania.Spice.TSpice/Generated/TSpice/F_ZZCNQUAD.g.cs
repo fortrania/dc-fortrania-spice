@@ -194,7 +194,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 489920 /* "F_ZZCNQUAD" */, 10);
+        _TestUtil.TOPEN(_text + 489944 /* "F_ZZCNQUAD" */, 10);
 
         // **********************************************************************
         //
@@ -205,7 +205,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487664 /* "Bound has absolute values that are too large." */, 45);
+        Assign(title, 320, _text + 487688 /* "Bound has absolute values that are too large." */, 45);
         _TestUtil.TCASE(title, 320);
 
         *a = 1.0;
@@ -230,7 +230,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487712 /* "Complex roots" */, 13);
+        Assign(title, 320, _text + 487736 /* "Complex roots" */, 13);
 
         _TestUtil.TCASE(title, 320);
 
@@ -264,13 +264,13 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487744 /* "First order equation, no roots excluded" */, 39);
+        Assign(title, 320, _text + 487768 /* "First order equation, no roots excluded" */, 39);
 
         _TestUtil.TCASE(title, 320);
 
@@ -300,19 +300,19 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xr2, tol, ok);
 
         //
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487784 /* "First order equation, both roots excluded" */, 41);
+        Assign(title, 320, _text + 487808 /* "First order equation, both roots excluded" */, 41);
 
         _TestUtil.TCASE(title, 320);
 
@@ -342,13 +342,13 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487832 /* "Degenerate equation; form is 0 = 0. N should be set to -1." */, 58);
+        Assign(title, 320, _text + 487856 /* "Degenerate equation; form is 0 = 0. N should be set to -1." */, 58);
 
         _TestUtil.TCASE(title, 320);
 
@@ -378,13 +378,13 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 487896 /* "Degenerate equation; form is 1 = 0. N should be set to -2." */, 58);
+        Assign(title, 320, _text + 487920 /* "Degenerate equation; form is 1 = 0. N should be set to -2." */, 58);
 
         _TestUtil.TCASE(title, 320);
 
@@ -414,7 +414,7 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         // **********************************************************************
@@ -426,7 +426,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488024 /* "Trivial case: equation with two small real roots. The upper bound does not exclude roots." */, 89);
+        Assign(title, 320, _text + 488048 /* "Trivial case: equation with two small real roots. The upper bound does not exclude roots." */, 89);
 
         _TestUtil.TCASE(title, 320);
 
@@ -459,19 +459,19 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xr2, tol, ok);
 
         //
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488120 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes the larger root." */, 119);
+        Assign(title, 320, _text + 488144 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes the larger root." */, 119);
 
         _TestUtil.TCASE(title, 320);
 
@@ -504,13 +504,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488240 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes both roots." */, 114);
+        Assign(title, 320, _text + 488264 /* "Equation with two small real roots; the root of larger magnitude is positive. The upper bound excludes both roots." */, 114);
 
         _TestUtil.TCASE(title, 320);
 
@@ -530,13 +530,13 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488360 /* "Equation with two small real roots; the root of larger magnitude is negative. No roots are excluded." */, 100);
+        Assign(title, 320, _text + 488384 /* "Equation with two small real roots; the root of larger magnitude is negative. No roots are excluded." */, 100);
 
         _TestUtil.TCASE(title, 320);
 
@@ -569,19 +569,19 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xr2, tol, ok);
 
         //
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488464 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes the root of larger magnitude." */, 132);
+        Assign(title, 320, _text + 488488 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes the root of larger magnitude." */, 132);
 
         _TestUtil.TCASE(title, 320);
 
@@ -613,7 +613,7 @@ public unsafe partial class TSpiceMain
         *xr2 = 0.0;
 
         *tol = tight;
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
 
         *tol = 0.0;
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
@@ -621,7 +621,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488600 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes both roots." */, 114);
+        Assign(title, 320, _text + 488624 /* "Equation with two small real roots; the root of larger magnitude is negative. The upper bound excludes both roots." */, 114);
 
         _TestUtil.TCASE(title, 320);
 
@@ -654,13 +654,13 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488720 /* "Equation with two large real roots. The upper bound excludes the larger root." */, 77);
+        Assign(title, 320, _text + 488744 /* "Equation with two large real roots. The upper bound excludes the larger root." */, 77);
 
         _TestUtil.TCASE(title, 320);
 
@@ -693,13 +693,13 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, Arg(&_d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 489944 /* "Equation with one small real root, one root having magnitude near 1. The upper bound excludes the larger root. The quadratic and zero-order coefficients are small; the linear coefficient has magnitude near 1." */, 208);
+        Assign(title, 320, _text + 489968 /* "Equation with one small real root, one root having magnitude near 1. The upper bound excludes the larger root. The quadratic and zero-order coefficients are small; the linear coefficient has magnitude near 1." */, 208);
 
         _TestUtil.TCASE(title, 320);
 
@@ -732,13 +732,13 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, Arg(&_d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490160 /* "Equation with one small real root, one root having magnitude near 1. The upper bound excludes both roots. The quadratic and zero-order coefficients are small; the linear coefficient has magnitude near 1." */, 203);
+        Assign(title, 320, _text + 490184 /* "Equation with one small real root, one root having magnitude near 1. The upper bound excludes both roots. The quadratic and zero-order coefficients are small; the linear coefficient has magnitude near 1." */, 203);
 
         _TestUtil.TCASE(title, 320);
 
@@ -771,13 +771,13 @@ public unsafe partial class TSpiceMain
 
         *tol = tight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, Arg(&_d1, 0.0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490368 /* "Reciprocal solution case: negative discriminant." */, 48);
+        Assign(title, 320, _text + 490392 /* "Reciprocal solution case: negative discriminant." */, 48);
 
         _TestUtil.TCASE(title, 320);
 
@@ -795,7 +795,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490424 /* "Reciprocal solution case: zero discriminant. Root has multiplicity 2. Root magnitude is less than bound." */, 104);
+        Assign(title, 320, _text + 490448 /* "Reciprocal solution case: zero discriminant. Root has multiplicity 2. Root magnitude is less than bound." */, 104);
 
         _TestUtil.TCASE(title, 320);
 
@@ -813,7 +813,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490536 /* "Reciprocal solution case: zero discriminant. Root has multiplicity 2. Root is too large to accept." */, 98);
+        Assign(title, 320, _text + 490560 /* "Reciprocal solution case: zero discriminant. Root has multiplicity 2. Root is too large to accept." */, 98);
 
         _TestUtil.TCASE(title, 320);
 
@@ -831,7 +831,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 488800 /* "Equation with two large real roots. The upper bound excludes both roots." */, 72);
+        Assign(title, 320, _text + 488824 /* "Equation with two large real roots. The upper bound excludes both roots." */, 72);
 
         _TestUtil.TCASE(title, 320);
 
@@ -864,13 +864,13 @@ public unsafe partial class TSpiceMain
 
         *tol = 0.0;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 1192 /* "=" */, 1, xr1, tol, ok);
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 1192 /* "=" */, 1, xr2, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490640 /* "Equation has very large B compared to both A and C." */, 51);
+        Assign(title, 320, _text + 490664 /* "Equation has very large B compared to both A and C." */, 51);
         _TestUtil.TCASE(title, 320);
 
         *a = 3.0;
@@ -887,7 +887,7 @@ public unsafe partial class TSpiceMain
 
         *tol = 1E-06;
 
-        _TestUtil.CHCKSD(_text + 490696 /* "F(R1)" */, 5, f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 490720 /* "F(R1)" */, 5, f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
 
         // WRITE (*,*) 'f(R1): ', F
 
@@ -898,7 +898,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, &c1[0], tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, &c1[0], tol, ok);
 
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, &c2[0], tol, ok);
 
@@ -906,7 +906,7 @@ public unsafe partial class TSpiceMain
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         // F  = TOUCHD( A * R2**2  +  B * R2  +  C )
 
@@ -921,7 +921,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490704 /* "Equation has very large B compared to both A and C; B is negative." */, 66);
+        Assign(title, 320, _text + 490728 /* "Equation has very large B compared to both A and C; B is negative." */, 66);
         _TestUtil.TCASE(title, 320);
 
         *a = 3.0;
@@ -938,7 +938,7 @@ public unsafe partial class TSpiceMain
 
         *tol = 1E-06;
 
-        _TestUtil.CHCKSD(_text + 490696 /* "F(R1)" */, 5, f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 490720 /* "F(R1)" */, 5, f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
 
         // WRITE (*,*) 'f(R1): ', F
 
@@ -960,7 +960,7 @@ public unsafe partial class TSpiceMain
             *xval1 = c2[0];
         }
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xval1, tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, xval1, tol, ok);
 
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, xval2, tol, ok);
 
@@ -968,7 +968,7 @@ public unsafe partial class TSpiceMain
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         *f = _SpiceLib.TOUCHD(Arg(&_d1, *a * (*r2 * *r2) + *b * *r2 + *c));
 
@@ -983,7 +983,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490776 /* "Equation has very large B compared to A; C has the same scale as B." */, 67);
+        Assign(title, 320, _text + 490800 /* "Equation has very large B compared to A; C has the same scale as B." */, 67);
         _TestUtil.TCASE(title, 320);
 
         *a = 2.0;
@@ -1003,7 +1003,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, &c1[0], tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, &c1[0], tol, ok);
 
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, &c2[0], tol, ok);
 
@@ -1011,12 +1011,12 @@ public unsafe partial class TSpiceMain
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        Assign(title, 320, _text + 490848 /* "Equation has very large C compared to A,B." */, 42);
+        Assign(title, 320, _text + 490872 /* "Equation has very large C compared to A,B." */, 42);
 
         _TestUtil.TCASE(title, 320);
 
@@ -1037,7 +1037,7 @@ public unsafe partial class TSpiceMain
 
         *tol = 1E-06;
 
-        _TestUtil.CHCKSD(_text + 490696 /* "F(R1)" */, 5, f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+        _TestUtil.CHCKSD(_text + 490720 /* "F(R1)" */, 5, f, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
 
         //
         // Compare R1 and R2 to results from RQUAD:
@@ -1046,7 +1046,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 487736 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, &c1[0], tol, ok);
+        _TestUtil.CHCKSD(_text + 487760 /* "R1" */, 2, r1, _text + 3440 /* "~/" */, 2, &c1[0], tol, ok);
 
         _TestUtil.CHCKSD(_text + 3664 /* "R2" */, 2, r2, _text + 3440 /* "~/" */, 2, &c2[0], tol, ok);
 
@@ -1054,7 +1054,7 @@ public unsafe partial class TSpiceMain
         // Make sure the root of larger magnitude is the second
         // one.
         //
-        _TestUtil.CHCKSD(_text + 489936 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
+        _TestUtil.CHCKSD(_text + 489960 /* "|R1|" */, 4, Arg(&_d1, Math.Abs(*r1)), _text + 7568 /* "<=" */, 2, Arg(&_d2, Math.Abs(*r2)), tol, ok);
 
         //
         // Close out the test family.

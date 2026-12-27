@@ -266,9 +266,9 @@ public unsafe partial class SpiceLib
 
         while (!(done != 0))
         {
-            _io.ReadFormatted(ProgramUnits.COUNTC.Value, unit_value, "(A)"u8);
-            _io.Read(line, line_len);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginFormattedRead(ProgramUnits.COUNTC.Value, unit_value, "(A)"u8);
+            _reader1.Read(line, line_len);
+            iostat = _reader1.End();
 
             //
             // An end-of-file condition is indicated by a negative value

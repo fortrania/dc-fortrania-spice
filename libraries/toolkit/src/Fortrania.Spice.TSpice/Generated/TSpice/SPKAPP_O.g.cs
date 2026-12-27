@@ -852,7 +852,7 @@ public unsafe partial class TSpiceMain
         }
         else
         {
-            _SpiceLib.CHKIN(_text + 625488 /* "SPKAPP_O" */, 8);
+            _SpiceLib.CHKIN(_text + 625512 /* "SPKAPP_O" */, 8);
         }
 
         if (first_value != 0 || (!IsEqual(abcorr, abcorr_len, prvcor, 5)))
@@ -874,10 +874,10 @@ public unsafe partial class TSpiceMain
 
             if (i == 0)
             {
-                _SpiceLib.SETMSG(_text + 625504 /* "Requested aberration correction # is not supported." */, 51);
+                _SpiceLib.SETMSG(_text + 625528 /* "Requested aberration correction # is not supported." */, 51);
                 _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, abcorr, abcorr_len);
                 _SpiceLib.SIGERR(_text + 158520 /* "SPICE(SPKINVALIDOPTION)" */, 23);
-                _SpiceLib.CHKOUT(_text + 625488 /* "SPKAPP_O" */, 8);
+                _SpiceLib.CHKOUT(_text + 625512 /* "SPKAPP_O" */, 8);
                 *lt = lt_value;
                 *first = first_value;
                 *usecn = usecn_value;
@@ -914,10 +914,10 @@ public unsafe partial class TSpiceMain
 
         if (refid == 0)
         {
-            _SpiceLib.SETMSG(_text + 625560 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
+            _SpiceLib.SETMSG(_text + 625584 /* "The requested frame '#' is not a recognized inertial frame. " */, 60);
             _SpiceLib.ERRCH(_text + 1000 /* "#" */, 1, @ref, ref_len);
             _SpiceLib.SIGERR(_text + 156656 /* "SPICE(BADFRAME)" */, 15);
-            _SpiceLib.CHKOUT(_text + 625488 /* "SPKAPP_O" */, 8);
+            _SpiceLib.CHKOUT(_text + 625512 /* "SPKAPP_O" */, 8);
             *lt = lt_value;
             *first = first_value;
             *usecn = usecn_value;
@@ -1014,7 +1014,7 @@ public unsafe partial class TSpiceMain
             }
         }
 
-        _SpiceLib.CHKOUT(_text + 625488 /* "SPKAPP_O" */, 8);
+        _SpiceLib.CHKOUT(_text + 625512 /* "SPKAPP_O" */, 8);
         *lt = lt_value;
         *first = first_value;
         *usecn = usecn_value;

@@ -451,9 +451,9 @@ public unsafe partial class SpiceLib
             //
             if (encpos > maxenc)
             {
-                _io.ReadList(ProgramUnits.RDENCC.Value, unit_value);
-                _io.Read(encchr, 64);
-                iostat = _io.EndRead();
+                var _reader1 = _io.BeginListRead(ProgramUnits.RDENCC.Value, unit_value);
+                _reader1.Read(encchr, 64);
+                iostat = _reader1.End();
                 if (iostat != 0)
                 {
                     SETMSG(_text + 96088 /* "Error reading from logical unit #, IOSTAT = #." */, 46);

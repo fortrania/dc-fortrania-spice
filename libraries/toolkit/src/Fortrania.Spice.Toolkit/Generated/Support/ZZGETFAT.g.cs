@@ -569,9 +569,9 @@ public unsafe partial class Support
         //
         if (diropn != 0)
         {
-            _io.ReadUnformatted(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
-            _io.Get(tmpwrd, 12, 1);
-            iostat = _io.EndRead();
+            var _reader1 = _io.BeginUnformattedRead(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
+            _reader1.Read(tmpwrd, 12, 1);
+            iostat = _reader1.End();
 
             //
             // If we couldn't read from the file as a direct access file with
@@ -606,17 +606,17 @@ public unsafe partial class Support
                 //
                 // Try to read from the file.
                 //
-                _io.ReadFormatted(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
-                _io.Read(tmpwrd, 12);
-                iostat = _io.EndRead();
+                var _reader2 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+                _reader2.Read(tmpwrd, 12);
+                iostat = _reader2.End();
             }
         }
         else
         {
             seqopn = 1;
-            _io.ReadFormatted(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
-            _io.Read(tmpwrd, 12);
-            iostat = _io.EndRead();
+            var _reader3 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+            _reader3.Read(tmpwrd, 12);
+            iostat = _reader3.End();
         }
 
         //
@@ -714,15 +714,15 @@ public unsafe partial class Support
                     //
                     if (seqopn != 0)
                     {
-                        _io.ReadFormatted(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
-                        _io.Read(tmpwrd, 12);
-                        iostat = _io.EndRead();
+                        var _reader4 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+                        _reader4.Read(tmpwrd, 12);
+                        iostat = _reader4.End();
                     }
                     else
                     {
-                        _io.ReadUnformatted(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
-                        _io.Get(tmpwrd, 12, 1);
-                        iostat = _io.EndRead();
+                        var _reader5 = _io.BeginUnformattedRead(ProgramUnits.ZZGETFAT.Value, number_value, record: 1);
+                        _reader5.Read(tmpwrd, 12, 1);
+                        iostat = _reader5.End();
                     }
 
                     //

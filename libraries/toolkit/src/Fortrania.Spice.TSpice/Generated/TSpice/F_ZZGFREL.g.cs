@@ -367,7 +367,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TOPEN(_text + 524200 /* "F_ZZGFREL" */, 9);
+        _TestUtil.TOPEN(_text + 524224 /* "F_ZZGFREL" */, 9);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -385,7 +385,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524216 /* "Too few workspace windows." */, 26);
+        _TestUtil.TCASE(_text + 524240 /* "Too few workspace windows." */, 26);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -429,13 +429,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -453,7 +453,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515016 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 515040 /* "SPICE(TOOFEWWINDOWS)" */, 20, ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -465,7 +465,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524320 /* "Workspace windows too short." */, 28);
+        _TestUtil.TCASE(_text + 524344 /* "Workspace windows too short." */, 28);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -501,13 +501,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = 1;
@@ -537,7 +537,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524352 /* "Result window too short; found before search" */, 44);
+        _TestUtil.TCASE(_text + 524376 /* "Result window too short; found before search" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -581,13 +581,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -617,7 +617,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524400 /* "Result window too short; found during search" */, 44);
+        _TestUtil.TCASE(_text + 524424 /* "Result window too short; found during search" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -675,13 +675,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -711,7 +711,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524448 /* "Bad adjustment value" */, 20);
+        _TestUtil.TCASE(_text + 524472 /* "Bad adjustment value" */, 20);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -755,13 +755,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -791,7 +791,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 515080 /* "Non-positive tolerance value" */, 28);
+        _TestUtil.TCASE(_text + 515104 /* "Non-positive tolerance value" */, 28);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -835,13 +835,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -934,13 +934,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         T_ZZGFREL_UP(refval);
 
         *mw = maxwin;
@@ -976,7 +976,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524472 /* "Solve SIN(X) == 0.5 on [-pi,pi]" */, 31);
+        _TestUtil.TCASE(_text + 524496 /* "Solve SIN(X) == 0.5 on [-pi,pi]" */, 31);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1039,13 +1039,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -1136,7 +1136,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1151,7 +1151,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure stop time exactly matches start time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1169,7 +1169,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -1194,7 +1194,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524552 /* "Solve SIN(X) < 0.5 on [-pi,pi]" */, 30);
+        _TestUtil.TCASE(_text + 524576 /* "Solve SIN(X) < 0.5 on [-pi,pi]" */, 30);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1254,13 +1254,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -1355,7 +1355,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1373,7 +1373,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -1393,7 +1393,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1405,7 +1405,7 @@ public unsafe partial class TSpiceMain
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -1427,7 +1427,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524600 /* "Solve SIN(X) > 0.5 on [-pi,pi]" */, 30);
+        _TestUtil.TCASE(_text + 524624 /* "Solve SIN(X) > 0.5 on [-pi,pi]" */, 30);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1487,13 +1487,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -1584,7 +1584,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1602,7 +1602,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -1622,7 +1622,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1634,7 +1634,7 @@ public unsafe partial class TSpiceMain
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -1656,7 +1656,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524632 /* "Find local maxima of SIN(X) on [0,10*pi]" */, 40);
+        _TestUtil.TCASE(_text + 524656 /* "Find local maxima of SIN(X) on [0,10*pi]" */, 40);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1716,13 +1716,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -1815,7 +1815,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1833,7 +1833,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -1853,7 +1853,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check that stop time equals start time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -1873,7 +1873,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524680 /* "Find local minima of SIN(X) on [0,10*pi]" */, 40);
+        _TestUtil.TCASE(_text + 524704 /* "Find local minima of SIN(X) on [0,10*pi]" */, 40);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -1933,13 +1933,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -2032,7 +2032,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -2050,7 +2050,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -2070,7 +2070,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check that stop time equals start time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -2090,7 +2090,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524728 /* "Find adjusted absolute maxima of SIN(X) on [0,10*pi]" */, 52);
+        _TestUtil.TCASE(_text + 524752 /* "Find adjusted absolute maxima of SIN(X) on [0,10*pi]" */, 52);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2150,13 +2150,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -2250,7 +2250,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -2268,7 +2268,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -2288,7 +2288,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -2306,7 +2306,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -2330,7 +2330,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524784 /* "Find adjusted absolute minima of SIN(X) on [0,10*pi]" */, 52);
+        _TestUtil.TCASE(_text + 524808 /* "Find adjusted absolute minima of SIN(X) on [0,10*pi]" */, 52);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2390,13 +2390,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -2490,7 +2490,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -2508,7 +2508,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -2528,7 +2528,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -2546,7 +2546,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -2570,7 +2570,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524840 /* "Find absolute maximum of X on [-10*pi,10*pi]" */, 44);
+        _TestUtil.TCASE(_text + 524864 /* "Find absolute maximum of X on [-10*pi,10*pi]" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2630,11 +2630,11 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         T_ZZGFREL_SET(_text + 102184 /* "X" */, 1);
         *delta = delta_value;
@@ -2723,7 +2723,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
@@ -2741,7 +2741,7 @@ public unsafe partial class TSpiceMain
             // function tolerance can be set equal to the time
             // tolerance.
             //
-            Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+            Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             T_ZZGFREL_GET(start, value);
@@ -2761,7 +2761,7 @@ public unsafe partial class TSpiceMain
             //
             // Check stop time.
             //
-            Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+            Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
@@ -2780,7 +2780,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524888 /* "Find absolute minimum of X on [-10*pi,10*pi]" */, 44);
+        _TestUtil.TCASE(_text + 524912 /* "Find absolute minimum of X on [-10*pi,10*pi]" */, 44);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -2840,11 +2840,11 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         T_ZZGFREL_SET(_text + 102184 /* "X" */, 1);
         *delta = delta_value;
@@ -2933,7 +2933,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
@@ -2951,7 +2951,7 @@ public unsafe partial class TSpiceMain
             // function tolerance can be set equal to the time
             // tolerance.
             //
-            Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+            Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             T_ZZGFREL_GET(start, value);
@@ -2971,7 +2971,7 @@ public unsafe partial class TSpiceMain
             //
             // Check stop time.
             //
-            Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+            Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
             *delta = delta_value;
@@ -2990,7 +2990,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 524936 /* "Find critical points of (X**2)SIN(X) on [-10*pi,10*pi]" */, 54);
+        _TestUtil.TCASE(_text + 524960 /* "Find critical points of (X**2)SIN(X) on [-10*pi,10*pi]" */, 54);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3050,16 +3050,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to the derivative of (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 524992 /* "D((X**2)*SIN(X))" */, 16);
+        T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -3182,7 +3182,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance must be at least 2 orders of magnitude
                 // looser than the time tolerance. Use 3 orders of magnitude.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -3207,7 +3207,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525016 /* "Find local maxima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
+        _TestUtil.TCASE(_text + 525040 /* "Find local maxima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3267,16 +3267,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -3374,7 +3374,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -3413,10 +3413,10 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be positive.
                 //
-                Assign(qname, 80, _text + 525088 /* "Function at time #" */, 18);
+                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -3441,10 +3441,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525112 /* "Derivative at time #" */, 20);
+                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 524992 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -3469,10 +3469,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "2nd derivative at time #" */, 24);
+                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525168 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -3502,7 +3502,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525192 /* "Find absolute maximum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
+        _TestUtil.TCASE(_text + 525216 /* "Find absolute maximum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3562,16 +3562,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -3662,7 +3662,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -3681,7 +3681,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525248 /* "Find absolute maximum of (X**2)SIN(X) on [-9*pi,10*pi]" */, 54);
+        _TestUtil.TCASE(_text + 525272 /* "Find absolute maximum of (X**2)SIN(X) on [-9*pi,10*pi]" */, 54);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3741,16 +3741,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -3841,7 +3841,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -3860,7 +3860,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525304 /* "Find local minima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
+        _TestUtil.TCASE(_text + 525328 /* "Find local minima of (X**2)SIN(X) on [-10*pi,10*pi]" */, 51);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -3920,16 +3920,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -4027,7 +4027,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -4066,10 +4066,10 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be negative.
                 //
-                Assign(qname, 80, _text + 525088 /* "Function at time #" */, 18);
+                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -4094,10 +4094,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525112 /* "Derivative at time #" */, 20);
+                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 524992 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -4122,10 +4122,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "2nd derivative at time #" */, 24);
+                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525168 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -4155,7 +4155,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525360 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
+        _TestUtil.TCASE(_text + 525384 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,10*pi]" */, 55);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4215,16 +4215,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -4315,7 +4315,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -4334,7 +4334,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525416 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,9*pi]" */, 54);
+        _TestUtil.TCASE(_text + 525440 /* "Find absolute minimum of (X**2)SIN(X) on [-10*pi,9*pi]" */, 54);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4394,16 +4394,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -4494,7 +4494,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -4519,7 +4519,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525472 /* "Solve SIN(X) == 0.5 on { [0,pi/6], [pi/3,pi/2], [2pi/3,5pi/6] }" */, 63);
+        _TestUtil.TCASE(_text + 525496 /* "Solve SIN(X) == 0.5 on { [0,pi/6], [pi/3,pi/2], [2pi/3,5pi/6] }" */, 63);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4618,13 +4618,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -4715,7 +4715,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -4730,7 +4730,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Make sure stop time exactly matches start time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -4748,7 +4748,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -4773,7 +4773,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525536 /* "Solve SIN(X) < 0.5 on { [-pi/2,-pi/4], [0,pi/6], [pi/3,2*pi/3], [5pi/6, pi] }" */, 77);
+        _TestUtil.TCASE(_text + 525560 /* "Solve SIN(X) < 0.5 on { [-pi/2,-pi/4], [0,pi/6], [pi/3,2*pi/3], [5pi/6, pi] }" */, 77);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -4856,13 +4856,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -4961,7 +4961,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -4979,7 +4979,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -4999,7 +4999,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -5011,7 +5011,7 @@ public unsafe partial class TSpiceMain
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -5033,7 +5033,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525616 /* "Solve SIN(X) > 0.5 on { [-pi/2,0], [pi/6, pi/3], [2*pi/3, 5*pi/6], [pi, 7*pi/6 }" */, 80);
+        _TestUtil.TCASE(_text + 525640 /* "Solve SIN(X) > 0.5 on { [-pi/2,0], [pi/6, pi/3], [2*pi/3, 5*pi/6], [pi, 7*pi/6 }" */, 80);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5116,13 +5116,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -5217,7 +5217,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -5235,7 +5235,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -5255,7 +5255,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time and value.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -5267,7 +5267,7 @@ public unsafe partial class TSpiceMain
                 tol_value = *tol;
                 j_value = *j;
 
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -5289,7 +5289,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525704 /* "Find local maxima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
+        _TestUtil.TCASE(_text + 525728 /* "Find local maxima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5325,7 +5325,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525792 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5368,16 +5368,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -5475,7 +5475,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -5514,10 +5514,10 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be positive.
                 //
-                Assign(qname, 80, _text + 525088 /* "Function at time #" */, 18);
+                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -5542,10 +5542,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525112 /* "Derivative at time #" */, 20);
+                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 524992 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -5570,10 +5570,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "2nd derivative at time #" */, 24);
+                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525168 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -5603,7 +5603,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525800 /* "Find local minima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
+        _TestUtil.TCASE(_text + 525824 /* "Find local minima of (X**2)SIN(X) on set of intervals bracketing critical points" */, 80);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5639,7 +5639,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525792 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5682,16 +5682,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -5789,7 +5789,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -5828,10 +5828,10 @@ public unsafe partial class TSpiceMain
                 // Check the function at the start time; the function
                 // should be negative.
                 //
-                Assign(qname, 80, _text + 525088 /* "Function at time #" */, 18);
+                Assign(qname, 80, _text + 525112 /* "Function at time #" */, 18);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+                T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -5856,10 +5856,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525112 /* "Derivative at time #" */, 20);
+                Assign(qname, 80, _text + 525136 /* "Derivative at time #" */, 20);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 524992 /* "D((X**2)*SIN(X))" */, 16);
+                T_ZZGFREL_SET(_text + 525016 /* "D((X**2)*SIN(X))" */, 16);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -5884,10 +5884,10 @@ public unsafe partial class TSpiceMain
                 //
                 // Check the 2nd derivative at the start time.
                 //
-                Assign(qname, 80, _text + 525136 /* "2nd derivative at time #" */, 24);
+                Assign(qname, 80, _text + 525160 /* "2nd derivative at time #" */, 24);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
-                T_ZZGFREL_SET(_text + 525168 /* "D2((X**2)*SIN(X))" */, 17);
+                T_ZZGFREL_SET(_text + 525192 /* "D2((X**2)*SIN(X))" */, 17);
                 *delta = delta_value;
                 *tol = tol_value;
                 *j = j_value;
@@ -5917,7 +5917,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525888 /* "Find local maxima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
+        _TestUtil.TCASE(_text + 525912 /* "Find local maxima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5953,7 +5953,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525792 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -5996,16 +5996,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -6074,7 +6074,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 525968 /* "Find local minima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
+        _TestUtil.TCASE(_text + 525992 /* "Find local minima of (X**2)SIN(X) on set of intervals excluding critical points" */, 79);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6110,7 +6110,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.CHCKSI(_text + 525792 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 525816 /* "NCRIT" */, 5, ncrit, _text + 1192 /* "=" */, 1, Arg(&_i1, 20), Arg(&_i2, 0), ok);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6153,16 +6153,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -6231,7 +6231,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526048 /* "Find absolute maximum of (X**2)SIN(X) on { [-10*pi,-9*pi], [-8pi,-7pi],...,[8pi,9pi] }" */, 86);
+        _TestUtil.TCASE(_text + 526072 /* "Find absolute maximum of (X**2)SIN(X) on { [-10*pi,-9*pi], [-8pi,-7pi],...,[8pi,9pi] }" */, 86);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6294,16 +6294,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -6394,7 +6394,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -6413,7 +6413,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526136 /* "Find absolute maximum of (X**2)SIN(X) on { [-8*pi,-7*pi], [-6pi,-5pi],...,[8pi,9pi] }" */, 85);
+        _TestUtil.TCASE(_text + 526160 /* "Find absolute maximum of (X**2)SIN(X) on { [-8*pi,-7*pi], [-6pi,-5pi],...,[8pi,9pi] }" */, 85);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6476,16 +6476,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -6576,7 +6576,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -6595,7 +6595,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526224 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[9pi,10pi] }" */, 86);
+        _TestUtil.TCASE(_text + 526248 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[9pi,10pi] }" */, 86);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6658,16 +6658,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -6758,7 +6758,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -6777,7 +6777,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526312 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[7pi,8pi] }" */, 85);
+        _TestUtil.TCASE(_text + 526336 /* "Find absolute minimum of (X**2)SIN(X) on { [-9*pi,-8*pi], [-8pi,-7pi],...,[7pi,8pi] }" */, 85);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -6840,16 +6840,16 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
         //
         // Set the function to (X**2)*SIN(X).
         //
-        T_ZZGFREL_SET(_text + 525072 /* "(X**2)*SIN(X)" */, 13);
+        T_ZZGFREL_SET(_text + 525096 /* "(X**2)*SIN(X)" */, 13);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -6940,7 +6940,7 @@ public unsafe partial class TSpiceMain
             //
             // Check start time.
             //
-            Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+            Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
             _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, Arg(&_i1, 1), qname, 80);
 
             *delta = delta_value;
@@ -6959,7 +6959,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526400 /* "Find adjusted absolute maxima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
+        _TestUtil.TCASE(_text + 526424 /* "Find adjusted absolute maxima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7022,13 +7022,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -7129,7 +7129,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -7147,7 +7147,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -7167,7 +7167,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -7185,7 +7185,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);
@@ -7209,7 +7209,7 @@ public unsafe partial class TSpiceMain
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
-        _TestUtil.TCASE(_text + 526488 /* "Find adjusted absolute minima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
+        _TestUtil.TCASE(_text + 526512 /* "Find adjusted absolute minima of SIN(X) on { [-9*pi,-8*pi], [-7pi,-6pi],...,[7pi,8pi] }" */, 87);
         delta_value = *delta;
         start_value = *start;
         tol_value = *tol;
@@ -7272,13 +7272,13 @@ public unsafe partial class TSpiceMain
         *rpt = 0;
         *bail = 0;
 
-        Assign(srcpre, 80, _text + 524248 /* "Search prefix 1" */, 15);
-        Assign(srcpre + 1 * 80, 80, _text + 524264 /* "Search prefix 2" */, 15);
+        Assign(srcpre, 80, _text + 524272 /* "Search prefix 1" */, 15);
+        Assign(srcpre + 1 * 80, 80, _text + 524288 /* "Search prefix 2" */, 15);
 
-        Assign(srcsuf, 80, _text + 524280 /* "Search suffix 1" */, 15);
-        Assign(srcsuf + 1 * 80, 80, _text + 524296 /* "Search suffix 2" */, 15);
+        Assign(srcsuf, 80, _text + 524304 /* "Search suffix 1" */, 15);
+        Assign(srcsuf + 1 * 80, 80, _text + 524320 /* "Search suffix 2" */, 15);
 
-        T_ZZGFREL_SET(_text + 524312 /* "SIN(X)" */, 6);
+        T_ZZGFREL_SET(_text + 524336 /* "SIN(X)" */, 6);
         *delta = delta_value;
         *tol = tol_value;
         *j = j_value;
@@ -7373,7 +7373,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check start time.
                 //
-                Assign(qname, 80, _text + 524504 /* "Start time #" */, 12);
+                Assign(qname, 80, _text + 524528 /* "Start time #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -7391,7 +7391,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524536 /* "Start value #" */, 13);
+                Assign(qname, 80, _text + 524560 /* "Start value #" */, 13);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(start, value);
@@ -7411,7 +7411,7 @@ public unsafe partial class TSpiceMain
                 //
                 // Check stop time.
                 //
-                Assign(qname, 80, _text + 524520 /* "Stop time #" */, 11);
+                Assign(qname, 80, _text + 524544 /* "Stop time #" */, 11);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 *delta = delta_value;
@@ -7429,7 +7429,7 @@ public unsafe partial class TSpiceMain
                 // function tolerance can be set equal to the time
                 // tolerance.
                 //
-                Assign(qname, 80, _text + 524584 /* "Stop value #" */, 12);
+                Assign(qname, 80, _text + 524608 /* "Stop value #" */, 12);
                 _SpiceLib.REPMI(qname, 80, _text + 1000 /* "#" */, 1, i, qname, 80);
 
                 T_ZZGFREL_GET(finish, value);

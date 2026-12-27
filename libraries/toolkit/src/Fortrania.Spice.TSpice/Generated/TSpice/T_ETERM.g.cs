@@ -102,7 +102,7 @@ public unsafe partial class TSpiceMain
         // penumbral case.
         //
         Assign(label, 80, title, title_len);
-        _SpiceLib.SUFFIX(_text + 632840 /* "<N,SRCPOS>" */, 10, Arg(&_i1, 1), label, 80);
+        _SpiceLib.SUFFIX(_text + 632864 /* "<N,SRCPOS>" */, 10, Arg(&_i1, 1), label, 80);
 
         _SpiceLib.VSUB(srcpos, x, offset);
 
@@ -141,7 +141,7 @@ public unsafe partial class TSpiceMain
         scale = Math.Max(Math.Max(Math.Max(Math.Max(d, srcrad_value), *a), *b), *c);
 
         Assign(label, 80, title, title_len);
-        _SpiceLib.SUFFIX(_text + 632856 /* "ABS(H)/SCALE" */, 12, Arg(&_i1, 1), label, 80);
+        _SpiceLib.SUFFIX(_text + 632880 /* "ABS(H)/SCALE" */, 12, Arg(&_i1, 1), label, 80);
 
         _TestUtil._CHCKSD_core(title, title_len, Arg(&_d1, Math.Abs(h) / scale), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, tol), ok);
 

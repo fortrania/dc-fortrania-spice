@@ -148,7 +148,7 @@ public unsafe partial class TSpiceMain
         //
         level = (Pow(axpt[0], 2) / (scla * scla)) + (Pow(axpt[1], 2) / (sclb * sclb));
 
-        _TestUtil._CHCKSD_core(_text + 633224 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
+        _TestUtil._CHCKSD_core(_text + 633248 /* "LEVEL" */, 5, &level, _text + 3432 /* "~" */, 1, Arg(&_d1, 1.0), Arg(&_d2, lvltol), ok);
 
         if (!(*ok != 0))
         {
@@ -158,7 +158,7 @@ public unsafe partial class TSpiceMain
         //
         // The z-component of AXPT should be zero.
         //
-        _TestUtil._CHCKSD_core(_text + 633232 /* "AXPT(3)" */, 7, &axpt[2], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, lvltol), ok);
+        _TestUtil._CHCKSD_core(_text + 633256 /* "AXPT(3)" */, 7, &axpt[2], _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), Arg(&_d2, lvltol), ok);
 
         if (!(*ok != 0))
         {
@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
         // AXVIEW should be orthogonal to the tangent vector.
         //
-        _TestUtil._CHCKSD_core(_text + 633240 /* "<AXVIEW,TANGNT>" */, 15, Arg(&_d1, _SpiceLib.VDOT(axview, tangnt)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, dsttol), ok);
+        _TestUtil._CHCKSD_core(_text + 633264 /* "<AXVIEW,TANGNT>" */, 15, Arg(&_d1, _SpiceLib.VDOT(axview, tangnt)), _text + 3432 /* "~" */, 1, Arg(&_d2, 0.0), Arg(&_d3, dsttol), ok);
 
         if (!(*ok != 0))
         {
@@ -201,7 +201,7 @@ public unsafe partial class TSpiceMain
         //
         // Check the distance to the near point.
         //
-        _TestUtil._CHCKSD_core(_text + 633256 /* "Distance" */, 8, d, _text + 3440 /* "~/" */, 2, Arg(&_d1, _SpiceLib.VNORM(axview) * scale), Arg(&_d2, dsttol), ok);
+        _TestUtil._CHCKSD_core(_text + 633280 /* "Distance" */, 8, d, _text + 3440 /* "~/" */, 2, Arg(&_d1, _SpiceLib.VNORM(axview) * scale), Arg(&_d2, dsttol), ok);
 
         if (!(*ok != 0))
         {

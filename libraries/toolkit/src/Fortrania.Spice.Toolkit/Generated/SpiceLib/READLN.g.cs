@@ -185,9 +185,9 @@ public unsafe partial class SpiceLib
         //
         // Read in the next line from the text file attached to UNIT.
         //
-        _io.ReadFormatted(ProgramUnits.READLN.Value, *unit, "(A)"u8);
-        _io.Read(line, line_len);
-        iostat = _io.EndRead();
+        var _reader1 = _io.BeginFormattedRead(ProgramUnits.READLN.Value, *unit, "(A)"u8);
+        _reader1.Read(line, line_len);
+        iostat = _reader1.End();
 
         //
         // Check to see if we got a read error, and signal it if we did.

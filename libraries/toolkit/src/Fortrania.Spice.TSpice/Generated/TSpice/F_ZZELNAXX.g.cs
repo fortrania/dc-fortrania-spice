@@ -182,7 +182,7 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 507304 /* "F_ZZELNAXX" */, 10);
+        _TestUtil.TOPEN(_text + 507328 /* "F_ZZELNAXX" */, 10);
 
         // ***********************************************************************
         //
@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507320 /* "Oblate case, LAT = pi/6" */, 23);
+        _TestUtil.TCASE(_text + 507344 /* "Oblate case, LAT = pi/6" */, 23);
 
         *a = 2.0;
         *b = 1.0;
@@ -249,7 +249,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
 
         //
         // XY is the expected Y-axis intercept, which is
@@ -260,12 +260,12 @@ public unsafe partial class TSpiceMain
 
         *xy = (1.0 - (*a * *a / (*b * *b))) * *y;
 
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507376 /* "Oblate case, LAT = pi/3" */, 23);
+        _TestUtil.TCASE(_text + 507400 /* "Oblate case, LAT = pi/3" */, 23);
 
         *a = 2.0;
         *b = 1.0;
@@ -290,16 +290,16 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
 
         *xy = (1.0 - (*a * *a / (*b * *b))) * *y;
 
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507400 /* "Oblate case, LAT << 1" */, 21);
+        _TestUtil.TCASE(_text + 507424 /* "Oblate case, LAT << 1" */, 21);
 
         *a = 2.0;
         *b = 1.0;
@@ -324,16 +324,16 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
 
         *xy = (1.0 - (*a * *a / (*b * *b))) * *y;
 
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507424 /* "Oblate case, LAT = 0" */, 20);
+        _TestUtil.TCASE(_text + 507448 /* "Oblate case, LAT = 0" */, 20);
 
         *a = 2.0;
         *b = 1.0;
@@ -358,16 +358,16 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
 
         *xy = (1.0 - (*a * *a / (*b * *b))) * *y;
 
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507448 /* "Oblate case, LAT = pi/2" */, 23);
+        _TestUtil.TCASE(_text + 507472 /* "Oblate case, LAT = pi/2" */, 23);
 
         *a = 2.0;
         *b = 1.0;
@@ -387,16 +387,16 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
 
         *xy = (1.0 - (*a * *a / (*b * *b))) * *y;
 
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507472 /* "Oblate case, LAT = (pi/2) - EPS, EPS << 1" */, 41);
+        _TestUtil.TCASE(_text + 507496 /* "Oblate case, LAT = (pi/2) - EPS, EPS << 1" */, 41);
 
         *a = 2.0;
         *b = 1.0;
@@ -442,16 +442,16 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
 
         *xy = (1.0 - (*a * *a / (*b * *b))) * *y;
 
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507520 /* "Prolate case, LAT = pi/6" */, 24);
+        _TestUtil.TCASE(_text + 507544 /* "Prolate case, LAT = pi/6" */, 24);
 
         *a = 1.0;
         *b = 2.0;
@@ -472,13 +472,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507552 /* "Prolate case, LAT = pi/3" */, 24);
+        _TestUtil.TCASE(_text + 507576 /* "Prolate case, LAT = pi/3" */, 24);
 
         *a = 1.0;
         *b = 2.0;
@@ -492,13 +492,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507584 /* "Prolate case, LAT << 1" */, 22);
+        _TestUtil.TCASE(_text + 507608 /* "Prolate case, LAT << 1" */, 22);
 
         *a = 1.0;
         *b = 2.0;
@@ -513,13 +513,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507608 /* "Prolate case, LAT = 0" */, 21);
+        _TestUtil.TCASE(_text + 507632 /* "Prolate case, LAT = 0" */, 21);
 
         *a = 1.0;
         *b = 2.0;
@@ -533,13 +533,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507632 /* "Prolate case, LAT = pi/2" */, 24);
+        _TestUtil.TCASE(_text + 507656 /* "Prolate case, LAT = pi/2" */, 24);
 
         *a = 1.0;
         *b = 2.0;
@@ -553,13 +553,13 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507664 /* "Prolate case, LAT = (pi/2) - EPS, EPS << 1" */, 42);
+        _TestUtil.TCASE(_text + 507688 /* "Prolate case, LAT = (pi/2) - EPS, EPS << 1" */, 42);
 
         *a = 1.0;
         *b = 2.0;
@@ -574,8 +574,8 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 507344 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
-        _TestUtil.CHCKSD(_text + 507360 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
+        _TestUtil.CHCKSD(_text + 507368 /* "X intercept" */, 11, xxpt, _text + 3432 /* "~" */, 1, xx, tol, ok);
+        _TestUtil.CHCKSD(_text + 507384 /* "Y intercept" */, 11, yxpt, _text + 3432 /* "~" */, 1, xy, tol, ok);
 
         // ***********************************************************************
         //
@@ -586,30 +586,30 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507712 /* "Invalid axis length." */, 20);
+        _TestUtil.TCASE(_text + 507736 /* "Invalid axis length." */, 20);
 
         *a = 0.0;
         *b = 1.0;
         *lat = _SpiceLib.PI() / 2;
 
         _SpiceLib.ZZELNAXX(a, b, lat, xxpt, yxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507736 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507760 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
 
         *a = -1.0;
 
         _SpiceLib.ZZELNAXX(a, b, lat, xxpt, yxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507736 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507760 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
 
         *a = 1.0;
         *b = 0.0;
 
         _SpiceLib.ZZELNAXX(a, b, lat, xxpt, yxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507736 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507760 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
 
         *b = -1.0;
 
         _SpiceLib.ZZELNAXX(a, b, lat, xxpt, yxpt);
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507736 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 507760 /* "SPICE(NONPOSITIVEAXIS)" */, 22, ok);
 
         //
         // ---------------------------------------------------------

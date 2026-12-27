@@ -1088,9 +1088,9 @@ public unsafe partial class TestUtil
         // because the SPICE formatting routines can't handle 16
         // significant digits.
         //
-        _io.WriteFormatted(numstr, 80, 1, "(F20.1)"u8);
-        _io.Write(pstart[0]);
-        iostat = _io.EndWrite();
+        var _writer1 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+        _writer1.Write(pstart[0]);
+        iostat = _writer1.End();
 
         if (iostat != 0)
         {
@@ -1125,9 +1125,9 @@ public unsafe partial class TestUtil
             int _last11 = nparts_value - 1;
             for (i = 2; i <= _last11; i += 1)
             {
-                _io.WriteFormatted(numstr, 80, 1, "(F20.1)"u8);
-                _io.Write(pstart[i - 1]);
-                iostat = _io.EndWrite();
+                var _writer2 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+                _writer2.Write(pstart[i - 1]);
+                iostat = _writer2.End();
 
                 if (iostat != 0)
                 {
@@ -1151,9 +1151,9 @@ public unsafe partial class TestUtil
                 _SpiceLib.WRITLN(line, 80, &unit);
             }
 
-            _io.WriteFormatted(numstr, 80, 1, "(F20.1)"u8);
-            _io.Write(pstart[nparts_value - 1]);
-            iostat = _io.EndWrite();
+            var _writer3 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+            _writer3.Write(pstart[nparts_value - 1]);
+            iostat = _writer3.End();
 
             if (iostat != 0)
             {
@@ -1231,9 +1231,9 @@ public unsafe partial class TestUtil
         // because the SPICE formatting routines can't handle 16
         // significant digits.
         //
-        _io.WriteFormatted(numstr, 80, 1, "(F20.1)"u8);
-        _io.Write(pstop[0]);
-        iostat = _io.EndWrite();
+        var _writer4 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+        _writer4.Write(pstop[0]);
+        iostat = _writer4.End();
 
         if (iostat != 0)
         {
@@ -1268,9 +1268,9 @@ public unsafe partial class TestUtil
             int _last13 = nparts_value - 1;
             for (i = 2; i <= _last13; i += 1)
             {
-                _io.WriteFormatted(numstr, 80, 1, "(F20.1)"u8);
-                _io.Write(pstop[i - 1]);
-                iostat = _io.EndWrite();
+                var _writer5 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+                _writer5.Write(pstop[i - 1]);
+                iostat = _writer5.End();
 
                 if (iostat != 0)
                 {
@@ -1294,9 +1294,9 @@ public unsafe partial class TestUtil
                 _SpiceLib.WRITLN(line, 80, &unit);
             }
 
-            _io.WriteFormatted(numstr, 80, 1, "(F20.1)"u8);
-            _io.Write(pstop[nparts_value - 1]);
-            iostat = _io.EndWrite();
+            var _writer6 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+            _writer6.Write(pstop[nparts_value - 1]);
+            iostat = _writer6.End();
 
             if (iostat != 0)
             {
@@ -1427,12 +1427,12 @@ public unsafe partial class TestUtil
             // because the SPICE formatting routines can't handle 16
             // significant digits.
             //
-            _io.WriteFormatted(line, 80, 1, "(3X,F20.1,2E26.16)"u8);
+            var _writer7 = _io.BeginFormattedWrite(line, 80, 1, "(3X,F20.1,2E26.16)"u8);
             for (j = 1; j <= 3; j += 1)
             {
-                _io.Write(coeffs[j + i * 3 - 4]);
+                _writer7.Write(coeffs[j + i * 3 - 4]);
             }
-            iostat = _io.EndWrite();
+            iostat = _writer7.End();
 
             if (iostat != 0)
             {

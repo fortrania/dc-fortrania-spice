@@ -200,7 +200,7 @@ public unsafe partial class TSpiceMain
         //
         // Begin every test family with an open call.
         //
-        _TestUtil.TOPEN(_text + 506888 /* "F_ZZELLBDS" */, 10);
+        _TestUtil.TOPEN(_text + 506912 /* "F_ZZELLBDS" */, 10);
 
         //
         // ZZELLBDS error cases:
@@ -209,7 +209,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 506904 /* "Error case: B is non-positive." */, 30);
+        _TestUtil.TCASE(_text + 506928 /* "Error case: B is non-positive." */, 30);
 
         a = 5.0;
         b = 0.0;
@@ -217,17 +217,17 @@ public unsafe partial class TSpiceMain
         hmin = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506936 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
 
         b = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506936 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 506968 /* "Error case: B > A." */, 18);
+        _TestUtil.TCASE(_text + 506992 /* "Error case: B > A." */, 18);
 
         a = 5.0;
         b = 5.1;
@@ -235,17 +235,17 @@ public unsafe partial class TSpiceMain
         hmin = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506992 /* "SPICE(RADIIOUTOFORDER)" */, 22, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507016 /* "SPICE(RADIIOUTOFORDER)" */, 22, ok);
 
         b = -1.0;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506936 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 506960 /* "SPICE(NONPOSITIVERADIUS)" */, 24, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507016 /* "Error case: HMIN > HMAX." */, 24);
+        _TestUtil.TCASE(_text + 507040 /* "Error case: HMIN > HMAX." */, 24);
 
         a = 5.0;
         b = 4.0;
@@ -258,7 +258,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507048 /* "Error case: HMIN <= -B." */, 23);
+        _TestUtil.TCASE(_text + 507072 /* "Error case: HMIN <= -B." */, 23);
 
         a = 5.0;
         b = 4.0;
@@ -266,12 +266,12 @@ public unsafe partial class TSpiceMain
         hmin = -b;
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507072 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507096 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
 
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507096 /* "Error case: B + (A/B)*HMIN <= 0" */, 31);
+        _TestUtil.TCASE(_text + 507120 /* "Error case: B + (A/B)*HMIN <= 0" */, 31);
 
         a = 5.0;
         b = 4.0;
@@ -279,7 +279,7 @@ public unsafe partial class TSpiceMain
         hmin = -(0.9 * b);
 
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
-        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507072 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
+        _TestUtil._CHCKXC_core(Arg(&_i1, 1), _text + 507096 /* "SPICE(LOWERBOUNDTOOLOW)" */, 23, ok);
 
         // **********************************************************************
         //
@@ -290,7 +290,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507128 /* "Normal case: HMAX > 0, HMIN < 0" */, 31);
+        _TestUtil.TCASE(_text + 507152 /* "Normal case: HMAX > 0, HMIN < 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -306,11 +306,11 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507160 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507168 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507176 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507184 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -342,7 +342,7 @@ public unsafe partial class TSpiceMain
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -374,7 +374,7 @@ public unsafe partial class TSpiceMain
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -386,7 +386,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507208 /* "Normal case: HMAX = 0, HMIN = 0" */, 31);
+        _TestUtil.TCASE(_text + 507232 /* "Normal case: HMAX = 0, HMIN = 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -402,11 +402,11 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507160 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507168 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507176 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507184 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -438,7 +438,7 @@ public unsafe partial class TSpiceMain
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -470,7 +470,7 @@ public unsafe partial class TSpiceMain
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -482,7 +482,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507240 /* "Normal case: HMAX > 0, HMIN > 0" */, 31);
+        _TestUtil.TCASE(_text + 507264 /* "Normal case: HMAX > 0, HMIN > 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -498,11 +498,11 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507160 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507168 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507176 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507184 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -534,7 +534,7 @@ public unsafe partial class TSpiceMain
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -566,7 +566,7 @@ public unsafe partial class TSpiceMain
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -578,7 +578,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case --------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 507272 /* "Normal case: HMAX < 0, HMIN < 0" */, 31);
+        _TestUtil.TCASE(_text + 507296 /* "Normal case: HMAX < 0, HMIN < 0" */, 31);
 
         a = 25.0;
         b = 20.0;
@@ -594,11 +594,11 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZELLBDS(&a, &b, &hmax, &hmin, &amax, &bmax, &amin, &bmin);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._CHCKSD_core(_text + 507160 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507168 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507184 /* "AMAX" */, 4, &amax, _text + 3432 /* "~" */, 1, &xamax, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507192 /* "BMAX" */, 4, &bmax, _text + 3432 /* "~" */, 1, &xbmax, Arg(&_d1, vtight), ok);
 
-        _TestUtil._CHCKSD_core(_text + 507176 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
-        _TestUtil._CHCKSD_core(_text + 507184 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507200 /* "AMIN" */, 4, &amin, _text + 3432 /* "~" */, 1, &xamin, Arg(&_d1, vtight), ok);
+        _TestUtil._CHCKSD_core(_text + 507208 /* "BMIN" */, 4, &bmin, _text + 3432 /* "~" */, 1, &xbmin, Arg(&_d1, vtight), ok);
 
         //
         // Sample heights from the bounding ellipsoids. Verify that
@@ -630,7 +630,7 @@ public unsafe partial class TSpiceMain
 
             if (alt < hmax)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -662,7 +662,7 @@ public unsafe partial class TSpiceMain
 
             if (alt > hmin)
             {
-                Assign(casnam, 80, _text + 507192 /* "ALT for I = #" */, 13);
+                Assign(casnam, 80, _text + 507216 /* "ALT for I = #" */, 13);
 
                 _SpiceLib.REPMI(casnam, 80, _text + 1000 /* "#" */, 1, &i, casnam, 80);
                 _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);

@@ -374,17 +374,17 @@ public unsafe partial class Support
             _SpiceLib.PREFIX(_text + 49840 /* "Hmmmm.,,," */, 9, Arg(&_i1, 1), tryit, 600);
             _SpiceLib.SUFFIX(_text + 49856 /* "/cr/cr I can repair this if you like." */, 37, Arg(&_i1, 0), tryit, 600);
 
-            _io.WriteList(ProgramUnits.META_2.Value, 6);
-            _io.Require(_io.EndWrite());
+            var _writer1 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(_writer1.End());
             NICEIO_3(tryit, 600, Arg(&_i1, 6), style, 128);
-            _io.WriteList(ProgramUnits.META_2.Value, 6);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.META_2.Value, 6);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.META_2.Value, 6);
-            _io.Require(_io.EndWrite());
-            _io.WriteList(ProgramUnits.META_2.Value, 6);
-            _io.Require(_io.EndWrite());
+            var _writer2 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(_writer2.End());
+            var _writer3 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(_writer3.End());
+            var _writer4 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(_writer4.End());
+            var _writer5 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+            _io.Require(_writer5.End());
 
             M2RCVR(b, e, kwords, 32);
             b_value = *b;
@@ -424,8 +424,8 @@ public unsafe partial class Support
                     int _last2 = _SpiceLib.CARDC(kwords, 32) - 4;
                     for (i_value = 1; i_value <= _last2; i_value += 1)
                     {
-                        _io.WriteList(ProgramUnits.META_2.Value, 6);
-                        _io.Require(_io.EndWrite());
+                        var _writer6 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                        _io.Require(_writer6.End());
                     }
 
                     GETOPT_1(_text + 49960 /* "Which word did you mean?" */, 24, Arg(&_i1, _SpiceLib.CARDC(kwords, 32)), keynam, 6, Arg(&_i2, namlen), kwords + 6 * 32, 32, Arg(&_i3, keylen), kwords + 6 * 32, 32, pick, 32);
@@ -443,15 +443,15 @@ public unsafe partial class Support
                 b_value = *b;
                 e_value = *e;
                 _SpiceLib.CMPRSS(_text + 48 /* " " */, 1, Arg(&_i1, 1), command, command_len, command, command_len);
-                _io.WriteList(ProgramUnits.META_2.Value, 6);
-                _io.Write(_text + 48 /* " " */, 1);
-                _io.Require(_io.EndWrite());
-                _io.WriteList(ProgramUnits.META_2.Value, 6);
-                _io.Write(_text + 48 /* " " */, 1);
-                _io.Require(_io.EndWrite());
+                var _writer7 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                _writer7.Write(_text + 48 /* " " */, 1);
+                _io.Require(_writer7.End());
+                var _writer8 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                _writer8.Write(_text + 48 /* " " */, 1);
+                _io.Require(_writer8.End());
                 NICEIO_3(command, command_len, Arg(&_i1, 6), style, 128);
-                _io.WriteList(ProgramUnits.META_2.Value, 6);
-                _io.Require(_io.EndWrite());
+                var _writer9 = _io.BeginListWrite(ProgramUnits.META_2.Value, 6);
+                _io.Require(_writer9.End());
 
                 //
                 // Look through the templates again until we get a match or we

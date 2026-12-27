@@ -56,8 +56,7 @@ public unsafe partial class TestUtil
     public byte* BEGDAT(byte* begdat, int begdat_len)
     {
         byte* _text = _textBlock;
-        const int bslash = 92;
-        Concat(begdat, begdat_len).Add(ToCharacter(bslash), 1).Add(_text /* "begindata" */, 9).Pad();
+        Assign(begdat, begdat_len, _text /* "\\begindata" */, 10);
         return begdat;
     }
 }

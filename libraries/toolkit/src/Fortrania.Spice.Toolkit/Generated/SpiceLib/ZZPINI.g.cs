@@ -270,7 +270,6 @@ public unsafe partial class SpiceLib
 
 
         byte* _text = _textBlock;
-        const int bslash = 92;
         int dummy = 0;
         int i = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
@@ -293,8 +292,8 @@ public unsafe partial class SpiceLib
             dummy = ZZSHSH(maxvar);
             dummy = TOUCHI(&dummy);
 
-            Concat(begdat, begdat_len).Add(ToCharacter(bslash), 1).Add(_text + 96584 /* "begindata" */, 9).Pad();
-            Concat(begtxt, begtxt_len).Add(ToCharacter(bslash), 1).Add(_text + 96600 /* "begintext" */, 9).Pad();
+            Assign(begdat, begdat_len, _text + 96584 /* "\\begindata" */, 10);
+            Assign(begtxt, begtxt_len, _text + 96600 /* "\\begintext" */, 10);
 
             LNKINI(maxvar, nmpool);
             LNKINI(maxval, dppool);

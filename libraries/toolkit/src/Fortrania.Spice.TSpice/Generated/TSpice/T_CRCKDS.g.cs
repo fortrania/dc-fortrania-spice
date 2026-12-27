@@ -111,7 +111,7 @@ public unsafe partial class TSpiceMain
         int _i2 = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         int segno_value = *segno;
-        _SpiceLib.CHKIN(_text + 631680 /* "T_CRCKDS" */, 8);
+        _SpiceLib.CHKIN(_text + 631704 /* "T_CRCKDS" */, 8);
 
         _SpiceLib.CLEARI(Arg(&_i1, ni), ic);
         _SpiceLib.CLEARD(Arg(&_i1, nd), dc);
@@ -137,7 +137,7 @@ public unsafe partial class TSpiceMain
 
         _SpiceLib.DAFPS(Arg(&_i1, nd), Arg(&_i2, ni), dc, ic, descr);
 
-        _SpiceLib.CHKOUT(_text + 631680 /* "T_CRCKDS" */, 8);
+        _SpiceLib.CHKOUT(_text + 631704 /* "T_CRCKDS" */, 8);
     }
 
     private void _T_CRCKDS_with_arena(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)

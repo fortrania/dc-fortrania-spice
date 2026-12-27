@@ -502,9 +502,9 @@ public unsafe partial class DskExpMain
                 {
                     Assign(outfil, 255, txtfil, 255);
 
-                    _io.WriteFormatted(numstr, 50, 1, new(numfmt, 50));
-                    _io.Write(nfil_value);
-                    _io.Require(_io.EndWrite());
+                    var _writer1 = _io.BeginFormattedWrite(numstr, 50, 1, new(numfmt, 50));
+                    _writer1.Write(nfil_value);
+                    _io.Require(_writer1.End());
 
                     _SpiceLib.SUFFIX(_text + 552 /* "_" */, 1, Arg(&_i1, 0), outfil, 255);
                     _SpiceLib.SUFFIX(numstr, 50, Arg(&_i1, 0), outfil, 255);
@@ -552,38 +552,38 @@ public unsafe partial class DskExpMain
                 {
                     _SpiceLib.TOSTDO(_text + 728 /* "    Writing vertices..." */, 23);
 
-                    _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
-                    _io.Write(nv_value);
-                    _io.Require(_io.EndWrite());
+                    var _writer2 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
+                    _writer2.Write(nv_value);
+                    _io.Require(_writer2.End());
 
                     int _last3 = nv_value;
                     for (i_value = 1; i_value <= _last3; i_value += 1)
                     {
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 60).Add(_text + 752 /* "(1X,I11,3" */, 9).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
-                        _io.Write(i_value);
+                        var _writer3 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 60).Add(_text + 752 /* "(1X,I11,3" */, 9).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
+                        _writer3.Write(i_value);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _io.Write(verts[j_value + i_value * 3 - 4]);
+                            _writer3.Write(verts[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_io.EndWrite());
+                        _io.Require(_writer3.End());
                     }
 
                     _SpiceLib.TOSTDO(_text + 776 /* "    Writing plates..." */, 21);
 
-                    _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
-                    _io.Write(np_value);
-                    _io.Require(_io.EndWrite());
+                    var _writer4 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,I10)"u8);
+                    _writer4.Write(np_value);
+                    _io.Require(_writer4.End());
 
                     int _last5 = np_value;
                     for (i_value = 1; i_value <= _last5; i_value += 1)
                     {
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,4I10)"u8);
-                        _io.Write(i_value);
+                        var _writer5 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,4I10)"u8);
+                        _writer5.Write(i_value);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _io.Write(plates[j_value + i_value * 3 - 4]);
+                            _writer5.Write(plates[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_io.EndWrite());
+                        _io.Require(_writer5.End());
                     }
                 }
                 else if (fmtcde_value == vtxfac)
@@ -598,13 +598,13 @@ public unsafe partial class DskExpMain
                     int _last7 = nv_value;
                     for (i_value = 1; i_value <= _last7; i_value += 1)
                     {
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 59).Add(_text + 800 /* "(1X,A3,3" */, 8).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
-                        _io.Write(_text + 816 /* " v " */, 3);
+                        var _writer6 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 59).Add(_text + 800 /* "(1X,A3,3" */, 8).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
+                        _writer6.Write(_text + 816 /* " v " */, 3);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _io.Write(verts[j_value + i_value * 3 - 4]);
+                            _writer6.Write(verts[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_io.EndWrite());
+                        _io.Require(_writer6.End());
                     }
 
                     _SpiceLib.TOSTDO(_text + 776 /* "    Writing plates..." */, 21);
@@ -612,13 +612,13 @@ public unsafe partial class DskExpMain
                     int _last9 = np_value;
                     for (i_value = 1; i_value <= _last9; i_value += 1)
                     {
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A3,3I10)"u8);
-                        _io.Write(_text + 824 /* " f " */, 3);
+                        var _writer7 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A3,3I10)"u8);
+                        _writer7.Write(_text + 824 /* " f " */, 3);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _io.Write(plates[j_value + i_value * 3 - 4]);
+                            _writer7.Write(plates[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_io.EndWrite());
+                        _io.Require(_writer7.End());
                     }
                 }
                 else if (fmtcde_value == rosver)
@@ -627,22 +627,22 @@ public unsafe partial class DskExpMain
                     // Format code 4: Rosetta "ver" format.
                     //
 
-                    _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,2I10)"u8);
-                    _io.Write(nv_value);
-                    _io.Write(np_value);
-                    _io.Require(_io.EndWrite());
+                    var _writer8 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,2I10)"u8);
+                    _writer8.Write(nv_value);
+                    _writer8.Write(np_value);
+                    _io.Require(_writer8.End());
 
                     _SpiceLib.TOSTDO(_text + 728 /* "    Writing vertices..." */, 23);
 
                     int _last11 = nv_value;
                     for (i_value = 1; i_value <= _last11; i_value += 1)
                     {
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 57).Add(_text + 832 /* "(1X, 3" */, 6).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
+                        var _writer9 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, new(Concat(_s1, 57).Add(_text + 832 /* "(1X, 3" */, 6).Add(dpfm, 50).Add(_text + 768 /* ")" */, 1).End(&_i1), _i1));
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _io.Write(verts[j_value + i_value * 3 - 4]);
+                            _writer9.Write(verts[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_io.EndWrite());
+                        _io.Require(_writer9.End());
                     }
 
                     _SpiceLib.TOSTDO(_text + 776 /* "    Writing plates..." */, 21);
@@ -650,17 +650,17 @@ public unsafe partial class DskExpMain
                     int _last13 = np_value;
                     for (i_value = 1; i_value <= _last13; i_value += 1)
                     {
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A1)"u8);
-                        _io.Write(_text + 288 /* "3" */, 1);
-                        _io.Require(_io.EndWrite());
+                        var _writer10 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A1)"u8);
+                        _writer10.Write(_text + 288 /* "3" */, 1);
+                        _io.Require(_writer10.End());
 
-                        _io.WriteFormatted(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A2,3I10)"u8);
-                        _io.Write(_text + 840 /* "  " */, 2);
+                        var _writer11 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, "(1X,A2,3I10)"u8);
+                        _writer11.Write(_text + 840 /* "  " */, 2);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
-                            _io.Write(plates[j_value + i_value * 3 - 4]);
+                            _writer11.Write(plates[j_value + i_value * 3 - 4]);
                         }
-                        _io.Require(_io.EndWrite());
+                        _io.Require(_writer11.End());
                     }
                 }
                 else

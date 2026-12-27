@@ -257,7 +257,6 @@ public unsafe partial class TestUtil
 
 
         byte* _text = _textBlock;
-        const int bslash = 92;
         const int lmarg = 4;
         const int eqidx = 40;
         const int validx = 43;
@@ -405,8 +404,8 @@ public unsafe partial class TestUtil
         //
         // Initialize data and text markers.
         //
-        Concat(begdat, 10).Add(ToCharacter(bslash), 1).Add(_text /* "begindata" */, 9).Pad();
-        Concat(begtxt, 10).Add(ToCharacter(bslash), 1).Add(_text + 16 /* "begintext" */, 9).Pad();
+        Assign(begdat, 10, _text /* "\\begindata" */, 10);
+        Assign(begtxt, 10, _text + 16 /* "\\begintext" */, 10);
 
         //
         // Create a body-name mapping for each central body, in case the
@@ -637,9 +636,9 @@ public unsafe partial class TestUtil
             {
                 angle = angles[j + i * 3 - 4] * _SpiceLib.DPR();
 
-                _io.WriteFormatted(angstr + (j - 1) * 25, 25, 1, "(F18.13)"u8 /* FMT1 */);
-                _io.Write(angle);
-                iostat = _io.EndWrite();
+                var _writer1 = _io.BeginFormattedWrite(angstr + (j - 1) * 25, 25, 1, "(F18.13)"u8 /* FMT1 */);
+                _writer1.Write(angle);
+                iostat = _writer1.End();
 
                 if (iostat != 0)
                 {

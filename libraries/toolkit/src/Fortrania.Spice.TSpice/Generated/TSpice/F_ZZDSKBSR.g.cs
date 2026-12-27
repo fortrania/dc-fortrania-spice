@@ -275,7 +275,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TOPEN(_text + 494624 /* "F_ZZDSKBSR" */, 10);
+        _TestUtil.TOPEN(_text + 494648 /* "F_ZZDSKBSR" */, 10);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 494640 /* "ZZDSKBSR error: direct call to ZZDSKBSR." */, 40);
+        _TestUtil.TCASE(_text + 494664 /* "ZZDSKBSR error: direct call to ZZDSKBSR." */, 40);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -326,7 +326,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 494688 /* "SPICE(DSKBOGUSENTRY)" */, 20, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 494712 /* "SPICE(DSKBOGUSENTRY)" */, 20, ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -343,7 +343,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 494712 /* "Setup: create two DSK files, each containing data for bodies 499 and 599." */, 73);
+        _TestUtil.TCASE(_text + 494736 /* "Setup: create two DSK files, each containing data for bodies 499 and 599." */, 73);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -352,8 +352,8 @@ public unsafe partial class TSpiceMain
         fnd_value = *fnd;
         found_value = *found;
 
-        Assign(dsks, 255, _text + 494792 /* "zzdskbsr_test_1.bds" */, 19);
-        Assign(dsks + 1 * 255, 255, _text + 494816 /* "zzdskbsr_test_2.bds" */, 19);
+        Assign(dsks, 255, _text + 494816 /* "zzdskbsr_test_1.bds" */, 19);
+        Assign(dsks + 1 * 255, 255, _text + 494840 /* "zzdskbsr_test_2.bds" */, 19);
 
         for (*i = 1; *i <= 2; *i += 1)
         {
@@ -434,7 +434,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 494840 /* "ZZDSKSNS Error case: search for segments for body 499 without first calling ZZDSKBSS." */, 85);
+        _TestUtil.TCASE(_text + 494864 /* "ZZDSKSNS Error case: search for segments for body 499 without first calling ZZDSKBSS." */, 85);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -463,7 +463,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 494928 /* "SPICE(CALLZZDSKBSSFIRST)" */, 24, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 494952 /* "SPICE(CALLZZDSKBSSFIRST)" */, 24, ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -480,7 +480,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 494960 /* "ZZDSKBSS Error case: search for segments for body 499. No DSKs have been loaded yet." */, 84);
+        _TestUtil.TCASE(_text + 494984 /* "ZZDSKBSS Error case: search for segments for body 499. No DSKs have been loaded yet." */, 84);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -516,7 +516,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495048 /* "ZZDSKLSF: Load first DSK; search for segments for body 499." */, 59);
+        _TestUtil.TCASE(_text + 495072 /* "ZZDSKLSF: Load first DSK; search for segments for body 499." */, 59);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -585,7 +585,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -720,7 +720,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 495112 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 495136 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -808,7 +808,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 495128 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 495152 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -825,7 +825,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495144 /* "ZZDSKLSF: Search for segments for body 599." */, 43);
+        _TestUtil.TCASE(_text + 495168 /* "ZZDSKLSF: Search for segments for body 599." */, 43);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -992,7 +992,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 495192 /* "DLAFNS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 495216 /* "DLAFNS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -1080,7 +1080,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 495128 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 495152 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1113,7 +1113,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1130,7 +1130,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495208 /* "Search for segments for body 699. None should be found. No error should be signaled." */, 84);
+        _TestUtil.TCASE(_text + 495232 /* "Search for segments for body 699. None should be found. No error should be signaled." */, 84);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1233,7 +1233,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495296 /* "ZZDSKLSF: Load second DSK; search for segments for body 499." */, 60);
+        _TestUtil.TCASE(_text + 495320 /* "ZZDSKLSF: Load second DSK; search for segments for body 499." */, 60);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1281,7 +1281,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1461,7 +1461,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 495360 /* "DLAFPS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 495384 /* "DLAFPS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -1553,7 +1553,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495376 /* "ZZDSKLSF: Keep both files loaded; search for segments for body 599." */, 67);
+        _TestUtil.TCASE(_text + 495400 /* "ZZDSKLSF: Keep both files loaded; search for segments for body 599." */, 67);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1702,7 +1702,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 495448 /* "DLABBS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 495472 /* "DLABBS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -1794,7 +1794,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495464 /* "ZZDSKLSF: Load first DSK a second time; verify that the handle is unchanged." */, 76);
+        _TestUtil.TCASE(_text + 495488 /* "ZZDSKLSF: Load first DSK a second time; verify that the handle is unchanged." */, 76);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1840,7 +1840,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495544 /* "ZZDSKLSF: Load second DSK a second time; verify that the handle is unchanged." */, 77);
+        _TestUtil.TCASE(_text + 495568 /* "ZZDSKLSF: Load second DSK a second time; verify that the handle is unchanged." */, 77);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1886,7 +1886,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495624 /* "ZZDSKUSF: Unload the first file; keep the second file loaded; search for segments for body 499." */, 95);
+        _TestUtil.TCASE(_text + 495648 /* "ZZDSKUSF: Unload the first file; keep the second file loaded; search for segments for body 499." */, 95);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -1934,7 +1934,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2069,7 +2069,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 495112 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 495136 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -2157,7 +2157,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 495128 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 495152 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2174,7 +2174,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495720 /* "ZZDSKUSF: Continue the previous case; search for segments for body 599." */, 71);
+        _TestUtil.TCASE(_text + 495744 /* "ZZDSKUSF: Continue the previous case; search for segments for body 599." */, 71);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2312,7 +2312,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 495112 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 495136 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -2400,7 +2400,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 495128 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 495152 /* "FOUND (2)" */, 9, found, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2417,7 +2417,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495792 /* "ZZDSKUSF: unload the second file. Call ZZDSKBSS to try to start a search for segments for body 499." */, 99);
+        _TestUtil.TCASE(_text + 495816 /* "ZZDSKUSF: unload the second file. Call ZZDSKBSS to try to start a search for segments for body 499." */, 99);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2465,7 +2465,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2501,7 +2501,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495896 /* "ZZDSKLSF: Load first DSK a third time; verify that the handle is new." */, 69);
+        _TestUtil.TCASE(_text + 495920 /* "ZZDSKLSF: Load first DSK a third time; verify that the handle is new." */, 69);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2549,7 +2549,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2582,7 +2582,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 495968 /* "ZZDSKLSF: Load second DSK a third time; verify that the handle is unchanged." */, 76);
+        _TestUtil.TCASE(_text + 495992 /* "ZZDSKLSF: Load second DSK a third time; verify that the handle is unchanged." */, 76);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2630,7 +2630,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2663,7 +2663,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496048 /* "ZZDSKLSF: After reload: search for segments for body 499." */, 57);
+        _TestUtil.TCASE(_text + 496072 /* "ZZDSKLSF: After reload: search for segments for body 499." */, 57);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -2864,7 +2864,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 495360 /* "DLAFPS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 495384 /* "DLAFPS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -2956,7 +2956,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496112 /* "ZZDSKLSF: After reload: search for segments for body 599." */, 57);
+        _TestUtil.TCASE(_text + 496136 /* "ZZDSKLSF: After reload: search for segments for body 599." */, 57);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -3128,7 +3128,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 495448 /* "DLABBS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 495472 /* "DLABBS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -3228,7 +3228,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496176 /* "Setup: create DSK containing data for BTSIZE+1bodies. There are two segments per body." */, 86);
+        _TestUtil.TCASE(_text + 496200 /* "Setup: create DSK containing data for BTSIZE+1bodies. There are two segments per body." */, 86);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -3237,7 +3237,7 @@ public unsafe partial class TSpiceMain
         fnd_value = *fnd;
         found_value = *found;
 
-        Assign(btdsk, 255, _text + 496264 /* "zzdskbsr_body_table.bds" */, 23);
+        Assign(btdsk, 255, _text + 496288 /* "zzdskbsr_body_table.bds" */, 23);
 
         if (_SpiceLib.EXISTS(btdsk, 255))
         {
@@ -3320,7 +3320,7 @@ public unsafe partial class TSpiceMain
 
                 if (IsEqual(frame, 32, _text + 1072 /* " " */, 1))
                 {
-                    _SpiceLib.SETMSG(_text + 496288 /* "Frame name for ID # is blank." */, 29);
+                    _SpiceLib.SETMSG(_text + 496312 /* "Frame name for ID # is blank." */, 29);
                     _SpiceLib.ERRINT(_text + 1000 /* "#" */, 1, framid);
                     _SpiceLib.SIGERR(_text + 12104 /* "SPICE(NOTRANSLATION)" */, 20);
                     *bodyid = bodyid_value;
@@ -3404,7 +3404,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496320 /* "Load the DSK that contains BTSIZE+1 bodies. Look up data for each one." */, 70);
+        _TestUtil.TCASE(_text + 496344 /* "Load the DSK that contains BTSIZE+1 bodies. Look up data for each one." */, 70);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -3509,7 +3509,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 496392 /* "ZZDSKSNS FOUND" */, 14, found, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 496416 /* "ZZDSKSNS FOUND" */, 14, found, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -3523,7 +3523,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Check the other outputs.
                     //
-                    Assign(label, 40, _text + 496408 /* "HANDLE I=@; J=@" */, 15);
+                    Assign(label, 40, _text + 496432 /* "HANDLE I=@; J=@" */, 15);
                     _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                     _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, j, label, 40);
                     *bodyid = bodyid_value;
@@ -3580,7 +3580,7 @@ public unsafe partial class TSpiceMain
                         *nbod = nbod_value;
                         *nsat = nsat_value;
                         *nseg = nseg_value;
-                        _TestUtil.CHCKSL(_text + 495448 /* "DLABBS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(_text + 495472 /* "DLABBS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
                         bodyid_value = *bodyid;
                         n_value = *n;
                         nbod_value = *nbod;
@@ -3612,7 +3612,7 @@ public unsafe partial class TSpiceMain
                         *nbod = nbod_value;
                         *nsat = nsat_value;
                         *nseg = nseg_value;
-                        _TestUtil.CHCKSL(_text + 495360 /* "DLAFPS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+                        _TestUtil.CHCKSL(_text + 495384 /* "DLAFPS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
                         bodyid_value = *bodyid;
                         n_value = *n;
                         nbod_value = *nbod;
@@ -3652,7 +3652,7 @@ public unsafe partial class TSpiceMain
                     fnd_value = *fnd;
                     found_value = *found;
 
-                    Assign(label, 40, _text + 496424 /* "DLADSC I=@; J=@" */, 15);
+                    Assign(label, 40, _text + 496448 /* "DLADSC I=@; J=@" */, 15);
                     _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                     _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, j, label, 40);
                     *bodyid = bodyid_value;
@@ -3683,7 +3683,7 @@ public unsafe partial class TSpiceMain
                     fnd_value = *fnd;
                     found_value = *found;
 
-                    Assign(label, 40, _text + 496440 /* "DSKDSC I=@; J=@" */, 15);
+                    Assign(label, 40, _text + 496464 /* "DSKDSC I=@; J=@" */, 15);
                     _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, i, label, 40);
                     _SpiceLib.REPMI(label, 40, _text + 2120 /* "@" */, 1, j, label, 40);
                     *bodyid = bodyid_value;
@@ -3743,7 +3743,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496456 /* "Setup: create FTSIZE+1 DSKs containing data for the earth. Each file but the last contains two segments. The last one contains five segments." */, 141);
+        _TestUtil.TCASE(_text + 496480 /* "Setup: create FTSIZE+1 DSKs containing data for the earth. Each file but the last contains two segments. The last one contains five segments." */, 141);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -3757,7 +3757,7 @@ public unsafe partial class TSpiceMain
         int _last4 = 2 + *nearth;
         for (*i = 3; *i <= _last4; *i += 1)
         {
-            Assign(dsks + (*i - 1) * 255, 255, _text + 496600 /* "zzdskbsr_test_#.bds" */, 19);
+            Assign(dsks + (*i - 1) * 255, 255, _text + 496624 /* "zzdskbsr_test_#.bds" */, 19);
             _SpiceLib.REPMI(dsks + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, i, dsks + (*i - 1) * 255, 255);
             *bodyid = bodyid_value;
             *n = n_value;
@@ -3861,7 +3861,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496624 /* "ZZDSKLSF: load FTSIZE-2 earth DSKs." */, 35);
+        _TestUtil.TCASE(_text + 496648 /* "ZZDSKLSF: load FTSIZE-2 earth DSKs." */, 35);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -3914,7 +3914,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -3932,7 +3932,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496664 /* "ZZDSKLSF error case: try to load one more earth DSK." */, 52);
+        _TestUtil.TCASE(_text + 496688 /* "ZZDSKLSF error case: try to load one more earth DSK." */, 52);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -3970,7 +3970,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496720 /* "ZZDSKLSF: unload first two DSKs and load remaining earth DSKs, except for the last one." */, 87);
+        _TestUtil.TCASE(_text + 496744 /* "ZZDSKLSF: unload first two DSKs and load remaining earth DSKs, except for the last one." */, 87);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4020,7 +4020,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4074,7 +4074,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+            _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4092,7 +4092,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496808 /* "ZZDSKBSS/ZZDSKSNS: prepare to look up all earth segments but those in the last earth file. Force ZZDSKBSR to build a segment list for the earth via a call to ZZDSKBBL." */, 167);
+        _TestUtil.TCASE(_text + 496832 /* "ZZDSKBSS/ZZDSKSNS: prepare to look up all earth segments but those in the last earth file. Force ZZDSKBSR to build a segment list for the earth via a call to ZZDSKBBL." */, 167);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4144,7 +4144,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4161,7 +4161,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 496976 /* "ZZDSKBSS/ZZDSKSNS: look up all loaded earth segments " */, 53);
+        _TestUtil.TCASE(_text + 497000 /* "ZZDSKBSS/ZZDSKSNS: look up all loaded earth segments " */, 53);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4217,7 +4217,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4326,7 +4326,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4379,7 +4379,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 497032 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 497056 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -4446,7 +4446,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAI(_text + 497056 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
+            _TestUtil.CHCKAI(_text + 497080 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4460,7 +4460,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAD(_text + 497072 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(_text + 497096 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4508,7 +4508,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSI(_text + 497088 /* "num. segments found" */, 19, i, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 497112 /* "num. segments found" */, 19, i, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize), Arg(&_i2, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4525,7 +4525,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497112 /* "ZZDSKBSS/ZZDSKSNS: repeat look up." */, 34);
+        _TestUtil.TCASE(_text + 497136 /* "ZZDSKBSS/ZZDSKSNS: repeat look up." */, 34);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4577,7 +4577,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4686,7 +4686,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+            _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4739,7 +4739,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 497032 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 497056 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -4806,7 +4806,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAI(_text + 497056 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
+            _TestUtil.CHCKAI(_text + 497080 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4820,7 +4820,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAD(_text + 497072 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(_text + 497096 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -4868,7 +4868,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSI(_text + 497088 /* "num. segments found" */, 19, i, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 497112 /* "num. segments found" */, 19, i, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize), Arg(&_i2, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4886,7 +4886,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497152 /* "ZZDSKBSS/ZZDSKSNS: unload even-indexed earth DSKs. Look up remaining segments. " */, 79);
+        _TestUtil.TCASE(_text + 497176 /* "ZZDSKBSS/ZZDSKSNS: unload even-indexed earth DSKs. Look up remaining segments. " */, 79);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -4936,7 +4936,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5089,7 +5089,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 497032 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 497056 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -5156,7 +5156,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAI(_text + 497056 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
+            _TestUtil.CHCKAI(_text + 497080 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -5170,7 +5170,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAD(_text + 497072 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(_text + 497096 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -5218,7 +5218,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSI(_text + 497088 /* "num. segments found" */, 19, k, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize / 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 497112 /* "num. segments found" */, 19, k, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize / 2), Arg(&_i2, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5278,7 +5278,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497232 /* "ZZDSKBSS/ZZDSKSNS: unload odd-indexed earth DSKs. Look up remaining segments. " */, 78);
+        _TestUtil.TCASE(_text + 497256 /* "ZZDSKBSS/ZZDSKSNS: unload odd-indexed earth DSKs. Look up remaining segments. " */, 78);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5328,7 +5328,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5481,7 +5481,7 @@ public unsafe partial class TSpiceMain
                 *nbod = nbod_value;
                 *nsat = nsat_value;
                 *nseg = nseg_value;
-                _TestUtil.CHCKSL(_text + 497032 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
+                _TestUtil.CHCKSL(_text + 497056 /* "(1) DLABFS FOUND" */, 16, fnd, Arg(&_i1, 1), ok);
                 bodyid_value = *bodyid;
                 n_value = *n;
                 nbod_value = *nbod;
@@ -5548,7 +5548,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAI(_text + 497056 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
+            _TestUtil.CHCKAI(_text + 497080 /* "(1) DLADSC" */, 10, dladsc, _text + 1192 /* "=" */, 1, xdlads, Arg(&_i1, dladsz), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -5562,7 +5562,7 @@ public unsafe partial class TSpiceMain
             *nbod = nbod_value;
             *nsat = nsat_value;
             *nseg = nseg_value;
-            _TestUtil.CHCKAD(_text + 497072 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
+            _TestUtil.CHCKAD(_text + 497096 /* "(1) DSKDSC" */, 10, dskdsc, _text + 1192 /* "=" */, 1, xdskds, Arg(&_i1, dskdsz), Arg(&_d1, 0.0), ok);
             bodyid_value = *bodyid;
             n_value = *n;
             nbod_value = *nbod;
@@ -5610,7 +5610,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSI(_text + 497088 /* "num. segments found" */, 19, k, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize / 2), Arg(&_i2, 0), ok);
+        _TestUtil.CHCKSI(_text + 497112 /* "num. segments found" */, 19, k, _text + 1192 /* "=" */, 1, Arg(&_i1, stsize / 2), Arg(&_i2, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5669,7 +5669,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497312 /* "Unload the first earth DSK. Load the final earth DSK. Attempt a search." */, 71);
+        _TestUtil.TCASE(_text + 497336 /* "Unload the first earth DSK. Load the final earth DSK. Attempt a search." */, 71);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5740,7 +5740,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5812,7 +5812,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 497384 /* "SPICE(BUFFEROVERFLOW)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 497408 /* "SPICE(BUFFEROVERFLOW)" */, 21, ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5829,7 +5829,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497408 /* "Search for one earth segment. It should be located in the last file loaded." */, 75);
+        _TestUtil.TCASE(_text + 497432 /* "Search for one earth segment. It should be located in the last file loaded." */, 75);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5879,7 +5879,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -5931,7 +5931,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 0), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6016,7 +6016,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 495112 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 495136 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6094,7 +6094,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497488 /* "Look up earth segments until we encounter a failure. We don't have enough room in the segment table for all earth segments." */, 123);
+        _TestUtil.TCASE(_text + 497512 /* "Look up earth segments until we encounter a failure. We don't have enough room in the segment table for all earth segments." */, 123);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6140,7 +6140,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 497384 /* "SPICE(BUFFEROVERFLOW)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 497408 /* "SPICE(BUFFEROVERFLOW)" */, 21, ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6216,7 +6216,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497616 /* "Setup: create a DSK file containing 10 segments for body 699." */, 61);
+        _TestUtil.TCASE(_text + 497640 /* "Setup: create a DSK file containing 10 segments for body 699." */, 61);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6271,7 +6271,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6284,7 +6284,7 @@ public unsafe partial class TSpiceMain
 
         *i = ftsize + 3;
 
-        Assign(dsks + (*i - 1) * 255, 255, _text + 496600 /* "zzdskbsr_test_#.bds" */, 19);
+        Assign(dsks + (*i - 1) * 255, 255, _text + 496624 /* "zzdskbsr_test_#.bds" */, 19);
         _SpiceLib.REPMI(dsks + (*i - 1) * 255, 255, _text + 1000 /* "#" */, 1, i, dsks + (*i - 1) * 255, 255);
 
         if (_SpiceLib.EXISTS(dsks + (*i - 1) * 255, 255))
@@ -6338,7 +6338,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497680 /* "ZZDSKBSS/ZZDSKSNS: load the Saturn DSK. Look up the Saturn segments. This look-up should cause the 399, 499, and 599 segment lists to be dumped." */, 144);
+        _TestUtil.TCASE(_text + 497704 /* "ZZDSKBSS/ZZDSKSNS: load the Saturn DSK. Look up the Saturn segments. This look-up should cause the 399, 499, and 599 segment lists to be dumped." */, 144);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6453,7 +6453,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 473624 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 473648 /* "UPDATE" */, 6, update, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6568,7 +6568,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKSL(_text + 495112 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 495136 /* "DLABFS FOUND" */, 12, fnd, Arg(&_i1, 1), ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6713,7 +6713,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497832 /* "ZZDSKUSF test: cause 699 body table entry to be deleted, when 699 is not at index NBT" */, 85);
+        _TestUtil.TCASE(_text + 497856 /* "ZZDSKUSF test: cause 699 body table entry to be deleted, when 699 is not at index NBT" */, 85);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6841,7 +6841,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.TCASE(_text + 497920 /* "ZZDSKSNS test: search a file that has more than STSIZE segments." */, 64);
+        _TestUtil.TCASE(_text + 497944 /* "ZZDSKSNS test: search a file that has more than STSIZE segments." */, 64);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;
@@ -6853,7 +6853,7 @@ public unsafe partial class TSpiceMain
         //
         // Create a monster DSK.
         //
-        Assign(ovrdsk, 255, _text + 497992 /* "zzdskbsr_toobig.bds" */, 19);
+        Assign(ovrdsk, 255, _text + 498016 /* "zzdskbsr_toobig.bds" */, 19);
 
         if (_SpiceLib.EXISTS(ovrdsk, 255))
         {
@@ -6923,7 +6923,7 @@ public unsafe partial class TSpiceMain
         *nbod = nbod_value;
         *nsat = nsat_value;
         *nseg = nseg_value;
-        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 497384 /* "SPICE(BUFFEROVERFLOW)" */, 21, ok);
+        _TestUtil.CHCKXC(Arg(&_i1, 1), _text + 497408 /* "SPICE(BUFFEROVERFLOW)" */, 21, ok);
         bodyid_value = *bodyid;
         n_value = *n;
         nbod_value = *nbod;

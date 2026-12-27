@@ -263,7 +263,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TOPEN(_text + 488880 /* "F_ZZCKE06" */, 9);
+        _TestUtil.TOPEN(_text + 488904 /* "F_ZZCKE06" */, 9);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -306,7 +306,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 488896 /* "Invalid subtype" */, 15);
+        _TestUtil.TCASE(_text + 488920 /* "Invalid subtype" */, 15);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -417,7 +417,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 488912 /* "Hermite subtype with invalid quaternion sequence" */, 48);
+        _TestUtil.TCASE(_text + 488936 /* "Hermite subtype with invalid quaternion sequence" */, 48);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -553,7 +553,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 488968 /* "Subtype 0 divide-by zero case" */, 29);
+        _TestUtil.TCASE(_text + 488992 /* "Subtype 0 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -652,7 +652,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489000 /* "Subtype 1 divide-by zero case" */, 29);
+        _TestUtil.TCASE(_text + 489024 /* "Subtype 1 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -751,7 +751,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489032 /* "Subtype 2 divide-by zero case" */, 29);
+        _TestUtil.TCASE(_text + 489056 /* "Subtype 2 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -850,7 +850,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489064 /* "Subtype 3 divide-by zero case" */, 29);
+        _TestUtil.TCASE(_text + 489088 /* "Subtype 3 divide-by zero case" */, 29);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -957,7 +957,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489096 /* "Test using type 6, subtype 1 attitude record." */, 45);
+        _TestUtil.TCASE(_text + 489120 /* "Test using type 6, subtype 1 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -1030,7 +1030,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489144 /* "Subtype 1 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, _text + 489168 /* "Subtype 1 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -1353,7 +1353,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1460,7 +1460,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489200 /* "Test using type 6, subtype 0 attitude record." */, 45);
+        _TestUtil.TCASE(_text + 489224 /* "Test using type 6, subtype 0 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -1539,7 +1539,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489248 /* "Subtype 0 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, _text + 489272 /* "Subtype 0 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -1862,7 +1862,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -1969,7 +1969,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489288 /* "Test using type 6, subtype 2 attitude record." */, 45);
+        _TestUtil.TCASE(_text + 489312 /* "Test using type 6, subtype 2 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -2145,7 +2145,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489336 /* "Subtype 2 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, _text + 489360 /* "Subtype 2 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -2468,7 +2468,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -2575,7 +2575,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489376 /* "Test using type 6, subtype 3 attitude record." */, 45);
+        _TestUtil.TCASE(_text + 489400 /* "Test using type 6, subtype 3 attitude record." */, 45);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -2723,7 +2723,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489424 /* "Subtype 3 test for I = #; SCLKDP #" */, 34);
+            Assign(title, 240, _text + 489448 /* "Subtype 3 test for I = #; SCLKDP #" */, 34);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -3046,7 +3046,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3173,7 +3173,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489464 /* "Continuity test using type 6, subtype 1 attitude record." */, 56);
+        _TestUtil.TCASE(_text + 489488 /* "Continuity test using type 6, subtype 1 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -3250,7 +3250,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489528 /* "Subtype 1 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, _text + 489552 /* "Subtype 1 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -3606,7 +3606,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -3719,7 +3719,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489576 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -3763,7 +3763,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489584 /* "Continuity test using type 6, subtype 0 attitude record." */, 56);
+        _TestUtil.TCASE(_text + 489608 /* "Continuity test using type 6, subtype 0 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -3844,7 +3844,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489648 /* "Subtype 0 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, _text + 489672 /* "Subtype 0 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -4167,7 +4167,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4280,7 +4280,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489576 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -4323,7 +4323,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489696 /* "Continuity test using type 6, subtype 2 attitude record." */, 56);
+        _TestUtil.TCASE(_text + 489720 /* "Continuity test using type 6, subtype 2 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -4501,7 +4501,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489760 /* "Subtype 2 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, _text + 489784 /* "Subtype 2 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -4824,7 +4824,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -4937,7 +4937,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489576 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;
@@ -4980,7 +4980,7 @@ public unsafe partial class TSpiceMain
         *ptr = ptr_value;
         *subtyp = subtyp_value;
         *winsiz = winsiz_value;
-        _TestUtil.TCASE(_text + 489808 /* "Continuity test using type 6, subtype 3 attitude record." */, 56);
+        _TestUtil.TCASE(_text + 489832 /* "Continuity test using type 6, subtype 3 attitude record." */, 56);
         alpha_value = *alpha;
         angle_value = *angle;
         angle0_value = *angle0;
@@ -5130,7 +5130,7 @@ public unsafe partial class TSpiceMain
             //
             // ---- Case -------------------------------------------------------------
             //
-            Assign(title, 240, _text + 489872 /* "Subtype 3 continuity test for I = #; SCLKDP #" */, 45);
+            Assign(title, 240, _text + 489896 /* "Subtype 3 continuity test for I = #; SCLKDP #" */, 45);
             *i = i_value;
             _SpiceLib.REPMI(title, 240, _text + 1000 /* "#" */, 1, i, title, 240);
             i_value = *i;
@@ -5453,7 +5453,7 @@ public unsafe partial class TSpiceMain
             *ptr = ptr_value;
             *subtyp = subtyp_value;
             *winsiz = winsiz_value;
-            _TestUtil.CHCKSD(_text + 489184 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
+            _TestUtil.CHCKSD(_text + 489208 /* "quotient angle" */, 14, qangle, _text + 3432 /* "~" */, 1, Arg(&_d1, 0.0), tol, ok);
             alpha_value = *alpha;
             angle_value = *angle;
             angle0_value = *angle0;
@@ -5566,7 +5566,7 @@ public unsafe partial class TSpiceMain
                 *ptr = ptr_value;
                 *subtyp = subtyp_value;
                 *winsiz = winsiz_value;
-                _TestUtil.CHCKSD(_text + 489576 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
+                _TestUtil.CHCKSD(_text + 489600 /* "QQANGL" */, 6, qqangl, _text + 7688 /* "<" */, 1, Arg(&_d1, 2.0), Arg(&_d2, 0.0), ok);
                 alpha_value = *alpha;
                 angle_value = *angle;
                 angle0_value = *angle0;

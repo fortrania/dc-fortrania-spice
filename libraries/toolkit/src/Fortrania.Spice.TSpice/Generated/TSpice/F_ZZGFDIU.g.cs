@@ -252,7 +252,7 @@ public unsafe partial class TSpiceMain
         *xdist = xdist_value;
         *i = i_value;
         *xlsthn = xlsthn_value;
-        _TestUtil.TOPEN(_text + 516904 /* "F_ZZGFDIU" */, 9);
+        _TestUtil.TOPEN(_text + 516928 /* "F_ZZGFDIU" */, 9);
         et0_value = *et0;
         refval_value = *refval;
         stepsz_value = *stepsz;
@@ -293,7 +293,7 @@ public unsafe partial class TSpiceMain
         //
         // Load an SPK file as well.
         //
-        _TestUtil.TSTSPK(_text + 516920 /* SPK = "zzgfdiu.bsp" */, 11, Arg(&_i1, 1), handle);
+        _TestUtil.TSTSPK(_text + 516944 /* SPK = "zzgfdiu.bsp" */, 11, Arg(&_i1, 1), handle);
         *refval = refval_value;
         *stepsz = stepsz_value;
         *xdist = xdist_value;
@@ -353,7 +353,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         xlsthn_value = *xlsthn;
 
-        _SpiceLib.ZZGFDIIN(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 516936 /* "EEARTH" */, 6);
+        _SpiceLib.ZZGFDIIN(_text + 5056 /* "MOON" */, 4, _text + 5248 /* "NONE" */, 4, _text + 516960 /* "EEARTH" */, 6);
 
         *refval = refval_value;
         *stepsz = stepsz_value;
@@ -498,7 +498,7 @@ public unsafe partial class TSpiceMain
         *xdist = xdist_value;
         *i = i_value;
         *xlsthn = xlsthn_value;
-        _TestUtil.TCASE(_text + 516944 /* "ZZGFDIDC: Ephemeris data unavailable" */, 36);
+        _TestUtil.TCASE(_text + 516968 /* "ZZGFDIDC: Ephemeris data unavailable" */, 36);
         et0_value = *et0;
         refval_value = *refval;
         stepsz_value = *stepsz;
@@ -506,7 +506,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         xlsthn_value = *xlsthn;
 
-        Assign(timstr, 50, _text + 516840 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et);
         *refval = refval_value;
         *stepsz = stepsz_value;
@@ -568,7 +568,7 @@ public unsafe partial class TSpiceMain
         *xdist = xdist_value;
         *i = i_value;
         *xlsthn = xlsthn_value;
-        _TestUtil.TCASE(_text + 516984 /* "ZZGFDILT: Ephemeris data unavailable" */, 36);
+        _TestUtil.TCASE(_text + 517008 /* "ZZGFDILT: Ephemeris data unavailable" */, 36);
         et0_value = *et0;
         refval_value = *refval;
         stepsz_value = *stepsz;
@@ -576,7 +576,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         xlsthn_value = *xlsthn;
 
-        Assign(timstr, 50, _text + 516840 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et);
         *refval = refval_value;
         *stepsz = stepsz_value;
@@ -638,7 +638,7 @@ public unsafe partial class TSpiceMain
         *xdist = xdist_value;
         *i = i_value;
         *xlsthn = xlsthn_value;
-        _TestUtil.TCASE(_text + 517024 /* "ZZGFDIGQ: Ephemeris data unavailable" */, 36);
+        _TestUtil.TCASE(_text + 517048 /* "ZZGFDIGQ: Ephemeris data unavailable" */, 36);
         et0_value = *et0;
         refval_value = *refval;
         stepsz_value = *stepsz;
@@ -646,7 +646,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         xlsthn_value = *xlsthn;
 
-        Assign(timstr, 50, _text + 516840 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et);
         *refval = refval_value;
         *stepsz = stepsz_value;
@@ -699,7 +699,7 @@ public unsafe partial class TSpiceMain
         // Check values returned by ZZGFDIU entry points for each aberration
         // correction and a variety of times.
         //
-        Assign(timstr, 50, _text + 516840 /* "2008 MAY 22" */, 11);
+        Assign(timstr, 50, _text + 516864 /* "2008 MAY 22" */, 11);
         _SpiceLib.STR2ET(timstr, 50, et0);
         et0_value = *et0;
         *refval = refval_value;
@@ -746,7 +746,7 @@ public unsafe partial class TSpiceMain
                 // ---- Case -------------------------------------------------------------
                 //
 
-                Assign(title, 80, _text + 517064 /* "ZZGFDIGQ: check #-# distance. ABCORR = #." */, 41);
+                Assign(title, 80, _text + 517088 /* "ZZGFDIGQ: check #-# distance. ABCORR = #." */, 41);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 517112 /* "ZZGFDILT: check #-# \"is less than?\" state. ABCORR = #." */, 54);
+                Assign(title, 80, _text + 517136 /* "ZZGFDILT: check #-# \"is less than?\" state. ABCORR = #." */, 54);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
@@ -882,7 +882,7 @@ public unsafe partial class TSpiceMain
                 *xdist = xdist_value;
                 *i = i_value;
                 *xlsthn = xlsthn_value;
-                _TestUtil.CHCKSL(_text + 517168 /* "LSSTHN" */, 6, lssthn, xlsthn, ok);
+                _TestUtil.CHCKSL(_text + 517192 /* "LSSTHN" */, 6, lssthn, xlsthn, ok);
                 et0_value = *et0;
                 refval_value = *refval;
                 stepsz_value = *stepsz;
@@ -893,7 +893,7 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 517176 /* "ZZGFREF: check #-# \"is less than?\" state. ABCORR = #." */, 53);
+                Assign(title, 80, _text + 517200 /* "ZZGFREF: check #-# \"is less than?\" state. ABCORR = #." */, 53);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
@@ -971,7 +971,7 @@ public unsafe partial class TSpiceMain
                 *xdist = xdist_value;
                 *i = i_value;
                 *xlsthn = xlsthn_value;
-                _TestUtil.CHCKSL(_text + 517168 /* "LSSTHN" */, 6, lssthn, xlsthn, ok);
+                _TestUtil.CHCKSL(_text + 517192 /* "LSSTHN" */, 6, lssthn, xlsthn, ok);
                 et0_value = *et0;
                 refval_value = *refval;
                 stepsz_value = *stepsz;
@@ -982,7 +982,7 @@ public unsafe partial class TSpiceMain
                 //
                 // ---- Case -------------------------------------------------------------
                 //
-                Assign(title, 80, _text + 517232 /* "ZZGFDIDC: check #-# \"is decreasing?\" state. ABCORR = #." */, 55);
+                Assign(title, 80, _text + 517256 /* "ZZGFDIDC: check #-# \"is decreasing?\" state. ABCORR = #." */, 55);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, obsrvr, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, target, 36, title, 80);
                 _SpiceLib.REPMC(title, 80, _text + 1000 /* "#" */, 1, abcorr, 80, title, 80);
@@ -1032,7 +1032,7 @@ public unsafe partial class TSpiceMain
                 *xdist = xdist_value;
                 *i = i_value;
                 *xlsthn = xlsthn_value;
-                _TestUtil.CHCKSL(_text + 517288 /* "DECRES" */, 6, decres, xdecrs, ok);
+                _TestUtil.CHCKSL(_text + 517312 /* "DECRES" */, 6, decres, xdecrs, ok);
                 et0_value = *et0;
                 refval_value = *refval;
                 stepsz_value = *stepsz;
@@ -1072,7 +1072,7 @@ public unsafe partial class TSpiceMain
         i_value = *i;
         xlsthn_value = *xlsthn;
 
-        _SpiceLib.DELFIL(_text + 516920 /* SPK = "zzgfdiu.bsp" */, 11);
+        _SpiceLib.DELFIL(_text + 516944 /* SPK = "zzgfdiu.bsp" */, 11);
         *refval = refval_value;
         *stepsz = stepsz_value;
         *xdist = xdist_value;

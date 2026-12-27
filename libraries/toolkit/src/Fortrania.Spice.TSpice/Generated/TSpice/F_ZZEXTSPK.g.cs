@@ -99,13 +99,13 @@ public unsafe partial class TSpiceMain
         int* svtcde = (int*)(_state + 0);
         int* svccde = (int*)(_state + 4);
         double lt = 0;
-        _SpiceLib.CHKIN(_text + 508488 /* "F_ZZSPKGET" */, 10);
+        _SpiceLib.CHKIN(_text + 508512 /* "F_ZZSPKGET" */, 10);
 
         *outctr = *svccde;
 
         _SpiceLib.SPKGEO(svtcde, et, @ref, ref_len, outctr, state, &lt);
 
-        _SpiceLib.CHKOUT(_text + 508488 /* "F_ZZSPKGET" */, 10);
+        _SpiceLib.CHKOUT(_text + 508512 /* "F_ZZSPKGET" */, 10);
         return;
     }
 }

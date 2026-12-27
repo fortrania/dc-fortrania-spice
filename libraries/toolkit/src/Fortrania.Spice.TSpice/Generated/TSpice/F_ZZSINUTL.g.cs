@@ -231,30 +231,30 @@ public unsafe partial class TSpiceMain
         //
         // Open the test family.
         //
-        _TestUtil.TOPEN(_text + 585112 /* "F_ZZSINUTL" */, 10);
+        _TestUtil.TOPEN(_text + 585136 /* "F_ZZSINUTL" */, 10);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 487248 /* "Set-up: create PCK." */, 19);
+        _TestUtil.TCASE(_text + 487272 /* "Set-up: create PCK." */, 19);
 
-        if (_SpiceLib.EXISTS(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12))
+        if (_SpiceLib.EXISTS(_text + 585152 /* PCK0 = "zzsinutl.tpc" */, 12))
         {
-            _SpiceLib.DELFIL(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12);
+            _SpiceLib.DELFIL(_text + 585152 /* PCK0 = "zzsinutl.tpc" */, 12);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
-        _TestUtil.T_PCK08(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.T_PCK08(_text + 585152 /* PCK0 = "zzsinutl.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585144 /* "Set-up: create Mars DSK." */, 24);
+        _TestUtil.TCASE(_text + 585168 /* "Set-up: create Mars DSK." */, 24);
 
-        if (_SpiceLib.EXISTS(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 585200 /* DSK0 = "zzsinutl_0.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 585200 /* DSK0 = "zzsinutl_0.bds" */, 14);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
@@ -267,17 +267,17 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585200 /* DSK0 = "zzsinutl_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585192 /* "Set-up: create scaled-down Mars DSK." */, 36);
+        _TestUtil.TCASE(_text + 585216 /* "Set-up: create scaled-down Mars DSK." */, 36);
 
-        if (_SpiceLib.EXISTS(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14))
+        if (_SpiceLib.EXISTS(_text + 585256 /* DSK1 = "zzsinutl_1.bds" */, 14))
         {
-            _SpiceLib.DELFIL(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
+            _SpiceLib.DELFIL(_text + 585256 /* DSK1 = "zzsinutl_1.bds" */, 14);
             _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         }
 
@@ -308,7 +308,7 @@ public unsafe partial class TSpiceMain
         *nlon = 40;
         *nlat = 20;
 
-        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
+        _TestUtil.T_ELDS2Z(bodyid, surfid, fixref, 32, nlon, nlat, _text + 585256 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -326,7 +326,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585248 /* "ZZSINUTL error: direct call to ZZSINUTL." */, 40);
+        _TestUtil.TCASE(_text + 585272 /* "ZZSINUTL error: direct call to ZZSINUTL." */, 40);
 
         _SpiceLib.ZZSINUTL(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, spoint, found, minrad, maxrad, pnear, dist);
 
@@ -347,7 +347,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585296 /* "ZZMAXRAD: ellipsoid shape." */, 26);
+        _TestUtil.TCASE(_text + 585320 /* "ZZMAXRAD: ellipsoid shape." */, 26);
 
         //
         // Set target parameters.
@@ -372,18 +372,18 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3432 /* "~" */, 1, xmax, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3432 /* "~" */, 1, xmax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585328 /* "ZZMAXRAD: DSK shape; use two surfaces." */, 38);
+        _TestUtil.TCASE(_text + 585352 /* "ZZMAXRAD: DSK shape; use two surfaces." */, 38);
 
         //
         // Load DSKs.
         //
-        _SpiceLib.FURNSH(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
-        _SpiceLib.FURNSH(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 585200 /* DSK0 = "zzsinutl_0.bds" */, 14);
+        _SpiceLib.FURNSH(_text + 585256 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -419,12 +419,12 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585368 /* "ZZMAXRAD: DSK shape; use empty surface list." */, 44);
+        _TestUtil.TCASE(_text + 585392 /* "ZZMAXRAD: DSK shape; use empty surface list." */, 44);
 
         //
         // Set target parameters.
@@ -454,12 +454,12 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585416 /* "ZZMAXRAD: DSK shape; use surface 2 only." */, 40);
+        _TestUtil.TCASE(_text + 585440 /* "ZZMAXRAD: DSK shape; use surface 2 only." */, 40);
 
         //
         // Set target parameters.
@@ -488,7 +488,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504264 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
+        _TestUtil.CHCKSD(_text + 504288 /* "MAXRAD" */, 6, maxrad, _text + 3440 /* "~/" */, 2, xmax, tol, ok);
 
         // **********************************************************************
         //
@@ -499,7 +499,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585464 /* "ZZSUELIN: ellipsoid radii are not available." */, 44);
+        _TestUtil.TCASE(_text + 585488 /* "ZZSUELIN: ellipsoid radii are not available." */, 44);
 
         //
         // Radii for the target are not loaded.
@@ -518,7 +518,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585512 /* "ZZSUDSKI: surface count too large." */, 34);
+        _TestUtil.TCASE(_text + 585536 /* "ZZSUDSKI: surface count too large." */, 34);
 
         *nsurf = maxsrf + 1;
 
@@ -529,7 +529,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585552 /* "ZZSUDSKI: surface count too small." */, 34);
+        _TestUtil.TCASE(_text + 585576 /* "ZZSUDSKI: surface count too small." */, 34);
 
         *nsurf = -1;
 
@@ -552,7 +552,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585592 /* "ZZMINRAD: ellipsoid shape." */, 26);
+        _TestUtil.TCASE(_text + 585616 /* "ZZMINRAD: ellipsoid shape." */, 26);
 
         //
         // Set target parameters.
@@ -577,12 +577,12 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3432 /* "~" */, 1, xmin, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3432 /* "~" */, 1, xmin, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585624 /* "ZZMINRAD: DSK shape; use two surfaces." */, 38);
+        _TestUtil.TCASE(_text + 585648 /* "ZZMINRAD: DSK shape; use two surfaces." */, 38);
 
         //
         // The DSKs are already loaded.
@@ -614,12 +614,12 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585664 /* "ZZMINRAD: DSK shape; use empty surface list." */, 44);
+        _TestUtil.TCASE(_text + 585688 /* "ZZMINRAD: DSK shape; use empty surface list." */, 44);
 
         //
         // Set target parameters.
@@ -648,12 +648,12 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585712 /* "ZZMINRAD: DSK shape; use surface 2 only." */, 40);
+        _TestUtil.TCASE(_text + 585736 /* "ZZMINRAD: DSK shape; use surface 2 only." */, 40);
 
         //
         // Set target parameters.
@@ -681,7 +681,7 @@ public unsafe partial class TSpiceMain
 
         *tol = vtight;
 
-        _TestUtil.CHCKSD(_text + 504376 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
+        _TestUtil.CHCKSD(_text + 504400 /* "MINRAD" */, 6, minrad, _text + 3440 /* "~/" */, 2, xmin, tol, ok);
 
         // **********************************************************************
         //
@@ -698,7 +698,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585760 /* "ZZRAYSFX: Ellipsoid intercept." */, 30);
+        _TestUtil.TCASE(_text + 585784 /* "ZZRAYSFX: Ellipsoid intercept." */, 30);
 
         //
         // Set target parameters.
@@ -728,7 +728,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.SURFPT(vertex, raydir, &xradii[0], &xradii[1], &xradii[2], xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 579696 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 579720 /* "SURFPT found" */, 12, found, Arg(&_i1, 1), ok);
 
         //
         // The epoch is unused for the ellipsoid case.
@@ -742,7 +742,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
 
         *tol = vtight;
 
@@ -751,7 +751,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585808 /* "ZZRAYSFX: Ellipsoid non-intercept." */, 34);
+        _TestUtil.TCASE(_text + 585832 /* "ZZRAYSFX: Ellipsoid non-intercept." */, 34);
 
         //
         // Set target parameters.
@@ -782,12 +782,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585848 /* "ZZRAYSFX: DSK intercept; use 2 surfaces." */, 40);
+        _TestUtil.TCASE(_text + 585872 /* "ZZRAYSFX: DSK intercept; use 2 surfaces." */, 40);
 
         //
         // Set target parameters.
@@ -824,7 +824,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, srflst, et, fixref, 32, Arg(&_i2, 1), vertex, raydir, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585896 /* "DSKXV found" */, 11, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585920 /* "DSKXV found" */, 11, found, Arg(&_i1, 1), ok);
 
         //
         // Now compute the intercept using the generalized callback.
@@ -833,7 +833,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
 
         *tol = vtight;
 
@@ -842,7 +842,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585912 /* "ZZRAYSFX: DSK intercept; use an empty surface list." */, 51);
+        _TestUtil.TCASE(_text + 585936 /* "ZZRAYSFX: DSK intercept; use an empty surface list." */, 51);
 
         //
         // Set target parameters.
@@ -872,7 +872,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, srflst, et, fixref, 32, Arg(&_i2, 1), vertex, raydir, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585896 /* "DSKXV found" */, 11, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585920 /* "DSKXV found" */, 11, found, Arg(&_i1, 1), ok);
 
         //
         // Now compute the intercept using the generalized callback.
@@ -881,7 +881,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
 
         *tol = vtight;
 
@@ -890,7 +890,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 585968 /* "ZZRAYSFX: DSK intercept; use the second surface only." */, 53);
+        _TestUtil.TCASE(_text + 585992 /* "ZZRAYSFX: DSK intercept; use the second surface only." */, 53);
 
         //
         // Set target parameters.
@@ -919,7 +919,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.DSKXV(Arg(&_i1, 0), target, 32, nsurf, srflst, et, fixref, 32, Arg(&_i2, 1), vertex, raydir, xxpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585896 /* "DSKXV found" */, 11, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585920 /* "DSKXV found" */, 11, found, Arg(&_i1, 1), ok);
 
         //
         // Now compute the intercept using the generalized callback.
@@ -928,7 +928,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 1), ok);
 
         *tol = vtight;
 
@@ -937,7 +937,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586024 /* "ZZRAYSFX: DSK non-intercept due to ray direction; use 2 surfaces." */, 65);
+        _TestUtil.TCASE(_text + 586048 /* "ZZRAYSFX: DSK non-intercept due to ray direction; use 2 surfaces." */, 65);
 
         //
         // Set target parameters.
@@ -974,12 +974,12 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 0), ok);
 
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586096 /* "ZZRAYSFX: DSK non-intercept due to epoch; use 2 surfaces." */, 57);
+        _TestUtil.TCASE(_text + 586120 /* "ZZRAYSFX: DSK non-intercept due to epoch; use 2 surfaces." */, 57);
 
         //
         // Set target parameters.
@@ -1018,7 +1018,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZRAYSFX(vertex, raydir, et, xpt, found);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil.CHCKSL(_text + 585792 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 0), ok);
+        _TestUtil.CHCKSL(_text + 585816 /* "ZZRAYSFX found" */, 14, found, Arg(&_i1, 0), ok);
 
         // **********************************************************************
         //
@@ -1035,7 +1035,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586160 /* "ZZRAYNP: find near point to ray on ellipsoid. Non-intercept case." */, 65);
+        _TestUtil.TCASE(_text + 586184 /* "ZZRAYNP: find near point to ray on ellipsoid. Non-intercept case." */, 65);
 
         //
         // Set target parameters.
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586232 /* "ZZRAYNP: find near point to ray on ellipsoid. Intercept case." */, 61);
+        _TestUtil.TCASE(_text + 586256 /* "ZZRAYNP: find near point to ray on ellipsoid. Intercept case." */, 61);
 
         //
         // Set target parameters.
@@ -1135,7 +1135,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586296 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use two surfaces. Non-intercept case." */, 102);
+        _TestUtil.TCASE(_text + 586320 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use two surfaces. Non-intercept case." */, 102);
 
         //
         // Set target parameters.
@@ -1193,7 +1193,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586400 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use two surfaces, this time with an empty surface list. Non-intercept case." */, 140);
+        _TestUtil.TCASE(_text + 586424 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use two surfaces, this time with an empty surface list. Non-intercept case." */, 140);
 
         //
         // Set target parameters.
@@ -1249,7 +1249,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586544 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use the second surface only. Non-intercept case." */, 113);
+        _TestUtil.TCASE(_text + 586568 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use the second surface only. Non-intercept case." */, 113);
 
         //
         // Set target parameters.
@@ -1306,7 +1306,7 @@ public unsafe partial class TSpiceMain
         //
         // --- Case: ------------------------------------------------------
         //
-        _TestUtil.TCASE(_text + 586664 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use the second surface only. Intercept case." */, 109);
+        _TestUtil.TCASE(_text + 586688 /* "ZZRAYNP: DSK case: find near point to ray on bounding ellipsoid. Use the second surface only. Intercept case." */, 109);
 
         //
         // Set target parameters.
@@ -1365,19 +1365,19 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 130056 /* "Clean up." */, 9);
 
-        _SpiceLib.DELFIL(_text + 585128 /* PCK0 = "zzsinutl.tpc" */, 12);
+        _SpiceLib.DELFIL(_text + 585152 /* PCK0 = "zzsinutl.tpc" */, 12);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 585200 /* DSK0 = "zzsinutl_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 585176 /* DSK0 = "zzsinutl_0.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 585200 /* DSK0 = "zzsinutl_0.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.UNLOAD(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
+        _SpiceLib.UNLOAD(_text + 585256 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _SpiceLib.DELFIL(_text + 585232 /* DSK1 = "zzsinutl_1.bds" */, 14);
+        _SpiceLib.DELFIL(_text + 585256 /* DSK1 = "zzsinutl_1.bds" */, 14);
         _TestUtil.CHCKXC(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
