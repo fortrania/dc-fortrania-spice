@@ -1,0 +1,94 @@
+# Runs the families of the toolkit's own test program, translated: the
+# widest check there is of what the translation does. The pipelines call
+# it for the quick set, which leaves out the families that take long;
+# started by hand it runs whichever set is asked for.
+# tools/translation/README.md, "Run the test families", has the runner.
+name: Test families
+
+on:
+  workflow_call:
+    # TEMPORARY, with the steps that read the registries below.
+    secrets:
+      PACKAGES_READ_TOKEN:
+        required: false
+    inputs:
+      # quick: without the families listed in slow-families.txt. all:
+      # every family, the slow ones and one that compares times among them.
+      set:
+        required: false
+        type: string
+        default: quick
+  workflow_dispatch:
+    inputs:
+      set:
+        description: Which families
+        type: choice
+        options:
+          - quick
+          - all
+        default: quick
+
+# No permissions are named here for a call: a called workflow has what
+# the job that calls it was given. Started by hand it has the same one.
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PROGRAM: tools/translation/src/Fortrania.Spice.TestRunner
+
+jobs:
+  run:
+    name: Translated families
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      # TEMPORARY: the packages this repository builds against are ci
+      # versions on two registries, which the action writes the two files
+      # for; TODO.md has the entry.
+      - uses: ./.github/actions/read-registry
+      - name: Restore
+        # TEMPORARY, with the step above: a token that only reads packages,
+        # the organization's secret, under the name the file reads.
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: dotnet restore "$PROGRAM" --locked-mode
+      - name: Build
+        run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
+      # The runner ends with a failure where a family fails. Each family's
+      # result and time are kept as a file, and the slowest on the run's
+      # page, so that a family that grows slow is seen.
+      - name: Run the families
+        env:
+          SET: ${{ inputs.set }}
+        run: |
+          set -o pipefail
+          arguments="--times times.tsv"
+          [ "$SET" = all ] || arguments="--quick $arguments"
+          dotnet "$PROGRAM/bin/Release/net10.0/Fortrania.Spice.TestRunner.dll" $arguments | tee families.txt
+      - name: Put what they found on the run's page
+        if: always()
+        run: |
+          {
+            echo '## The translated test families'
+            echo
+            tail -n 1 families.txt
+            echo
+            echo '### The ten that took longest'
+            echo
+            echo '```'
+            sort -t "$(printf '\t')" -k3 -n -r times.tsv 2> /dev/null | head -n 10
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: families
+          path: |
+            families.txt
+            times.tsv
