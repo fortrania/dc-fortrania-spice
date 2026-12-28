@@ -50,43 +50,19 @@ public unsafe partial class TSpiceMain
     private static void _F_GFUDS_passes_GFQ(object target, double* a1, double* a2)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFQ(a1, a2);
     }
 
     private static void _F_GFUDS_passes_GFDECR(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFDECR(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFDECR(a1, a1_target, a2, a3);
     }
 
     private static void _F_GFUDS_passes_GFRRDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFRRDC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFRRDC(a1, a1_target, a2, a3);
     }
 
     // $Procedure F_GFUDS ( GFUDS family tests )

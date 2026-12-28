@@ -56,9 +56,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RESSYM(byte* input, int input_len, byte* output, int output_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RESSYM_guarded(input, input_len, output, output_len);
+            _RESSYM_scoped(input, input_len, output, output_len);
             return;
         }
         _RESSYM_core(input, input_len, output, output_len);
@@ -200,17 +200,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _RESSYM_guarded(byte* input, int input_len, byte* output, int output_len)
+    private void _RESSYM_scoped(byte* input, int input_len, byte* output, int output_len)
     {
-        // RESSYM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RESSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RESSYM_core(input, input_len, output, output_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

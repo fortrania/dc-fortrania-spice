@@ -51,9 +51,9 @@ public unsafe partial class TictocMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TICTOC()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TICTOC_guarded();
+            _TICTOC_scoped();
             return;
         }
         _TICTOC_core();
@@ -314,17 +314,17 @@ public unsafe partial class TictocMain
         *i = i_value;
     }
 
-    private void _TICTOC_guarded()
+    private void _TICTOC_scoped()
     {
-        // TICTOC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TICTOC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TICTOC_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

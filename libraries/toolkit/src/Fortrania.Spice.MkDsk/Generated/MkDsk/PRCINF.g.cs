@@ -44,9 +44,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRCINF(byte* inftyp, int inftyp_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PRCINF_guarded(inftyp, inftyp_len);
+            _PRCINF_scoped(inftyp, inftyp_len);
             return;
         }
         _PRCINF_core(inftyp, inftyp_len);
@@ -477,17 +477,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _PRCINF_guarded(byte* inftyp, int inftyp_len)
+    private void _PRCINF_scoped(byte* inftyp, int inftyp_len)
     {
-        // PRCINF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PRCINF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRCINF_core(inftyp, inftyp_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

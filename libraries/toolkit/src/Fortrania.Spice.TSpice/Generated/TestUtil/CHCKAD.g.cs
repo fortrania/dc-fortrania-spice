@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKAD(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKAD_guarded(name, name_len, array, comp, comp_len, exp, size, tol, ok);
+            _CHCKAD_scoped(name, name_len, array, comp, comp_len, exp, size, tol, ok);
             return;
         }
         _CHCKAD_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
@@ -511,17 +511,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKAD_guarded(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
+    private void _CHCKAD_scoped(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
-        // CHCKAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKAD_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

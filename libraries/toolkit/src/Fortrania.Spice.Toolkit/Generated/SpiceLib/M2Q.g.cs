@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2Q(double* r, double* q)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _M2Q_guarded(r, q);
+            _M2Q_scoped(r, q);
             return;
         }
         _M2Q_core(r, q);
@@ -706,17 +706,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _M2Q_guarded(double* r, double* q)
+    private void _M2Q_scoped(double* r, double* q)
     {
-        // M2Q called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // M2Q called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2Q_core(r, q);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

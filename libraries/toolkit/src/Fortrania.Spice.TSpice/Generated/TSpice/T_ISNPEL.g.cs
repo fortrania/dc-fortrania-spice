@@ -35,9 +35,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISNPEL(double* viewpt, double* ellips, double* pnear, double* d, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ISNPEL_guarded(viewpt, ellips, pnear, d, ok);
+            return _T_ISNPEL_scoped(viewpt, ellips, pnear, d, ok);
         }
         return _T_ISNPEL_core(viewpt, ellips, pnear, d, ok);
     }
@@ -216,17 +216,17 @@ public unsafe partial class TSpiceMain
         return t_isnpel != 0;
     }
 
-    private bool _T_ISNPEL_guarded(double* viewpt, double* ellips, double* pnear, double* d, int* ok)
+    private bool _T_ISNPEL_scoped(double* viewpt, double* ellips, double* pnear, double* d, int* ok)
     {
-        // T_ISNPEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ISNPEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISNPEL_core(viewpt, ellips, pnear, d, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

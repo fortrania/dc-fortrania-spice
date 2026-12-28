@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool BEINT(byte* @string, int string_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _BEINT_guarded(@string, string_len);
+            return _BEINT_scoped(@string, string_len);
         }
         return _BEINT_core(@string, string_len);
     }
@@ -283,17 +283,17 @@ public unsafe partial class SpiceLib
         return beint != 0;
     }
 
-    private bool _BEINT_guarded(byte* @string, int string_len)
+    private bool _BEINT_scoped(byte* @string, int string_len)
     {
-        // BEINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BEINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _BEINT_core(@string, string_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

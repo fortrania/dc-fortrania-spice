@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZASRYEL(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZASRYEL_guarded(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
+            _ZZASRYEL_scoped(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
             return;
         }
         _ZZASRYEL_core(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
@@ -960,17 +960,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZASRYEL_guarded(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
+    private void _ZZASRYEL_scoped(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
     {
-        // ZZASRYEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZASRYEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZASRYEL_core(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

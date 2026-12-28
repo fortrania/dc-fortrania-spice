@@ -52,29 +52,13 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZGFDIU_passes_UDF(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.UDF(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.UDF(a1, a2);
     }
 
     private static void _F_ZZGFDIU_passes_ZZGFDIGQ(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFDIGQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFDIGQ(a1, a2);
     }
 
     // $Procedure F_ZZGFDIU ( ZZGFDIU family tests )

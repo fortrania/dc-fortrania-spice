@@ -91,57 +91,25 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZGFCOU_passes_ZZGFCOG(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOG(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOG(a1, a2);
     }
 
     private static void _F_ZZGFCOU_passes_UDF(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.UDF(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.UDF(a1, a2);
     }
 
     private static void _F_ZZGFCOU_passes_ZZGFCOCG(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOCG(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOCG(a1, a2);
     }
 
     private static void _F_ZZGFCOU_passes_ZZGFCOSG(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOSG(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOSG(a1, a2);
     }
 
     // $Procedure F_ZZGFCOU ( Test GF coordinate quantity utilities )

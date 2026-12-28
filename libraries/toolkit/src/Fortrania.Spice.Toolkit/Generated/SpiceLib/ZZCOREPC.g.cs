@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCOREPC(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZCOREPC_guarded(abcorr, abcorr_len, et, lt, etcorr);
+            _ZZCOREPC_scoped(abcorr, abcorr_len, et, lt, etcorr);
             return;
         }
         _ZZCOREPC_core(abcorr, abcorr_len, et, lt, etcorr);
@@ -277,17 +277,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCOREPC_guarded(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
+    private void _ZZCOREPC_scoped(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
-        // ZZCOREPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZCOREPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCOREPC_core(abcorr, abcorr_len, et, lt, etcorr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

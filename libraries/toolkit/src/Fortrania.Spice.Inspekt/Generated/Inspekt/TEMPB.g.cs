@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TEMPB(byte* action, int action_len, byte* line, int line_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TEMPB_guarded(action, action_len, line, line_len);
+            _TEMPB_scoped(action, action_len, line, line_len);
             return;
         }
         _TEMPB_core(action, action_len, line, line_len);
@@ -224,17 +224,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _TEMPB_guarded(byte* action, int action_len, byte* line, int line_len)
+    private void _TEMPB_scoped(byte* action, int action_len, byte* line, int line_len)
     {
-        // TEMPB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TEMPB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TEMPB_core(action, action_len, line, line_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -601,7 +601,8 @@ public unsafe partial class SpiceLib
         //
         if (*rpt != 0)
         {
-            udrepi(udrepi_target, cnfine, _text + 214528 /* "User defined boolean event search " */, 34, _text + 69392 /* "done." */, 5);
+            udrepi(_context.SuspendCallScope(udrepi_target), cnfine, _text + 214528 /* "User defined boolean event search " */, 34, _text + 69392 /* "done." */, 5);
+            _context.ResumeCallScope();
         }
 
         //
@@ -638,7 +639,7 @@ public unsafe partial class SpiceLib
                 //
                 // Interrupt handling is enabled.
                 //
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     //
                     // An interrupt has been issued. Return now regardless of
@@ -655,7 +656,8 @@ public unsafe partial class SpiceLib
         //
         if (*rpt != 0)
         {
-            udrepf(udrepf_target);
+            udrepf(_context.SuspendCallScope(udrepf_target));
+            _context.ResumeCallScope();
         }
 
         CHKOUT(_text + 214520 /* "ZZGFUDB" */, 7);

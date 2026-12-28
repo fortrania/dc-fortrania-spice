@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCKCV03(int* handle, int* arrbeg, int* arrend, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZCKCV03_guarded(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
+            _ZZCKCV03_scoped(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
             return;
         }
         _ZZCKCV03_core(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
@@ -498,17 +498,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCKCV03_guarded(int* handle, int* arrbeg, int* arrend, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
+    private void _ZZCKCV03_scoped(int* handle, int* arrbeg, int* arrend, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        // ZZCKCV03 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZCKCV03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKCV03_core(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

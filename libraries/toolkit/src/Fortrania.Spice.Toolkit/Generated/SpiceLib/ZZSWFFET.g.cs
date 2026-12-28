@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSWFFET(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSWFFET_guarded(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
+            _ZZSWFFET_scoped(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
             return;
         }
         _ZZSWFFET_core(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
@@ -1200,17 +1200,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSWFFET_guarded(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
+    private void _ZZSWFFET_scoped(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
-        // ZZSWFFET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSWFFET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSWFFET_core(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

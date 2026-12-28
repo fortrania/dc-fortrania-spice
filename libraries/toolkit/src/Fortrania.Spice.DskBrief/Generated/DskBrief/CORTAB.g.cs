@@ -32,9 +32,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CORTAB(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CORTAB_guarded(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
+            _CORTAB_scoped(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
             return;
         }
         _CORTAB_core(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
@@ -407,17 +407,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _CORTAB_guarded(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
+    private void _CORTAB_scoped(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
-        // CORTAB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CORTAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CORTAB_core(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

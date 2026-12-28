@@ -209,7 +209,8 @@ public unsafe partial class SpiceLib
         //
         // Call the routine, return the scalar value corresponding to ET.
         //
-        udfunc(udfunc_target, et, &udval);
+        udfunc(_context.SuspendCallScope(udfunc_target), et, &udval);
+        _context.ResumeCallScope();
 
         //
         // Check for an error, return if found.

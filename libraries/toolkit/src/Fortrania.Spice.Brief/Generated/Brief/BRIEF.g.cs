@@ -41,52 +41,28 @@ public unsafe partial class BriefMain
     private static bool _BRIEF_passes_IDMCH(object target, int* a1, int* a2)
     {
         BriefMain owner = Unsafe.As<BriefMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.IDMCH(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.IDMCH(a1, a2);
     }
 
     private static int _BRIEF_passes_BIGGER(object target, int* a1, int* a2)
     {
         BriefMain owner = Unsafe.As<BriefMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.BIGGER(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.BIGGER(a1, a2);
     }
 
     private static int _BRIEF_passes_INC(object target, int* a1)
     {
         BriefMain owner = Unsafe.As<BriefMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.INC(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.INC(a1);
     }
 
     // $Program BRIEF ( BRIEF SPK or binary PCK summary )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BRIEF()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _BRIEF_guarded();
+            _BRIEF_scoped();
             return;
         }
         _BRIEF_core();
@@ -3249,17 +3225,17 @@ public unsafe partial class BriefMain
         *sindex = sindex_value;
     }
 
-    private void _BRIEF_guarded()
+    private void _BRIEF_scoped()
     {
-        // BRIEF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BRIEF_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

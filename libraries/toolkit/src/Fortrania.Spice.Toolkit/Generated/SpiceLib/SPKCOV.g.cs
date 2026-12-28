@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKCOV(byte* spkfnm, int spkfnm_len, int* idcode, double* cover)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKCOV_guarded(spkfnm, spkfnm_len, idcode, cover);
+            _SPKCOV_scoped(spkfnm, spkfnm_len, idcode, cover);
             return;
         }
         _SPKCOV_core(spkfnm, spkfnm_len, idcode, cover);
@@ -769,17 +769,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKCOV_guarded(byte* spkfnm, int spkfnm_len, int* idcode, double* cover)
+    private void _SPKCOV_scoped(byte* spkfnm, int spkfnm_len, int* idcode, double* cover)
     {
-        // SPKCOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKCOV_core(spkfnm, spkfnm_len, idcode, cover);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

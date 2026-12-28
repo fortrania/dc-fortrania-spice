@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REORDC(int* iorder, int* ndim, byte* array, int array_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _REORDC_guarded(iorder, ndim, array, array_len);
+            _REORDC_scoped(iorder, ndim, array, array_len);
             return;
         }
         _REORDC_core(iorder, ndim, array, array_len);
@@ -398,17 +398,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REORDC_guarded(int* iorder, int* ndim, byte* array, int array_len)
+    private void _REORDC_scoped(int* iorder, int* ndim, byte* array, int array_len)
     {
-        // REORDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // REORDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REORDC_core(iorder, ndim, array, array_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

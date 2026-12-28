@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NICEIO_3(byte* @string, int string_len, int* unit, byte* style, int style_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NICEIO_3_guarded(@string, string_len, unit, style, style_len);
+            _NICEIO_3_scoped(@string, string_len, unit, style, style_len);
             return;
         }
         _NICEIO_3_core(@string, string_len, unit, style, style_len);
@@ -1291,17 +1291,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NICEIO_3_guarded(byte* @string, int string_len, int* unit, byte* style, int style_len)
+    private void _NICEIO_3_scoped(byte* @string, int string_len, int* unit, byte* style, int style_len)
     {
-        // NICEIO_3 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NICEIO_3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NICEIO_3_core(@string, string_len, unit, style, style_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool BADKPV(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _BADKPV_guarded(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
+            return _BADKPV_scoped(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
         }
         return _BADKPV_core(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
     }
@@ -599,17 +599,17 @@ public unsafe partial class SpiceLib
         return badkpv != 0;
     }
 
-    private bool _BADKPV_guarded(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
+    private bool _BADKPV_scoped(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
-        // BADKPV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BADKPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _BADKPV_core(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

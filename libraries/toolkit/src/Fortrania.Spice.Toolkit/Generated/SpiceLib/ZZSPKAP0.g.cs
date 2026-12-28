@@ -57,9 +57,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPKAP0(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSPKAP0_guarded(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
+            _ZZSPKAP0_scoped(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
             return;
         }
         _ZZSPKAP0_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
@@ -1046,17 +1046,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPKAP0_guarded(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
+    private void _ZZSPKAP0_scoped(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
-        // ZZSPKAP0 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSPKAP0 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKAP0_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

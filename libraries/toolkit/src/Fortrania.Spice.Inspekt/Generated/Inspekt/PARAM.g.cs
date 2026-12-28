@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARAM(byte* source, int source_len, int* n)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PARAM_guarded(source, source_len, n);
+            _PARAM_scoped(source, source_len, n);
             return;
         }
         _PARAM_core(source, source_len, n);
@@ -334,17 +334,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _PARAM_guarded(byte* source, int source_len, int* n)
+    private void _PARAM_scoped(byte* source, int source_len, int* n)
     {
-        // PARAM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PARAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARAM_core(source, source_len, n);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

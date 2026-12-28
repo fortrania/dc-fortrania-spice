@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZEKECMP(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZEKECMP_guarded(hans, sgdscs, cldscs, rows, elts);
+            return _ZZEKECMP_scoped(hans, sgdscs, cldscs, rows, elts);
         }
         return _ZZEKECMP_core(hans, sgdscs, cldscs, rows, elts);
     }
@@ -635,17 +635,17 @@ public unsafe partial class SpiceLib
         return zzekecmp;
     }
 
-    private int _ZZEKECMP_guarded(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
+    private int _ZZEKECMP_scoped(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
     {
-        // ZZEKECMP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKECMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKECMP_core(hans, sgdscs, cldscs, rows, elts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -34,9 +34,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISLIMB(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ISLIMB_guarded(limb, a, b, c, viewpt, ok);
+            return _T_ISLIMB_scoped(limb, a, b, c, viewpt, ok);
         }
         return _T_ISLIMB_core(limb, a, b, c, viewpt, ok);
     }
@@ -167,17 +167,17 @@ public unsafe partial class TSpiceMain
         return t_islimb != 0;
     }
 
-    private bool _T_ISLIMB_guarded(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
+    private bool _T_ISLIMB_scoped(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
     {
-        // T_ISLIMB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ISLIMB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISLIMB_core(limb, a, b, c, viewpt, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

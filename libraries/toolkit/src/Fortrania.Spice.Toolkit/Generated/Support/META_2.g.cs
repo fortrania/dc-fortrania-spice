@@ -58,15 +58,15 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void META_2(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _META_2_guarded(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
+            _META_2_scoped(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
             return;
         }
         _META_2_core(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
     }
 
-    // What META_2 does, reached with its guards up.
+    // What META_2 does, reached in its call scope.
     private void _META_2_core(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
     {
         // $ Abstract
@@ -586,17 +586,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _META_2_guarded(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
+    private void _META_2_scoped(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
     {
-        // META_2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // META_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _META_2_core(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

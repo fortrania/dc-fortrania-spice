@@ -350,9 +350,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHOPN(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDDHOPN_guarded(fname, fname_len, method, method_len, arch, arch_len, handle);
+            _ZZDDHOPN_scoped(fname, fname_len, method, method_len, arch, arch_len, handle);
             return;
         }
         _ZZDDHOPN_core(fname, fname_len, method, method_len, arch, arch_len, handle);
@@ -1429,17 +1429,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHOPN_guarded(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
+    private void _ZZDDHOPN_scoped(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
-        // ZZDDHOPN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDDHOPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHOPN_core(fname, fname_len, method, method_len, arch, arch_len, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1447,9 +1447,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHCLS(int* handle, byte* arch, int arch_len, int* kill)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDDHCLS_guarded(handle, arch, arch_len, kill);
+            _ZZDDHCLS_scoped(handle, arch, arch_len, kill);
             return;
         }
         _ZZDDHCLS_core(handle, arch, arch_len, kill);
@@ -1901,17 +1901,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHCLS_guarded(int* handle, byte* arch, int arch_len, int* kill)
+    private void _ZZDDHCLS_scoped(int* handle, byte* arch, int arch_len, int* kill)
     {
-        // ZZDDHCLS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDDHCLS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHCLS_core(handle, arch, arch_len, kill);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1919,9 +1919,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHHLU(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDDHHLU_guarded(handle, arch, arch_len, @lock, unit);
+            _ZZDDHHLU_scoped(handle, arch, arch_len, @lock, unit);
             return;
         }
         _ZZDDHHLU_core(handle, arch, arch_len, @lock, unit);
@@ -2358,17 +2358,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHHLU_guarded(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
+    private void _ZZDDHHLU_scoped(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
-        // ZZDDHHLU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDDHHLU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHHLU_core(handle, arch, arch_len, @lock, unit);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -2376,9 +2376,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHUNL(int* handle, byte* arch, int arch_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDDHUNL_guarded(handle, arch, arch_len);
+            _ZZDDHUNL_scoped(handle, arch, arch_len);
             return;
         }
         _ZZDDHUNL_core(handle, arch, arch_len);
@@ -2695,17 +2695,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHUNL_guarded(int* handle, byte* arch, int arch_len)
+    private void _ZZDDHUNL_scoped(int* handle, byte* arch, int arch_len)
     {
-        // ZZDDHUNL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDDHUNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHUNL_core(handle, arch, arch_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -3173,9 +3173,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHFNH(byte* fname, int fname_len, int* handle, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDDHFNH_guarded(fname, fname_len, handle, found);
+            _ZZDDHFNH_scoped(fname, fname_len, handle, found);
             return;
         }
         _ZZDDHFNH_core(fname, fname_len, handle, found);
@@ -3408,17 +3408,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHFNH_guarded(byte* fname, int fname_len, int* handle, int* found)
+    private void _ZZDDHFNH_scoped(byte* fname, int fname_len, int* handle, int* found)
     {
-        // ZZDDHFNH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDDHFNH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHFNH_core(fname, fname_len, handle, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

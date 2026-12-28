@@ -65,9 +65,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FMTTIM(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _FMTTIM_guarded(et, format, format_len, @string, string_len);
+            _FMTTIM_scoped(et, format, format_len, @string, string_len);
             return;
         }
         _FMTTIM_core(et, format, format_len, @string, string_len);
@@ -215,17 +215,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _FMTTIM_guarded(double* et, byte* format, int format_len, byte* @string, int string_len)
+    private void _FMTTIM_scoped(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
-        // FMTTIM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // FMTTIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FMTTIM_core(et, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

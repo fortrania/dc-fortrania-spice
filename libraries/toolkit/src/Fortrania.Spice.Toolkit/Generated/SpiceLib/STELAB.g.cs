@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STELAB(double* pobj, double* vobs, double* appobj)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _STELAB_guarded(pobj, vobs, appobj);
+            _STELAB_scoped(pobj, vobs, appobj);
             return;
         }
         _STELAB_core(pobj, vobs, appobj);
@@ -481,17 +481,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STELAB_guarded(double* pobj, double* vobs, double* appobj)
+    private void _STELAB_scoped(double* pobj, double* vobs, double* appobj)
     {
-        // STELAB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // STELAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STELAB_core(pobj, vobs, appobj);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

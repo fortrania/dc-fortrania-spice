@@ -31,85 +31,37 @@ public unsafe partial class TestUtil
     private static double _T_SPKCHB_passes_T_GETX(object target, double* a1)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_GETX(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_GETX(a1);
     }
 
     private static double _T_SPKCHB_passes_T_GETY(object target, double* a1)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_GETY(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_GETY(a1);
     }
 
     private static double _T_SPKCHB_passes_T_GETZ(object target, double* a1)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_GETZ(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_GETZ(a1);
     }
 
     private static double _T_SPKCHB_passes_T_GETDX(object target, double* a1)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_GETDX(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_GETDX(a1);
     }
 
     private static double _T_SPKCHB_passes_T_GETDY(object target, double* a1)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_GETDY(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_GETDY(a1);
     }
 
     private static double _T_SPKCHB_passes_T_GETDZ(object target, double* a1)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_GETDZ(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_GETDZ(a1);
     }
 
     // $Procedure T_SPKCHB ( Test utility, fit SPK data with Chebys )

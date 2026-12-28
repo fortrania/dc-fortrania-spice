@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SYPTRC(byte* name, int name_len, byte* symnam, int symnam_len, int* symptr, byte* symval, int symval_len, int* ptr, int* n, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SYPTRC_guarded(name, name_len, symnam, symnam_len, symptr, symval, symval_len, ptr, n, found);
+            _SYPTRC_scoped(name, name_len, symnam, symnam_len, symptr, symval, symval_len, ptr, n, found);
             return;
         }
         _SYPTRC_core(name, name_len, symnam, symnam_len, symptr, symval, symval_len, ptr, n, found);
@@ -254,17 +254,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _SYPTRC_guarded(byte* name, int name_len, byte* symnam, int symnam_len, int* symptr, byte* symval, int symval_len, int* ptr, int* n, int* found)
+    private void _SYPTRC_scoped(byte* name, int name_len, byte* symnam, int symnam_len, int* symptr, byte* symval, int symval_len, int* ptr, int* n, int* found)
     {
-        // SYPTRC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SYPTRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SYPTRC_core(name, name_len, symnam, symnam_len, symptr, symval, symval_len, ptr, n, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PROC(byte* buffer, int buffer_len, int* first, int* last)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PROC_guarded(buffer, buffer_len, first, last);
+            _PROC_scoped(buffer, buffer_len, first, last);
             return;
         }
         _PROC_core(buffer, buffer_len, first, last);
@@ -231,17 +231,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _PROC_guarded(byte* buffer, int buffer_len, int* first, int* last)
+    private void _PROC_scoped(byte* buffer, int buffer_len, int* first, int* last)
     {
-        // PROC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PROC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PROC_core(buffer, buffer_len, first, last);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

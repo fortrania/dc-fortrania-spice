@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRTRAP(byte* command, int command_len, int* tran)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PRTRAP_guarded(command, command_len, tran);
+            _PRTRAP_scoped(command, command_len, tran);
             return;
         }
         _PRTRAP_core(command, command_len, tran);
@@ -243,17 +243,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _PRTRAP_guarded(byte* command, int command_len, int* tran)
+    private void _PRTRAP_scoped(byte* command, int command_len, int* tran)
     {
-        // PRTRAP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PRTRAP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRTRAP_core(command, command_len, tran);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

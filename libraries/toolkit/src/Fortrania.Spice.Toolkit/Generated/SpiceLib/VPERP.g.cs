@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VPERP(double* a, double* b, double* p)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _VPERP_guarded(a, b, p);
+            _VPERP_scoped(a, b, p);
             return;
         }
         _VPERP_core(a, b, p);
@@ -252,17 +252,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _VPERP_guarded(double* a, double* b, double* p)
+    private void _VPERP_scoped(double* a, double* b, double* p)
     {
-        // VPERP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // VPERP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VPERP_core(a, b, p);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

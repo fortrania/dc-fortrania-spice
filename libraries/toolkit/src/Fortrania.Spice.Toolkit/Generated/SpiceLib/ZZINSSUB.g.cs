@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZINSSUB(byte* @in, int in_len, byte* sub, int sub_len, int* loc, byte* @out, int out_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZINSSUB_guarded(@in, in_len, sub, sub_len, loc, @out, out_len);
+            _ZZINSSUB_scoped(@in, in_len, sub, sub_len, loc, @out, out_len);
             return;
         }
         _ZZINSSUB_core(@in, in_len, sub, sub_len, loc, @out, out_len);
@@ -352,17 +352,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZINSSUB_guarded(byte* @in, int in_len, byte* sub, int sub_len, int* loc, byte* @out, int out_len)
+    private void _ZZINSSUB_scoped(byte* @in, int in_len, byte* sub, int sub_len, int* loc, byte* @out, int out_len)
     {
-        // ZZINSSUB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZINSSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZINSSUB_core(@in, in_len, sub, sub_len, loc, @out, out_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

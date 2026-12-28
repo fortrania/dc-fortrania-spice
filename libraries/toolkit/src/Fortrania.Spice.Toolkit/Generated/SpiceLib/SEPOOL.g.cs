@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SEPOOL(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SEPOOL_guarded(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
+            _SEPOOL_scoped(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
             return;
         }
         _SEPOOL_core(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
@@ -510,17 +510,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SEPOOL_guarded(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
+    private void _SEPOOL_scoped(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
     {
-        // SEPOOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SEPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SEPOOL_core(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

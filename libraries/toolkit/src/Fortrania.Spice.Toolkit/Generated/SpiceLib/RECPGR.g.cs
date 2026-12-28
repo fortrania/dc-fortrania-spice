@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RECPGR(byte* body, int body_len, double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RECPGR_guarded(body, body_len, rectan, re, f, lon, lat, alt);
+            _RECPGR_scoped(body, body_len, rectan, re, f, lon, lat, alt);
             return;
         }
         _RECPGR_core(body, body_len, rectan, re, f, lon, lat, alt);
@@ -781,17 +781,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RECPGR_guarded(byte* body, int body_len, double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
+    private void _RECPGR_scoped(byte* body, int body_len, double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
-        // RECPGR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RECPGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RECPGR_core(body, body_len, rectan, re, f, lon, lat, alt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

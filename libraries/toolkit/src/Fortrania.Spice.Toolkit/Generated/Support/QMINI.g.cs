@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QMINI(double* init, double* final, double* frac, double* qintrp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _QMINI_guarded(init, final, frac, qintrp);
+            _QMINI_scoped(init, final, frac, qintrp);
             return;
         }
         _QMINI_core(init, final, frac, qintrp);
@@ -380,17 +380,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _QMINI_guarded(double* init, double* final, double* frac, double* qintrp)
+    private void _QMINI_scoped(double* init, double* final, double* frac, double* qintrp)
     {
-        // QMINI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // QMINI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QMINI_core(init, final, frac, qintrp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

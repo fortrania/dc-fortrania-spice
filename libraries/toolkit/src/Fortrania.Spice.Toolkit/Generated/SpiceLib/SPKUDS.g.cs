@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKUDS(double* descr, int* body, int* center, int* frame, int* type, double* first, double* last, int* baddrs, int* eaddrs)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKUDS_guarded(descr, body, center, frame, type, first, last, baddrs, eaddrs);
+            _SPKUDS_scoped(descr, body, center, frame, type, first, last, baddrs, eaddrs);
             return;
         }
         _SPKUDS_core(descr, body, center, frame, type, first, last, baddrs, eaddrs);
@@ -270,17 +270,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKUDS_guarded(double* descr, int* body, int* center, int* frame, int* type, double* first, double* last, int* baddrs, int* eaddrs)
+    private void _SPKUDS_scoped(double* descr, int* body, int* center, int* frame, int* type, double* first, double* last, int* baddrs, int* eaddrs)
     {
-        // SPKUDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKUDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKUDS_core(descr, body, center, frame, type, first, last, baddrs, eaddrs);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

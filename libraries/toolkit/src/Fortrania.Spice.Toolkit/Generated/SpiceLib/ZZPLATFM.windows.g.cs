@@ -39,9 +39,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _ZZPLATFM_windows(byte* key, int key_len, byte* value, int value_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPLATFM_windows_guarded(key, key_len, value, value_len);
+            _ZZPLATFM_windows_scoped(key, key_len, value, value_len);
             return;
         }
         _ZZPLATFM_windows_core(key, key_len, value, value_len);
@@ -477,17 +477,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPLATFM_windows_guarded(byte* key, int key_len, byte* value, int value_len)
+    private void _ZZPLATFM_windows_scoped(byte* key, int key_len, byte* value, int value_len)
     {
-        // _ZZPLATFM_windows called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // _ZZPLATFM_windows called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPLATFM_windows_core(key, key_len, value, value_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

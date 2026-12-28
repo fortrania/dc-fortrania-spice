@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_DAFWDR(int* unit, int* recno, int* outbff, int* numdp, double* array)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _T_DAFWDR_guarded(unit, recno, outbff, numdp, array);
+            _T_DAFWDR_scoped(unit, recno, outbff, numdp, array);
             return;
         }
         _T_DAFWDR_core(unit, recno, outbff, numdp, array);
@@ -387,17 +387,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_DAFWDR_guarded(int* unit, int* recno, int* outbff, int* numdp, double* array)
+    private void _T_DAFWDR_scoped(int* unit, int* recno, int* outbff, int* numdp, double* array)
     {
-        // T_DAFWDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // T_DAFWDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _T_DAFWDR_core(unit, recno, outbff, numdp, array);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

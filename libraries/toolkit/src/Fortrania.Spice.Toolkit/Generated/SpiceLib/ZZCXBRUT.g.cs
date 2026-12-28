@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCXBRUT(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZCXBRUT_guarded(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
+            _ZZCXBRUT_scoped(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
             return;
         }
         _ZZCXBRUT_core(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
@@ -380,17 +380,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCXBRUT_guarded(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
+    private void _ZZCXBRUT_scoped(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
     {
-        // ZZCXBRUT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZCXBRUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCXBRUT_core(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

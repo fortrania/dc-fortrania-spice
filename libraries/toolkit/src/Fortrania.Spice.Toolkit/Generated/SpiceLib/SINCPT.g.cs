@@ -48,52 +48,28 @@ public unsafe partial class SpiceLib
     private static void _SINCPT_passes_ZZRAYNP(object target, double* a1, double* a2, double* a3, double* a4, double* a5)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZRAYNP(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZRAYNP(a1, a2, a3, a4, a5);
     }
 
     private static void _SINCPT_passes_ZZMAXRAD(object target, double* a1)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZMAXRAD(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZMAXRAD(a1);
     }
 
     private static void _SINCPT_passes_ZZRAYSFX(object target, double* a1, double* a2, double* a3, double* a4, int* a5)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZRAYSFX(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZRAYSFX(a1, a2, a3, a4, a5);
     }
 
     // $Procedure SINCPT ( Surface intercept )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SINCPT(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SINCPT_guarded(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
+            _SINCPT_scoped(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
             return;
         }
         _SINCPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
@@ -2296,17 +2272,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SINCPT_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
+    private void _SINCPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
-        // SINCPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SINCPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SINCPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, trgepc, srfvec, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

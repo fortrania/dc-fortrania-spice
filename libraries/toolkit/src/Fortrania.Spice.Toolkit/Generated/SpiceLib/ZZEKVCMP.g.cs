@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZEKVCMP(int* op, int* ncols, int* tabs, int* cols, int* elts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* sgvec1, int* rwvec1, int* sgvec2, int* rwvec2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZEKVCMP_guarded(op, ncols, tabs, cols, elts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, sgvec1, rwvec1, sgvec2, rwvec2);
+            return _ZZEKVCMP_scoped(op, ncols, tabs, cols, elts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, sgvec1, rwvec1, sgvec2, rwvec2);
         }
         return _ZZEKVCMP_core(op, ncols, tabs, cols, elts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, sgvec1, rwvec1, sgvec2, rwvec2);
     }
@@ -487,17 +487,17 @@ public unsafe partial class SpiceLib
         return zzekvcmp != 0;
     }
 
-    private bool _ZZEKVCMP_guarded(int* op, int* ncols, int* tabs, int* cols, int* elts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* sgvec1, int* rwvec1, int* sgvec2, int* rwvec2)
+    private bool _ZZEKVCMP_scoped(int* op, int* ncols, int* tabs, int* cols, int* elts, int* senses, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* sgvec1, int* rwvec1, int* sgvec2, int* rwvec2)
     {
-        // ZZEKVCMP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKVCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKVCMP_core(op, ncols, tabs, cols, elts, senses, sthan, stsdsc, stdtpt, dtpool, dtdscs, sgvec1, rwvec1, sgvec2, rwvec2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

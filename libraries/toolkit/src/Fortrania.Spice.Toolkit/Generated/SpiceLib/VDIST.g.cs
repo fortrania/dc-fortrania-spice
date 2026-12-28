@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double VDIST(double* v1, double* v2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _VDIST_guarded(v1, v2);
+            return _VDIST_scoped(v1, v2);
         }
         return _VDIST_core(v1, v2);
     }
@@ -239,17 +239,17 @@ public unsafe partial class SpiceLib
         return vdist;
     }
 
-    private double _VDIST_guarded(double* v1, double* v2)
+    private double _VDIST_scoped(double* v1, double* v2)
     {
-        // VDIST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // VDIST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _VDIST_core(v1, v2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

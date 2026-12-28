@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UDDF(delegate*<object, double*, double*, void> udfunc, object udfunc_target, double* x, double* dx, double* deriv)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _UDDF_guarded(udfunc, udfunc_target, x, dx, deriv);
+            _UDDF_scoped(udfunc, udfunc_target, x, dx, deriv);
             return;
         }
         _UDDF_core(udfunc, udfunc_target, x, dx, deriv);
@@ -384,7 +384,8 @@ public unsafe partial class SpiceLib
         // Evaluate the scalar function at the interval boundaries.
         // Check for a FAILED event.
         //
-        udfunc(udfunc_target, Arg(&_d1, x_value - *dx), &udval[0]);
+        udfunc(_context.SuspendCallScope(udfunc_target), Arg(&_d1, x_value - *dx), &udval[0]);
+        _context.ResumeCallScope();
 
         if (FAILED())
         {
@@ -392,7 +393,8 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        udfunc(udfunc_target, Arg(&_d1, x_value + *dx), &udval[1]);
+        udfunc(_context.SuspendCallScope(udfunc_target), Arg(&_d1, x_value + *dx), &udval[1]);
+        _context.ResumeCallScope();
 
         if (FAILED())
         {
@@ -417,17 +419,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _UDDF_guarded(delegate*<object, double*, double*, void> udfunc, object udfunc_target, double* x, double* dx, double* deriv)
+    private void _UDDF_scoped(delegate*<object, double*, double*, void> udfunc, object udfunc_target, double* x, double* dx, double* deriv)
     {
-        // UDDF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // UDDF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _UDDF_core(udfunc, udfunc_target, x, dx, deriv);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

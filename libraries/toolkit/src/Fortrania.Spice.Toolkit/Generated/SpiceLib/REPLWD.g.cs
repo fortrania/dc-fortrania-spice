@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPLWD(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _REPLWD_guarded(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
+            _REPLWD_scoped(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
             return;
         }
         _REPLWD_core(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
@@ -350,17 +350,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPLWD_guarded(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
+    private void _REPLWD_scoped(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
-        // REPLWD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // REPLWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPLWD_core(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

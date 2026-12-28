@@ -34,9 +34,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETOPT_2(byte* title, int title_len, int* tindnt, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* oindnt, int* option)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _GETOPT_2_guarded(title, title_len, tindnt, nopt, optnam, optnam_len, opttxt, opttxt_len, oindnt, option);
+            _GETOPT_2_scoped(title, title_len, tindnt, nopt, optnam, optnam_len, opttxt, opttxt_len, oindnt, option);
             return;
         }
         _GETOPT_2_core(title, title_len, tindnt, nopt, optnam, optnam_len, opttxt, opttxt_len, oindnt, option);
@@ -370,17 +370,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETOPT_2_guarded(byte* title, int title_len, int* tindnt, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* oindnt, int* option)
+    private void _GETOPT_2_scoped(byte* title, int title_len, int* tindnt, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* oindnt, int* option)
     {
-        // GETOPT_2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // GETOPT_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _GETOPT_2_core(title, title_len, tindnt, nopt, optnam, optnam_len, opttxt, opttxt_len, oindnt, option);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

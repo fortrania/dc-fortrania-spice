@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DPFMT(double* x, byte* pictur, int pictur_len, byte* str, int str_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DPFMT_guarded(x, pictur, pictur_len, str, str_len);
+            _DPFMT_scoped(x, pictur, pictur_len, str, str_len);
             return;
         }
         _DPFMT_core(x, pictur, pictur_len, str, str_len);
@@ -719,17 +719,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DPFMT_guarded(double* x, byte* pictur, int pictur_len, byte* str, int str_len)
+    private void _DPFMT_scoped(double* x, byte* pictur, int pictur_len, byte* str, int str_len)
     {
-        // DPFMT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DPFMT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DPFMT_core(x, pictur, pictur_len, str, str_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

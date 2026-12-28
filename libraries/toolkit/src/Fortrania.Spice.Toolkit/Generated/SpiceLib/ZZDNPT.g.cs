@@ -50,9 +50,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDNPT(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDNPT_guarded(state, nearp, a, b, c, dnear, dalt, found);
+            _ZZDNPT_scoped(state, nearp, a, b, c, dnear, dalt, found);
             return;
         }
         _ZZDNPT_core(state, nearp, a, b, c, dnear, dalt, found);
@@ -509,17 +509,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDNPT_guarded(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
+    private void _ZZDNPT_scoped(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
-        // ZZDNPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDNPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDNPT_core(state, nearp, a, b, c, dnear, dalt, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

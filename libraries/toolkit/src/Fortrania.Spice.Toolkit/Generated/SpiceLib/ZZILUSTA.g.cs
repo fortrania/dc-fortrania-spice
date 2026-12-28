@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZILUSTA(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZILUSTA_guarded(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
+            _ZZILUSTA_scoped(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
             return;
         }
         _ZZILUSTA_core(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
@@ -441,17 +441,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZILUSTA_guarded(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
+    private void _ZZILUSTA_scoped(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
-        // ZZILUSTA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZILUSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZILUSTA_core(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NAMXPN(byte* commnd, int commnd_len, byte* pref, int pref_len, byte* error, int error_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NAMXPN_guarded(commnd, commnd_len, pref, pref_len, error, error_len);
+            _NAMXPN_scoped(commnd, commnd_len, pref, pref_len, error, error_len);
             return;
         }
         _NAMXPN_core(commnd, commnd_len, pref, pref_len, error, error_len);
@@ -448,17 +448,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NAMXPN_guarded(byte* commnd, int commnd_len, byte* pref, int pref_len, byte* error, int error_len)
+    private void _NAMXPN_scoped(byte* commnd, int commnd_len, byte* pref, int pref_len, byte* error, int error_len)
     {
-        // NAMXPN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NAMXPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NAMXPN_core(commnd, commnd_len, pref, pref_len, error, error_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

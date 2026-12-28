@@ -293,9 +293,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSBFXR(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSBFXR_guarded(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
+            _ZZSBFXR_scoped(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
             return;
         }
         _ZZSBFXR_core(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
@@ -592,17 +592,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSBFXR_guarded(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
+    private void _ZZSBFXR_scoped(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
-        // ZZSBFXR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSBFXR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSBFXR_core(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

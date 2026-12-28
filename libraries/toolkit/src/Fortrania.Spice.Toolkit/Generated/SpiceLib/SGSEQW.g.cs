@@ -1315,9 +1315,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGBWFS(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SGBWFS_guarded(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
+            _SGBWFS_scoped(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
             return;
         }
         _SGBWFS_core(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
@@ -1899,17 +1899,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGBWFS_guarded(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
+    private void _SGBWFS_scoped(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
-        // SGBWFS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SGBWFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGBWFS_core(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1917,9 +1917,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGBWVS(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SGBWVS_guarded(handle, descr, segid, segid_len, nconst, @const, idxtyp);
+            _SGBWVS_scoped(handle, descr, segid, segid_len, nconst, @const, idxtyp);
             return;
         }
         _SGBWVS_core(handle, descr, segid, segid_len, nconst, @const, idxtyp);
@@ -2477,17 +2477,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGBWVS_guarded(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
+    private void _SGBWVS_scoped(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
-        // SGBWVS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SGBWVS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGBWVS_core(handle, descr, segid, segid_len, nconst, @const, idxtyp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -3736,9 +3736,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGWES(int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SGWES_guarded(handle);
+            _SGWES_scoped(handle);
             return;
         }
         _SGWES_core(handle);
@@ -4518,17 +4518,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGWES_guarded(int* handle)
+    private void _SGWES_scoped(int* handle)
     {
-        // SGWES called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SGWES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGWES_core(handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

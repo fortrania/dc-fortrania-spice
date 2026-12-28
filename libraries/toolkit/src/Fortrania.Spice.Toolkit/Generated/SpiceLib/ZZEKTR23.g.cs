@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTR23(int* handle, int* tree, int* left, int* right, int* parent, int* pkidx, int* overfl)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKTR23_guarded(handle, tree, left, right, parent, pkidx, overfl);
+            _ZZEKTR23_scoped(handle, tree, left, right, parent, pkidx, overfl);
             return;
         }
         _ZZEKTR23_core(handle, tree, left, right, parent, pkidx, overfl);
@@ -715,17 +715,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTR23_guarded(int* handle, int* tree, int* left, int* right, int* parent, int* pkidx, int* overfl)
+    private void _ZZEKTR23_scoped(int* handle, int* tree, int* left, int* right, int* parent, int* pkidx, int* overfl)
     {
-        // ZZEKTR23 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKTR23 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTR23_core(handle, tree, left, right, parent, pkidx, overfl);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

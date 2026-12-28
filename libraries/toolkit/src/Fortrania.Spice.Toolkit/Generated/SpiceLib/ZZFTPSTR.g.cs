@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZFTPSTR(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZFTPSTR_guarded(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
+            _ZZFTPSTR_scoped(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
             return;
         }
         _ZZFTPSTR_core(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
@@ -463,17 +463,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZFTPSTR_guarded(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
+    private void _ZZFTPSTR_scoped(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
-        // ZZFTPSTR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZFTPSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFTPSTR_core(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

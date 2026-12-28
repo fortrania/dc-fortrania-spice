@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INVERT(double* m, double* mout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _INVERT_guarded(m, mout);
+            _INVERT_scoped(m, mout);
             return;
         }
         _INVERT_core(m, mout);
@@ -327,17 +327,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INVERT_guarded(double* m, double* mout)
+    private void _INVERT_scoped(double* m, double* mout)
     {
-        // INVERT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // INVERT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INVERT_core(m, mout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

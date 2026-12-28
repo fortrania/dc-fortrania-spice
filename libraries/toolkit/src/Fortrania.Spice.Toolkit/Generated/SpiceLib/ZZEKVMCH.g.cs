@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZEKVMCH(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZEKVMCH_guarded(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
+            return _ZZEKVMCH_scoped(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
         }
         return _ZZEKVMCH_core(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
     }
@@ -507,17 +507,17 @@ public unsafe partial class SpiceLib
         return zzekvmch != 0;
     }
 
-    private bool _ZZEKVMCH_guarded(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
+    private bool _ZZEKVMCH_scoped(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
-        // ZZEKVMCH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKVMCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKVMCH_core(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

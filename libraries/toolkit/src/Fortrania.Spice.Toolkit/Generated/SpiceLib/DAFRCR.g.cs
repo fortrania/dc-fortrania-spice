@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFRCR(int* handle, int* recno, byte* crec, int crec_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DAFRCR_guarded(handle, recno, crec, crec_len);
+            _DAFRCR_scoped(handle, recno, crec, crec_len);
             return;
         }
         _DAFRCR_core(handle, recno, crec, crec_len);
     }
 
-    // What DAFRCR does, reached with its guards up.
+    // What DAFRCR does, reached in its call scope.
     private void _DAFRCR_core(int* handle, int* recno, byte* crec, int crec_len)
     {
         // $ Abstract
@@ -288,17 +288,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFRCR_guarded(int* handle, int* recno, byte* crec, int crec_len)
+    private void _DAFRCR_scoped(int* handle, int* recno, byte* crec, int crec_len)
     {
-        // DAFRCR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DAFRCR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFRCR_core(handle, recno, crec, crec_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

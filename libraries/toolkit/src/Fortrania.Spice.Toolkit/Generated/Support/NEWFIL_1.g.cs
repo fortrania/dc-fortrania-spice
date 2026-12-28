@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NEWFIL_1(byte* pattrn, int pattrn_len, byte* file, int file_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NEWFIL_1_guarded(pattrn, pattrn_len, file, file_len);
+            _NEWFIL_1_scoped(pattrn, pattrn_len, file, file_len);
             return;
         }
         _NEWFIL_1_core(pattrn, pattrn_len, file, file_len);
@@ -304,17 +304,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NEWFIL_1_guarded(byte* pattrn, int pattrn_len, byte* file, int file_len)
+    private void _NEWFIL_1_scoped(byte* pattrn, int pattrn_len, byte* file, int file_len)
     {
-        // NEWFIL_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NEWFIL_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NEWFIL_1_core(pattrn, pattrn_len, file, file_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

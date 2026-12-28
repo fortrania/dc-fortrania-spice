@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKW02(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* btime)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PCKW02_guarded(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, btime);
+            _PCKW02_scoped(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, btime);
             return;
         }
         _PCKW02_core(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, btime);
@@ -671,17 +671,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKW02_guarded(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* btime)
+    private void _PCKW02_scoped(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* btime)
     {
-        // PCKW02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PCKW02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKW02_core(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, btime);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

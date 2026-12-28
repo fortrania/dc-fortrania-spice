@@ -42,9 +42,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFACU(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DAFACU_guarded(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
+            _DAFACU_scoped(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
             return;
         }
         _DAFACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
@@ -886,17 +886,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _DAFACU_guarded(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
+    private void _DAFACU_scoped(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        // DAFACU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DAFACU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

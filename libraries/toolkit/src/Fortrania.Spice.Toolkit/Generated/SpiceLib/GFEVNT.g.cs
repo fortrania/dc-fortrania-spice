@@ -139,164 +139,76 @@ public unsafe partial class SpiceLib
     private static void _GFEVNT_passes_ZZGFSPDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFSPDC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFSPDC(a1, a1_target, a2, a3);
     }
 
     private static void _GFEVNT_passes_ZZGFUDLT(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFUDLT(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFUDLT(a1, a1_target, a2, a3);
     }
 
     private static void _GFEVNT_passes_ZZGFSPGQ(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFSPGQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFSPGQ(a1, a2);
     }
 
     private static void _GFEVNT_passes_ZZGFDIDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFDIDC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFDIDC(a1, a1_target, a2, a3);
     }
 
     private static void _GFEVNT_passes_ZZGFDIGQ(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFDIGQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFDIGQ(a1, a2);
     }
 
     private static void _GFEVNT_passes_ZZGFRRDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFRRDC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFRRDC(a1, a1_target, a2, a3);
     }
 
     private static void _GFEVNT_passes_ZZGFRRGQ(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFRRGQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFRRGQ(a1, a2);
     }
 
     private static void _GFEVNT_passes_ZZGFPADC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFPADC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFPADC(a1, a1_target, a2, a3);
     }
 
     private static void _GFEVNT_passes_ZZGFPAGQ(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFPAGQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFPAGQ(a1, a2);
     }
 
     private static void _GFEVNT_passes_ZZGFILDC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFILDC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFILDC(a1, a1_target, a2, a3);
     }
 
     private static void _GFEVNT_passes_ZZGFILGQ(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFILGQ(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFILGQ(a1, a2);
     }
 
     // $Procedure GFEVNT ( GF, Geometric event finder )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFEVNT(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GFEVNT_guarded(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
+            _GFEVNT_scoped(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
             return;
         }
         _GFEVNT_core(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
@@ -2502,17 +2414,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFEVNT_guarded(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
+    private void _GFEVNT_scoped(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
-        // GFEVNT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GFEVNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFEVNT_core(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

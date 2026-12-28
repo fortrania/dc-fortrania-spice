@@ -31,9 +31,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPDEL(int* idlist, int* n, int* from, int* to, int* every)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NSPDEL_guarded(idlist, n, from, to, every);
+            _NSPDEL_scoped(idlist, n, from, to, every);
             return;
         }
         _NSPDEL_core(idlist, n, from, to, every);
@@ -301,17 +301,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPDEL_guarded(int* idlist, int* n, int* from, int* to, int* every)
+    private void _NSPDEL_scoped(int* idlist, int* n, int* from, int* to, int* every)
     {
-        // NSPDEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NSPDEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPDEL_core(idlist, n, from, to, every);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

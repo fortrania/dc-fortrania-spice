@@ -192,9 +192,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCVXSTA(double* et, byte* @ref, int ref_len, int* center, double* state)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZCVXSTA_guarded(et, @ref, ref_len, center, state);
+            _ZZCVXSTA_scoped(et, @ref, ref_len, center, state);
             return;
         }
         _ZZCVXSTA_core(et, @ref, ref_len, center, state);
@@ -438,17 +438,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCVXSTA_guarded(double* et, byte* @ref, int ref_len, int* center, double* state)
+    private void _ZZCVXSTA_scoped(double* et, byte* @ref, int ref_len, int* center, double* state)
     {
-        // ZZCVXSTA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZCVXSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCVXSTA_core(et, @ref, ref_len, center, state);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

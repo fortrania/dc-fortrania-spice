@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSTUBE(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPSTUBE_guarded(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
+            _ZZPSTUBE_scoped(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
             return;
         }
         _ZZPSTUBE_core(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
@@ -500,7 +500,8 @@ public unsafe partial class TestUtil
         //
         // Look up the initial polygon center and curve direction.
         //
-        crvsub(crvsub_target, Arg(&_d1, 0.0), prvcrv, prvdir, &prvtws);
+        crvsub(_context.SuspendCallScope(crvsub_target), Arg(&_d1, 0.0), prvcrv, prvdir, &prvtws);
+        _context.ResumeCallScope();
 
         _SpiceLib.VHATIP(prvdir);
 
@@ -552,7 +553,8 @@ public unsafe partial class TestUtil
             {
                 t = (i - 1) * step;
 
-                crvsub(crvsub_target, &t, curve, deriv, &twist);
+                crvsub(_context.SuspendCallScope(crvsub_target), &t, curve, deriv, &twist);
+                _context.ResumeCallScope();
 
                 _SpiceLib.VHATIP(deriv);
 
@@ -669,17 +671,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZPSTUBE_guarded(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
+    private void _ZZPSTUBE_scoped(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
-        // ZZPSTUBE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZPSTUBE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSTUBE_core(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

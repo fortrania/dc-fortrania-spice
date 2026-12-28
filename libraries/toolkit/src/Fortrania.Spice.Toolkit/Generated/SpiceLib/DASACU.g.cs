@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASACU(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DASACU_guarded(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
+            _DASACU_scoped(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
             return;
         }
         _DASACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
@@ -848,17 +848,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASACU_guarded(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
+    private void _DASACU_scoped(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        // DASACU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DASACU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

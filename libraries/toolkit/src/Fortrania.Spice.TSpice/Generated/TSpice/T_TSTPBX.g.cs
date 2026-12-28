@@ -36,9 +36,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_TSTPBX(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_TSTPBX_guarded(bounds, corpar, center, lr, lt, lz, radius);
+            _T_TSTPBX_scoped(bounds, corpar, center, lr, lt, lz, radius);
             return;
         }
         _T_TSTPBX_core(bounds, corpar, center, lr, lt, lz, radius);
@@ -185,17 +185,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_TSTPBX_guarded(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
+    private void _T_TSTPBX_scoped(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        // T_TSTPBX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_TSTPBX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TSTPBX_core(bounds, corpar, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -2784,15 +2784,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASONW(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DASONW_guarded(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
+            _DASONW_scoped(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
             return;
         }
         _DASONW_core(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
     }
 
-    // What DASONW does, reached with its guards up.
+    // What DASONW does, reached in its call scope.
     private void _DASONW_core(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
         byte* _text = _textBlock;
@@ -3436,17 +3436,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASONW_guarded(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
+    private void _DASONW_scoped(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
-        // DASONW called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DASONW called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASONW_core(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -5709,15 +5709,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASUFS(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DASUFS_guarded(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
+            _DASUFS_scoped(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
             return;
         }
         _DASUFS_core(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
     }
 
-    // What DASUFS does, reached with its guards up.
+    // What DASUFS does, reached in its call scope.
     private void _DASUFS_core(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
         byte* _text = _textBlock;
@@ -6270,17 +6270,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASUFS_guarded(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
+    private void _DASUFS_scoped(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
-        // DASUFS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DASUFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASUFS_core(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

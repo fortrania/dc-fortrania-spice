@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDENCI(int* unit, int* n, int* data)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _RDENCI_guarded(unit, n, data);
+            _RDENCI_scoped(unit, n, data);
             return;
         }
         _RDENCI_core(unit, n, data);
@@ -362,17 +362,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RDENCI_guarded(int* unit, int* n, int* data)
+    private void _RDENCI_scoped(int* unit, int* n, int* data)
     {
-        // RDENCI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // RDENCI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDENCI_core(unit, n, data);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

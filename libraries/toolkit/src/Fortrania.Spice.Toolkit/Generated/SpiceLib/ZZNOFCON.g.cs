@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZNOFCON(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZNOFCON_guarded(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
+            _ZZNOFCON_scoped(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
             return;
         }
         _ZZNOFCON_core(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
@@ -643,17 +643,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZNOFCON_guarded(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
+    private void _ZZNOFCON_scoped(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
     {
-        // ZZNOFCON called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZNOFCON called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZNOFCON_core(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

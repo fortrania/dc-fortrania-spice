@@ -41,43 +41,19 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZTANSLV_passes_T_TANSTA(object target, double* a1, int* a2, double* a3)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.T_TANSTA(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.T_TANSTA(a1, a2, a3);
     }
 
     private static void _F_ZZTANSLV_passes_GFSTEP(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFSTEP(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFSTEP(a1, a2);
     }
 
     private static void _F_ZZTANSLV_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREFN(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREFN(a1, a2, a3, a4, a5);
     }
 
     // $Procedure F_ZZTANSLV ( ZZTANSLV tests )

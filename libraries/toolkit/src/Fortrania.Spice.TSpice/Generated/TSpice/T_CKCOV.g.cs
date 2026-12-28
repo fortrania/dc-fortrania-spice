@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CKCOV(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_CKCOV_guarded(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
+            _T_CKCOV_scoped(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
             return;
         }
         _T_CKCOV_core(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
@@ -950,17 +950,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CKCOV_guarded(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
+    private void _T_CKCOV_scoped(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
-        // T_CKCOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_CKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CKCOV_core(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

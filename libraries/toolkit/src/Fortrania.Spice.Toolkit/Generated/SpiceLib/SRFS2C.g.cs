@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFS2C(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SRFS2C_guarded(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
+            _SRFS2C_scoped(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
             return;
         }
         _SRFS2C_core(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
@@ -516,17 +516,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFS2C_guarded(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
+    private void _SRFS2C_scoped(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
     {
-        // SRFS2C called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SRFS2C called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFS2C_core(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

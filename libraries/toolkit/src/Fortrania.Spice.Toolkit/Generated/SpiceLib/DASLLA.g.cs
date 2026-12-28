@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASLLA(int* handle, int* lastc, int* lastd, int* lasti)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DASLLA_guarded(handle, lastc, lastd, lasti);
+            _DASLLA_scoped(handle, lastc, lastd, lasti);
             return;
         }
         _DASLLA_core(handle, lastc, lastd, lasti);
@@ -308,17 +308,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASLLA_guarded(int* handle, int* lastc, int* lastd, int* lasti)
+    private void _DASLLA_scoped(int* handle, int* lastc, int* lastd, int* lasti)
     {
-        // DASLLA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DASLLA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASLLA_core(handle, lastc, lastd, lasti);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

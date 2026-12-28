@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTSTLSK(byte* namels, int namels_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZTSTLSK_guarded(namels, namels_len);
+            _ZZTSTLSK_scoped(namels, namels_len);
             return;
         }
         _ZZTSTLSK_core(namels, namels_len);
@@ -229,17 +229,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZTSTLSK_guarded(byte* namels, int namels_len)
+    private void _ZZTSTLSK_scoped(byte* namels, int namels_len)
     {
-        // ZZTSTLSK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZTSTLSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTSTLSK_core(namels, namels_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

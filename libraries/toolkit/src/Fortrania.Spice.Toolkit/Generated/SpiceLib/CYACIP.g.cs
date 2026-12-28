@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CYACIP(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CYACIP_guarded(nelt, dir, dir_len, ncycle, array, array_len);
+            _CYACIP_scoped(nelt, dir, dir_len, ncycle, array, array_len);
             return;
         }
         _CYACIP_core(nelt, dir, dir_len, ncycle, array, array_len);
@@ -358,17 +358,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CYACIP_guarded(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
+    private void _CYACIP_scoped(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
     {
-        // CYACIP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CYACIP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CYACIP_core(nelt, dir, dir_len, ncycle, array, array_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

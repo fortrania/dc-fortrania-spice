@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double PHASEQ(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _PHASEQ_guarded(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
+            return _PHASEQ_scoped(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         return _PHASEQ_core(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
     }
@@ -756,17 +756,17 @@ public unsafe partial class SpiceLib
         return phaseq;
     }
 
-    private double _PHASEQ_guarded(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
+    private double _PHASEQ_scoped(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        // PHASEQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PHASEQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PHASEQ_core(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

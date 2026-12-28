@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSPYR(int* n, double* vrtces, double* h, double* vout, int* pout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPSPYR_guarded(n, vrtces, h, vout, pout);
+            _ZZPSPYR_scoped(n, vrtces, h, vout, pout);
             return;
         }
         _ZZPSPYR_core(n, vrtces, h, vout, pout);
@@ -333,17 +333,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZPSPYR_guarded(int* n, double* vrtces, double* h, double* vout, int* pout)
+    private void _ZZPSPYR_scoped(int* n, double* vrtces, double* h, double* vout, int* pout)
     {
-        // ZZPSPYR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZPSPYR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSPYR_core(n, vrtces, h, vout, pout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

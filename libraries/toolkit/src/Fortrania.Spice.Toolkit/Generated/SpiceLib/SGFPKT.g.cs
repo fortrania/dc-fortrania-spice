@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGFPKT(int* handle, double* descr, int* first, int* last, double* values, int* ends)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SGFPKT_guarded(handle, descr, first, last, values, ends);
+            _SGFPKT_scoped(handle, descr, first, last, values, ends);
             return;
         }
         _SGFPKT_core(handle, descr, first, last, values, ends);
@@ -506,17 +506,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGFPKT_guarded(int* handle, double* descr, int* first, int* last, double* values, int* ends)
+    private void _SGFPKT_scoped(int* handle, double* descr, int* first, int* last, double* values, int* ends)
     {
-        // SGFPKT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SGFPKT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGFPKT_core(handle, descr, first, last, values, ends);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

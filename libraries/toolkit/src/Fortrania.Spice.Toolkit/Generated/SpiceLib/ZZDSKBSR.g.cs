@@ -1433,9 +1433,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDSKSNS(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDSKSNS_guarded(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
+            _ZZDSKSNS_scoped(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
             return;
         }
         _ZZDSKSNS_core(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
@@ -2297,7 +2297,7 @@ public unsafe partial class SpiceLib
                 //
                 while (p > 0)
                 {
-                    if (cmpfun(cmpfun_target, &sthan[p - 1], &stdlad[p * 8 - 8], &stdskd[p * 24 - 24]))
+                    if (_context.ResumeCallScope(cmpfun(_context.SuspendCallScope(cmpfun_target), &sthan[p - 1], &stdlad[p * 8 - 8], &stdskd[p * 24 - 24])))
                     {
                         MOVEI(&stdlad[p * 8 - 8], Arg(&_i1, dladsz), dladsc);
 
@@ -2716,17 +2716,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDSKSNS_guarded(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
+    private void _ZZDSKSNS_scoped(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
-        // ZZDSKSNS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDSKSNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKSNS_core(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

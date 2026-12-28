@@ -45,9 +45,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DIAGS2(double* symmat, double* diag, double* rotate)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DIAGS2_guarded(symmat, diag, rotate);
+            _DIAGS2_scoped(symmat, diag, rotate);
             return;
         }
         _DIAGS2_core(symmat, diag, rotate);
@@ -648,17 +648,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DIAGS2_guarded(double* symmat, double* diag, double* rotate)
+    private void _DIAGS2_scoped(double* symmat, double* diag, double* rotate)
     {
-        // DIAGS2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DIAGS2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DIAGS2_core(symmat, diag, rotate);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

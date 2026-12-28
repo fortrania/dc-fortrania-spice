@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKFXFM(int* inst, double* et, double* xform, int* @ref, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKFXFM_guarded(inst, et, xform, @ref, found);
+            _CKFXFM_scoped(inst, et, xform, @ref, found);
             return;
         }
         _CKFXFM_core(inst, et, xform, @ref, found);
@@ -532,17 +532,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKFXFM_guarded(int* inst, double* et, double* xform, int* @ref, int* found)
+    private void _CKFXFM_scoped(int* inst, double* et, double* xform, int* @ref, int* found)
     {
-        // CKFXFM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKFXFM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKFXFM_core(inst, et, xform, @ref, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

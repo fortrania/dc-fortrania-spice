@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKDELR(int* handle, int* segno, int* recno)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKDELR_guarded(handle, segno, recno);
+            _EKDELR_scoped(handle, segno, recno);
             return;
         }
         _EKDELR_core(handle, segno, recno);
@@ -447,17 +447,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKDELR_guarded(int* handle, int* segno, int* recno)
+    private void _EKDELR_scoped(int* handle, int* segno, int* recno)
     {
-        // EKDELR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKDELR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKDELR_core(handle, segno, recno);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

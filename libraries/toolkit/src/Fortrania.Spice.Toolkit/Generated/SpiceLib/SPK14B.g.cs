@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPK14B(int* handle, byte* segid, int segid_len, int* body, int* center, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPK14B_guarded(handle, segid, segid_len, body, center, frame, frame_len, first, last, chbdeg);
+            _SPK14B_scoped(handle, segid, segid_len, body, center, frame, frame_len, first, last, chbdeg);
             return;
         }
         _SPK14B_core(handle, segid, segid_len, body, center, frame, frame_len, first, last, chbdeg);
@@ -515,17 +515,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPK14B_guarded(int* handle, byte* segid, int segid_len, int* body, int* center, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
+    private void _SPK14B_scoped(int* handle, byte* segid, int segid_len, int* body, int* center, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
     {
-        // SPK14B called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPK14B called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPK14B_core(handle, segid, segid_len, body, center, frame, frame_len, first, last, chbdeg);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -205,9 +205,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCN2ID(byte* clknam, int clknam_len, int* clkid, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SCN2ID_guarded(clknam, clknam_len, clkid, found);
+            _SCN2ID_scoped(clknam, clknam_len, clkid, found);
             return;
         }
         _SCN2ID_core(clknam, clknam_len, clkid, found);
@@ -416,17 +416,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCN2ID_guarded(byte* clknam, int clknam_len, int* clkid, int* found)
+    private void _SCN2ID_scoped(byte* clknam, int clknam_len, int* clkid, int* found)
     {
-        // SCN2ID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SCN2ID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCN2ID_core(clknam, clknam_len, clkid, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

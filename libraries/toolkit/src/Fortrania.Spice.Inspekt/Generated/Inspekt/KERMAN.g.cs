@@ -52,43 +52,19 @@ public unsafe partial class InspektMain
     private static void _KERMAN_passes_PAGPUT(object target, byte* a1, int a1_len)
     {
         global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.PAGPUT(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.PAGPUT(a1, a1_len);
     }
 
     private static void _KERMAN_passes_GCOLMN(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GCOLMN(a1, a2, a3, a3_len, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GCOLMN(a1, a2, a3, a3_len, a4);
     }
 
     private static void _KERMAN_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPWLN(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPWLN(a1, a1_len);
     }
 
     // $ Disclaimer

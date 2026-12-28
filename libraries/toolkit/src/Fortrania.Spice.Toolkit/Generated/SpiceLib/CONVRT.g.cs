@@ -140,9 +140,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CONVRT(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CONVRT_guarded(x, @in, in_len, @out, out_len, y);
+            _CONVRT_scoped(x, @in, in_len, @out, out_len, y);
             return;
         }
         _CONVRT_core(x, @in, in_len, @out, out_len, y);
@@ -550,17 +550,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CONVRT_guarded(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
+    private void _CONVRT_scoped(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
     {
-        // CONVRT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CONVRT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CONVRT_core(x, @in, in_len, @out, out_len, y);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

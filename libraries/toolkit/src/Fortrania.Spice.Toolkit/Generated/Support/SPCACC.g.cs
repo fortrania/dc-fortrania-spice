@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCACC(int* dafhdl, byte* buffer, int buffer_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPCACC_guarded(dafhdl, buffer, buffer_len);
+            _SPCACC_scoped(dafhdl, buffer, buffer_len);
             return;
         }
         _SPCACC_core(dafhdl, buffer, buffer_len);
@@ -524,17 +524,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _SPCACC_guarded(int* dafhdl, byte* buffer, int buffer_len)
+    private void _SPCACC_scoped(int* dafhdl, byte* buffer, int buffer_len)
     {
-        // SPCACC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPCACC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPCACC_core(dafhdl, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

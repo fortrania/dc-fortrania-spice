@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKAC(byte* name, int name_len, byte* array, int array_len, byte* comp, int comp_len, byte* exp, int exp_len, int* size, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKAC_guarded(name, name_len, array, array_len, comp, comp_len, exp, exp_len, size, ok);
+            _CHCKAC_scoped(name, name_len, array, array_len, comp, comp_len, exp, exp_len, size, ok);
             return;
         }
         _CHCKAC_core(name, name_len, array, array_len, comp, comp_len, exp, exp_len, size, ok);
@@ -518,17 +518,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKAC_guarded(byte* name, int name_len, byte* array, int array_len, byte* comp, int comp_len, byte* exp, int exp_len, int* size, int* ok)
+    private void _CHCKAC_scoped(byte* name, int name_len, byte* array, int array_len, byte* comp, int comp_len, byte* exp, int exp_len, int* size, int* ok)
     {
-        // CHCKAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKAC_core(name, name_len, array, array_len, comp, comp_len, exp, exp_len, size, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

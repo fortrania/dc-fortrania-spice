@@ -42,9 +42,9 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRINST(int* id, double* tbegin, double* tend, int* avflag, int* frame, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PRINST_guarded(id, tbegin, tend, avflag, frame, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
+            _PRINST_scoped(id, tbegin, tend, avflag, frame, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
             return;
         }
         _PRINST_core(id, tbegin, tend, avflag, frame, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
@@ -485,17 +485,17 @@ public unsafe partial class CKBriefMain
         return;
     }
 
-    private void _PRINST_guarded(int* id, double* tbegin, double* tend, int* avflag, int* frame, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
+    private void _PRINST_scoped(int* id, double* tbegin, double* tend, int* avflag, int* frame, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
-        // PRINST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PRINST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRINST_core(id, tbegin, tend, avflag, frame, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

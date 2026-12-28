@@ -32,15 +32,15 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSWRIT(int* unit, double* v1, int* p1)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZPSWRIT_guarded(unit, v1, p1);
+            _ZZPSWRIT_scoped(unit, v1, p1);
             return;
         }
         _ZZPSWRIT_core(unit, v1, p1);
     }
 
-    // What ZZPSWRIT does, reached with its guards up.
+    // What ZZPSWRIT does, reached in its call scope.
     private void _ZZPSWRIT_core(int* unit, double* v1, int* p1)
     {
         // $ Abstract
@@ -295,17 +295,17 @@ public unsafe partial class TestUtil
         _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
     }
 
-    private void _ZZPSWRIT_guarded(int* unit, double* v1, int* p1)
+    private void _ZZPSWRIT_scoped(int* unit, double* v1, int* p1)
     {
-        // ZZPSWRIT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // ZZPSWRIT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZPSWRIT_core(unit, v1, p1);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

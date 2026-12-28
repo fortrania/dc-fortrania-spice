@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFXPT(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SRFXPT_guarded(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
+            _SRFXPT_scoped(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
             return;
         }
         _SRFXPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
@@ -2035,17 +2035,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFXPT_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
+    private void _SRFXPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
     {
-        // SRFXPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SRFXPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFXPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

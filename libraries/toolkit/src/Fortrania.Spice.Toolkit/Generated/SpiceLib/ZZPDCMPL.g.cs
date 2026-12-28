@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPDCMPL(double* re, double* f, double* p, double* lat, int* rel)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPDCMPL_guarded(re, f, p, lat, rel);
+            _ZZPDCMPL_scoped(re, f, p, lat, rel);
             return;
         }
         _ZZPDCMPL_core(re, f, p, lat, rel);
@@ -494,17 +494,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPDCMPL_guarded(double* re, double* f, double* p, double* lat, int* rel)
+    private void _ZZPDCMPL_scoped(double* re, double* f, double* p, double* lat, int* rel)
     {
-        // ZZPDCMPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZPDCMPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPDCMPL_core(re, f, p, lat, rel);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

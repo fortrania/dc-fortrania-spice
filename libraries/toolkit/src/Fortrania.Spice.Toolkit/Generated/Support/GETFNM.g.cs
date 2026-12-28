@@ -44,9 +44,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETFNM(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid, byte* messg, int messg_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETFNM_guarded(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid, messg, messg_len);
+            _GETFNM_scoped(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid, messg, messg_len);
             return;
         }
         _GETFNM_core(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid, messg, messg_len);
@@ -506,17 +506,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETFNM_guarded(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid, byte* messg, int messg_len)
+    private void _GETFNM_scoped(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid, byte* messg, int messg_len)
     {
-        // GETFNM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETFNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETFNM_core(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid, messg, messg_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDKVAR(byte* tabsym, int tabsym_len, int* tabptr, double* tabval, byte* name, int name_len, int* eof)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RDKVAR_guarded(tabsym, tabsym_len, tabptr, tabval, name, name_len, eof);
+            _RDKVAR_scoped(tabsym, tabsym_len, tabptr, tabval, name, name_len, eof);
             return;
         }
         _RDKVAR_core(tabsym, tabsym_len, tabptr, tabval, name, name_len, eof);
@@ -446,17 +446,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RDKVAR_guarded(byte* tabsym, int tabsym_len, int* tabptr, double* tabval, byte* name, int name_len, int* eof)
+    private void _RDKVAR_scoped(byte* tabsym, int tabsym_len, int* tabptr, double* tabval, byte* name, int name_len, int* eof)
     {
-        // RDKVAR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RDKVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RDKVAR_core(tabsym, tabsym_len, tabptr, tabval, name, name_len, eof);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -37,9 +37,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISNPLN(double* a, double* b, double* c, double* linept, double* linedr, double* x, double* d, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ISNPLN_guarded(a, b, c, linept, linedr, x, d, ok);
+            return _T_ISNPLN_scoped(a, b, c, linept, linedr, x, d, ok);
         }
         return _T_ISNPLN_core(a, b, c, linept, linedr, x, d, ok);
     }
@@ -117,17 +117,17 @@ public unsafe partial class TSpiceMain
         return t_isnpln != 0;
     }
 
-    private bool _T_ISNPLN_guarded(double* a, double* b, double* c, double* linept, double* linedr, double* x, double* d, int* ok)
+    private bool _T_ISNPLN_scoped(double* a, double* b, double* c, double* linept, double* linedr, double* x, double* d, int* ok)
     {
-        // T_ISNPLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ISNPLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISNPLN_core(a, b, c, linept, linedr, x, d, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

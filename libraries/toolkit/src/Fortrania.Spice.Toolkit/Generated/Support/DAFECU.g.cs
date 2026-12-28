@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFECU(int* handle, int* comlun, int* comnts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DAFECU_guarded(handle, comlun, comnts);
+            _DAFECU_scoped(handle, comlun, comnts);
             return;
         }
         _DAFECU_core(handle, comlun, comnts);
@@ -348,17 +348,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _DAFECU_guarded(int* handle, int* comlun, int* comnts)
+    private void _DAFECU_scoped(int* handle, int* comlun, int* comnts)
     {
-        // DAFECU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DAFECU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFECU_core(handle, comlun, comnts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

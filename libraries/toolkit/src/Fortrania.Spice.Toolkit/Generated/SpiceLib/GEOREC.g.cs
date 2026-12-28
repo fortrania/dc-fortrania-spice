@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GEOREC(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GEOREC_guarded(lon, lat, alt, re, f, rectan);
+            _GEOREC_scoped(lon, lat, alt, re, f, rectan);
             return;
         }
         _GEOREC_core(lon, lat, alt, re, f, rectan);
@@ -574,17 +574,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GEOREC_guarded(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
+    private void _GEOREC_scoped(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
-        // GEOREC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GEOREC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GEOREC_core(lon, lat, alt, re, f, rectan);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

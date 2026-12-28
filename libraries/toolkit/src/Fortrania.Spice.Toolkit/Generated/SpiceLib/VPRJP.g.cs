@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VPRJP(double* vin, double* plane, double* vout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _VPRJP_guarded(vin, plane, vout);
+            _VPRJP_scoped(vin, plane, vout);
             return;
         }
         _VPRJP_core(vin, plane, vout);
@@ -337,17 +337,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _VPRJP_guarded(double* vin, double* plane, double* vout)
+    private void _VPRJP_scoped(double* vin, double* plane, double* vout)
     {
-        // VPRJP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // VPRJP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VPRJP_core(vin, plane, vout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

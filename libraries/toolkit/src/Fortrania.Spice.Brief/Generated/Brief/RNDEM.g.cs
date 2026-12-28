@@ -58,9 +58,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RNDEM(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RNDEM_guarded(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
+            _RNDEM_scoped(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
             return;
         }
         _RNDEM_core(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
@@ -198,17 +198,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _RNDEM_guarded(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
+    private void _RNDEM_scoped(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        // RNDEM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RNDEM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RNDEM_core(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

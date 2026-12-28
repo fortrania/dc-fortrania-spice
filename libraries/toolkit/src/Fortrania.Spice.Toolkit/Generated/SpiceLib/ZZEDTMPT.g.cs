@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEDTMPT(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEDTMPT_guarded(umbral, a, b, c, r, axis, plnvec, point);
+            _ZZEDTMPT_scoped(umbral, a, b, c, r, axis, plnvec, point);
             return;
         }
         _ZZEDTMPT_core(umbral, a, b, c, r, axis, plnvec, point);
@@ -582,17 +582,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEDTMPT_guarded(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
+    private void _ZZEDTMPT_scoped(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
-        // ZZEDTMPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEDTMPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEDTMPT_core(umbral, a, b, c, r, axis, plnvec, point);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

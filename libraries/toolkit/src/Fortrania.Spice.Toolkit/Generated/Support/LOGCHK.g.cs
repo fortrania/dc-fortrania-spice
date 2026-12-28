@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LOGCHK(byte* defalt, int defalt_len, byte* usenam, int usenam_len, int* dolog)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LOGCHK_guarded(defalt, defalt_len, usenam, usenam_len, dolog);
+            _LOGCHK_scoped(defalt, defalt_len, usenam, usenam_len, dolog);
             return;
         }
         _LOGCHK_core(defalt, defalt_len, usenam, usenam_len, dolog);
@@ -208,17 +208,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _LOGCHK_guarded(byte* defalt, int defalt_len, byte* usenam, int usenam_len, int* dolog)
+    private void _LOGCHK_scoped(byte* defalt, int defalt_len, byte* usenam, int usenam_len, int* dolog)
     {
-        // LOGCHK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LOGCHK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LOGCHK_core(defalt, defalt_len, usenam, usenam_len, dolog);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

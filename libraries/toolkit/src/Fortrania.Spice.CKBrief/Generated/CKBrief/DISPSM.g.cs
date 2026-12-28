@@ -32,9 +32,9 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DISPSM(int* nobj, int* ids, double* tstrts, double* tends, int* avfs, int* frames, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DISPSM_guarded(nobj, ids, tstrts, tends, avfs, frames, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
+            _DISPSM_scoped(nobj, ids, tstrts, tends, avfs, frames, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
             return;
         }
         _DISPSM_core(nobj, ids, tstrts, tends, avfs, frames, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
@@ -362,17 +362,17 @@ public unsafe partial class CKBriefMain
         return;
     }
 
-    private void _DISPSM_guarded(int* nobj, int* ids, double* tstrts, double* tends, int* avfs, int* frames, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
+    private void _DISPSM_scoped(int* nobj, int* ids, double* tstrts, double* tends, int* avfs, int* frames, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
-        // DISPSM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DISPSM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DISPSM_core(nobj, ids, tstrts, tends, avfs, frames, tout, tout_len, fdsp, tdsp, gdsp, ndsp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

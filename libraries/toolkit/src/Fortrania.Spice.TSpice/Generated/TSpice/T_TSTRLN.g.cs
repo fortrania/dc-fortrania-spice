@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_TSTRLN(int* lun, int* resrvd)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_TSTRLN_guarded(lun, resrvd);
+            _T_TSTRLN_scoped(lun, resrvd);
             return;
         }
         _T_TSTRLN_core(lun, resrvd);
@@ -415,17 +415,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_TSTRLN_guarded(int* lun, int* resrvd)
+    private void _T_TSTRLN_scoped(int* lun, int* resrvd)
     {
-        // T_TSTRLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_TSTRLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TSTRLN_core(lun, resrvd);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

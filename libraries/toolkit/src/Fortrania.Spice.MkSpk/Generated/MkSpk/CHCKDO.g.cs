@@ -32,9 +32,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKDO(byte* indtvl, int indtvl_len, int* outtvl, int* param, int* nparam, byte* doval, int doval_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKDO_guarded(indtvl, indtvl_len, outtvl, param, nparam, doval, doval_len);
+            _CHCKDO_scoped(indtvl, indtvl_len, outtvl, param, nparam, doval, doval_len);
             return;
         }
         _CHCKDO_core(indtvl, indtvl_len, outtvl, param, nparam, doval, doval_len);
@@ -364,17 +364,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _CHCKDO_guarded(byte* indtvl, int indtvl_len, int* outtvl, int* param, int* nparam, byte* doval, int doval_len)
+    private void _CHCKDO_scoped(byte* indtvl, int indtvl_len, int* outtvl, int* param, int* nparam, byte* doval, int doval_len)
     {
-        // CHCKDO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKDO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKDO_core(indtvl, indtvl_len, outtvl, param, nparam, doval, doval_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

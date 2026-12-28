@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKFROT(int* inst, double* et, double* rotate, int* @ref, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKFROT_guarded(inst, et, rotate, @ref, found);
+            _CKFROT_scoped(inst, et, rotate, @ref, found);
             return;
         }
         _CKFROT_core(inst, et, rotate, @ref, found);
@@ -544,17 +544,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKFROT_guarded(int* inst, double* et, double* rotate, int* @ref, int* found)
+    private void _CKFROT_scoped(int* inst, double* et, double* rotate, int* @ref, int* found)
     {
-        // CKFROT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKFROT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKFROT_core(inst, et, rotate, @ref, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -42,15 +42,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCRFL(int* handle, byte* line, int line_len, int* eoc)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SPCRFL_guarded(handle, line, line_len, eoc);
+            _SPCRFL_scoped(handle, line, line_len, eoc);
             return;
         }
         _SPCRFL_core(handle, line, line_len, eoc);
     }
 
-    // What SPCRFL does, reached with its guards up.
+    // What SPCRFL does, reached in its call scope.
     private void _SPCRFL_core(int* handle, byte* line, int line_len, int* eoc)
     {
         // $ Abstract
@@ -479,17 +479,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCRFL_guarded(int* handle, byte* line, int line_len, int* eoc)
+    private void _SPCRFL_scoped(int* handle, byte* line, int line_len, int* eoc)
     {
-        // SPCRFL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // SPCRFL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCRFL_core(handle, line, line_len, eoc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -497,15 +497,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCRNL(byte* line, int line_len, int* eoc)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SPCRNL_guarded(line, line_len, eoc);
+            _SPCRNL_scoped(line, line_len, eoc);
             return;
         }
         _SPCRNL_core(line, line_len, eoc);
     }
 
-    // What SPCRNL does, reached with its guards up.
+    // What SPCRNL does, reached in its call scope.
     private void _SPCRNL_core(byte* line, int line_len, int* eoc)
     {
         byte* _text = _textBlock;
@@ -1093,17 +1093,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCRNL_guarded(byte* line, int line_len, int* eoc)
+    private void _SPCRNL_scoped(byte* line, int line_len, int* eoc)
     {
-        // SPCRNL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // SPCRNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCRNL_core(line, line_len, eoc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

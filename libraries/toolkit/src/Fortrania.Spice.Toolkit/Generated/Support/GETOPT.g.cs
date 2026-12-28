@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETOPT(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETOPT_guarded(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
+            _GETOPT_scoped(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
             return;
         }
         _GETOPT_core(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
@@ -411,17 +411,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETOPT_guarded(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
+    private void _GETOPT_scoped(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
     {
-        // GETOPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETOPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETOPT_core(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class MsopCKMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LINROT_M(double* init, double* final, double* frac, double* r, double* scldav)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LINROT_M_guarded(init, final, frac, r, scldav);
+            _LINROT_M_scoped(init, final, frac, r, scldav);
             return;
         }
         _LINROT_M_core(init, final, frac, r, scldav);
@@ -417,17 +417,17 @@ public unsafe partial class MsopCKMain
         return;
     }
 
-    private void _LINROT_M_guarded(double* init, double* final, double* frac, double* r, double* scldav)
+    private void _LINROT_M_scoped(double* init, double* final, double* frac, double* r, double* scldav)
     {
-        // LINROT_M called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LINROT_M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LINROT_M_core(init, final, frac, r, scldav);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

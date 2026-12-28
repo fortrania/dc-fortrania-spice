@@ -506,15 +506,15 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRREAD(byte* delim, int delim_len, byte* command, int command_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _PRREAD_guarded(delim, delim_len, command, command_len);
+            _PRREAD_scoped(delim, delim_len, command, command_len);
             return;
         }
         _PRREAD_core(delim, delim_len, command, command_len);
     }
 
-    // What PRREAD does, reached with its guards up.
+    // What PRREAD does, reached in its call scope.
     private void _PRREAD_core(byte* delim, int delim_len, byte* command, int command_len)
     {
         byte* _text = _textBlock;
@@ -704,17 +704,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _PRREAD_guarded(byte* delim, int delim_len, byte* command, int command_len)
+    private void _PRREAD_scoped(byte* delim, int delim_len, byte* command, int command_len)
     {
-        // PRREAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // PRREAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _PRREAD_core(delim, delim_len, command, command_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

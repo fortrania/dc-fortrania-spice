@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCEC(int* handle, int* unit)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SPCEC_guarded(handle, unit);
+            _SPCEC_scoped(handle, unit);
             return;
         }
         _SPCEC_core(handle, unit);
@@ -434,17 +434,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCEC_guarded(int* handle, int* unit)
+    private void _SPCEC_scoped(int* handle, int* unit)
     {
-        // SPCEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // SPCEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCEC_core(handle, unit);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

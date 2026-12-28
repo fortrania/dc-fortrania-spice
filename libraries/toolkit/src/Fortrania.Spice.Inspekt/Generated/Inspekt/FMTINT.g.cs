@@ -61,9 +61,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FMTINT(int* intval, byte* format, int format_len, byte* @string, int string_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _FMTINT_guarded(intval, format, format_len, @string, string_len);
+            _FMTINT_scoped(intval, format, format_len, @string, string_len);
             return;
         }
         _FMTINT_core(intval, format, format_len, @string, string_len);
@@ -118,17 +118,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _FMTINT_guarded(int* intval, byte* format, int format_len, byte* @string, int string_len)
+    private void _FMTINT_scoped(int* intval, byte* format, int format_len, byte* @string, int string_len)
     {
-        // FMTINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // FMTINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FMTINT_core(intval, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

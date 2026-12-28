@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCENCD(int* sc, byte* sclkch, int sclkch_len, double* sclkdp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SCENCD_guarded(sc, sclkch, sclkch_len, sclkdp);
+            _SCENCD_scoped(sc, sclkch, sclkch_len, sclkdp);
             return;
         }
         _SCENCD_core(sc, sclkch, sclkch_len, sclkdp);
@@ -778,17 +778,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCENCD_guarded(int* sc, byte* sclkch, int sclkch_len, double* sclkdp)
+    private void _SCENCD_scoped(int* sc, byte* sclkch, int sclkch_len, double* sclkdp)
     {
-        // SCENCD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SCENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCENCD_core(sc, sclkch, sclkch_len, sclkdp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

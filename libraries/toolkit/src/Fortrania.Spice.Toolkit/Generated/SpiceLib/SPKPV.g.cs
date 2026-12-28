@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKPV(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKPV_guarded(handle, descr, et, @ref, ref_len, state, center);
+            _SPKPV_scoped(handle, descr, et, @ref, ref_len, state, center);
             return;
         }
         _SPKPV_core(handle, descr, et, @ref, ref_len, state, center);
@@ -379,17 +379,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKPV_guarded(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
+    private void _SPKPV_scoped(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
     {
-        // SPKPV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKPV_core(handle, descr, et, @ref, ref_len, state, center);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

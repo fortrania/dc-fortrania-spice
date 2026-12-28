@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTANSLV(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZTANSLV_guarded(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
+            _ZZTANSLV_scoped(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
             return;
         }
         _ZZTANSLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
@@ -606,7 +606,8 @@ public unsafe partial class SpiceLib
         // Determine if the state at the current X value satisfies the
         // constraint.
         //
-        udcond(udcond_target, &curx, &cursta, xpoint);
+        udcond(_context.SuspendCallScope(udcond_target), &curx, &cursta, xpoint);
+        _context.ResumeCallScope();
 
         if (FAILED())
         {
@@ -680,7 +681,8 @@ public unsafe partial class SpiceLib
             //
             if (!(cstep_value != 0))
             {
-                udstep(udstep_target, &curx, &xstep);
+                udstep(_context.SuspendCallScope(udstep_target), &curx, &xstep);
+                _context.ResumeCallScope();
 
                 if (FAILED())
                 {
@@ -698,7 +700,8 @@ public unsafe partial class SpiceLib
             //
             // Compute the state at CURX.
             //
-            udcond(udcond_target, &curx, &cursta, xpoint);
+            udcond(_context.SuspendCallScope(udcond_target), &curx, &cursta, xpoint);
+            _context.ResumeCallScope();
 
             if (FAILED())
             {
@@ -730,7 +733,8 @@ public unsafe partial class SpiceLib
                 //
                 if (!(cstep_value != 0))
                 {
-                    udstep(udstep_target, &curx, &xstep);
+                    udstep(_context.SuspendCallScope(udstep_target), &curx, &xstep);
+                    _context.ResumeCallScope();
 
                     if (FAILED())
                     {
@@ -744,7 +748,8 @@ public unsafe partial class SpiceLib
                 //
                 // Compute the current state.
                 //
-                udcond(udcond_target, &curx, &cursta, xpoint);
+                udcond(_context.SuspendCallScope(udcond_target), &curx, &cursta, xpoint);
+                _context.ResumeCallScope();
 
                 if (FAILED())
                 {
@@ -852,7 +857,8 @@ public unsafe partial class SpiceLib
                     // Select an X value T, between X1 and X2 (possibly based
                     // on the state values).
                     //
-                    udrefn(udrefn_target, &x1, &x2, &state1, &state2, &t);
+                    udrefn(_context.SuspendCallScope(udrefn_target), &x1, &x2, &state1, &state2, &t);
+                    _context.ResumeCallScope();
 
                     //
                     // Check for an error signal. The default refinement
@@ -897,7 +903,8 @@ public unsafe partial class SpiceLib
                         // Compute the state at X value T. If this state, S,
                         // equals STATE1, set X1 to T, otherwise set X2 to T.
                         //
-                        udcond(udcond_target, &t, &s, xpoint);
+                        udcond(_context.SuspendCallScope(udcond_target), &t, &s, xpoint);
+                        _context.ResumeCallScope();
 
                         if (s != 0)
                         {
@@ -1061,17 +1068,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTANSLV_guarded(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
+    private void _ZZTANSLV_scoped(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
     {
-        // ZZTANSLV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZTANSLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTANSLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

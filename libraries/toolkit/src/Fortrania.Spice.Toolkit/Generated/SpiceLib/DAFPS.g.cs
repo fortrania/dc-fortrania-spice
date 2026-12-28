@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFPS(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DAFPS_guarded(nd, ni, dc, ic, sum);
+            _DAFPS_scoped(nd, ni, dc, ic, sum);
             return;
         }
         _DAFPS_core(nd, ni, dc, ic, sum);
@@ -388,17 +388,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFPS_guarded(int* nd, int* ni, double* dc, int* ic, double* sum)
+    private void _DAFPS_scoped(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
-        // DAFPS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DAFPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFPS_core(nd, ni, dc, ic, sum);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -406,9 +406,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFUS(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DAFUS_guarded(sum, nd, ni, dc, ic);
+            _DAFUS_scoped(sum, nd, ni, dc, ic);
             return;
         }
         _DAFUS_core(sum, nd, ni, dc, ic);
@@ -749,17 +749,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFUS_guarded(double* sum, int* nd, int* ni, double* dc, int* ic)
+    private void _DAFUS_scoped(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
-        // DAFUS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DAFUS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFUS_core(sum, nd, ni, dc, ic);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

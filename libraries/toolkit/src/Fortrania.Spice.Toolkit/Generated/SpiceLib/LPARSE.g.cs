@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LPARSE(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LPARSE_guarded(list, list_len, delim, delim_len, nmax, n, items, items_len);
+            _LPARSE_scoped(list, list_len, delim, delim_len, nmax, n, items, items_len);
             return;
         }
         _LPARSE_core(list, list_len, delim, delim_len, nmax, n, items, items_len);
@@ -551,17 +551,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LPARSE_guarded(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
+    private void _LPARSE_scoped(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
     {
-        // LPARSE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LPARSE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LPARSE_core(list, list_len, delim, delim_len, nmax, n, items, items_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

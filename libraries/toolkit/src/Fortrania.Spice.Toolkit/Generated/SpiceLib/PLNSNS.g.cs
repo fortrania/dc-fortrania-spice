@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int PLNSNS(int* bodid)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _PLNSNS_guarded(bodid);
+            return _PLNSNS_scoped(bodid);
         }
         return _PLNSNS_core(bodid);
     }
@@ -290,17 +290,17 @@ public unsafe partial class SpiceLib
         return plnsns;
     }
 
-    private int _PLNSNS_guarded(int* bodid)
+    private int _PLNSNS_scoped(int* bodid)
     {
-        // PLNSNS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PLNSNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PLNSNS_core(bodid);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

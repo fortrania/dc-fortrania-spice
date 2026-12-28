@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DLABNS(int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DLABNS_guarded(handle);
+            _DLABNS_scoped(handle);
             return;
         }
         _DLABNS_core(handle);
@@ -580,17 +580,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DLABNS_guarded(int* handle)
+    private void _DLABNS_scoped(int* handle)
     {
-        // DLABNS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DLABNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DLABNS_core(handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

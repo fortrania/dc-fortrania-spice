@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTSTSCLK(byte* sclknm, int sclknm_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZTSTSCLK_guarded(sclknm, sclknm_len);
+            _ZZTSTSCLK_scoped(sclknm, sclknm_len);
             return;
         }
         _ZZTSTSCLK_core(sclknm, sclknm_len);
@@ -314,17 +314,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZTSTSCLK_guarded(byte* sclknm, int sclknm_len)
+    private void _ZZTSTSCLK_scoped(byte* sclknm, int sclknm_len)
     {
-        // ZZTSTSCLK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZTSTSCLK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZTSTSCLK_core(sclknm, sclknm_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -31,15 +31,7 @@ public unsafe partial class SpiceLib
     private static void _GFFOVE_passes_ZZGFFVST(object target, double* a1, int* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFFVST(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFFVST(a1, a2);
     }
 
     // $Procedure GFFOVE ( GF, is target in FOV? )
@@ -1592,7 +1584,8 @@ public unsafe partial class SpiceLib
         //
         if (*rpt != 0)
         {
-            udrepi(udrepi_target, cnfine, _text + 70120 /* "Target visibility search " */, 25, _text + 69392 /* "done." */, 5);
+            udrepi(_context.SuspendCallScope(udrepi_target), cnfine, _text + 70120 /* "Target visibility search " */, 25, _text + 69392 /* "done." */, 5);
+            _context.ResumeCallScope();
         }
 
         //
@@ -1624,7 +1617,7 @@ public unsafe partial class SpiceLib
                 //
                 // Interrupt handling is enabled.
                 //
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     //
                     // An interrupt has been issued. Return now regardless of
@@ -1641,7 +1634,8 @@ public unsafe partial class SpiceLib
         //
         if (*rpt != 0)
         {
-            udrepf(udrepf_target);
+            udrepf(_context.SuspendCallScope(udrepf_target));
+            _context.ResumeCallScope();
         }
 
         CHKOUT(_text + 69992 /* "GFFOVE" */, 6);

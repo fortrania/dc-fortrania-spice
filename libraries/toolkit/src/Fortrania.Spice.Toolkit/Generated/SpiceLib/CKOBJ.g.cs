@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKOBJ(byte* ckfnm, int ckfnm_len, int* ids)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKOBJ_guarded(ckfnm, ckfnm_len, ids);
+            _CKOBJ_scoped(ckfnm, ckfnm_len, ids);
             return;
         }
         _CKOBJ_core(ckfnm, ckfnm_len, ids);
@@ -546,17 +546,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKOBJ_guarded(byte* ckfnm, int ckfnm_len, int* ids)
+    private void _CKOBJ_scoped(byte* ckfnm, int ckfnm_len, int* ids)
     {
-        // CKOBJ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKOBJ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKOBJ_core(ckfnm, ckfnm_len, ids);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

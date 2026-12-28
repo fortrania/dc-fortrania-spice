@@ -57,9 +57,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double UNITIM(double* epoch, byte* insys, int insys_len, byte* outsys, int outsys_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _UNITIM_guarded(epoch, insys, insys_len, outsys, outsys_len);
+            return _UNITIM_scoped(epoch, insys, insys_len, outsys, outsys_len);
         }
         return _UNITIM_core(epoch, insys, insys_len, outsys, outsys_len);
     }
@@ -808,17 +808,17 @@ public unsafe partial class SpiceLib
         return unitim;
     }
 
-    private double _UNITIM_guarded(double* epoch, byte* insys, int insys_len, byte* outsys, int outsys_len)
+    private double _UNITIM_scoped(double* epoch, byte* insys, int insys_len, byte* outsys, int outsys_len)
     {
-        // UNITIM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // UNITIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _UNITIM_core(epoch, insys, insys_len, outsys, outsys_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

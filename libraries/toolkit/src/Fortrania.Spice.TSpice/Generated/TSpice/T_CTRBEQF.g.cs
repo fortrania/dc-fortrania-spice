@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CTRBEQF()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_CTRBEQF_guarded();
+            _T_CTRBEQF_scoped();
             return;
         }
         _T_CTRBEQF_core();
@@ -378,17 +378,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CTRBEQF_guarded()
+    private void _T_CTRBEQF_scoped()
     {
-        // T_CTRBEQF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_CTRBEQF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CTRBEQF_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

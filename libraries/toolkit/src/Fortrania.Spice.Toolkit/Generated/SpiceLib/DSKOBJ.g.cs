@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKOBJ(byte* dskfnm, int dskfnm_len, int* bodids)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKOBJ_guarded(dskfnm, dskfnm_len, bodids);
+            _DSKOBJ_scoped(dskfnm, dskfnm_len, bodids);
             return;
         }
         _DSKOBJ_core(dskfnm, dskfnm_len, bodids);
@@ -437,17 +437,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKOBJ_guarded(byte* dskfnm, int dskfnm_len, int* bodids)
+    private void _DSKOBJ_scoped(byte* dskfnm, int dskfnm_len, int* bodids)
     {
-        // DSKOBJ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKOBJ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKOBJ_core(dskfnm, dskfnm_len, bodids);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

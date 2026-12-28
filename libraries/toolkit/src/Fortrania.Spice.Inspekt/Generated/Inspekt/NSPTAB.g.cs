@@ -31,43 +31,19 @@ public unsafe partial class InspektMain
     private static void _NSPTAB_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPWLN(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPWLN(a1, a1_len);
     }
 
     private static void _NSPTAB_passes_FETCHA(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         InspektMain owner = Unsafe.As<InspektMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.FETCHA(a1, a2, a3, a3_len, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.FETCHA(a1, a2, a3, a3_len, a4);
     }
 
     private static void _NSPTAB_passes_NSPTV(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         InspektMain owner = Unsafe.As<InspektMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPTV(a1, a2, a3, a3_len, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPTV(a1, a2, a3, a3_len, a4);
     }
 
     // $ Disclaimer
@@ -98,9 +74,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPTAB(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NSPTAB_guarded(idlist, n, from, to, every, format, format_len);
+            _NSPTAB_scoped(idlist, n, from, to, every, format, format_len);
             return;
         }
         _NSPTAB_core(idlist, n, from, to, every, format, format_len);
@@ -701,17 +677,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPTAB_guarded(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
+    private void _NSPTAB_scoped(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
-        // NSPTAB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NSPTAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPTAB_core(idlist, n, from, to, every, format, format_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

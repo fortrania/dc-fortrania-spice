@@ -41,29 +41,13 @@ public unsafe partial class TSpiceMain
     private static bool _F_ZZDSKBSR_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.ZZDSKBDC(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.ZZDSKBDC(a1, a2, a3);
     }
 
     private static bool _F_ZZDSKBSR_passes_ZZDSKNOT(object target, int* a1, int* a2, double* a3)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.ZZDSKNOT(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.ZZDSKNOT(a1, a2, a3);
     }
 
     // $Procedure F_ZZDSKBSR ( ZZDSKBSR tests )

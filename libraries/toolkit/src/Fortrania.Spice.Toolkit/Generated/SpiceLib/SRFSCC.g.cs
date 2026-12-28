@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFSCC(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SRFSCC_guarded(srfstr, srfstr_len, bodyid, code, found);
+            _SRFSCC_scoped(srfstr, srfstr_len, bodyid, code, found);
             return;
         }
         _SRFSCC_core(srfstr, srfstr_len, bodyid, code, found);
@@ -473,17 +473,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFSCC_guarded(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
+    private void _SRFSCC_scoped(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
-        // SRFSCC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SRFSCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFSCC_core(srfstr, srfstr_len, bodyid, code, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

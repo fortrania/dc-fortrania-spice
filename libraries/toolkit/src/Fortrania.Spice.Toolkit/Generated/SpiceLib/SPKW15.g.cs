@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKW15(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* tp, double* pa, double* p, double* ecc, double* j2flg, double* pv, double* gm, double* j2, double* radius)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKW15_guarded(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, tp, pa, p, ecc, j2flg, pv, gm, j2, radius);
+            _SPKW15_scoped(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, tp, pa, p, ecc, j2flg, pv, gm, j2, radius);
             return;
         }
         _SPKW15_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, tp, pa, p, ecc, j2flg, pv, gm, j2, radius);
@@ -576,17 +576,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKW15_guarded(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* tp, double* pa, double* p, double* ecc, double* j2flg, double* pv, double* gm, double* j2, double* radius)
+    private void _SPKW15_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* tp, double* pa, double* p, double* ecc, double* j2flg, double* pv, double* gm, double* j2, double* radius)
     {
-        // SPKW15 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKW15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW15_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, tp, pa, p, ecc, j2flg, pv, gm, j2, radius);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

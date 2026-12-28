@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZINREC(double* p, double* bounds, double* margin, int* exclud, int* inside)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZINREC_guarded(p, bounds, margin, exclud, inside);
+            _ZZINREC_scoped(p, bounds, margin, exclud, inside);
             return;
         }
         _ZZINREC_core(p, bounds, margin, exclud, inside);
@@ -352,17 +352,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZINREC_guarded(double* p, double* bounds, double* margin, int* exclud, int* inside)
+    private void _ZZINREC_scoped(double* p, double* bounds, double* margin, int* exclud, int* inside)
     {
-        // ZZINREC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZINREC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZINREC_core(p, bounds, margin, exclud, inside);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

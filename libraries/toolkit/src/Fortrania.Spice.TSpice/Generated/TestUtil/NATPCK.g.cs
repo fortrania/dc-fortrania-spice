@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NATPCK(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NATPCK_guarded(namepc, namepc_len, loadpc, keeppc);
+            _NATPCK_scoped(namepc, namepc_len, loadpc, keeppc);
             return;
         }
         _NATPCK_core(namepc, namepc_len, loadpc, keeppc);
@@ -726,17 +726,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _NATPCK_guarded(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
+    private void _NATPCK_scoped(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
-        // NATPCK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NATPCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NATPCK_core(namepc, namepc_len, loadpc, keeppc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

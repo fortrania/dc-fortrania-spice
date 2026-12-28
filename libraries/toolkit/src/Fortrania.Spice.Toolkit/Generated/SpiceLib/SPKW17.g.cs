@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKW17(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* eqel, double* rapol, double* decpol)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKW17_guarded(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, eqel, rapol, decpol);
+            _SPKW17_scoped(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, eqel, rapol, decpol);
             return;
         }
         _SPKW17_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, eqel, rapol, decpol);
@@ -620,17 +620,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKW17_guarded(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* eqel, double* rapol, double* decpol)
+    private void _SPKW17_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* epoch, double* eqel, double* rapol, double* decpol)
     {
-        // SPKW17 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKW17 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW17_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, epoch, eqel, rapol, decpol);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

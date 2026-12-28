@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRITLN(byte* line, int line_len, int* unit)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _WRITLN_guarded(line, line_len, unit);
+            _WRITLN_scoped(line, line_len, unit);
             return;
         }
         _WRITLN_core(line, line_len, unit);
     }
 
-    // What WRITLN does, reached with its guards up.
+    // What WRITLN does, reached in its call scope.
     private void _WRITLN_core(byte* line, int line_len, int* unit)
     {
         // $ Abstract
@@ -396,17 +396,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRITLN_guarded(byte* line, int line_len, int* unit)
+    private void _WRITLN_scoped(byte* line, int line_len, int* unit)
     {
-        // WRITLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // WRITLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRITLN_core(line, line_len, unit);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

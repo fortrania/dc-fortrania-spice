@@ -60,9 +60,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPTV(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NSPTV_guarded(id, compnt, @string, string_len, width);
+            _NSPTV_scoped(id, compnt, @string, string_len, width);
             return;
         }
         _NSPTV_core(id, compnt, @string, string_len, width);
@@ -103,17 +103,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPTV_guarded(int* id, int* compnt, byte* @string, int string_len, int* width)
+    private void _NSPTV_scoped(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
-        // NSPTV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NSPTV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPTV_core(id, compnt, @string, string_len, width);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

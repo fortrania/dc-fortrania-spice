@@ -478,9 +478,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHKIN(byte* module, int module_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHKIN_guarded(module, module_len);
+            _CHKIN_scoped(module, module_len);
             return;
         }
         _CHKIN_core(module, module_len);
@@ -868,17 +868,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHKIN_guarded(byte* module, int module_len)
+    private void _CHKIN_scoped(byte* module, int module_len)
     {
-        // CHKIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHKIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHKIN_core(module, module_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -886,9 +886,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHKOUT(byte* module, int module_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHKOUT_guarded(module, module_len);
+            _CHKOUT_scoped(module, module_len);
             return;
         }
         _CHKOUT_core(module, module_len);
@@ -1295,17 +1295,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHKOUT_guarded(byte* module, int module_len)
+    private void _CHKOUT_scoped(byte* module, int module_len)
     {
-        // CHKOUT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHKOUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHKOUT_core(module, module_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1770,9 +1770,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TRCNAM(int* index, byte* name, int name_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TRCNAM_guarded(index, name, name_len);
+            _TRCNAM_scoped(index, name, name_len);
             return;
         }
         _TRCNAM_core(index, name, name_len);
@@ -2182,17 +2182,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TRCNAM_guarded(int* index, byte* name, int name_len)
+    private void _TRCNAM_scoped(int* index, byte* name, int name_len)
     {
-        // TRCNAM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TRCNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TRCNAM_core(index, name, name_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -2200,9 +2200,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QCKTRC(byte* trace, int trace_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _QCKTRC_guarded(trace, trace_len);
+            _QCKTRC_scoped(trace, trace_len);
             return;
         }
         _QCKTRC_core(trace, trace_len);
@@ -2589,17 +2589,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _QCKTRC_guarded(byte* trace, int trace_len)
+    private void _QCKTRC_scoped(byte* trace, int trace_len)
     {
-        // QCKTRC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // QCKTRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QCKTRC_core(trace, trace_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

@@ -42,9 +42,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MKVARR(byte* infile, int infile_len, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* rowmaj, int* topdwn, int* leftrt, int* corsys, double* corpar, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp, int* maxnv, double* verts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _MKVARR_guarded(infile, infile_len, aunits, aunits_len, dunits, dunits_len, rowmaj, topdwn, leftrt, corsys, corpar, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp, maxnv, verts);
+            _MKVARR_scoped(infile, infile_len, aunits, aunits_len, dunits, dunits_len, rowmaj, topdwn, leftrt, corsys, corpar, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp, maxnv, verts);
             return;
         }
         _MKVARR_core(infile, infile_len, aunits, aunits_len, dunits, dunits_len, rowmaj, topdwn, leftrt, corsys, corpar, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp, maxnv, verts);
@@ -696,17 +696,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _MKVARR_guarded(byte* infile, int infile_len, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* rowmaj, int* topdwn, int* leftrt, int* corsys, double* corpar, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp, int* maxnv, double* verts)
+    private void _MKVARR_scoped(byte* infile, int infile_len, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* rowmaj, int* topdwn, int* leftrt, int* corsys, double* corpar, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp, int* maxnv, double* verts)
     {
-        // MKVARR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // MKVARR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MKVARR_core(infile, infile_len, aunits, aunits_len, dunits, dunits_len, rowmaj, topdwn, leftrt, corsys, corpar, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp, maxnv, verts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

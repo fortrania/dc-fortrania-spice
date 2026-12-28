@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LTIME(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LTIME_guarded(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
+            _LTIME_scoped(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
             return;
         }
         _LTIME_core(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
@@ -430,17 +430,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LTIME_guarded(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
+    private void _LTIME_scoped(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
     {
-        // LTIME called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LTIME called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LTIME_core(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

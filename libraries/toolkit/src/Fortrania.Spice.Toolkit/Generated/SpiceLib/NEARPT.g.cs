@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NEARPT(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NEARPT_guarded(positn, a, b, c, npoint, alt);
+            _NEARPT_scoped(positn, a, b, c, npoint, alt);
             return;
         }
         _NEARPT_core(positn, a, b, c, npoint, alt);
@@ -2141,17 +2141,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NEARPT_guarded(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
+    private void _NEARPT_scoped(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
     {
-        // NEARPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NEARPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NEARPT_core(positn, a, b, c, npoint, alt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKINSR(int* handle, int* segno, int* recno)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKINSR_guarded(handle, segno, recno);
+            _EKINSR_scoped(handle, segno, recno);
             return;
         }
         _EKINSR_core(handle, segno, recno);
@@ -549,17 +549,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKINSR_guarded(int* handle, int* segno, int* recno)
+    private void _EKINSR_scoped(int* handle, int* segno, int* recno)
     {
-        // EKINSR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKINSR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKINSR_core(handle, segno, recno);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

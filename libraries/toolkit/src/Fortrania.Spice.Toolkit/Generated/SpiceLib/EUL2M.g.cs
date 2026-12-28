@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EUL2M(double* angle3, double* angle2, double* angle1, int* axis3, int* axis2, int* axis1, double* r)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EUL2M_guarded(angle3, angle2, angle1, axis3, axis2, axis1, r);
+            _EUL2M_scoped(angle3, angle2, angle1, axis3, axis2, axis1, r);
             return;
         }
         _EUL2M_core(angle3, angle2, angle1, axis3, axis2, axis1, r);
@@ -530,17 +530,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EUL2M_guarded(double* angle3, double* angle2, double* angle1, int* axis3, int* axis2, int* axis1, double* r)
+    private void _EUL2M_scoped(double* angle3, double* angle2, double* angle1, int* axis3, int* axis2, int* axis1, double* r)
     {
-        // EUL2M called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EUL2M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EUL2M_core(angle3, angle2, angle1, axis3, axis2, axis1, r);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

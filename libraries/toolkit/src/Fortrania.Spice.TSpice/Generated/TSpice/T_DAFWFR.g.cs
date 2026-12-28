@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_DAFWFR(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _T_DAFWFR_guarded(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
+            _T_DAFWFR_scoped(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
             return;
         }
         _T_DAFWFR_core(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
@@ -457,17 +457,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_DAFWFR_guarded(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
+    private void _T_DAFWFR_scoped(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
     {
-        // T_DAFWFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // T_DAFWFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _T_DAFWFR_core(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

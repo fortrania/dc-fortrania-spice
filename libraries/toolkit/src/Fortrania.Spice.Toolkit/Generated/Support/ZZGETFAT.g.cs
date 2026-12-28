@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGETFAT(byte* file, int file_len, byte* arch, int arch_len, byte* type, int type_len, int* number)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZGETFAT_guarded(file, file_len, arch, arch_len, type, type_len, number);
+            _ZZGETFAT_scoped(file, file_len, arch, arch_len, type, type_len, number);
             return;
         }
         _ZZGETFAT_core(file, file_len, arch, arch_len, type, type_len, number);
@@ -748,17 +748,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZGETFAT_guarded(byte* file, int file_len, byte* arch, int arch_len, byte* type, int type_len, int* number)
+    private void _ZZGETFAT_scoped(byte* file, int file_len, byte* arch, int arch_len, byte* type, int type_len, int* number)
     {
-        // ZZGETFAT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZGETFAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZGETFAT_core(file, file_len, arch, arch_len, type, type_len, number);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

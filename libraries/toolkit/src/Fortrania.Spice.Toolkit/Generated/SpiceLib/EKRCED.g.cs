@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKRCED(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKRCED_guarded(handle, segno, recno, column, column_len, nvals, dvals, isnull);
+            _EKRCED_scoped(handle, segno, recno, column, column_len, nvals, dvals, isnull);
             return;
         }
         _EKRCED_core(handle, segno, recno, column, column_len, nvals, dvals, isnull);
@@ -356,17 +356,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKRCED_guarded(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
+    private void _EKRCED_scoped(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
     {
-        // EKRCED called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKRCED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKRCED_core(handle, segno, recno, column, column_len, nvals, dvals, isnull);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

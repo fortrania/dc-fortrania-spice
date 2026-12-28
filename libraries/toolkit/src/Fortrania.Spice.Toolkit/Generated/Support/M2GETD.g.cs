@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2GETD(byte* name, int name_len, byte* @string, int string_len, int* found, double* dp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _M2GETD_guarded(name, name_len, @string, string_len, found, dp);
+            _M2GETD_scoped(name, name_len, @string, string_len, found, dp);
             return;
         }
         _M2GETD_core(name, name_len, @string, string_len, found, dp);
@@ -408,17 +408,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2GETD_guarded(byte* name, int name_len, byte* @string, int string_len, int* found, double* dp)
+    private void _M2GETD_scoped(byte* name, int name_len, byte* @string, int string_len, int* found, double* dp)
     {
-        // M2GETD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // M2GETD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2GETD_core(name, name_len, @string, string_len, found, dp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

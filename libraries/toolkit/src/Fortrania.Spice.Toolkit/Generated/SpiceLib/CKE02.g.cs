@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKE02(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKE02_guarded(needav, record, cmat, av, clkout);
+            _CKE02_scoped(needav, record, cmat, av, clkout);
             return;
         }
         _CKE02_core(needav, record, cmat, av, clkout);
@@ -442,17 +442,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKE02_guarded(int* needav, double* record, double* cmat, double* av, double* clkout)
+    private void _CKE02_scoped(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
-        // CKE02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKE02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKE02_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

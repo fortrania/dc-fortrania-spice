@@ -31,43 +31,19 @@ public unsafe partial class TSpiceMain
     private static double _T_DZZILU_passes_T_ILUPHS(object target, double* a1)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_ILUPHS(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_ILUPHS(a1);
     }
 
     private static double _T_DZZILU_passes_T_ILUINC(object target, double* a1)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_ILUINC(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_ILUINC(a1);
     }
 
     private static double _T_DZZILU_passes_T_ILUEMI(object target, double* a1)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.T_ILUEMI(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.T_ILUEMI(a1);
     }
 
     // $Procedure T_DZZILU ( Illumination angle rates )

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MXV(double* m, double* vin, double* vout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _MXV_guarded(m, vin, vout);
+            _MXV_scoped(m, vin, vout);
             return;
         }
         _MXV_core(m, vin, vout);
@@ -262,17 +262,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _MXV_guarded(double* m, double* vin, double* vout)
+    private void _MXV_scoped(double* m, double* vin, double* vout)
     {
-        // MXV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // MXV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MXV_core(m, vin, vout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

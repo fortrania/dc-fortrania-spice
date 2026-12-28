@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTFRM(int* room, int* n, byte* attr, int attr_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PLTFRM_guarded(room, n, attr, attr_len);
+            _PLTFRM_scoped(room, n, attr, attr_len);
             return;
         }
         _PLTFRM_core(room, n, attr, attr_len);
@@ -239,17 +239,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _PLTFRM_guarded(int* room, int* n, byte* attr, int attr_len)
+    private void _PLTFRM_scoped(int* room, int* n, byte* attr, int attr_len)
     {
-        // PLTFRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PLTFRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTFRM_core(room, n, attr, attr_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

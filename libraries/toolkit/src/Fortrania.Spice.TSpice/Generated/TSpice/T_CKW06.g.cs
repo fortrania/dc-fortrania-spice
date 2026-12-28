@@ -47,9 +47,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CKW06(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_CKW06_guarded(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+            _T_CKW06_scoped(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
             return;
         }
         _T_CKW06_core(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
@@ -1091,17 +1091,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CKW06_guarded(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
+    private void _T_CKW06_scoped(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
-        // T_CKW06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_CKW06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CKW06_core(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

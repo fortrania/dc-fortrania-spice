@@ -32,9 +32,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKB04(int* handle, int* dladsc, int* mxitpd, int* mxxd, int* mxnvd, int* nr, int* nc, double* co1psz, double* co2psz, double* cent1, double* cent2, int* nullok, double* nulval, double* itpdsc, double* xdsc, double* nvdsc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKB04_guarded(handle, dladsc, mxitpd, mxxd, mxnvd, nr, nc, co1psz, co2psz, cent1, cent2, nullok, nulval, itpdsc, xdsc, nvdsc);
+            _DSKB04_scoped(handle, dladsc, mxitpd, mxxd, mxnvd, nr, nc, co1psz, co2psz, cent1, cent2, nullok, nulval, itpdsc, xdsc, nvdsc);
             return;
         }
         _DSKB04_core(handle, dladsc, mxitpd, mxxd, mxnvd, nr, nc, co1psz, co2psz, cent1, cent2, nullok, nulval, itpdsc, xdsc, nvdsc);
@@ -424,17 +424,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _DSKB04_guarded(int* handle, int* dladsc, int* mxitpd, int* mxxd, int* mxnvd, int* nr, int* nc, double* co1psz, double* co2psz, double* cent1, double* cent2, int* nullok, double* nulval, double* itpdsc, double* xdsc, double* nvdsc)
+    private void _DSKB04_scoped(int* handle, int* dladsc, int* mxitpd, int* mxxd, int* mxnvd, int* nr, int* nc, double* co1psz, double* co2psz, double* cent1, double* cent2, int* nullok, double* nulval, double* itpdsc, double* xdsc, double* nvdsc)
     {
-        // DSKB04 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKB04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKB04_core(handle, dladsc, mxitpd, mxxd, mxnvd, nr, nc, co1psz, co2psz, cent1, cent2, nullok, nulval, itpdsc, xdsc, nvdsc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

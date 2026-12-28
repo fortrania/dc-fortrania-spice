@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNVAI(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, int* values)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDYNVAI_guarded(frname, frname_len, frcode, item, item_len, maxn, n, values);
+            _ZZDYNVAI_scoped(frname, frname_len, frcode, item, item_len, maxn, n, values);
             return;
         }
         _ZZDYNVAI_core(frname, frname_len, frcode, item, item_len, maxn, n, values);
@@ -490,17 +490,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNVAI_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, int* values)
+    private void _ZZDYNVAI_scoped(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, int* values)
     {
-        // ZZDYNVAI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDYNVAI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNVAI_core(frname, frname_len, frcode, item, item_len, maxn, n, values);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

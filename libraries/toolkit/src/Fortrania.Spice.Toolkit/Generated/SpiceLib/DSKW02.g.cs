@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKW02(int* handle, int* center, int* surfid, int* dclass, byte* frame, int frame_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, double* mncor3, double* mxcor3, double* first, double* last, int* nv, double* vrtces, int* np, int* plates, double* spaixd, int* spaixi)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKW02_guarded(handle, center, surfid, dclass, frame, frame_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
+            _DSKW02_scoped(handle, center, surfid, dclass, frame, frame_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
             return;
         }
         _DSKW02_core(handle, center, surfid, dclass, frame, frame_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
@@ -1729,17 +1729,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKW02_guarded(int* handle, int* center, int* surfid, int* dclass, byte* frame, int frame_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, double* mncor3, double* mxcor3, double* first, double* last, int* nv, double* vrtces, int* np, int* plates, double* spaixd, int* spaixi)
+    private void _DSKW02_scoped(int* handle, int* center, int* surfid, int* dclass, byte* frame, int frame_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, double* mncor3, double* mxcor3, double* first, double* last, int* nv, double* vrtces, int* np, int* plates, double* spaixd, int* spaixi)
     {
-        // DSKW02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKW02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKW02_core(handle, center, surfid, dclass, frame, frame_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, mncor3, mxcor3, first, last, nv, vrtces, np, plates, spaixd, spaixi);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

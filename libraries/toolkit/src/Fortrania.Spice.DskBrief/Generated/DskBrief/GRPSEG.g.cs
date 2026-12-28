@@ -365,7 +365,8 @@ public unsafe partial class DskBriefMain
 
                 k = seglst[head - 1];
 
-                udcomp(udcomp_target, &handls[i - 1], &dlads[i * 8 - 8], &handls[k - 1], &dlads[k * 8 - 8], timtol, &match, &tmatch);
+                udcomp(_context.SuspendCallScope(udcomp_target), &handls[i - 1], &dlads[i * 8 - 8], &handls[k - 1], &dlads[k * 8 - 8], timtol, &match, &tmatch);
+                _context.ResumeCallScope();
 
                 if (usetim_value != 0)
                 {

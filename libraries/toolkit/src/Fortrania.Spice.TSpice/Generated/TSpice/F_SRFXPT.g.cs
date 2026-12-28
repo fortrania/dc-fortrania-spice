@@ -65,9 +65,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_SRFXPT(int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _F_SRFXPT_guarded(ok);
+            _F_SRFXPT_scoped(ok);
             return;
         }
         _F_SRFXPT_core(ok);
@@ -1145,17 +1145,17 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_SUCCESS(ok);
     }
 
-    private void _F_SRFXPT_guarded(int* ok)
+    private void _F_SRFXPT_scoped(int* ok)
     {
-        // F_SRFXPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // F_SRFXPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_SRFXPT_core(ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

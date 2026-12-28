@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFREL(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFREL_guarded(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
+            _ZZGFREL_scoped(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
             return;
         }
         _ZZGFREL_core(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
@@ -801,7 +801,8 @@ public unsafe partial class SpiceLib
         //
         if (rpt_value != 0)
         {
-            udrepi(udrepi_target, &work[(confin - 1) * (*mw - -5 + 1)], rptpre + (pass - 1) * rptpre_len, rptpre_len, rptsuf + (pass - 1) * rptsuf_len, rptsuf_len);
+            udrepi(_context.SuspendCallScope(udrepi_target), &work[(confin - 1) * (*mw - -5 + 1)], rptpre + (pass - 1) * rptpre_len, rptpre_len, rptsuf + (pass - 1) * rptsuf_len, rptsuf_len);
+            _context.ResumeCallScope();
         }
 
         //
@@ -836,11 +837,12 @@ public unsafe partial class SpiceLib
 
             if (bail_value != 0)
             {
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     if (rpt_value != 0)
                     {
-                        udrepf(udrepf_target);
+                        udrepf(_context.SuspendCallScope(udrepf_target));
+                        _context.ResumeCallScope();
                     }
 
                     _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
@@ -851,7 +853,8 @@ public unsafe partial class SpiceLib
 
         if (rpt_value != 0)
         {
-            udrepf(udrepf_target);
+            udrepf(_context.SuspendCallScope(udrepf_target));
+            _context.ResumeCallScope();
         }
 
         //
@@ -972,7 +975,8 @@ public unsafe partial class SpiceLib
                 {
                     WNFETD(&work[(name[@case - 1] - 1) * (*mw - -5 + 1)], &i, &endpt[0], &endpt[1]);
 
-                    udfunc(udfunc_target, &endpt[want - 1], &value);
+                    udfunc(_context.SuspendCallScope(udfunc_target), &endpt[want - 1], &value);
+                    _context.ResumeCallScope();
 
                     if (FAILED())
                     {
@@ -1095,7 +1099,8 @@ public unsafe partial class SpiceLib
         // which may have been changed in the ABSOLUTE MAX or MIN blocks
         // above.
         //
-        udqref(udqref_target, &refer2);
+        udqref(_context.SuspendCallScope(udqref_target), &refer2);
+        _context.ResumeCallScope();
 
         //
         // If progress reporting is enabled, initialize the progress
@@ -1113,7 +1118,8 @@ public unsafe partial class SpiceLib
             //
             pass = 2;
 
-            udrepi(udrepi_target, &work[(confin - 1) * (*mw - -5 + 1)], rptpre + (pass - 1) * rptpre_len, rptpre_len, rptsuf + (pass - 1) * rptsuf_len, rptsuf_len);
+            udrepi(_context.SuspendCallScope(udrepi_target), &work[(confin - 1) * (*mw - -5 + 1)], rptpre + (pass - 1) * rptpre_len, rptpre_len, rptsuf + (pass - 1) * rptsuf_len, rptsuf_len);
+            _context.ResumeCallScope();
         }
 
         //
@@ -1156,7 +1162,7 @@ public unsafe partial class SpiceLib
 
                 if (bail_value != 0)
                 {
-                    if (udbail(udbail_target))
+                    if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
                         _CHKOUT_core(_text + 211256 /* "ZZGFREL" */, 7);
                         return;
@@ -1170,7 +1176,8 @@ public unsafe partial class SpiceLib
             //
             // Finish the progress report for the second pass.
             //
-            udrepf(udrepf_target);
+            udrepf(_context.SuspendCallScope(udrepf_target));
+            _context.ResumeCallScope();
         }
 
         //
@@ -1243,17 +1250,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFREL_guarded(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
+    private void _ZZGFREL_scoped(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
     {
-        // ZZGFREL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFREL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFREL_core(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKD04(int* handle, int* dladsc, int* item, int* start, int* room, int* n, double* values)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKD04_guarded(handle, dladsc, item, start, room, n, values);
+            _DSKD04_scoped(handle, dladsc, item, start, room, n, values);
             return;
         }
         _DSKD04_core(handle, dladsc, item, start, room, n, values);
@@ -878,17 +878,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _DSKD04_guarded(int* handle, int* dladsc, int* item, int* start, int* room, int* n, double* values)
+    private void _DSKD04_scoped(int* handle, int* dladsc, int* item, int* start, int* room, int* n, double* values)
     {
-        // DSKD04 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKD04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKD04_core(handle, dladsc, item, start, room, n, values);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

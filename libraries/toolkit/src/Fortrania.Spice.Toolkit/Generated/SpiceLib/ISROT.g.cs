@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ISROT(double* m, double* ntol, double* dtol)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ISROT_guarded(m, ntol, dtol);
+            return _ISROT_scoped(m, ntol, dtol);
         }
         return _ISROT_core(m, ntol, dtol);
     }
@@ -359,17 +359,17 @@ public unsafe partial class SpiceLib
         return isrot != 0;
     }
 
-    private bool _ISROT_guarded(double* m, double* ntol, double* dtol)
+    private bool _ISROT_scoped(double* m, double* ntol, double* dtol)
     {
-        // ISROT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ISROT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ISROT_core(m, ntol, dtol);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKIFLD(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKIFLD_guarded(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
+            _EKIFLD_scoped(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
             return;
         }
         _EKIFLD_core(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
@@ -699,17 +699,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKIFLD_guarded(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
+    private void _EKIFLD_scoped(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
     {
-        // EKIFLD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKIFLD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKIFLD_core(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -48,9 +48,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUMEK(int* handle, byte* binfnm, int binfnm_len, int* logfil, int* loglun)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SUMEK_guarded(handle, binfnm, binfnm_len, logfil, loglun);
+            _SUMEK_scoped(handle, binfnm, binfnm_len, logfil, loglun);
             return;
         }
         _SUMEK_core(handle, binfnm, binfnm_len, logfil, loglun);
@@ -745,17 +745,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SUMEK_guarded(int* handle, byte* binfnm, int binfnm_len, int* logfil, int* loglun)
+    private void _SUMEK_scoped(int* handle, byte* binfnm, int binfnm_len, int* logfil, int* loglun)
     {
-        // SUMEK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SUMEK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SUMEK_core(handle, binfnm, binfnm_len, logfil, loglun);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

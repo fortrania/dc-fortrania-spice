@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFCPRX(double* state, byte* corsys, int corsys_len, double* re, double* f, int* sense, int* cdsign)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFCPRX_guarded(state, corsys, corsys_len, re, f, sense, cdsign);
+            _ZZGFCPRX_scoped(state, corsys, corsys_len, re, f, sense, cdsign);
             return;
         }
         _ZZGFCPRX_core(state, corsys, corsys_len, re, f, sense, cdsign);
@@ -785,17 +785,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFCPRX_guarded(double* state, byte* corsys, int corsys_len, double* re, double* f, int* sense, int* cdsign)
+    private void _ZZGFCPRX_scoped(double* state, byte* corsys, int corsys_len, double* re, double* f, int* sense, int* cdsign)
     {
-        // ZZGFCPRX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFCPRX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCPRX_core(state, corsys, corsys_len, re, f, sense, cdsign);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

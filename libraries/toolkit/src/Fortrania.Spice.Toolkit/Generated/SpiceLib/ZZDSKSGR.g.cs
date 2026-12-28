@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double ZZDSKSGR(double* dskdsc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZDSKSGR_guarded(dskdsc);
+            return _ZZDSKSGR_scoped(dskdsc);
         }
         return _ZZDSKSGR_core(dskdsc);
     }
@@ -406,17 +406,17 @@ public unsafe partial class SpiceLib
         return zzdsksgr;
     }
 
-    private double _ZZDSKSGR_guarded(double* dskdsc)
+    private double _ZZDSKSGR_scoped(double* dskdsc)
     {
-        // ZZDSKSGR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDSKSGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZDSKSGR_core(dskdsc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

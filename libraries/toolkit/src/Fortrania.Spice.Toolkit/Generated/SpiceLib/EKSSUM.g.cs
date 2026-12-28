@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKSSUM(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKSSUM_guarded(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
+            _EKSSUM_scoped(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
             return;
         }
         _EKSSUM_core(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
@@ -436,17 +436,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKSSUM_guarded(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
+    private void _EKSSUM_scoped(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
-        // EKSSUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKSSUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKSSUM_core(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

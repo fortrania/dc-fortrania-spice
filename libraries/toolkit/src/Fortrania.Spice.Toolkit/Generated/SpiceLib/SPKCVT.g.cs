@@ -50,24 +50,16 @@ public unsafe partial class SpiceLib
     private static void _SPKCVT_passes_ZZCVXSTA(object target, double* a1, byte* a2, int a2_len, int* a3, double* a4)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZCVXSTA(a1, a2, a2_len, a3, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZCVXSTA(a1, a2, a2_len, a3, a4);
     }
 
     // $Procedure SPKCVT ( SPK, constant velocity target state )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKCVT(double* trgsta, double* trgepc, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKCVT_guarded(trgsta, trgepc, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
+            _SPKCVT_scoped(trgsta, trgepc, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
             return;
         }
         _SPKCVT_core(trgsta, trgepc, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
@@ -1531,17 +1523,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKCVT_guarded(double* trgsta, double* trgepc, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
+    private void _SPKCVT_scoped(double* trgsta, double* trgepc, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
     {
-        // SPKCVT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKCVT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKCVT_core(trgsta, trgepc, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

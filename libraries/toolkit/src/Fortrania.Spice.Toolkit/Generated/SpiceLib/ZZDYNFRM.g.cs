@@ -58,9 +58,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNFRM(int* infram, int* center, double* et, double* xform, int* basfrm)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDYNFRM_guarded(infram, center, et, xform, basfrm);
+            _ZZDYNFRM_scoped(infram, center, et, xform, basfrm);
             return;
         }
         _ZZDYNFRM_core(infram, center, et, xform, basfrm);
@@ -2256,17 +2256,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNFRM_guarded(int* infram, int* center, double* et, double* xform, int* basfrm)
+    private void _ZZDYNFRM_scoped(int* infram, int* center, double* et, double* xform, int* basfrm)
     {
-        // ZZDYNFRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDYNFRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNFRM_core(infram, center, et, xform, basfrm);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

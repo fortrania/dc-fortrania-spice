@@ -56,9 +56,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPCHT(byte* format, int format_len, int* width)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NSPCHT_guarded(format, format_len, width);
+            _NSPCHT_scoped(format, format_len, width);
             return;
         }
         _NSPCHT_core(format, format_len, width);
@@ -273,17 +273,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPCHT_guarded(byte* format, int format_len, int* width)
+    private void _NSPCHT_scoped(byte* format, int format_len, int* width)
     {
-        // NSPCHT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NSPCHT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPCHT_core(format, format_len, width);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

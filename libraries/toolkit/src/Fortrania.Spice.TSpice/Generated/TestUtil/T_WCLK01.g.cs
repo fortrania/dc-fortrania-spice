@@ -45,9 +45,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_WCLK01(byte* fname, int fname_len, byte* coms, int coms_len, int* clkid, byte* kerid, int kerid_len, byte* timsys, int timsys_len, int* nfield, double* moduli, double* offset, byte* delim, int delim_len, int* nparts, double* pstart, double* pstop, int* ncoeff, double* coeffs)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_WCLK01_guarded(fname, fname_len, coms, coms_len, clkid, kerid, kerid_len, timsys, timsys_len, nfield, moduli, offset, delim, delim_len, nparts, pstart, pstop, ncoeff, coeffs);
+            _T_WCLK01_scoped(fname, fname_len, coms, coms_len, clkid, kerid, kerid_len, timsys, timsys_len, nfield, moduli, offset, delim, delim_len, nparts, pstart, pstop, ncoeff, coeffs);
             return;
         }
         _T_WCLK01_core(fname, fname_len, coms, coms_len, clkid, kerid, kerid_len, timsys, timsys_len, nfield, moduli, offset, delim, delim_len, nparts, pstart, pstop, ncoeff, coeffs);
@@ -1471,17 +1471,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_WCLK01_guarded(byte* fname, int fname_len, byte* coms, int coms_len, int* clkid, byte* kerid, int kerid_len, byte* timsys, int timsys_len, int* nfield, double* moduli, double* offset, byte* delim, int delim_len, int* nparts, double* pstart, double* pstop, int* ncoeff, double* coeffs)
+    private void _T_WCLK01_scoped(byte* fname, int fname_len, byte* coms, int coms_len, int* clkid, byte* kerid, int kerid_len, byte* timsys, int timsys_len, int* nfield, double* moduli, double* offset, byte* delim, int delim_len, int* nparts, double* pstart, double* pstop, int* ncoeff, double* coeffs)
     {
-        // T_WCLK01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_WCLK01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_WCLK01_core(fname, fname_len, coms, coms_len, clkid, kerid, kerid_len, timsys, timsys_len, nfield, moduli, offset, delim, delim_len, nparts, pstart, pstop, ncoeff, coeffs);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

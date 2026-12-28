@@ -32,9 +32,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARSDO(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PARSDO_guarded(line, line_len, doval, doval_len, nval, param, nparam);
+            _PARSDO_scoped(line, line_len, doval, doval_len, nval, param, nparam);
             return;
         }
         _PARSDO_core(line, line_len, doval, doval_len, nval, param, nparam);
@@ -294,17 +294,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _PARSDO_guarded(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
+    private void _PARSDO_scoped(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
     {
-        // PARSDO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PARSDO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARSDO_core(line, line_len, doval, doval_len, nval, param, nparam);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

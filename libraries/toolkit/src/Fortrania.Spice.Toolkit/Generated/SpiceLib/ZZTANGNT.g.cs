@@ -31,52 +31,28 @@ public unsafe partial class SpiceLib
     private static void _ZZTANGNT_passes_ZZTANSTA(object target, double* a1, int* a2, double* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZTANSTA(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZTANSTA(a1, a2, a3);
     }
 
     private static void _ZZTANGNT_passes_GFSTEP(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFSTEP(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFSTEP(a1, a2);
     }
 
     private static void _ZZTANGNT_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREFN(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREFN(a1, a2, a3, a4, a5);
     }
 
     // $Procedure ZZTANGNT ( DSK, find target tangent rays in half-plane )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTANGNT(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZTANGNT_guarded(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
+            _ZZTANGNT_scoped(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
             return;
         }
         _ZZTANGNT_core(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
@@ -731,17 +707,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTANGNT_guarded(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
+    private void _ZZTANGNT_scoped(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
-        // ZZTANGNT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZTANGNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTANGNT_core(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

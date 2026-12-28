@@ -45,15 +45,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDTEXT(byte* file, int file_len, byte* line, int line_len, int* eof)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _RDTEXT_guarded(file, file_len, line, line_len, eof);
+            _RDTEXT_scoped(file, file_len, line, line_len, eof);
             return;
         }
         _RDTEXT_core(file, file_len, line, line_len, eof);
     }
 
-    // What RDTEXT does, reached with its guards up.
+    // What RDTEXT does, reached in its call scope.
     private void _RDTEXT_core(byte* file, int file_len, byte* line, int line_len, int* eof)
     {
         // $ Abstract
@@ -805,17 +805,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RDTEXT_guarded(byte* file, int file_len, byte* line, int line_len, int* eof)
+    private void _RDTEXT_scoped(byte* file, int file_len, byte* line, int line_len, int* eof)
     {
-        // RDTEXT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // RDTEXT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDTEXT_core(file, file_len, line, line_len, eof);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EXCESS(int* number, byte* @struct, int struct_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EXCESS_guarded(number, @struct, struct_len);
+            _EXCESS_scoped(number, @struct, struct_len);
             return;
         }
         _EXCESS_core(number, @struct, struct_len);
@@ -295,17 +295,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EXCESS_guarded(int* number, byte* @struct, int struct_len)
+    private void _EXCESS_scoped(int* number, byte* @struct, int struct_len)
     {
-        // EXCESS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EXCESS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXCESS_core(number, @struct, struct_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

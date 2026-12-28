@@ -2739,15 +2739,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRPOOL(int* unit)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _WRPOOL_guarded(unit);
+            _WRPOOL_scoped(unit);
             return;
         }
         _WRPOOL_core(unit);
     }
 
-    // What WRPOOL does, reached with its guards up.
+    // What WRPOOL does, reached in its call scope.
     private void _WRPOOL_core(int* unit)
     {
         byte* _text = _textBlock;
@@ -3417,17 +3417,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRPOOL_guarded(int* unit)
+    private void _WRPOOL_scoped(int* unit)
     {
-        // WRPOOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // WRPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRPOOL_core(unit);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

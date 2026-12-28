@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSWFXFM(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSWFXFM_guarded(infrm, et, ndim, xform, outfrm, found);
+            _ZZSWFXFM_scoped(infrm, et, ndim, xform, outfrm, found);
             return;
         }
         _ZZSWFXFM_core(infrm, et, ndim, xform, outfrm, found);
@@ -939,17 +939,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSWFXFM_guarded(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
+    private void _ZZSWFXFM_scoped(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
     {
-        // ZZSWFXFM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSWFXFM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSWFXFM_core(infrm, et, ndim, xform, outfrm, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

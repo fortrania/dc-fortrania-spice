@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double PLTVOL(int* nv, double* vrtces, int* np, int* plates)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _PLTVOL_guarded(nv, vrtces, np, plates);
+            return _PLTVOL_scoped(nv, vrtces, np, plates);
         }
         return _PLTVOL_core(nv, vrtces, np, plates);
     }
@@ -645,17 +645,17 @@ public unsafe partial class SpiceLib
         return pltvol;
     }
 
-    private double _PLTVOL_guarded(int* nv, double* vrtces, int* np, int* plates)
+    private double _PLTVOL_scoped(int* nv, double* vrtces, int* np, int* plates)
     {
-        // PLTVOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PLTVOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PLTVOL_core(nv, vrtces, np, plates);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDAFGSR(int* handle, int* recno, int* nd, int* ni, double* dprec, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZDAFGSR_guarded(handle, recno, nd, ni, dprec, found);
+            _ZZDAFGSR_scoped(handle, recno, nd, ni, dprec, found);
             return;
         }
         _ZZDAFGSR_core(handle, recno, nd, ni, dprec, found);
@@ -570,17 +570,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDAFGSR_guarded(int* handle, int* recno, int* nd, int* ni, double* dprec, int* found)
+    private void _ZZDAFGSR_scoped(int* handle, int* recno, int* nd, int* ni, double* dprec, int* found)
     {
-        // ZZDAFGSR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZDAFGSR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDAFGSR_core(handle, recno, nd, ni, dprec, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

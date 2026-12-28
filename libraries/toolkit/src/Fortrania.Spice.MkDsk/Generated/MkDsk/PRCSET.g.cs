@@ -225,9 +225,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETSET(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETSET_guarded(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len);
+            _GETSET_scoped(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len);
             return;
         }
         _GETSET_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len);
@@ -563,17 +563,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _GETSET_guarded(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
+    private void _GETSET_scoped(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
     {
-        // GETSET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETSET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETSET_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -614,9 +614,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETGEN(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETGEN_guarded(surfid, centid, frame, frame_len, first, last, dclass, dtype, aunits, aunits_len, dunits, dunits_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, makvpm);
+            _GETGEN_scoped(surfid, centid, frame, frame_len, first, last, dclass, dtype, aunits, aunits_len, dunits, dunits_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, makvpm);
             return;
         }
         _GETGEN_core(surfid, centid, frame, frame_len, first, last, dclass, dtype, aunits, aunits_len, dunits, dunits_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, makvpm);
@@ -1226,17 +1226,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _GETGEN_guarded(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
+    private void _GETGEN_scoped(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
     {
-        // GETGEN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETGEN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETGEN_core(surfid, centid, frame, frame_len, first, last, dclass, dtype, aunits, aunits_len, dunits, dunits_len, corsys, corpar, mncor1, mxcor1, mncor2, mxcor2, makvpm);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1353,9 +1353,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETG05(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETG05_guarded(corsys, wrap, mkncap, mkscap, rowmaj, topdwn, leftrt, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp);
+            _GETG05_scoped(corsys, wrap, mkncap, mkscap, rowmaj, topdwn, leftrt, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp);
             return;
         }
         _GETG05_core(corsys, wrap, mkncap, mkscap, rowmaj, topdwn, leftrt, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp);
@@ -1762,17 +1762,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _GETG05_guarded(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
+    private void _GETG05_scoped(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
     {
-        // GETG05 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETG05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETG05_core(corsys, wrap, mkncap, mkscap, rowmaj, topdwn, leftrt, refval, hscale, ncols, nrows, lftcor, topcor, colstp, rowstp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

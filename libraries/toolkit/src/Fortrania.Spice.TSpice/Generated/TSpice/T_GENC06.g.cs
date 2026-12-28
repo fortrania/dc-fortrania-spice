@@ -59,9 +59,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_GENC06(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_GENC06_guarded(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
+            _T_GENC06_scoped(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
             return;
         }
         _T_GENC06_core(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
@@ -223,17 +223,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_GENC06_guarded(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
+    private void _T_GENC06_scoped(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
     {
-        // T_GENC06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_GENC06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_GENC06_core(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

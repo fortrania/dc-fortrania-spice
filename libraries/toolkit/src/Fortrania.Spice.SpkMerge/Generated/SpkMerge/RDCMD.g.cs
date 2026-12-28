@@ -58,15 +58,15 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDCMD(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _RDCMD_guarded(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
+            _RDCMD_scoped(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
             return;
         }
         _RDCMD_core(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
     }
 
-    // What RDCMD does, reached with its guards up.
+    // What RDCMD does, reached in its call scope.
     private void _RDCMD_core(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
     {
         // $ Abstract
@@ -305,17 +305,17 @@ public unsafe partial class SpkMergeMain
         return;
     }
 
-    private void _RDCMD_guarded(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
+    private void _RDCMD_scoped(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
     {
-        // RDCMD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // RDCMD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDCMD_core(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

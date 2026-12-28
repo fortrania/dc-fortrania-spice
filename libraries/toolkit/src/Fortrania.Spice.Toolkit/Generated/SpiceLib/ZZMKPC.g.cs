@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZMKPC(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZMKPC_guarded(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
+            _ZZMKPC_scoped(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
             return;
         }
         _ZZMKPC_core(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
@@ -226,17 +226,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZMKPC_guarded(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
+    private void _ZZMKPC_scoped(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
     {
-        // ZZMKPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZMKPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZMKPC_core(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

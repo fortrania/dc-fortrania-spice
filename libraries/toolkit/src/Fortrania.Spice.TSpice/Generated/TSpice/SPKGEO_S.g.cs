@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKGEO_S(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* state, double* lt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKGEO_S_guarded(targ, et, @ref, ref_len, obs, state, lt);
+            _SPKGEO_S_scoped(targ, et, @ref, ref_len, obs, state, lt);
             return;
         }
         _SPKGEO_S_core(targ, et, @ref, ref_len, obs, state, lt);
@@ -1068,17 +1068,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _SPKGEO_S_guarded(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* state, double* lt)
+    private void _SPKGEO_S_scoped(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* state, double* lt)
     {
-        // SPKGEO_S called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKGEO_S called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKGEO_S_core(targ, et, @ref, ref_len, obs, state, lt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

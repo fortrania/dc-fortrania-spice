@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MPRINT(double* mat, int* rows, int* cols, byte* fmt, int fmt_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _MPRINT_guarded(mat, rows, cols, fmt, fmt_len);
+            _MPRINT_scoped(mat, rows, cols, fmt, fmt_len);
             return;
         }
         _MPRINT_core(mat, rows, cols, fmt, fmt_len);
@@ -292,17 +292,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _MPRINT_guarded(double* mat, int* rows, int* cols, byte* fmt, int fmt_len)
+    private void _MPRINT_scoped(double* mat, int* rows, int* cols, byte* fmt, int fmt_len)
     {
-        // MPRINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // MPRINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MPRINT_core(mat, rows, cols, fmt, fmt_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

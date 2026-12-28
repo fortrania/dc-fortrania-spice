@@ -42,9 +42,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARCML(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PARCML_guarded(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
+            _PARCML_scoped(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
             return;
         }
         _PARCML_core(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
@@ -518,17 +518,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _PARCML_guarded(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
+    private void _PARCML_scoped(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
-        // PARCML called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PARCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARCML_core(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

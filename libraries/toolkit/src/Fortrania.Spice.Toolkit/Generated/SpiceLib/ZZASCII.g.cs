@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZASCII(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZASCII_guarded(file, file_len, line, line_len, check, termin, termin_len);
+            _ZZASCII_scoped(file, file_len, line, line_len, check, termin, termin_len);
             return;
         }
         _ZZASCII_core(file, file_len, line, line_len, check, termin, termin_len);
@@ -575,17 +575,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZASCII_guarded(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
+    private void _ZZASCII_scoped(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
     {
-        // ZZASCII called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZASCII called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZASCII_core(file, file_len, line, line_len, check, termin, termin_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

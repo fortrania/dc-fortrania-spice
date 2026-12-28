@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKLERI(int* handle, int* segdsc, int* coldsc, int* ikey, int* recptr, int* @null, int* prvidx, int* prvptr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKLERI_guarded(handle, segdsc, coldsc, ikey, recptr, @null, prvidx, prvptr);
+            _ZZEKLERI_scoped(handle, segdsc, coldsc, ikey, recptr, @null, prvidx, prvptr);
             return;
         }
         _ZZEKLERI_core(handle, segdsc, coldsc, ikey, recptr, @null, prvidx, prvptr);
@@ -302,17 +302,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKLERI_guarded(int* handle, int* segdsc, int* coldsc, int* ikey, int* recptr, int* @null, int* prvidx, int* prvptr)
+    private void _ZZEKLERI_scoped(int* handle, int* segdsc, int* coldsc, int* ikey, int* recptr, int* @null, int* prvidx, int* prvptr)
     {
-        // ZZEKLERI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKLERI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKLERI_core(handle, segdsc, coldsc, ikey, recptr, @null, prvidx, prvptr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -606,9 +606,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LXDFID(int* idspec)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LXDFID_guarded(idspec);
+            _LXDFID_scoped(idspec);
             return;
         }
         _LXDFID_core(idspec);
@@ -859,17 +859,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LXDFID_guarded(int* idspec)
+    private void _LXDFID_scoped(int* idspec)
     {
-        // LXDFID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LXDFID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LXDFID_core(idspec);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -877,9 +877,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LXCSID(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LXCSID_guarded(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
+            _LXCSID_scoped(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
             return;
         }
         _LXCSID_core(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
@@ -1195,17 +1195,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LXCSID_guarded(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
+    private void _LXCSID_scoped(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
-        // LXCSID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LXCSID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LXCSID_core(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

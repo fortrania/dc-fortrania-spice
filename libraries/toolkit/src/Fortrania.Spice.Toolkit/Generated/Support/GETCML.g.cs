@@ -44,9 +44,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETCML(byte* line, int line_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETCML_guarded(line, line_len);
+            _GETCML_scoped(line, line_len);
             return;
         }
         _GETCML_core(line, line_len);
@@ -380,17 +380,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETCML_guarded(byte* line, int line_len)
+    private void _GETCML_scoped(byte* line, int line_len)
     {
-        // GETCML called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETCML_core(line, line_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

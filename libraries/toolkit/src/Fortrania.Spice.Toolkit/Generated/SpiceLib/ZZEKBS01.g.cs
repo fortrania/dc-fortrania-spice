@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKBS01(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, int* cdscrs, int* segno)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKBS01_guarded(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, cdscrs, segno);
+            _ZZEKBS01_scoped(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, cdscrs, segno);
             return;
         }
         _ZZEKBS01_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, cdscrs, segno);
@@ -548,17 +548,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKBS01_guarded(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, int* cdscrs, int* segno)
+    private void _ZZEKBS01_scoped(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, int* cdscrs, int* segno)
     {
-        // ZZEKBS01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKBS01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKBS01_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, cdscrs, segno);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

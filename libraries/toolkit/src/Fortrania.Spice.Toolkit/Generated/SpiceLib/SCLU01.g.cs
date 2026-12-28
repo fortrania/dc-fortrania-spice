@@ -361,9 +361,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCLI01(byte* name, int name_len, int* sc, int* maxnv, int* n, int* ival)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SCLI01_guarded(name, name_len, sc, maxnv, n, ival);
+            _SCLI01_scoped(name, name_len, sc, maxnv, n, ival);
             return;
         }
         _SCLI01_core(name, name_len, sc, maxnv, n, ival);
@@ -853,17 +853,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCLI01_guarded(byte* name, int name_len, int* sc, int* maxnv, int* n, int* ival)
+    private void _SCLI01_scoped(byte* name, int name_len, int* sc, int* maxnv, int* n, int* ival)
     {
-        // SCLI01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SCLI01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCLI01_core(name, name_len, sc, maxnv, n, ival);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -871,9 +871,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCLD01(byte* name, int name_len, int* sc, int* maxnv, int* n, double* dval)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SCLD01_guarded(name, name_len, sc, maxnv, n, dval);
+            _SCLD01_scoped(name, name_len, sc, maxnv, n, dval);
             return;
         }
         _SCLD01_core(name, name_len, sc, maxnv, n, dval);
@@ -1451,17 +1451,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCLD01_guarded(byte* name, int name_len, int* sc, int* maxnv, int* n, double* dval)
+    private void _SCLD01_scoped(byte* name, int name_len, int* sc, int* maxnv, int* n, double* dval)
     {
-        // SCLD01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SCLD01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCLD01_core(name, name_len, sc, maxnv, n, dval);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

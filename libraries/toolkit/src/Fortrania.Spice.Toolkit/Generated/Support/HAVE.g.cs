@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HAVE(byte* error, int error_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _HAVE_guarded(error, error_len);
+            return _HAVE_scoped(error, error_len);
         }
         return _HAVE_core(error, error_len);
     }
@@ -235,17 +235,17 @@ public unsafe partial class Support
         return have != 0;
     }
 
-    private bool _HAVE_guarded(byte* error, int error_len)
+    private bool _HAVE_scoped(byte* error, int error_len)
     {
-        // HAVE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // HAVE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _HAVE_core(error, error_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -31,9 +31,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRTPRS(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _WRTPRS_guarded(idlist, n, del, del_len, quote, quote_len);
+            _WRTPRS_scoped(idlist, n, del, del_len, quote, quote_len);
             return;
         }
         _WRTPRS_core(idlist, n, del, del_len, quote, quote_len);
@@ -308,17 +308,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _WRTPRS_guarded(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
+    private void _WRTPRS_scoped(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
     {
-        // WRTPRS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // WRTPRS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _WRTPRS_core(idlist, n, del, del_len, quote, quote_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

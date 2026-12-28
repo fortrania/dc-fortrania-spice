@@ -65,9 +65,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKWSS(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKWSS_guarded(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
+            _SPKWSS_scoped(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
             return;
         }
         _SPKWSS_core(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
@@ -460,17 +460,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SPKWSS_guarded(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
+    private void _SPKWSS_scoped(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
-        // SPKWSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKWSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKWSS_core(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTNP(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PLTNP_guarded(point, v1, v2, v3, pnear, dist);
+            _PLTNP_scoped(point, v1, v2, v3, pnear, dist);
             return;
         }
         _PLTNP_core(point, v1, v2, v3, pnear, dist);
@@ -472,17 +472,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PLTNP_guarded(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
+    private void _PLTNP_scoped(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
     {
-        // PLTNP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PLTNP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTNP_core(point, v1, v2, v3, pnear, dist);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

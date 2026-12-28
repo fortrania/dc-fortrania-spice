@@ -51,9 +51,9 @@ public unsafe partial class DskExpMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKEXP()
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DSKEXP_guarded();
+            _DSKEXP_scoped();
             return;
         }
         _DSKEXP_core();
@@ -694,17 +694,17 @@ public unsafe partial class DskExpMain
         *segno = segno_value;
     }
 
-    private void _DSKEXP_guarded()
+    private void _DSKEXP_scoped()
     {
-        // DSKEXP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // DSKEXP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DSKEXP_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

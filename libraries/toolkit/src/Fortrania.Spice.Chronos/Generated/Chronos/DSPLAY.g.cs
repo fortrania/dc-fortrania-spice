@@ -32,9 +32,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSPLAY(byte* what, int what_len, byte* action, int action_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSPLAY_guarded(what, what_len, action, action_len);
+            _DSPLAY_scoped(what, what_len, action, action_len);
             return;
         }
         _DSPLAY_core(what, what_len, action, action_len);
@@ -444,17 +444,17 @@ public unsafe partial class ChronosMain
         return;
     }
 
-    private void _DSPLAY_guarded(byte* what, int what_len, byte* action, int action_len)
+    private void _DSPLAY_scoped(byte* what, int what_len, byte* action, int action_len)
     {
-        // DSPLAY called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSPLAY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPLAY_core(what, what_len, action, action_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

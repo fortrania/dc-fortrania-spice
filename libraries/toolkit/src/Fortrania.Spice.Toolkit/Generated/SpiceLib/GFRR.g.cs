@@ -31,94 +31,46 @@ public unsafe partial class SpiceLib
     private static void _GFRR_passes_GFSTEP(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFSTEP(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFSTEP(a1, a2);
     }
 
     private static void _GFRR_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREFN(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREFN(a1, a2, a3, a4, a5);
     }
 
     private static void _GFRR_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREPI(a1, a2, a2_len, a3, a3_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREPI(a1, a2, a2_len, a3, a3_len);
     }
 
     private static void _GFRR_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREPU(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREPU(a1, a2, a3);
     }
 
     private static void _GFRR_passes_GFREPF(object target)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREPF();
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREPF();
     }
 
     private static bool _GFRR_passes_GFBAIL(object target)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.GFBAIL();
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.GFBAIL();
     }
 
     // $Procedure GFRR ( GF, range rate search )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFRR(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GFRR_guarded(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
+            _GFRR_scoped(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
             return;
         }
         _GFRR_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
@@ -1232,17 +1184,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFRR_guarded(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
+    private void _GFRR_scoped(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        // GFRR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GFRR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFRR_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

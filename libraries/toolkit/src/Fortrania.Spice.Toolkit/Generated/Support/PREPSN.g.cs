@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PREPSN(byte* @string, int string_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PREPSN_guarded(@string, string_len);
+            _PREPSN_scoped(@string, string_len);
             return;
         }
         _PREPSN_core(@string, string_len);
@@ -370,17 +370,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _PREPSN_guarded(byte* @string, int string_len)
+    private void _PREPSN_scoped(byte* @string, int string_len)
     {
-        // PREPSN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PREPSN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PREPSN_core(@string, string_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

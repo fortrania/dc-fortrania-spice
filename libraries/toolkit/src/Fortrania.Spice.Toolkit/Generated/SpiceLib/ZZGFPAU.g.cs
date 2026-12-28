@@ -570,9 +570,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFPADC(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFPADC_guarded(udfunc, udfunc_target, et, decres);
+            _ZZGFPADC_scoped(udfunc, udfunc_target, et, decres);
             return;
         }
         _ZZGFPADC_core(udfunc, udfunc_target, et, decres);
@@ -838,17 +838,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFPADC_guarded(void* udfunc, object udfunc_target, double* et, int* decres)
+    private void _ZZGFPADC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        // ZZGFPADC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFPADC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFPADC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

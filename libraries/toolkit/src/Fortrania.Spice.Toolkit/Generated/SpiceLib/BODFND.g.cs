@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool BODFND(int* body, byte* item, int item_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _BODFND_guarded(body, item, item_len);
+            return _BODFND_scoped(body, item, item_len);
         }
         return _BODFND_core(body, item, item_len);
     }
@@ -266,17 +266,17 @@ public unsafe partial class SpiceLib
         return bodfnd != 0;
     }
 
-    private bool _BODFND_guarded(int* body, byte* item, int item_len)
+    private bool _BODFND_scoped(int* body, byte* item, int item_len)
     {
-        // BODFND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BODFND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _BODFND_core(body, item, item_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

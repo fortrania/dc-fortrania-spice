@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFSOLV(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFSOLV_guarded(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
+            _ZZGFSOLV_scoped(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
             return;
         }
         _ZZGFSOLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
@@ -501,8 +501,9 @@ public unsafe partial class SpiceLib
         //
         if (rpt_value != 0)
         {
-            udrepu(udrepu_target, start, finish, start);
+            udrepu(_context.SuspendCallScope(udrepu_target), start, finish, start);
             finish_value = *finish;
+            _context.ResumeCallScope();
         }
 
         //
@@ -533,7 +534,8 @@ public unsafe partial class SpiceLib
         // constraint. This constraint may indicate only existence of
         // a state.
         //
-        udcond(udcond_target, &curtim, &curste);
+        udcond(_context.SuspendCallScope(udcond_target), &curtim, &curste);
+        _context.ResumeCallScope();
 
         if (FAILED())
         {
@@ -584,7 +586,8 @@ public unsafe partial class SpiceLib
             //
             if (!(cstep_value != 0))
             {
-                udstep(udstep_target, &curtim, &timest);
+                udstep(_context.SuspendCallScope(udstep_target), &curtim, &timest);
+                _context.ResumeCallScope();
 
                 if (FAILED())
                 {
@@ -603,7 +606,8 @@ public unsafe partial class SpiceLib
             //
             // Compute the state at time CURTIM.
             //
-            udcond(udcond_target, &curtim, &curste);
+            udcond(_context.SuspendCallScope(udcond_target), &curtim, &curste);
+            _context.ResumeCallScope();
 
             if (FAILED())
             {
@@ -623,7 +627,7 @@ public unsafe partial class SpiceLib
                 //
                 if (bail_value != 0)
                 {
-                    if (udbail(udbail_target))
+                    if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
                         _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
                         return;
@@ -636,8 +640,9 @@ public unsafe partial class SpiceLib
                 //
                 if (rpt_value != 0)
                 {
-                    udrepu(udrepu_target, start, finish, &svdtim);
+                    udrepu(_context.SuspendCallScope(udrepu_target), start, finish, &svdtim);
                     finish_value = *finish;
+                    _context.ResumeCallScope();
                 }
 
                 //
@@ -658,7 +663,8 @@ public unsafe partial class SpiceLib
                 //
                 if (!(cstep_value != 0))
                 {
-                    udstep(udstep_target, &curtim, &timest);
+                    udstep(_context.SuspendCallScope(udstep_target), &curtim, &timest);
+                    _context.ResumeCallScope();
 
                     if (FAILED())
                     {
@@ -672,7 +678,8 @@ public unsafe partial class SpiceLib
                 //
                 // Compute the current state
                 //
-                udcond(udcond_target, &curtim, &curste);
+                udcond(_context.SuspendCallScope(udcond_target), &curtim, &curste);
+                _context.ResumeCallScope();
 
                 if (FAILED())
                 {
@@ -769,7 +776,7 @@ public unsafe partial class SpiceLib
 
                     if (bail_value != 0)
                     {
-                        if (udbail(udbail_target))
+                        if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                         {
                             _CHKOUT_core(_text + 211832 /* "ZZGFSOLV" */, 8);
                             return;
@@ -780,7 +787,8 @@ public unsafe partial class SpiceLib
                     // Select a time T, between T1 and T2 (possibly based on the
                     // values of L1 and L2).
                     //
-                    udrefn(udrefn_target, &t1, &t2, &l1, &l2, &t);
+                    udrefn(_context.SuspendCallScope(udrefn_target), &t1, &t2, &l1, &l2, &t);
+                    _context.ResumeCallScope();
 
                     //
                     // Check for an error signal. The default refinement
@@ -816,7 +824,8 @@ public unsafe partial class SpiceLib
                         // equals STATE1, set T1 to T, otherwise set
                         // T2 to T.
                         //
-                        udcond(udcond_target, &t, &s);
+                        udcond(_context.SuspendCallScope(udcond_target), &t, &s);
+                        _context.ResumeCallScope();
 
                         if (s != 0 == (state1 != 0))
                         {
@@ -919,8 +928,9 @@ public unsafe partial class SpiceLib
 
         if (rpt_value != 0)
         {
-            udrepu(udrepu_target, start, finish, finish);
+            udrepu(_context.SuspendCallScope(udrepu_target), start, finish, finish);
             finish_value = *finish;
+            _context.ResumeCallScope();
         }
 
         //
@@ -930,17 +940,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFSOLV_guarded(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
+    private void _ZZGFSOLV_scoped(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
-        // ZZGFSOLV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFSOLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSOLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

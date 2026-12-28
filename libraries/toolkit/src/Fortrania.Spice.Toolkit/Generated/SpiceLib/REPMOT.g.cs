@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPMOT(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _REPMOT_guarded(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
+            _REPMOT_scoped(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
             return;
         }
         _REPMOT_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
@@ -448,17 +448,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPMOT_guarded(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
+    private void _REPMOT_scoped(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
-        // REPMOT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // REPMOT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPMOT_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

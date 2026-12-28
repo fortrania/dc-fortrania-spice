@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_POLYDS(int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _F_POLYDS_guarded(ok);
+            _F_POLYDS_scoped(ok);
             return;
         }
         _F_POLYDS_core(ok);
@@ -375,17 +375,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_POLYDS_guarded(int* ok)
+    private void _F_POLYDS_scoped(int* ok)
     {
-        // F_POLYDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // F_POLYDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_POLYDS_core(ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

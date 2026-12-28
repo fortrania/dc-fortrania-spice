@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDENCD(int* unit, int* n, double* data)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _RDENCD_guarded(unit, n, data);
+            _RDENCD_scoped(unit, n, data);
             return;
         }
         _RDENCD_core(unit, n, data);
@@ -374,17 +374,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RDENCD_guarded(int* unit, int* n, double* data)
+    private void _RDENCD_scoped(int* unit, int* n, double* data)
     {
-        // RDENCD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // RDENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _RDENCD_core(unit, n, data);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

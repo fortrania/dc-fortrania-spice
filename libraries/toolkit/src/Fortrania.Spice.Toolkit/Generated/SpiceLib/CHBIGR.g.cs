@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHBIGR(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHBIGR_guarded(degp, cp, x2s, x, p, itgrlp);
+            _CHBIGR_scoped(degp, cp, x2s, x, p, itgrlp);
             return;
         }
         _CHBIGR_core(degp, cp, x2s, x, p, itgrlp);
@@ -811,17 +811,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHBIGR_guarded(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
+    private void _CHBIGR_scoped(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
     {
-        // CHBIGR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHBIGR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHBIGR_core(degp, cp, x2s, x, p, itgrlp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTRUI(int* handle, int* tree, int* key, int* value, int* overfl)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKTRUI_guarded(handle, tree, key, value, overfl);
+            _ZZEKTRUI_scoped(handle, tree, key, value, overfl);
             return;
         }
         _ZZEKTRUI_core(handle, tree, key, value, overfl);
@@ -657,17 +657,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTRUI_guarded(int* handle, int* tree, int* key, int* value, int* overfl)
+    private void _ZZEKTRUI_scoped(int* handle, int* tree, int* key, int* value, int* overfl)
     {
-        // ZZEKTRUI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKTRUI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRUI_core(handle, tree, key, value, overfl);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

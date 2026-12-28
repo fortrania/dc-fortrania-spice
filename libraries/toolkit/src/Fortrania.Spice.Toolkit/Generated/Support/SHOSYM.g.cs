@@ -31,29 +31,13 @@ public unsafe partial class Support
     private static void _SHOSYM_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         Support owner = Unsafe.As<Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPWLN(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPWLN(a1, a1_len);
     }
 
     private static void _SHOSYM_passes_RETSYM(object target, int* a1, int* a2, byte* a3, int a3_len, int* a4)
     {
         Support owner = Unsafe.As<Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.RETSYM(a1, a2, a3, a3_len, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.RETSYM(a1, a2, a3, a3_len, a4);
     }
 
     // $ Disclaimer
@@ -84,9 +68,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SHOSYM(byte* templt, int templt_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SHOSYM_guarded(templt, templt_len);
+            _SHOSYM_scoped(templt, templt_len);
             return;
         }
         _SHOSYM_core(templt, templt_len);
@@ -258,17 +242,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _SHOSYM_guarded(byte* templt, int templt_len)
+    private void _SHOSYM_scoped(byte* templt, int templt_len)
     {
-        // SHOSYM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SHOSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SHOSYM_core(templt, templt_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

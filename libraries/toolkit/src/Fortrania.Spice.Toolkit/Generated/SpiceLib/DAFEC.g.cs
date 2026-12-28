@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFEC(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DAFEC_guarded(handle, bufsiz, n, buffer, buffer_len, done);
+            _DAFEC_scoped(handle, bufsiz, n, buffer, buffer_len, done);
             return;
         }
         _DAFEC_core(handle, bufsiz, n, buffer, buffer_len, done);
@@ -1278,17 +1278,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFEC_guarded(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
+    private void _DAFEC_scoped(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
-        // DAFEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // DAFEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFEC_core(handle, bufsiz, n, buffer, buffer_len, done);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

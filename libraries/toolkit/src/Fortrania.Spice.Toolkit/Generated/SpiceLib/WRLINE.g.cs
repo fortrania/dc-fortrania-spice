@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRLINE(byte* device, int device_len, byte* line, int line_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _WRLINE_guarded(device, device_len, line, line_len);
+            _WRLINE_scoped(device, device_len, line, line_len);
             return;
         }
         _WRLINE_core(device, device_len, line, line_len);
@@ -744,17 +744,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRLINE_guarded(byte* device, int device_len, byte* line, int line_len)
+    private void _WRLINE_scoped(byte* device, int device_len, byte* line, int line_len)
     {
-        // WRLINE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // WRLINE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRLINE_core(device, device_len, line, line_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -762,15 +762,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CLLINE(byte* device, int device_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _CLLINE_guarded(device, device_len);
+            _CLLINE_scoped(device, device_len);
             return;
         }
         _CLLINE_core(device, device_len);
     }
 
-    // What CLLINE does, reached with its guards up.
+    // What CLLINE does, reached in its call scope.
     private void _CLLINE_core(byte* device, int device_len)
     {
         byte* _text = _textBlock;
@@ -988,17 +988,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CLLINE_guarded(byte* device, int device_len)
+    private void _CLLINE_scoped(byte* device, int device_len)
     {
-        // CLLINE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // CLLINE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _CLLINE_core(device, device_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

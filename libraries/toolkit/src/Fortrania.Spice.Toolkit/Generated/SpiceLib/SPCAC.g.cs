@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCAC(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SPCAC_guarded(handle, unit, bmark, bmark_len, emark, emark_len);
+            _SPCAC_scoped(handle, unit, bmark, bmark_len, emark, emark_len);
             return;
         }
         _SPCAC_core(handle, unit, bmark, bmark_len, emark, emark_len);
@@ -805,17 +805,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCAC_guarded(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
+    private void _SPCAC_scoped(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
     {
-        // SPCAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // SPCAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCAC_core(handle, unit, bmark, bmark_len, emark, emark_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

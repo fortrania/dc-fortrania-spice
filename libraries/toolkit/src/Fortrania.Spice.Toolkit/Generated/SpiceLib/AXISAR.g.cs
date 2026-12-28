@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AXISAR(double* axis, double* angle, double* r)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _AXISAR_guarded(axis, angle, r);
+            _AXISAR_scoped(axis, angle, r);
             return;
         }
         _AXISAR_core(axis, angle, r);
@@ -438,17 +438,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _AXISAR_guarded(double* axis, double* angle, double* r)
+    private void _AXISAR_scoped(double* axis, double* angle, double* r)
     {
-        // AXISAR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // AXISAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _AXISAR_core(axis, angle, r);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

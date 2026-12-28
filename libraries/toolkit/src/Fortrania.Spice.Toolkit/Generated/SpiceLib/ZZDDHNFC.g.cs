@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHNFC(int* natbff)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDDHNFC_guarded(natbff);
+            _ZZDDHNFC_scoped(natbff);
             return;
         }
         _ZZDDHNFC_core(natbff);
@@ -265,17 +265,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHNFC_guarded(int* natbff)
+    private void _ZZDDHNFC_scoped(int* natbff)
     {
-        // ZZDDHNFC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDDHNFC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDDHNFC_core(natbff);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

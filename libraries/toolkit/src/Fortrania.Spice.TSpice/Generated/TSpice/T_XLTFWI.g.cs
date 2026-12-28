@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_XLTFWI(int* input, int* numint, int* outbff, byte* output, int output_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_XLTFWI_guarded(input, numint, outbff, output, output_len);
+            _T_XLTFWI_scoped(input, numint, outbff, output, output_len);
             return;
         }
         _T_XLTFWI_core(input, numint, outbff, output, output_len);
@@ -555,17 +555,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_XLTFWI_guarded(int* input, int* numint, int* outbff, byte* output, int output_len)
+    private void _T_XLTFWI_scoped(int* input, int* numint, int* outbff, byte* output, int output_len)
     {
-        // T_XLTFWI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_XLTFWI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_XLTFWI_core(input, numint, outbff, output, output_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

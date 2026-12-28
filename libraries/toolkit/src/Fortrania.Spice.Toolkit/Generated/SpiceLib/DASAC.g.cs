@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASAC(int* handle, int* n, byte* buffer, int buffer_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DASAC_guarded(handle, n, buffer, buffer_len);
+            _DASAC_scoped(handle, n, buffer, buffer_len);
             return;
         }
         _DASAC_core(handle, n, buffer, buffer_len);
@@ -674,17 +674,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASAC_guarded(int* handle, int* n, byte* buffer, int buffer_len)
+    private void _DASAC_scoped(int* handle, int* n, byte* buffer, int buffer_len)
     {
-        // DASAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DASAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASAC_core(handle, n, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }
