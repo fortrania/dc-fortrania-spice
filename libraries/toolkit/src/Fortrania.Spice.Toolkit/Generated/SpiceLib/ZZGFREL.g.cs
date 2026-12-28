@@ -1250,6 +1250,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFREL_scoped(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
     {
         // ZZGFREL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

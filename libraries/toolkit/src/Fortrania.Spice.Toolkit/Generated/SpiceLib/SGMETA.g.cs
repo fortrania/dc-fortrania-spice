@@ -667,6 +667,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SGMETA_scoped(int* handle, double* descr, int* mnemon, int* value)
     {
         // SGMETA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

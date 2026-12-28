@@ -118,6 +118,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CHDS_scoped(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
         // T_CHDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

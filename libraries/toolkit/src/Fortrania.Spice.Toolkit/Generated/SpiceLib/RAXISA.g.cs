@@ -542,6 +542,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _RAXISA_scoped(double* matrix, double* axis, double* angle)
     {
         // RAXISA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

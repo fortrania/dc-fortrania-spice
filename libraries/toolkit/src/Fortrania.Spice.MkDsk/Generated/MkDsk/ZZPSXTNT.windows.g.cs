@@ -302,6 +302,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPSXTNT_windows_scoped(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
         // _ZZPSXTNT_windows called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

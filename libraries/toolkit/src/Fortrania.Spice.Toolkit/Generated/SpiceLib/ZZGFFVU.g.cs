@@ -1561,6 +1561,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFFVIN_scoped(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
         // ZZGFFVIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2233,6 +2234,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFFVST_scoped(double* time, int* vistat)
     {
         // ZZGFFVST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

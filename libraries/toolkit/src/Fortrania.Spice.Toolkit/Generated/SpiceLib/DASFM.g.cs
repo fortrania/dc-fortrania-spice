@@ -3436,6 +3436,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DASONW_scoped(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
         // DASONW called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -6270,6 +6271,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DASUFS_scoped(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
         // DASUFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

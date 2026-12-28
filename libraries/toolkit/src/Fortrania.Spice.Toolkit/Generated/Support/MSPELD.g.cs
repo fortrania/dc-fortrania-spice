@@ -306,6 +306,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MSPELD_scoped(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
         // MSPELD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

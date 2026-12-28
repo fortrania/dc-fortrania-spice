@@ -451,6 +451,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DSKB02_scoped(int* handle, int* dladsc, int* nv, int* np, int* nvxtot, double* vtxbds, double* voxsiz, double* voxori, int* vgrext, int* cgscal, int* vtxnpl, int* voxnpt, int* voxnpl)
     {
         // DSKB02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -352,6 +352,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZINSSUB_scoped(byte* @in, int in_len, byte* sub, int sub_len, int* loc, byte* @out, int out_len)
     {
         // ZZINSSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

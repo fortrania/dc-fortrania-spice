@@ -246,6 +246,7 @@ public unsafe partial class SpacitMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETINT_scoped(byte* prmpt, int prmpt_len, int* value, int* gotval, int* error, byte* errmsg, int errmsg_len)
     {
         // GETINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

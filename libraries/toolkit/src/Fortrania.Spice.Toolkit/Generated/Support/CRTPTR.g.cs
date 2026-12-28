@@ -239,6 +239,7 @@ public unsafe partial class Support
         return crtptr;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _CRTPTR_scoped(byte* crtptr, int crtptr_len, byte* @base, int base_len, int* index, byte* pnter, int pnter_len)
     {
         // CRTPTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

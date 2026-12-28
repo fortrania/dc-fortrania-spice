@@ -300,6 +300,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _IOERR_scoped(byte* action, int action_len, byte* file, int file_len, int* iostat)
     {
         // IOERR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

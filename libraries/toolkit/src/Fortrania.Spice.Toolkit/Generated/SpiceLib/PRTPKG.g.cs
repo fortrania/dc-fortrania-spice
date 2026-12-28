@@ -418,6 +418,7 @@ public unsafe partial class SpiceLib
         return prtpkg != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _PRTPKG_scoped(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
         // PRTPKG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -974,6 +975,7 @@ public unsafe partial class SpiceLib
         return msgsel != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _MSGSEL_scoped(byte* type, int type_len)
     {
         // MSGSEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

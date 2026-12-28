@@ -399,6 +399,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKTCNV_scoped(byte* timstr, int timstr_len, double* et, int* error, byte* errmsg, int errmsg_len)
     {
         // ZZEKTCNV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

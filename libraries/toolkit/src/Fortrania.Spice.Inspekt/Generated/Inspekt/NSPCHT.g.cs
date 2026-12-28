@@ -273,6 +273,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NSPCHT_scoped(byte* format, int format_len, int* width)
     {
         // NSPCHT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

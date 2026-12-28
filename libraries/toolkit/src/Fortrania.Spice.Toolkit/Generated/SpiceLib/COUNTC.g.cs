@@ -363,6 +363,7 @@ public unsafe partial class SpiceLib
         return countc;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private int _COUNTC_scoped(int* unit, int* bline, int* eline, byte* line, int line_len)
     {
         // COUNTC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

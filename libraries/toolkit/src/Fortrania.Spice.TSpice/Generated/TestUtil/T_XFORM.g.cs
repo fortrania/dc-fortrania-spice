@@ -363,6 +363,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_XFORM_scoped(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
         // T_XFORM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

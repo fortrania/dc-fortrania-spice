@@ -952,6 +952,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NATIK_scoped(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
     {
         // NATIK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

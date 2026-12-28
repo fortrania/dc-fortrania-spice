@@ -406,6 +406,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _REPMD_scoped(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* @out, int out_len)
     {
         // REPMD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

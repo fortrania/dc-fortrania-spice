@@ -890,6 +890,7 @@ public unsafe partial class SpiceLib
         //
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZRYTLAT_scoped(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
     {
         // ZZRYTLAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

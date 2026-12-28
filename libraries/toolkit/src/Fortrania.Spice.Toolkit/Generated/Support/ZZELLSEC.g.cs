@@ -722,6 +722,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZELLSEC_scoped(double* a, double* b, double* c, double* minlon, double* maxlon, double* minlat, double* maxlat, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
         // ZZELLSEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

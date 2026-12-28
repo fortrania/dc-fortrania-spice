@@ -404,6 +404,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _INSANG_scoped(double* v, double* e1, double* e2, double* e3, int* found, double* scale)
     {
         // INSANG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

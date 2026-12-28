@@ -776,6 +776,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PXFRM2_scoped(byte* from, int from_len, byte* to, int to_len, double* etfrom, double* etto, double* rotate)
     {
         // PXFRM2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

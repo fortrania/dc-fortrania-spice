@@ -232,6 +232,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _QTRAN_scoped(byte* input, int input_len, byte* output, int output_len, int* tran)
     {
         // QTRAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

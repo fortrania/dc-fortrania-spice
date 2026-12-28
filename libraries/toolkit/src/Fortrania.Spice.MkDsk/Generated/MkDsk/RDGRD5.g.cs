@@ -534,6 +534,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _RDGRD5_scoped(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
         // RDGRD5 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -138,6 +138,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CHKOUT(_text + 631720 /* "T_CRDAF" */, 7);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CRDAF_scoped(byte* type, int type_len, byte* name, int name_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)
     {
         // T_CRDAF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

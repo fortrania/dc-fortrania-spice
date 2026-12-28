@@ -148,6 +148,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ETERM_scoped(byte* title, int title_len, int* umbral, double* srcpos, double* srcrad, double* a, double* b, double* c, double* x, int* ok)
     {
         // T_ETERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

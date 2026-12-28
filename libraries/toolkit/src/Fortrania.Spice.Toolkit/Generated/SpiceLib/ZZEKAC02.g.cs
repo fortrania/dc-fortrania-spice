@@ -500,6 +500,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKAC02_scoped(int* handle, int* segdsc, int* coldsc, double* dvals, int* nlflgs, int* rcptrs, int* wkindx)
     {
         // ZZEKAC02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

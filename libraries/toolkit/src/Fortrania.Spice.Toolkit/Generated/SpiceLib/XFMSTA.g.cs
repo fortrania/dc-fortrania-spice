@@ -1358,6 +1358,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _XFMSTA_scoped(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
         // XFMSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -424,6 +424,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PJELPL_scoped(double* elin, double* plane, double* elout)
     {
         // PJELPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

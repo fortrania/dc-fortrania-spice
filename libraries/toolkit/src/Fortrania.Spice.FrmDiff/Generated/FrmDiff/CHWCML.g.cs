@@ -3678,6 +3678,7 @@ public unsafe partial class FrmDiffMain
         *found = found_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHWCML_scoped(byte* line, int line_len, byte* kernam, int kernam_len, byte* ffrnam, int ffrnam_len, int* ffrid, byte* tfrnam, int tfrnam_len, int* tfrid, int* avflg, int* avfflg, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sclkid, int* axes, byte* aunits, int aunits_len, int* sigdig)
     {
         // CHWCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

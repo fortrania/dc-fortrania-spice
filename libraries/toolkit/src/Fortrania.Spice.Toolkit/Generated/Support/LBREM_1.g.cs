@@ -298,6 +298,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LBREM_1_scoped(int* pos, int* ptrs, byte* buffer, int buffer_len)
     {
         // LBREM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

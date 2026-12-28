@@ -335,6 +335,7 @@ public unsafe partial class DskBriefMain
         _SpiceLib.CHKOUT(_text + 7896 /* "SUM02" */, 5);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SUM02_scoped(int* handle, int* dladsc, int* nsig)
     {
         // SUM02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -308,6 +308,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _WRTPRS_scoped(int* idlist, int* n, byte* del, int del_len, byte* quote, int quote_len)
     {
         // WRTPRS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

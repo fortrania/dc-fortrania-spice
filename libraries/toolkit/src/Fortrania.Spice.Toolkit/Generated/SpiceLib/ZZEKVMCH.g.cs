@@ -507,6 +507,7 @@ public unsafe partial class SpiceLib
         return zzekvmch != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZEKVMCH_scoped(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
         // ZZEKVMCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

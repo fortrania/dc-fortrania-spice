@@ -295,6 +295,7 @@ public unsafe partial class TestUtil
         _SpiceLib.CHKOUT(_text + 203896 /* "ZZPSWRIT" */, 8);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPSWRIT_scoped(int* unit, double* v1, int* p1)
     {
         // ZZPSWRIT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

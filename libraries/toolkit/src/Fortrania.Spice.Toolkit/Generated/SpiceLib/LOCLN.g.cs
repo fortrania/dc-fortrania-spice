@@ -650,6 +650,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LOCLN_scoped(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
     {
         // LOCLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

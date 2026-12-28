@@ -305,6 +305,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _M2CAL_scoped(byte* utcstr, int utcstr_len, byte* mssg, int mssg_len, int* tcode)
     {
         // M2CAL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

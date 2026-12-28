@@ -407,6 +407,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFWSTS_scoped(double* wndw1, double* wndw2, byte* inclsn, int inclsn_len, double* wndw3)
     {
         // ZZGFWSTS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -137,6 +137,7 @@ public unsafe partial class BriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _FILTEM_scoped(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
         // FILTEM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

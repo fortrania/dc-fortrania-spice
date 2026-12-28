@@ -460,6 +460,7 @@ public unsafe partial class SpacitMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPKWSS_scoped(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
         // SPKWSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

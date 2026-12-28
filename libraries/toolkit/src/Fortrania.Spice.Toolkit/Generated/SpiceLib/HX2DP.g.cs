@@ -1056,6 +1056,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _HX2DP_scoped(byte* @string, int string_len, double* number, int* error, byte* errmsg, int errmsg_len)
     {
         // HX2DP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

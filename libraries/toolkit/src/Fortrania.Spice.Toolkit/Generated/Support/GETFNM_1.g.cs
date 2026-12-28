@@ -628,6 +628,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETFNM_1_scoped(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid)
     {
         // GETFNM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

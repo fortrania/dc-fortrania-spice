@@ -430,6 +430,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_BGODAF_scoped(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
         // T_BGODAF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

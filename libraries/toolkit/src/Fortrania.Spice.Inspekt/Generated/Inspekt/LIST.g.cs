@@ -290,6 +290,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LIST_scoped(byte* source, int source_len, int* n)
     {
         // LIST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

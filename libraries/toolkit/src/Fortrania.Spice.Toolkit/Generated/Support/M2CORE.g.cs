@@ -2243,6 +2243,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _M2MTCH_scoped(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
     {
         // M2MTCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

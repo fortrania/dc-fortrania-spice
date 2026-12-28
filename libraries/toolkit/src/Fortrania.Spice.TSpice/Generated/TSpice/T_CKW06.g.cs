@@ -1091,6 +1091,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CKW06_scoped(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
         // T_CKW06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

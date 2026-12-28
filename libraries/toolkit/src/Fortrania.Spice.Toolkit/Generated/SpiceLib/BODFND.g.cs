@@ -266,6 +266,7 @@ public unsafe partial class SpiceLib
         return bodfnd != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _BODFND_scoped(int* body, byte* item, int item_len)
     {
         // BODFND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

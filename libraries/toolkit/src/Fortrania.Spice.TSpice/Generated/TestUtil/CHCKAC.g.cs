@@ -518,6 +518,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHCKAC_scoped(byte* name, int name_len, byte* array, int array_len, byte* comp, int comp_len, byte* exp, int exp_len, int* size, int* ok)
     {
         // CHCKAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

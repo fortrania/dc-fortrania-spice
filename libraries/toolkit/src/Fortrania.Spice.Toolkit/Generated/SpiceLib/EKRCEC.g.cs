@@ -590,6 +590,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EKRCEC_scoped(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, byte* cvals, int cvals_len, int* isnull)
     {
         // EKRCEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

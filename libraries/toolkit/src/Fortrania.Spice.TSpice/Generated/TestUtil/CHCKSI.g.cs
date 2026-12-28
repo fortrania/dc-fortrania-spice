@@ -332,6 +332,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHCKSI_scoped(byte* name, int name_len, int* val, byte* comp, int comp_len, int* exp, int* tol, int* ok)
     {
         // CHCKSI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

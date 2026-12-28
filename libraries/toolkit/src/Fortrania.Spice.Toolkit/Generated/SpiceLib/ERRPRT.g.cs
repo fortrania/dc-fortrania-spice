@@ -549,6 +549,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ERRPRT_scoped(byte* op, int op_len, byte* list, int list_len)
     {
         // ERRPRT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

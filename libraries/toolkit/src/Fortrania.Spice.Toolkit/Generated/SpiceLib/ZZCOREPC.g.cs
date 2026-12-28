@@ -277,6 +277,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZCOREPC_scoped(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
         // ZZCOREPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

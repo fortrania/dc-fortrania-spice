@@ -565,6 +565,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _BODVRD_scoped(byte* bodynm, int bodynm_len, byte* item, int item_len, int* maxn, int* dim, double* values)
     {
         // BODVRD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -3428,6 +3428,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TANGPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* tanpt, double* alt, double* range, double* srfpt, double* trgepc, double* srfvec)
     {
         // TANGPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -364,6 +364,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHCKDO_scoped(byte* indtvl, int indtvl_len, int* outtvl, int* param, int* nparam, byte* doval, int doval_len)
     {
         // CHCKDO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

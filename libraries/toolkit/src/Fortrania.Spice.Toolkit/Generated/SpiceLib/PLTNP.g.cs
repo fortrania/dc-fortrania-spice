@@ -472,6 +472,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PLTNP_scoped(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
     {
         // PLTNP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -577,6 +577,7 @@ public unsafe partial class TSpiceMain
         return t_iluphs;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _T_ILUPHS_scoped(double* et)
     {
         // T_ILUPHS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -759,6 +760,7 @@ public unsafe partial class TSpiceMain
         return t_iluinc;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _T_ILUINC_scoped(double* et)
     {
         // T_ILUINC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -941,6 +943,7 @@ public unsafe partial class TSpiceMain
         return t_iluemi;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _T_ILUEMI_scoped(double* et)
     {
         // T_ILUEMI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

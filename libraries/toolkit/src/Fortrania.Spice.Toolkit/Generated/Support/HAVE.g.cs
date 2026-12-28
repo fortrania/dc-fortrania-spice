@@ -235,6 +235,7 @@ public unsafe partial class Support
         return have != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _HAVE_scoped(byte* error, int error_len)
     {
         // HAVE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

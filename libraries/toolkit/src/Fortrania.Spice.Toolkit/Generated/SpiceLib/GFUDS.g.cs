@@ -1213,6 +1213,7 @@ public unsafe partial class SpiceLib
         _CHKOUT_core(_text + 71528 /* "GFUDS" */, 5);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFUDS_scoped(void* udfuns, object udfuns_target, void* udqdec, object udqdec_target, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFUDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

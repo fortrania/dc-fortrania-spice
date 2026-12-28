@@ -851,6 +851,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _INRYPL_scoped(double* vertex, double* dir, double* plane, int* nxpts, double* xpt)
     {
         // INRYPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -815,6 +815,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DPGRDR_scoped(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
         // DPGRDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

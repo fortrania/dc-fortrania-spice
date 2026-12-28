@@ -308,6 +308,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _M2INTS_scoped(int* nsyn, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len)
     {
         // M2INTS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

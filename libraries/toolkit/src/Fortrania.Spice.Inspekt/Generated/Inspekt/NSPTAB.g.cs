@@ -677,6 +677,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NSPTAB_scoped(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
         // NSPTAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -395,6 +395,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _UTRANS_2_scoped(byte* @string, int string_len, double* places)
     {
         // UTRANS_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1267,6 +1267,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOIN_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len)
     {
         // ZZGFCOIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1479,6 +1480,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOG_scoped(double* et, double* crdval)
     {
         // ZZGFCOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1748,6 +1750,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCODC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCODC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1961,6 +1964,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOEX_scoped(void* udfunc, object udfunc_target, double* et, int* crdfnd)
     {
         // ZZGFCOEX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2172,6 +2176,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOCG_scoped(double* et, double* crdval)
     {
         // ZZGFCOCG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2380,6 +2385,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOSG_scoped(double* et, double* crdval)
     {
         // ZZGFCOSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2712,6 +2718,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOCD_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCOCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -3042,6 +3049,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOSD_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFCOSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

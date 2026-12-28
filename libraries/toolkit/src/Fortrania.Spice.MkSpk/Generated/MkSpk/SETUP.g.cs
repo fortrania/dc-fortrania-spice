@@ -958,6 +958,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SETUPC_scoped(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
     {
         // SETUPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1449,6 +1450,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SETUPI_scoped(byte* flag, int flag_len, int* intval, int* found)
     {
         // SETUPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1923,6 +1925,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SETUPD_scoped(byte* flag, int flag_len, double* dpval, int* found)
     {
         // SETUPD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2184,6 +2187,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SETUPA_scoped(byte* flag, int flag_len, int* found)
     {
         // SETUPA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

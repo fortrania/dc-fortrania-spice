@@ -580,6 +580,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CKPFS_scoped(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* cmat, double* av, double* clkout, int* found)
     {
         // CKPFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

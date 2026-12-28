@@ -1184,6 +1184,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFRR_scoped(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
         // GFRR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

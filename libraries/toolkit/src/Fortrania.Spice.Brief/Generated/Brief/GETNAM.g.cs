@@ -241,6 +241,7 @@ public unsafe partial class BriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETNAM_scoped(int* idcode, byte* pattrn, int pattrn_len, byte* kertyp, int kertyp_len, byte* idtype, int idtype_len, byte* name, int name_len)
     {
         // GETNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

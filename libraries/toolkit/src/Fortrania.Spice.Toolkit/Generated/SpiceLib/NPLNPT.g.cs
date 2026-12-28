@@ -262,6 +262,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NPLNPT_scoped(double* linpt, double* lindir, double* point, double* pnear, double* dist)
     {
         // NPLNPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

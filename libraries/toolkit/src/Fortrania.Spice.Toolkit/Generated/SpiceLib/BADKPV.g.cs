@@ -599,6 +599,7 @@ public unsafe partial class SpiceLib
         return badkpv != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _BADKPV_scoped(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
         // BADKPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

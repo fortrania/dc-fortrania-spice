@@ -496,6 +496,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFDIIN_scoped(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
         // ZZGFDIIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -717,6 +718,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFDIDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFDIDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

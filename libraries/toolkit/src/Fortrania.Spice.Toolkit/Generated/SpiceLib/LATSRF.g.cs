@@ -1268,6 +1268,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LATSRF_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* lonlat, double* srfpts)
     {
         // LATSRF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

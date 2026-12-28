@@ -2423,6 +2423,7 @@ public unsafe partial class SpkDiffMain
         *nargs = nargs_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHWCML_scoped(byte* line, int line_len, byte* spk, int spk_len, byte* bodnam, int bodnam_len, int* bodid, byte* cennam, int cennam_len, int* cenid, byte* frame, int frame_len, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sample, int* sigdig)
     {
         // CHWCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

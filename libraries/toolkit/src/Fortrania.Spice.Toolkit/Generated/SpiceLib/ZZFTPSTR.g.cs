@@ -463,6 +463,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZFTPSTR_scoped(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
         // ZZFTPSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

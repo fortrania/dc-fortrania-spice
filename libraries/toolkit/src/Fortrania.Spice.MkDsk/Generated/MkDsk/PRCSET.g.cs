@@ -563,6 +563,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETSET_scoped(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len)
     {
         // GETSET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1226,6 +1227,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETGEN_scoped(int* surfid, int* centid, byte* frame, int frame_len, double* first, double* last, int* dclass, int* dtype, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* corsys, double* corpar, double* mncor1, double* mxcor1, double* mncor2, double* mxcor2, int* makvpm)
     {
         // GETGEN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1762,6 +1764,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETG05_scoped(int* corsys, int* wrap, int* mkncap, int* mkscap, int* rowmaj, int* topdwn, int* leftrt, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp)
     {
         // GETG05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

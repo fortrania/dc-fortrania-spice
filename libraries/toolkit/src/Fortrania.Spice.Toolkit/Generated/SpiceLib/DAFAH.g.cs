@@ -2767,6 +2767,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DAFONW_scoped(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         // DAFONW called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -3460,6 +3461,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DAFOPN_scoped(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         // DAFOPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

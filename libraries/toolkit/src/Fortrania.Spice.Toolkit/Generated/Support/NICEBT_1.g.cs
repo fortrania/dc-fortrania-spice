@@ -1259,6 +1259,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NICEBT_1_scoped(byte* @string, int string_len, byte* style, int style_len, byte* buffer, int buffer_len)
     {
         // NICEBT_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

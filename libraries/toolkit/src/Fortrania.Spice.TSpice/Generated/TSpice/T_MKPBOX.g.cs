@@ -305,6 +305,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_MKPBOX_scoped(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // T_MKPBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

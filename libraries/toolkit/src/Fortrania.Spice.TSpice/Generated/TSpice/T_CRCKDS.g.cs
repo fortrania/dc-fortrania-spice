@@ -140,6 +140,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CHKOUT(_text + 631704 /* "T_CRCKDS" */, 8);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CRCKDS_scoped(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)
     {
         // T_CRCKDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

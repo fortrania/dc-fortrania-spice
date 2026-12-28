@@ -432,6 +432,7 @@ public unsafe partial class SpiceLib
         return pltar;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _PLTAR_scoped(int* nv, double* vrtces, int* np, int* plates)
     {
         // PLTAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

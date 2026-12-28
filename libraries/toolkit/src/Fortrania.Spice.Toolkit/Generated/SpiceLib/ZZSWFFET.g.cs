@@ -1200,6 +1200,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSWFFET_scoped(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
         // ZZSWFFET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

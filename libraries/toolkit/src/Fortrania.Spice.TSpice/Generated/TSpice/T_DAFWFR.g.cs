@@ -457,6 +457,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_DAFWFR_scoped(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
     {
         // T_DAFWFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

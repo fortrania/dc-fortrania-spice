@@ -905,6 +905,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHPPF_scoped(int* unit, int* arch, int* bff)
     {
         // ZZDDHPPF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -586,6 +586,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _META_2_scoped(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
     {
         // META_2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

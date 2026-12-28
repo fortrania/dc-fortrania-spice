@@ -526,6 +526,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPDTBOX_scoped(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
         // ZZPDTBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

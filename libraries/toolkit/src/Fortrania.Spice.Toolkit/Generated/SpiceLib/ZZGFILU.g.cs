@@ -823,6 +823,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFILIN_scoped(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illum, int illum_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
         // ZZGFILIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1075,6 +1076,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFILDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // ZZGFILDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1279,6 +1281,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFILGQ_scoped(double* et, double* angle)
     {
         // ZZGFILGQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

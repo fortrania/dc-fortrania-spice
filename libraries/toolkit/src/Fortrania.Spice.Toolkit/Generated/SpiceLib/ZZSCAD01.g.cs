@@ -743,6 +743,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSCAD01_scoped(int* sc, int* hdsclk, int* scpool, int* clklst, int* dpfree, double* dpbuff, int* ifree, int* intbuf, int* scbase, int* sclkat)
     {
         // ZZSCAD01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

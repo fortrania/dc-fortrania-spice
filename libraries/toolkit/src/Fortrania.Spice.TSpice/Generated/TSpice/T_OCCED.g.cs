@@ -1087,6 +1087,7 @@ public unsafe partial class TSpiceMain
         return t_occed;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private int _T_OCCED_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
         // T_OCCED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

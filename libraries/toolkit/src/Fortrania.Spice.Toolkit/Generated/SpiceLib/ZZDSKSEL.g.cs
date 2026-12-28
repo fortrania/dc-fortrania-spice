@@ -1611,6 +1611,7 @@ public unsafe partial class SpiceLib
         return zzdskumc != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZDSKUMC_scoped(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKUMC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2189,6 +2190,7 @@ public unsafe partial class SpiceLib
         return zzdskmmc != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZDSKMMC_scoped(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKMMC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2777,6 +2779,7 @@ public unsafe partial class SpiceLib
         return zzdskmrc != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZDSKMRC_scoped(int* handle, int* dladsc, double* dskdsc)
     {
         // ZZDSKMRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -203,6 +203,7 @@ public unsafe partial class TSpiceMain
         *decres = drvel < 0.0 ? 1 : 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFRRDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
         // GFRRDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -105,6 +105,7 @@ public unsafe partial class TSpiceMain
         return t_isedpt != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _T_ISEDPT_scoped(double* pt, double* a, double* b, double* c, int* ok)
     {
         // T_ISEDPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

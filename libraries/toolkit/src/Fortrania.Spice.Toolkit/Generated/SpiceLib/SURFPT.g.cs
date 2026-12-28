@@ -576,6 +576,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SURFPT_scoped(double* positn, double* u, double* a, double* b, double* c, double* point, int* found)
     {
         // SURFPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

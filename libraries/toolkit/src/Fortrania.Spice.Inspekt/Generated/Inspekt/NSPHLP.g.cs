@@ -87,6 +87,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NSPHLP_scoped(byte* commnd, int commnd_len, byte* error, int error_len)
     {
         // NSPHLP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -363,6 +363,7 @@ public unsafe partial class SpiceLib
         return vsep;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _VSEP_scoped(double* v1, double* v2)
     {
         // VSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

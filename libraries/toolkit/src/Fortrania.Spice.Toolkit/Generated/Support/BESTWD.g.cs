@@ -770,6 +770,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _BESTWD_scoped(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
         // BESTWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

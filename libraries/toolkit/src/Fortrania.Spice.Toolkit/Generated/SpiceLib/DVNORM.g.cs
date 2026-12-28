@@ -332,6 +332,7 @@ public unsafe partial class SpiceLib
         return dvnorm;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _DVNORM_scoped(double* state)
     {
         // DVNORM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

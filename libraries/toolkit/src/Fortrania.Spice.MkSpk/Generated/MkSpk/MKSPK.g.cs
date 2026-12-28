@@ -3690,6 +3690,7 @@ public unsafe partial class MkSpkMain
         *tmpdp = tmpdp_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MKSPK_scoped()
     {
         // MKSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

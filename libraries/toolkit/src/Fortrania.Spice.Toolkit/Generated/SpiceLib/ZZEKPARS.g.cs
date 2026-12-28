@@ -1682,6 +1682,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKPARS_scoped(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
     {
         // ZZEKPARS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

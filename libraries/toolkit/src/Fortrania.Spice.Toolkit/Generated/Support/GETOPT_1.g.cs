@@ -380,6 +380,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETOPT_1_scoped(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, int* namlen, byte* opttxt, int opttxt_len, int* txtlen, byte* optval, int optval_len, byte* option, int option_len)
     {
         // GETOPT_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

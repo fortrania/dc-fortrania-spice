@@ -205,6 +205,7 @@ public unsafe partial class Support
         return m2body != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _M2BODY_scoped(byte* word, int word_len)
     {
         // M2BODY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

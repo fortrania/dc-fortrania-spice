@@ -359,6 +359,7 @@ public unsafe partial class SpiceLib
         return isrot != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ISROT_scoped(double* m, double* ntol, double* dtol)
     {
         // ISROT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

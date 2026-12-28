@@ -707,6 +707,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZTANGNT_scoped(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
         // ZZTANGNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -451,6 +451,7 @@ public unsafe partial class SpiceLib
         return dvsep;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _DVSEP_scoped(double* s1, double* s2)
     {
         // DVSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

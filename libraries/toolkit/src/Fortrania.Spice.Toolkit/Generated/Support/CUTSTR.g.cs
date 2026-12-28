@@ -619,6 +619,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CUTSTR_scoped(byte* @string, int string_len, int* start, int* width, byte* breaks, int breaks_len, int* beg, int* end)
     {
         // CUTSTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

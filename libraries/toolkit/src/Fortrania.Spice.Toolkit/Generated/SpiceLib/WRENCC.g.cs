@@ -894,6 +894,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _WRENCC_scoped(int* unit, int* n, byte* data, int data_len)
     {
         // WRENCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1437,6 +1437,7 @@ public unsafe partial class SpkMergeMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EVALCP_scoped(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
         // EVALCP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

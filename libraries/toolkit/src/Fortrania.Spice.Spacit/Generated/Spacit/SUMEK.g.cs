@@ -745,6 +745,7 @@ public unsafe partial class SpacitMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SUMEK_scoped(int* handle, byte* binfnm, int binfnm_len, int* logfil, int* loglun)
     {
         // SUMEK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

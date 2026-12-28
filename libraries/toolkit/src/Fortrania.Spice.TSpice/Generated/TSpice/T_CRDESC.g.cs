@@ -151,6 +151,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CHKOUT(_text + 631744 /* "T_CRDESC" */, 8);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CRDESC_scoped(byte* type, int type_len, int* segno, int* body, double* start, double* stop, double* descr)
     {
         // T_CRDESC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

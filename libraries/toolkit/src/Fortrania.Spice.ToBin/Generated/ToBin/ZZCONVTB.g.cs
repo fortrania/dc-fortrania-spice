@@ -594,6 +594,7 @@ public unsafe partial class ToBinMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZCONVTB_scoped(byte* txtfil, int txtfil_len, byte* arch, int arch_len, byte* type, int type_len, byte* binfil, int binfil_len, int* number)
     {
         // ZZCONVTB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

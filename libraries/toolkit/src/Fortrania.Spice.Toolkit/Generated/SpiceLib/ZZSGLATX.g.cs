@@ -538,6 +538,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSGLATX_scoped(double* p1, double* p2, double* minlat, double* minp, double* maxlat, double* maxp)
     {
         // ZZSGLATX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

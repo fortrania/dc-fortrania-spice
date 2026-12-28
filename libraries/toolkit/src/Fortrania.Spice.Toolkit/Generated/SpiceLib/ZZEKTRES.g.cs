@@ -401,6 +401,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKTRES_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
         // ZZEKTRES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

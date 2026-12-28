@@ -1068,6 +1068,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZTANSLV_scoped(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
     {
         // ZZTANSLV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

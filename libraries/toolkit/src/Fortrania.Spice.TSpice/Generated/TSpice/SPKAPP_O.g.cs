@@ -1024,6 +1024,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPKAPP_O_scoped(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
         // SPKAPP_O called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

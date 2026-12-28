@@ -120,6 +120,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _FMTDP_scoped(double* dpval, byte* format, int format_len, byte* @string, int string_len)
     {
         // FMTDP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

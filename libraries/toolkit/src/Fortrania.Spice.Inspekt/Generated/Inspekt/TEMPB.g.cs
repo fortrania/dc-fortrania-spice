@@ -224,6 +224,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TEMPB_scoped(byte* action, int action_len, byte* line, int line_len)
     {
         // TEMPB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

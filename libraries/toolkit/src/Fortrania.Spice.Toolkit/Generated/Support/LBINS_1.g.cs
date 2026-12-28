@@ -307,6 +307,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LBINS_1_scoped(int* pos, byte* line, int line_len, int* ptrs, byte* buffer, int buffer_len)
     {
         // LBINS_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -180,6 +180,7 @@ public unsafe partial class TSpiceMain
         *value = _SpiceLib.DVNORM(state);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFQ_scoped(double* et, double* value)
     {
         // GFQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

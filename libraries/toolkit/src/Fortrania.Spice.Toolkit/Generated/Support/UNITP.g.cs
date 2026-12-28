@@ -550,6 +550,7 @@ public unsafe partial class Support
         return unitp != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _UNITP_scoped(byte* @string, int string_len)
     {
         // UNITP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

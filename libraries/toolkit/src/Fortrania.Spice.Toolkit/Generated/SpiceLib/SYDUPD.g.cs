@@ -396,6 +396,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SYDUPD_scoped(byte* name, int name_len, byte* copy, int copy_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
         // SYDUPD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

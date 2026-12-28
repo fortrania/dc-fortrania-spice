@@ -645,6 +645,7 @@ public unsafe partial class SpiceLib
         return pltvol;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _PLTVOL_scoped(int* nv, double* vrtces, int* np, int* plates)
     {
         // PLTVOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

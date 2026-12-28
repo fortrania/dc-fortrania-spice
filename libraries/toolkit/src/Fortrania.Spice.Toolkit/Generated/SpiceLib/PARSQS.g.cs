@@ -485,6 +485,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PARSQS_scoped(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
         // PARSQS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -295,6 +295,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZUTCPM_scoped(byte* @string, int string_len, int* start, double* hoff, double* moff, int* last, int* succes)
     {
         // ZZUTCPM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

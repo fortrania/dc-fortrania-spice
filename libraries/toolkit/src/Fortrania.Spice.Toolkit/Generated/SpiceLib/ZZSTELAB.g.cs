@@ -643,6 +643,7 @@ public unsafe partial class SpiceLib
         //
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSTELAB_scoped(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
         // ZZSTELAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1437,6 +1437,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPKCPO_scoped(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
         // SPKCPO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

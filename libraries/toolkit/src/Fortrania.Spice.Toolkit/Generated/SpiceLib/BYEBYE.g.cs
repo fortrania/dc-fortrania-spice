@@ -337,6 +337,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _BYEBYE_scoped(byte* status, int status_len)
     {
         // BYEBYE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

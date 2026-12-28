@@ -893,6 +893,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZXLATEI_scoped(int* inbff, byte* input, int input_len, int* space, int* output)
     {
         // ZZXLATEI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -412,6 +412,7 @@ public unsafe partial class SpiceLib
         return zzekrcmp != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZEKRCMP_scoped(int* op, int* ncols, int* han1, int* sgdsc1, int* cdlst1, int* row1, int* elts1, int* han2, int* sgdsc2, int* cdlst2, int* row2, int* elts2)
     {
         // ZZEKRCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

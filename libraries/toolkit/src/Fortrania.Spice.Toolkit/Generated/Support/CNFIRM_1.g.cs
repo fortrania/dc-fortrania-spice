@@ -247,6 +247,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CNFIRM_1_scoped(byte* prmpt, int prmpt_len, int* torf)
     {
         // CNFIRM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

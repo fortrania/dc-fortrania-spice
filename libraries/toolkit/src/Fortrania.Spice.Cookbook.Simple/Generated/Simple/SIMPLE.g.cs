@@ -405,6 +405,7 @@ public unsafe partial class SimpleMain
         _SpiceLib.BYEBYE(_text + 872 /* "SUCCESS" */, 7);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SIMPLE_scoped()
     {
         // SIMPLE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

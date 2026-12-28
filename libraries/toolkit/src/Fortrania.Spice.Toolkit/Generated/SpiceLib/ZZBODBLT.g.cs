@@ -917,6 +917,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZBODLST_scoped(byte* device, int device_len, byte* reqst, int reqst_len)
     {
         // ZZBODLST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

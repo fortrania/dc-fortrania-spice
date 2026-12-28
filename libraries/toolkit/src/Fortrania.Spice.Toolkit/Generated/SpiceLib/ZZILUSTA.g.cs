@@ -441,6 +441,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZILUSTA_scoped(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
         // ZZILUSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

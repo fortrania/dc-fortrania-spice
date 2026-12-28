@@ -769,6 +769,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPKCOV_scoped(byte* spkfnm, int spkfnm_len, int* idcode, double* cover)
     {
         // SPKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

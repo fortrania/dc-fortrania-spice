@@ -859,6 +859,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LXDFID_scoped(int* idspec)
     {
         // LXDFID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1195,6 +1196,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LXCSID_scoped(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
         // LXCSID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

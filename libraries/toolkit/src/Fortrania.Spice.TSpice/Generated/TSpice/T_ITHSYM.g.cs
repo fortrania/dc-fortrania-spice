@@ -122,6 +122,7 @@ public unsafe partial class TSpiceMain
         }
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ITHSYM_scoped(int* n, int* nmax, byte* name, int name_len)
     {
         // T_ITHSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -252,6 +252,7 @@ public unsafe partial class DskBriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ATTCMP_scoped(int* han1, int* dlads1, int* han2, int* dlads2, double* timtol, int* match, int* tmatch)
     {
         // ATTCMP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

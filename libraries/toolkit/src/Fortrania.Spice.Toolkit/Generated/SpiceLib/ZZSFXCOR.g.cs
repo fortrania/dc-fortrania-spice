@@ -1467,6 +1467,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSFXCOR_scoped(delegate*<object, double*, double*, double*, double*, double*, void> udnear, object udnear_target, delegate*<object, double*, void> udmaxr, object udmaxr_target, delegate*<object, double*, double*, double*, double*, int*, void> udrayx, object udrayx_target, int* trgcde, double* et, byte* abcorr, int abcorr_len, int* uselt, int* usecn, int* usestl, int* xmit, byte* fixref, int fixref_len, int* obscde, int* dfrcde, int* dclass, int* dcentr, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
         // ZZSFXCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

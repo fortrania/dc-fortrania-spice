@@ -321,6 +321,7 @@ public unsafe partial class VersionMain
         throw new FortranStopException(this, ProgramUnits.VERSION.Value, 0);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _VERSION_scoped()
     {
         // VERSION called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

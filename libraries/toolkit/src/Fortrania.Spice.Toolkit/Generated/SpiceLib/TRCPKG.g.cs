@@ -868,6 +868,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHKIN_scoped(byte* module, int module_len)
     {
         // CHKIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1295,6 +1296,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHKOUT_scoped(byte* module, int module_len)
     {
         // CHKOUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2182,6 +2184,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TRCNAM_scoped(int* index, byte* name, int name_len)
     {
         // TRCNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2589,6 +2592,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _QCKTRC_scoped(byte* trace, int trace_len)
     {
         // QCKTRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

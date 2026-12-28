@@ -103,6 +103,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NSPTV_scoped(int* id, int* compnt, byte* @string, int string_len, int* width)
     {
         // NSPTV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

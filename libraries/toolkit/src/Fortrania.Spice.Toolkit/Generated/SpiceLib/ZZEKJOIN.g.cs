@@ -655,6 +655,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKJOIN_scoped(int* jbase1, int* jbase2, int* njcnst, int* active, int* cpidx1, int* clidx1, int* elts1, int* ops, int* cpidx2, int* clidx2, int* elts2, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* jbase3, int* nrows)
     {
         // ZZEKJOIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

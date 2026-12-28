@@ -348,6 +348,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TSTFIL_scoped(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
         // TSTFIL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

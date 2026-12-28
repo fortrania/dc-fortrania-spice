@@ -241,6 +241,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ERRHAN_scoped(byte* marker, int marker_len, int* handle)
     {
         // ERRHAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

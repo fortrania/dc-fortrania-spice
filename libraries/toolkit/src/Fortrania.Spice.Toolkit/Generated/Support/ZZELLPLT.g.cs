@@ -502,6 +502,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZELLPLT_scoped(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
         // ZZELLPLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

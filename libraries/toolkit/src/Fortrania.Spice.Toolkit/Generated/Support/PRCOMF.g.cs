@@ -704,6 +704,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PRREAD_scoped(byte* delim, int delim_len, byte* command, int command_len)
     {
         // PRREAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

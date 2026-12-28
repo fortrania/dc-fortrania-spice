@@ -407,6 +407,7 @@ public unsafe partial class DskBriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CORTAB_scoped(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
         // CORTAB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

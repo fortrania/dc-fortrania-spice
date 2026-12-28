@@ -452,6 +452,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CPTFIL_scoped(byte* name, int name_len, int* arch, int* fdrec, byte* bffid, int bffid_len, byte* cni, int cni_len, byte* cfdrec, int cfdrec_len, byte* cnsum, int cnsum_len, int* addftp, int* brkftp, byte* newidw, int newidw_len)
     {
         // T_CPTFIL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

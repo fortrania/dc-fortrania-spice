@@ -271,6 +271,7 @@ public unsafe partial class SpiceLib
         *found = 1;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZRYXSPH_scoped(double* vertex, double* udir, double* r, double* xpt, int* found)
     {
         // ZZRYXSPH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

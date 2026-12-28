@@ -380,6 +380,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _QMINI_scoped(double* init, double* final, double* frac, double* qintrp)
     {
         // QMINI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

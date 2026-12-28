@@ -636,6 +636,7 @@ public unsafe partial class TestUtil
         //
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ZZSTLABN_scoped(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
         // T_ZZSTLABN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

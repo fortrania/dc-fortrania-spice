@@ -554,6 +554,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _UTC2ET_scoped(byte* utcstr, int utcstr_len, double* et)
     {
         // UTC2ET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
