@@ -2,7 +2,8 @@
 # host: started by hand, for what is asked for. The pipelines run the quick
 # set themselves, as a test of the tools' solution; this is for every
 # family, the slow ones among them, for the other places procedures may
-# keep their local buffers in, and for a family's times.
+# keep their local buffers in, for a family's times, and for the times of
+# two translations against each other.
 # tools/translation/README.md, "Run the test families", has the runner.
 name: Test families
 
@@ -28,6 +29,20 @@ on:
           - arena
           - stack
         default: balanced
+      # A commit to time this one against: both are built in the one job
+      # and run in turn, since two runs on the host are on two machines
+      # and say nothing of each other. Left empty, the families are run
+      # once, as many at once as the machine has processors. The ref the
+      # workflow is started from, given here, says how far two runs of
+      # one build differ.
+      base:
+        description: A branch, tag or commit to time this one against; empty for a plain run
+        type: string
+        default: ''
+      rounds:
+        description: Rounds each of the two runs, when timing against a base
+        type: string
+        default: '5'
 
 permissions:
   contents: read
@@ -40,6 +55,7 @@ env:
 jobs:
   run:
     name: Translated families
+    if: inputs.base == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -92,3 +108,74 @@ jobs:
           path: |
             families.txt
             times.tsv
+
+  # The translation as it is at the ref the workflow is started from,
+  # the head, against the one at another commit, the base. Each family
+  # is run alone, one after another, so that its time is its own.
+  compare:
+    name: Two translations, timed in turn
+    if: inputs.base != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.base }}
+          path: base
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      # TEMPORARY: the packages this repository builds against are ci
+      # versions on two registries, which the action writes the two files
+      # for; TODO.md has the entry. The base reads the same registries,
+      # through a copy of the two files: its own folder has every file a
+      # build looks upwards for, so nothing of the head's reaches it.
+      - uses: ./.github/actions/read-registry
+      - name: Give the base the two files
+        run: cp nuget.local.config Build.local.props base/
+      - name: Build the head
+        # TEMPORARY, with the step above: a token that only reads packages,
+        # the organization's secret, under the name the file reads.
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: |
+          dotnet restore "$PROGRAM" --locked-mode
+          dotnet build "$PROGRAM" -c Release --no-restore -v:q
+      - name: Build the base
+        working-directory: base
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: |
+          dotnet restore "$PROGRAM" --locked-mode
+          dotnet build "$PROGRAM" -c Release --no-restore -v:q
+      # The head's script times both, whatever the base has of it.
+      - name: Run the two in turn
+        env:
+          SET: ${{ inputs.set }}
+          LOCAL_BUFFERS: ${{ inputs.local-buffers }}
+          ROUNDS: ${{ inputs.rounds }}
+        run: |
+          arguments="--jobs 1 --local-buffers $LOCAL_BUFFERS"
+          [ "$SET" = all ] || arguments="--quick $arguments"
+          runner=bin/Release/net10.0/Fortrania.Spice.TestRunner.dll
+          sh "$PROGRAM/compare-times.sh" "base/$PROGRAM/$runner" "$PROGRAM/$runner" "$ROUNDS" compared $arguments
+      - name: Put what they found on the run's page
+        if: always()
+        env:
+          BASE: ${{ inputs.base }}
+          SET: ${{ inputs.set }}
+          LOCAL_BUFFERS: ${{ inputs.local-buffers }}
+        run: |
+          {
+            echo '## Two translations, timed in turn'
+            echo
+            echo "The head is $GITHUB_SHA, and the base $(git -C base rev-parse HEAD), given as \`$BASE\`: the $SET set, local buffers $LOCAL_BUFFERS, each family alone, on $(grep -m 1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')."
+            echo
+            cat compared/compared.md 2> /dev/null
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: compared
+          path: compared
