@@ -58,8 +58,9 @@ in `libraries/toolkit`. Its quick set is a test of this solution,
 what was just built; on a developer's machine it is skipped unless
 `SPICE_TEST_FAMILIES` is set, since it takes minutes there. What is run
 only where asked for is `.github/workflows/families.yml`, started by hand
-on the host: all 400 families, and either set with the local buffers all
-in the arena or all on the stack. From the repository root:
+on the host: all 400 families, either set with the local buffers all in
+the arena or all on the stack, and two translations timed against each
+other, below. From the repository root:
 
     dotnet run -c Release --project tools/translation/src/Fortrania.Spice.TestRunner -- --quick
 
@@ -87,6 +88,26 @@ The exit code is 0 when every family passed, 1 when one failed, and 2 for
 a command line it cannot read or a family it does not know. The
 toolkit's own program, built from `Fortrania.Spice.TSpice` and run on
 disk, stays the full check.
+
+**Two translations are timed against each other in one job, in turn.**
+`compare-times.sh`, beside the runner, is given two builds of it, a
+count of rounds and a folder to work in, and then the runner's
+arguments:
+
+    sh tools/translation/src/Fortrania.Spice.TestRunner/compare-times.sh <base's dll> <head's dll> 5 <work folder> --quick --jobs 1
+
+- **The two run in turn, and the order is turned each round**, so that
+  what the machine does meanwhile falls on both.
+- **It prints each build's sum of every family's fastest round and of
+  its middle one**, the ratio, and the ten families that differ most;
+  the folder keeps every round's times and `compared.tsv`, a line a
+  family.
+- **On the host, the workflow's `base` is the commit to time against**:
+  it builds that commit beside the one the workflow is started from and
+  runs the script, each family alone. Two plain runs there are on two
+  machines, and were seen to differ by half with nothing changed.
+- **The same build given twice says how far two runs of one build
+  differ**, which is what a difference between two is read against.
 
 ## Compare with the reference compiler's build
 
