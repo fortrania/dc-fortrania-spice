@@ -408,6 +408,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _M2GETD_scoped(byte* name, int name_len, byte* @string, int string_len, int* found, double* dp)
     {
         // M2GETD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

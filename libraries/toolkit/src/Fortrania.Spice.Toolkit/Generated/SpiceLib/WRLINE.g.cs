@@ -744,6 +744,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _WRLINE_scoped(byte* device, int device_len, byte* line, int line_len)
     {
         // WRLINE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -988,6 +989,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CLLINE_scoped(byte* device, int device_len)
     {
         // CLLINE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -350,6 +350,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _REPLWD_scoped(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
         // REPLWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

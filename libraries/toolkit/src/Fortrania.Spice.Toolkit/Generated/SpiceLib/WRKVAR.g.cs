@@ -326,6 +326,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _WRKVAR_scoped(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
         // WRKVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -234,6 +234,7 @@ public unsafe partial class SpiceLib
         _VCRSS_core(edge1, edge2, normal);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PLTNRM_scoped(double* v1, double* v2, double* v3, double* normal)
     {
         // PLTNRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -582,6 +582,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEDTMPT_scoped(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
         // ZZEDTMPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

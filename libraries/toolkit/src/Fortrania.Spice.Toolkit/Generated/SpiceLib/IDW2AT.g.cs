@@ -476,6 +476,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _IDW2AT_scoped(byte* idword, int idword_len, byte* arch, int arch_len, byte* type, int type_len)
     {
         // IDW2AT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

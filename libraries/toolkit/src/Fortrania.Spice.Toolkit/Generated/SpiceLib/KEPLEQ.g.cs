@@ -289,6 +289,7 @@ public unsafe partial class SpiceLib
         return kepleq;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _KEPLEQ_scoped(double* ml, double* h, double* k)
     {
         // KEPLEQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -426,6 +426,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DUCRSS_scoped(double* s1, double* s2, double* sout)
     {
         // DUCRSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -260,6 +260,7 @@ public unsafe partial class SpiceLib
         return zzekesiz;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private int _ZZEKESIZ_scoped(int* handle, int* segdsc, int* coldsc, int* recptr)
     {
         // ZZEKESIZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

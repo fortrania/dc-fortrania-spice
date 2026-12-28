@@ -617,6 +617,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_WRTPLT_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
         // T_WRTPLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -949,6 +950,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_WRTPLZ_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
         // T_WRTPLZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1337,6 +1339,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ELDSK2_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
         // T_ELDSK2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1709,6 +1712,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ELDS2Z_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
         // T_ELDS2Z called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2022,6 +2026,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_SMLDSK_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         // T_SMLDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2341,6 +2346,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CG_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         // T_CG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2997,6 +3003,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_SECDS2_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
     {
         // T_SECDS2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -3435,6 +3442,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_TORUS_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
         // T_TORUS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -304,6 +304,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NEWFIL_1_scoped(byte* pattrn, int pattrn_len, byte* file, int file_len)
     {
         // NEWFIL_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

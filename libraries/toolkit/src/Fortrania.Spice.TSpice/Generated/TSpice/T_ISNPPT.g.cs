@@ -146,6 +146,7 @@ public unsafe partial class TSpiceMain
         return t_isnppt != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _T_ISNPPT_scoped(double* v, double* a, double* b, double* c, double* x, double* alt, double* atol, double* stol, int* ok)
     {
         // T_ISNPPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

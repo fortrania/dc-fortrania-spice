@@ -254,6 +254,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SYPTRC_scoped(byte* name, int name_len, byte* symnam, int symnam_len, int* symptr, byte* symval, int symval_len, int* ptr, int* n, int* found)
     {
         // SYPTRC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

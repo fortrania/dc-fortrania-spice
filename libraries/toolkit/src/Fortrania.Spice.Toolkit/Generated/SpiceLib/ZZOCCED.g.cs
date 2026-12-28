@@ -1535,6 +1535,7 @@ public unsafe partial class SpiceLib
         return zzocced;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private int _ZZOCCED_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
         // ZZOCCED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

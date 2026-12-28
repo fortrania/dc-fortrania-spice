@@ -628,6 +628,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_SUBSOL_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
         // T_SUBSOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

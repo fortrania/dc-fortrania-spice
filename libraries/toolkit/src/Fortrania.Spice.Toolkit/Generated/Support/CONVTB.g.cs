@@ -686,6 +686,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CONVTB_scoped(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
     {
         // CONVTB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

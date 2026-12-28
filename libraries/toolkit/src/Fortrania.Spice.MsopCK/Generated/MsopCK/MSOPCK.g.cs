@@ -3767,6 +3767,7 @@ public unsafe partial class MsopCKMain
         *chkto = chkto_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MSOPCK_scoped()
     {
         // MSOPCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

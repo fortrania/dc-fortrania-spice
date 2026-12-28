@@ -887,6 +887,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CMLARG_scoped(byte* cmdfil, int cmdfil_len, byte* inpfn, int inpfn_len, byte* outfn, int outfn_len, int* appflg)
     {
         // CMLARG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

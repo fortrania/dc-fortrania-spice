@@ -198,6 +198,7 @@ public unsafe partial class BriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _RNDEM_scoped(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
         // RNDEM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

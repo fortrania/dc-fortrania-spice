@@ -462,6 +462,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _BODMAT_scoped(int* body, double* et, double* tipm)
     {
         // BODMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

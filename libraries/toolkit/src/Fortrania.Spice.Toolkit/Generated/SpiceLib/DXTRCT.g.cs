@@ -441,6 +441,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DXTRCT_scoped(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
         // DXTRCT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

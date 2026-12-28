@@ -215,6 +215,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _FMTTIM_scoped(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
         // FMTTIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

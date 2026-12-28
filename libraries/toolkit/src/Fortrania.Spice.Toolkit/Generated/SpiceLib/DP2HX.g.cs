@@ -745,6 +745,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DP2HX_scoped(double* number, byte* hxstr, int hxstr_len, int* hxssiz)
     {
         // DP2HX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

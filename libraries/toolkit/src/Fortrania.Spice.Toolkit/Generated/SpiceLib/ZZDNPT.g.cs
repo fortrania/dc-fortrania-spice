@@ -509,6 +509,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDNPT_scoped(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
         // ZZDNPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -960,6 +960,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZASRYEL_scoped(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
     {
         // ZZASRYEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

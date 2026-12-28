@@ -808,6 +808,7 @@ public unsafe partial class SpiceLib
         return unitim;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _UNITIM_scoped(double* epoch, byte* insys, int insys_len, byte* outsys, int outsys_len)
     {
         // UNITIM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -287,6 +287,7 @@ public unsafe partial class SpacitMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPALOG_scoped(byte* versn, int versn_len, int* logfil, int* loglun)
     {
         // SPALOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

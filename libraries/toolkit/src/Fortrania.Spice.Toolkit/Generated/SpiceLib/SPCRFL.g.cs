@@ -479,6 +479,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPCRFL_scoped(int* handle, byte* line, int line_len, int* eoc)
     {
         // SPCRFL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1093,6 +1094,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPCRNL_scoped(byte* line, int line_len, int* eoc)
     {
         // SPCRNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

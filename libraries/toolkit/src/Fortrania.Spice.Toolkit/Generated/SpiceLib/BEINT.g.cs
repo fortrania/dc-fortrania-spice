@@ -283,6 +283,7 @@ public unsafe partial class SpiceLib
         return beint != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _BEINT_scoped(byte* @string, int string_len)
     {
         // BEINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

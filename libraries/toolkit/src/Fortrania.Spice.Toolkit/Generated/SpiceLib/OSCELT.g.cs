@@ -1015,6 +1015,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _OSCELT_scoped(double* state, double* et, double* mu, double* elts)
     {
         // OSCELT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

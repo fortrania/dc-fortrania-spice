@@ -592,6 +592,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSBFXR_scoped(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
         // ZZSBFXR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

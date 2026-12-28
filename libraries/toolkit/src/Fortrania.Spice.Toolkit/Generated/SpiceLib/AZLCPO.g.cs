@@ -1087,6 +1087,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _AZLCPO_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, int* azccw, int* elplsz, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* azlsta, double* lt)
     {
         // AZLCPO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

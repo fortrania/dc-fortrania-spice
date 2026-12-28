@@ -469,6 +469,7 @@ public unsafe partial class SpiceLib
         return zzddhmnm;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _ZZDDHMNM_scoped(int* unit)
     {
         // ZZDDHMNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1089,6 +1089,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPRSMET_scoped(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
         // ZZPRSMET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

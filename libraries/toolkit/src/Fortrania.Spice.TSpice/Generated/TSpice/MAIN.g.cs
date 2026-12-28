@@ -564,6 +564,7 @@ public unsafe partial class TSpiceMain
         }
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MAIN_scoped()
     {
         // MAIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

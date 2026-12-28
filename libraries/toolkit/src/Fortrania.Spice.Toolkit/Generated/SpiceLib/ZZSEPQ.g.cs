@@ -410,6 +410,7 @@ public unsafe partial class SpiceLib
         return zzsepq;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _ZZSEPQ_scoped(double* et, int* bod1, int* bod2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len)
     {
         // ZZSEPQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

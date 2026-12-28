@@ -343,6 +343,7 @@ public unsafe partial class InspektMain
         _SpiceLib.BYEBYE(_text + 4192 /* "SUCCESS" */, 7);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _INSPEKT_windows_scoped()
     {
         // _INSPEKT_windows called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

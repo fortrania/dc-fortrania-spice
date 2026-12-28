@@ -555,6 +555,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_XLTFWI_scoped(int* input, int* numint, int* outbff, byte* output, int output_len)
     {
         // T_XLTFWI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1024,6 +1024,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _XF2EUL_scoped(double* xform, int* axisa, int* axisb, int* axisc, double* eulang, int* unique)
     {
         // XF2EUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1664,6 +1665,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EUL2XF_scoped(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
     {
         // EUL2XF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

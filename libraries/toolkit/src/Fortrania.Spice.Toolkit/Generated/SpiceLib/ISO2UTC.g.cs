@@ -434,6 +434,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ISO2UTC_scoped(byte* tstrng, int tstrng_len, byte* utcstr, int utcstr_len, byte* error, int error_len)
     {
         // ISO2UTC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

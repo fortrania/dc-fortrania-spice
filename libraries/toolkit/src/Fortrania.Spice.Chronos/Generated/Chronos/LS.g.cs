@@ -404,6 +404,7 @@ public unsafe partial class ChronosMain
         return ls;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _LS_scoped(int* body, double* et, byte* corr, int corr_len)
     {
         // LS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -952,6 +952,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFSOLVX_scoped(void* udfuns, object udfuns_target, delegate*<object, void*, object, double*, int*, void> udfunb, object udfunb_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
         // ZZGFSOLVX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

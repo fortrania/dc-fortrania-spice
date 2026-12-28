@@ -465,6 +465,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZBODKER_scoped(byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals, int* extker, int* bnmlst, int* bnmpol, byte* bnmnms, int bnmnms_len, int* bnmidx, int* bidlst, int* bidpol, int* bidids, int* bididx)
     {
         // ZZBODKER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

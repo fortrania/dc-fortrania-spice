@@ -285,6 +285,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _F_SPKAPO_scoped(int* ok)
     {
         // F_SPKAPO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

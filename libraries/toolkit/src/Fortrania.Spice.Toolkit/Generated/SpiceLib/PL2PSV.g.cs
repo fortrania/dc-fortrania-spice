@@ -328,6 +328,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PL2PSV_scoped(double* plane, double* point, double* span1, double* span2)
     {
         // PL2PSV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -2814,6 +2814,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZT_PCK08_scoped(byte* namepc, int namepc_len)
     {
         // ZZT_PCK08 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

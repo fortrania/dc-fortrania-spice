@@ -1273,6 +1273,7 @@ public unsafe partial class ChronosMain
         _SpiceLib.BYEBYE(_text + 3808 /* "SUCCESS" */, 7);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHRONOS_scoped()
     {
         // CHRONOS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

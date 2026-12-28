@@ -397,6 +397,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _REPSUB_scoped(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
         // REPSUB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

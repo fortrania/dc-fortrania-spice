@@ -270,6 +270,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKWPAI_scoped(int* handle, int* segdsc, int* nvals, int* ivals, int* p, int* @base)
     {
         // ZZEKWPAI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

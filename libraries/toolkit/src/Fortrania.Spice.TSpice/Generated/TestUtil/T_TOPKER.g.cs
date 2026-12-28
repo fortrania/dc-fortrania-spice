@@ -716,6 +716,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_TOPKER_scoped(byte* fk, int fk_len, byte* spk, int spk_len, byte* target, int target_len, byte* trgref, int trgref_len, int* nsites, int* sitids, byte* sitnms, int sitnms_len, double* sitpos, byte* sitfnm, int sitfnm_len, int* sitfid, double* first, double* last, int* axes, double* angles)
     {
         // T_TOPKER called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

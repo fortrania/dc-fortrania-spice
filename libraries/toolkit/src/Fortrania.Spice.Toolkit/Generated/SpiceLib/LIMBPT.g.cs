@@ -4017,6 +4017,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LIMBPT_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, double* refvec, double* rolstp, int* ncuts, double* schstp, double* soltol, int* maxn, int* npts, double* points, double* epochs, double* tangts)
     {
         // LIMBPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

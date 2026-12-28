@@ -785,6 +785,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCPRX_scoped(double* state, byte* corsys, int corsys_len, double* re, double* f, int* sense, int* cdsign)
     {
         // ZZGFCPRX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

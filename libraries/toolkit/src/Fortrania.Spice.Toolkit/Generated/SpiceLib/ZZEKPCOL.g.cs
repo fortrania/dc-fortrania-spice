@@ -558,6 +558,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKPCOL_scoped(byte* qcol, int qcol_len, int* eqryi, byte* eqryc, int eqryc_len, byte* table, int table_len, byte* alias, int alias_len, int* tabidx, byte* column, int column_len, int* colidx, int* error, byte* errmsg, int errmsg_len)
     {
         // ZZEKPCOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

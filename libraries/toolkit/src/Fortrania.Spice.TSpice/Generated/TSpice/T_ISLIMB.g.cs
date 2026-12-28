@@ -167,6 +167,7 @@ public unsafe partial class TSpiceMain
         return t_islimb != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _T_ISLIMB_scoped(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
     {
         // T_ISLIMB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

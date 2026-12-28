@@ -527,6 +527,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SWAPAC_scoped(int* n, int* locn, int* m, int* locm, byte* array, int array_len)
     {
         // SWAPAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

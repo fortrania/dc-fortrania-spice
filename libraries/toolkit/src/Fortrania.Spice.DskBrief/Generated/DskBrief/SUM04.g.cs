@@ -738,6 +738,7 @@ public unsafe partial class DskBriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SUM04_scoped(int* handle, int* dladsc, int* nsig)
     {
         // SUM04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

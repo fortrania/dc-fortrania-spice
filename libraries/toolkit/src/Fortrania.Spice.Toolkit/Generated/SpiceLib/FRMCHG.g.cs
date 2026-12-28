@@ -809,6 +809,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _FRMCHG_scoped(int* frame1, int* frame2, double* et, double* xform)
     {
         // FRMCHG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

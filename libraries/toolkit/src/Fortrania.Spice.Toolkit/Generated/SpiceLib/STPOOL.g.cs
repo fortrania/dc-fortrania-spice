@@ -525,6 +525,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _STPOOL_scoped(byte* item, int item_len, int* nth, byte* contin, int contin_len, byte* nthstr, int nthstr_len, int* size, int* found)
     {
         // STPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

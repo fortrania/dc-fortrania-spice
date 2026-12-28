@@ -822,6 +822,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GETELM_scoped(int* frstyr, byte* lines, int lines_len, double* epoch, double* elems)
     {
         // GETELM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -165,6 +165,7 @@ public unsafe partial class TSpiceMain
         return t_ispxed != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _T_ISPXED_scoped(double* ellips, double* a, double* b, double* c, double* plane, int* ok)
     {
         // T_ISPXED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

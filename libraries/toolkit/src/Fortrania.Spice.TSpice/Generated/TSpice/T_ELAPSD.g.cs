@@ -246,6 +246,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ELAPSD_scoped(int* report, byte* title, int title_len, byte* kind, int kind_len)
     {
         // T_ELAPSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -529,6 +529,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TIPBOD_scoped(byte* @ref, int ref_len, int* body, double* et, double* tipm)
     {
         // TIPBOD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -547,6 +547,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ERRACT_scoped(byte* op, int op_len, byte* action, int action_len)
     {
         // ERRACT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

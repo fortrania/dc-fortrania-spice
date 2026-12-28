@@ -284,6 +284,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _STCL01_scoped(byte* catfnm, int catfnm_len, byte* tabnam, int tabnam_len, int* handle)
     {
         // STCL01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

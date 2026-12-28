@@ -417,6 +417,7 @@ public unsafe partial class MsopCKMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LINROT_M_scoped(double* init, double* final, double* frac, double* r, double* scldav)
     {
         // LINROT_M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

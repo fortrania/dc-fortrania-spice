@@ -449,6 +449,7 @@ public unsafe partial class SpiceLib
         return zzwind;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private int _ZZWIND_scoped(double* plane, int* n, double* vertcs, double* point)
     {
         // ZZWIND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

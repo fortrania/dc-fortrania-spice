@@ -318,6 +318,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPKS20_scoped(int* handle, int* baddr, int* eaddr, double* begin, double* end)
     {
         // SPKS20 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

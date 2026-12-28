@@ -263,6 +263,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CHUNK_scoped(byte* buffer, int buffer_len, int* first, int* last)
     {
         // CHUNK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

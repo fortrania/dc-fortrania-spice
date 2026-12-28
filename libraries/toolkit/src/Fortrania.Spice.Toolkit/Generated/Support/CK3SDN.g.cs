@@ -757,6 +757,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CK3SDN_scoped(double* sdntol, int* avflag, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts, double* dparr, int* intarr)
     {
         // CK3SDN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -378,6 +378,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EKUCEI_scoped(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, int* ivals, int* isnull)
     {
         // EKUCEI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

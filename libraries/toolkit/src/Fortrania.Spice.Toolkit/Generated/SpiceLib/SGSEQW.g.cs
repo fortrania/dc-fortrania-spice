@@ -1899,6 +1899,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SGBWFS_scoped(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
         // SGBWFS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2477,6 +2478,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SGBWVS_scoped(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
         // SGBWVS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -4518,6 +4520,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SGWES_scoped(int* handle)
     {
         // SGWES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -271,6 +271,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _RDSTMN_scoped(byte* prmpt, int prmpt_len, byte* delim, int delim_len, byte* stmt, int stmt_len)
     {
         // RDSTMN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

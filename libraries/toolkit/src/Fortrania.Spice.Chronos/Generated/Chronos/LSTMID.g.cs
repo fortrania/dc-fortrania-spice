@@ -404,6 +404,7 @@ public unsafe partial class ChronosMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LSTMID_scoped(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
         // LSTMID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1282,6 +1282,7 @@ public unsafe partial class SpkDiffMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _STDIFF_scoped(double* sta, double* stb, double* cmpwin, int* nitr, double* times, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, int* sample, int* sigdig)
     {
         // STDIFF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

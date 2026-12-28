@@ -1364,6 +1364,7 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_SUCCESS(ok);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _F_ZZSFXCOR_scoped(int* ok)
     {
         // F_ZZSFXCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

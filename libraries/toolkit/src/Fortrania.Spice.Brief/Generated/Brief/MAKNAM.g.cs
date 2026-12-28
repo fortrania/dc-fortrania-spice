@@ -252,6 +252,7 @@ public unsafe partial class BriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MAKNAM_scoped(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
         // MAKNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

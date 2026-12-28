@@ -1675,6 +1675,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SCAN_scoped(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
     {
         // SCAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

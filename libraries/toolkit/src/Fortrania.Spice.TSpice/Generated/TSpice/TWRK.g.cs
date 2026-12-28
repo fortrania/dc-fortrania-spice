@@ -214,6 +214,7 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZGFDSPS(Arg(&_i1, 1), _text + 1072 /* " " */, 1, _text + 1832 /* "A" */, 1, Arg(&_i2, 1));
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TWRK_scoped()
     {
         // TWRK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

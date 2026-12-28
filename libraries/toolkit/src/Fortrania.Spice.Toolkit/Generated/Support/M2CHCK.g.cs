@@ -321,6 +321,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _M2CHCK_scoped(byte* statmn, int statmn_len, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len, byte* error, int error_len)
     {
         // M2CHCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

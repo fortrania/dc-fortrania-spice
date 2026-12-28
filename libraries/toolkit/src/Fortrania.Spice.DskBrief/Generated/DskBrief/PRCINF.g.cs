@@ -414,6 +414,7 @@ public unsafe partial class DskBriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PRCINF_scoped(byte* inftyp, int inftyp_len)
     {
         // PRCINF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

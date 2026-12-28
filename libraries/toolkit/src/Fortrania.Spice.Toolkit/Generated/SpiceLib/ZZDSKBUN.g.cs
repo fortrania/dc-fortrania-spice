@@ -771,6 +771,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDSKBUN_scoped(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* point, double* normal)
     {
         // ZZDSKBUN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

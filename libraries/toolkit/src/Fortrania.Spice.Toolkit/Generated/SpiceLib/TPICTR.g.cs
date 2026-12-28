@@ -337,6 +337,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TPICTR_scoped(byte* sample, int sample_len, byte* pictur, int pictur_len, int* ok, byte* errmsg, int errmsg_len)
     {
         // TPICTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -273,6 +273,7 @@ public unsafe partial class SpacitMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PCKGSS_scoped(byte* segid, int segid_len, int* segbod, int* segfrm, int* segtyp, double* segbtm, double* segetm, int* segbad, int* segead)
     {
         // PCKGSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

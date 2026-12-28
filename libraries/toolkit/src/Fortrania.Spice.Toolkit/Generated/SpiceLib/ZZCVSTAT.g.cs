@@ -438,6 +438,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZCVXSTA_scoped(double* et, byte* @ref, int ref_len, int* center, double* state)
     {
         // ZZCVXSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

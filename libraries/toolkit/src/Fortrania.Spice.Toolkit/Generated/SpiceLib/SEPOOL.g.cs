@@ -510,6 +510,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SEPOOL_scoped(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
     {
         // SEPOOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

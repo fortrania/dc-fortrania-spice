@@ -223,6 +223,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_GENC06_scoped(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
     {
         // T_GENC06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

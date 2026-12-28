@@ -328,6 +328,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PCKPDS_scoped(int* body, byte* frame, int frame_len, int* type, double* first, double* last, double* descr)
     {
         // PCKPDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

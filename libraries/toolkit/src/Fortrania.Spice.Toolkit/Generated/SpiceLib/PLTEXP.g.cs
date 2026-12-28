@@ -329,6 +329,7 @@ public unsafe partial class SpiceLib
         overts[8] = (s * iverts[8]) - sclctr[2];
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PLTEXP_scoped(double* iverts, double* delta, double* overts)
     {
         // PLTEXP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

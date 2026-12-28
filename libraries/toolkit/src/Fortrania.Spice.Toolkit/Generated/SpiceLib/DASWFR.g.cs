@@ -464,6 +464,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DASWFR_scoped(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
         // DASWFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -418,6 +418,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_ZZCKCV06_scoped(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
         // T_ZZCKCV06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

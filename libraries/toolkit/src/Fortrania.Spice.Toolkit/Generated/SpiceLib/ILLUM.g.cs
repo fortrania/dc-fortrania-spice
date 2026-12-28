@@ -919,6 +919,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ILLUM_scoped(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
         // ILLUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

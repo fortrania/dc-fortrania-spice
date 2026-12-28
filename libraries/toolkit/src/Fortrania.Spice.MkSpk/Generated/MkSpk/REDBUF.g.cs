@@ -433,6 +433,7 @@ public unsafe partial class MkSpkMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _REDBUF_scoped(int* inpunt, byte* endlin, int endlin_len, int* nlnrec, int* epocfl, byte* buffer, int buffer_len, int* lstbuf, byte* bufaux, int bufaux_len, int* eof)
     {
         // REDBUF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

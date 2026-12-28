@@ -356,6 +356,7 @@ public unsafe partial class SpiceLib
         return zzsclk != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZSCLK_scoped(int* ckid, int* sclkid)
     {
         // ZZSCLK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

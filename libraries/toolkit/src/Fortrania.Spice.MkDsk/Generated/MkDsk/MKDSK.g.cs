@@ -242,6 +242,7 @@ public unsafe partial class MkDskMain
         _SpiceLib.BYEBYE(_text + 688 /* "SUCCESS" */, 7);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MKDSK_scoped()
     {
         // MKDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

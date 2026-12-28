@@ -518,6 +518,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PARCML_scoped(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
         // PARCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

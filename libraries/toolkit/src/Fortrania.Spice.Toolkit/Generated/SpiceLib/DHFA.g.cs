@@ -455,6 +455,7 @@ public unsafe partial class SpiceLib
         return dhfa;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _DHFA_scoped(double* state, double* bodyr)
     {
         // DHFA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

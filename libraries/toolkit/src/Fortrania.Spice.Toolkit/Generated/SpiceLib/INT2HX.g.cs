@@ -419,6 +419,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _INT2HX_scoped(int* number, byte* @string, int string_len, int* length)
     {
         // INT2HX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

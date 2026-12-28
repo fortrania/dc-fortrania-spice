@@ -205,6 +205,7 @@ public unsafe partial class InspektMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NSPINT_scoped(byte* versn, int versn_len)
     {
         // NSPINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

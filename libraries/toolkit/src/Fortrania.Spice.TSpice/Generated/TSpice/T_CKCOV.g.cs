@@ -950,6 +950,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_CKCOV_scoped(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
         // T_CKCOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

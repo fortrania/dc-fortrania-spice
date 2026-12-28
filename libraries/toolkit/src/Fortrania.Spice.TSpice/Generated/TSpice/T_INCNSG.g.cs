@@ -757,6 +757,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_INCNSG_scoped(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
         // T_INCNSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -2414,6 +2414,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFEVNT_scoped(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
         // GFEVNT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

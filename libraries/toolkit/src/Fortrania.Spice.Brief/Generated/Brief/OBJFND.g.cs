@@ -131,6 +131,7 @@ public unsafe partial class BriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _OBJFND_scoped(int* @object, int* start, int* objlis, int* obj, int* found)
     {
         // OBJFND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -756,6 +756,7 @@ public unsafe partial class SpiceLib
         return phaseq;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private double _PHASEQ_scoped(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
         // PHASEQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

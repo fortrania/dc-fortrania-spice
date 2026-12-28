@@ -424,6 +424,7 @@ public unsafe partial class DskBriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DSKB04_scoped(int* handle, int* dladsc, int* mxitpd, int* mxxd, int* mxnvd, int* nr, int* nc, double* co1psz, double* co2psz, double* cent1, double* cent2, int* nullok, double* nulval, double* itpdsc, double* xdsc, double* nvdsc)
     {
         // DSKB04 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

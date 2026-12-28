@@ -186,6 +186,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DSPVRS_scoped(byte* pname, int pname_len, byte* vrsn, int vrsn_len)
     {
         // DSPVRS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

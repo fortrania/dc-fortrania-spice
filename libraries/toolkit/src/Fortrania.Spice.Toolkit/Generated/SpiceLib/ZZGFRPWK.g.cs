@@ -579,6 +579,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFTSWK_scoped(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
         // ZZGFTSWK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -827,6 +828,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFWKIN_scoped(double* incr)
     {
         // ZZGFWKIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -3108,6 +3108,7 @@ public unsafe partial class ChronosMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CRONOS_scoped(byte* cmdlin, int cmdlin_len, int* ntimes, byte* inptim, int inptim_len, byte* outtim, int outtim_len)
     {
         // CRONOS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

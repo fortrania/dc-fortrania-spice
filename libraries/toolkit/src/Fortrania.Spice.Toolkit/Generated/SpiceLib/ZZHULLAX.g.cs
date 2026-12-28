@@ -840,6 +840,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZHULLAX_scoped(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
         // ZZHULLAX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

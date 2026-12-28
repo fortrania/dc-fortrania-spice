@@ -734,6 +734,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EKPSEL_scoped(byte* query, int query_len, int* n, int* xbegs, int* xends, byte* xtypes, int xtypes_len, byte* xclass, int xclass_len, byte* tabs, int tabs_len, byte* cols, int cols_len, int* error, byte* errmsg, int errmsg_len)
     {
         // EKPSEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

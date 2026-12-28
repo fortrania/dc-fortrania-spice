@@ -314,6 +314,7 @@ public unsafe partial class TictocMain
         *i = i_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TICTOC_scoped()
     {
         // TICTOC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

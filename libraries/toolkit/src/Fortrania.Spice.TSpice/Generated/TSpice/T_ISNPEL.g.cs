@@ -216,6 +216,7 @@ public unsafe partial class TSpiceMain
         return t_isnpel != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _T_ISNPEL_scoped(double* viewpt, double* ellips, double* pnear, double* d, int* ok)
     {
         // T_ISNPEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

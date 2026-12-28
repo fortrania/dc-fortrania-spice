@@ -388,6 +388,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DAFPS_scoped(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
         // DAFPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -749,6 +750,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DAFUS_scoped(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
         // DAFUS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

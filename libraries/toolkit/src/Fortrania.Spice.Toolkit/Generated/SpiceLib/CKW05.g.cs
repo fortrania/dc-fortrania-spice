@@ -1128,6 +1128,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CKW05_scoped(int* handle, int* subtyp, int* degree, double* begtim, double* endtim, int* inst, byte* @ref, int ref_len, int* avflag, byte* segid, int segid_len, int* n, double* sclkdp, double* packts, double* rate, int* nints, double* starts)
     {
         // CKW05 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

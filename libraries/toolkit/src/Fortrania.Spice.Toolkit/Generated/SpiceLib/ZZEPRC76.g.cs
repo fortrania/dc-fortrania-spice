@@ -287,6 +287,7 @@ public unsafe partial class SpiceLib
         _EUL2XF_core(eulang, Arg(&_i1, 3), Arg(&_i2, 2), Arg(&_i3, 3), precxf);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEPRC76_scoped(double* et, double* precxf)
     {
         // ZZEPRC76 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

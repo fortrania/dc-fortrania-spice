@@ -506,6 +506,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDAFGFR_scoped(int* handle, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* found)
     {
         // ZZDAFGFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

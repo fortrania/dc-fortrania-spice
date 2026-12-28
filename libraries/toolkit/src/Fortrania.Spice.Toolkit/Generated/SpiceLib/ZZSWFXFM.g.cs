@@ -939,6 +939,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSWFXFM_scoped(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
     {
         // ZZSWFXFM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1324,6 +1324,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFOCIN_scoped(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
         // ZZGFOCIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2059,6 +2060,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFOCST_scoped(double* time, int* ocstat)
     {
         // ZZGFOCST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

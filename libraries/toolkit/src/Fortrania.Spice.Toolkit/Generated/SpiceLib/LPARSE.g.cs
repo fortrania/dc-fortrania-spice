@@ -551,6 +551,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _LPARSE_scoped(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
     {
         // LPARSE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

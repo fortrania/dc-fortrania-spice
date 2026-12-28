@@ -438,6 +438,7 @@ public unsafe partial class SpacitMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SPARDC_scoped(int* logfil, int* loglun)
     {
         // SPARDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

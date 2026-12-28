@@ -770,6 +770,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ET2LST_scoped(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
         // ET2LST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

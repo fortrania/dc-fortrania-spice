@@ -955,6 +955,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CKGP_O_scoped(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
         // CKGP_O called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1410,6 +1410,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _GFOCCE_scoped(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* tol, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, double* cnfine, double* result)
     {
         // GFOCCE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

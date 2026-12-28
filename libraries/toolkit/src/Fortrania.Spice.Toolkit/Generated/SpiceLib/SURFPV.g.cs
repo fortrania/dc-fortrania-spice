@@ -739,6 +739,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SURFPV_scoped(double* stvrtx, double* stdir, double* a, double* b, double* c, double* stx, int* found)
     {
         // SURFPV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

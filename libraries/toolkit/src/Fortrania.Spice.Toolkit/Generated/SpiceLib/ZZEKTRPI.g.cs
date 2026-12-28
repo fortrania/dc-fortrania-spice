@@ -473,6 +473,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKTRPI_scoped(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
         // ZZEKTRPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

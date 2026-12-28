@@ -477,6 +477,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPLATFM_base_scoped(byte* key, int key_len, byte* value, int value_len)
     {
         // _ZZPLATFM_base called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

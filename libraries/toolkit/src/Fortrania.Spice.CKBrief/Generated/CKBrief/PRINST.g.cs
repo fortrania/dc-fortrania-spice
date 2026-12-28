@@ -485,6 +485,7 @@ public unsafe partial class CKBriefMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PRINST_scoped(int* id, double* tbegin, double* tend, int* avflag, int* frame, byte* tout, int tout_len, int* fdsp, int* tdsp, int* gdsp, int* ndsp)
     {
         // PRINST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -2716,6 +2716,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDSKSNS_scoped(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
         // ZZDSKSNS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

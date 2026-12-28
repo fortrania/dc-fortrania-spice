@@ -398,6 +398,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _REORDC_scoped(int* iorder, int* ndim, byte* array, int array_len)
     {
         // REORDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

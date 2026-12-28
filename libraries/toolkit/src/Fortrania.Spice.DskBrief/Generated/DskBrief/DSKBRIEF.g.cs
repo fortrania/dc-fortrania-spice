@@ -1380,6 +1380,7 @@ public unsafe partial class DskBriefMain
         *ust = ust_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DSKBRIEF_scoped()
     {
         // DSKBRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

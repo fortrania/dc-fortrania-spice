@@ -518,6 +518,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKWEED_scoped(int* njrs, int* bases, int* nrows)
     {
         // ZZEKWEED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

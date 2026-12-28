@@ -473,6 +473,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SRFSCC_scoped(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
         // SRFSCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -696,6 +696,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _MKVARR_scoped(byte* infile, int infile_len, byte* aunits, int aunits_len, byte* dunits, int dunits_len, int* rowmaj, int* topdwn, int* leftrt, int* corsys, double* corpar, double* refval, double* hscale, int* ncols, int* nrows, double* lftcor, double* topcor, double* colstp, double* rowstp, int* maxnv, double* verts)
     {
         // MKVARR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

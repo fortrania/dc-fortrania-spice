@@ -350,6 +350,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKTR13_scoped(int* handle, int* tree)
     {
         // ZZEKTR13 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

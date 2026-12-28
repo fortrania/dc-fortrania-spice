@@ -318,6 +318,7 @@ public unsafe partial class SpiceLib
         }
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZRTNMAT_scoped(double* v, double* m)
     {
         // ZZRTNMAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

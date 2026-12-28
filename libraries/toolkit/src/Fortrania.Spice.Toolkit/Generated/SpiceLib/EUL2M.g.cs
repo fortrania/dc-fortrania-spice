@@ -530,6 +530,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EUL2M_scoped(double* angle3, double* angle2, double* angle1, int* axis3, int* axis2, int* axis1, double* r)
     {
         // EUL2M called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

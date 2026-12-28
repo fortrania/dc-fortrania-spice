@@ -871,6 +871,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _XDDA_scoped(double* vertex, double* raydir, int* grdext, int* maxnvx, int* nvx, int* voxlst)
     {
         // XDDA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -933,6 +933,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFSSOB_scoped(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, double* radii, double* state)
     {
         // ZZGFSSOB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

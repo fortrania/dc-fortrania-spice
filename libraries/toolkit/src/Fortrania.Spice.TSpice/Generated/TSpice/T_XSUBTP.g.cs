@@ -178,6 +178,7 @@ public unsafe partial class TSpiceMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_XSUBTP_scoped(double* quat, double* avv, double* davv, int* subtyp, int* size, double* record)
     {
         // T_XSUBTP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1291,6 +1291,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NICEIO_3_scoped(byte* @string, int string_len, int* unit, byte* style, int style_len)
     {
         // NICEIO_3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

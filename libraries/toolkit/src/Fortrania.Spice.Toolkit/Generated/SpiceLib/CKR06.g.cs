@@ -2404,6 +2404,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _CKR06_scoped(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* record, int* found)
     {
         // CKR06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

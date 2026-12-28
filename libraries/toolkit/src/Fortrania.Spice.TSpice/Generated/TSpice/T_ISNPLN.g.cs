@@ -117,6 +117,7 @@ public unsafe partial class TSpiceMain
         return t_isnpln != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _T_ISNPLN_scoped(double* a, double* b, double* c, double* linept, double* linedr, double* x, double* d, int* ok)
     {
         // T_ISNPLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

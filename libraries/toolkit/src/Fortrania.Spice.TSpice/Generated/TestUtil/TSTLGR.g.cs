@@ -362,6 +362,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _TSTLOG_scoped(byte* messge, int messge_len, int* errlog)
     {
         // TSTLOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -599,6 +600,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _VRBLOG_scoped(byte* messge, int messge_len, int* errlog)
     {
         // VRBLOG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

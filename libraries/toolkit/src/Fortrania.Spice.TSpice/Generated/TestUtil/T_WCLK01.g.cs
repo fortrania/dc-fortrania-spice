@@ -1471,6 +1471,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _T_WCLK01_scoped(byte* fname, int fname_len, byte* coms, int coms_len, int* clkid, byte* kerid, int kerid_len, byte* timsys, int timsys_len, int* nfield, double* moduli, double* offset, byte* delim, int delim_len, int* nparts, double* pstart, double* pstop, int* ncoeff, double* coeffs)
     {
         // T_WCLK01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

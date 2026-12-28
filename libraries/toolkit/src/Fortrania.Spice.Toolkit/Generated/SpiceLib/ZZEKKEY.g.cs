@@ -766,6 +766,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZEKKEY_scoped(int* handle, int* segdsc, int* nrows, int* ncnstr, int* clidxs, int* dsclst, int* ops, int* dtypes, byte* chrbuf, int chrbuf_len, int* cbegs, int* cends, double* dvals, int* ivals, int* active, int* key, int* keydsc, int* begidx, int* endidx, int* found)
     {
         // ZZEKKEY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

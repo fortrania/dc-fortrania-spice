@@ -294,6 +294,7 @@ public unsafe partial class MkDskMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _WRTDSK_scoped(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len, int* handle)
     {
         // WRTDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

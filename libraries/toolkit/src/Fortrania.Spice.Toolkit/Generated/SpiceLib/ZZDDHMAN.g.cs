@@ -1429,6 +1429,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHOPN_scoped(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
         // ZZDDHOPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -1901,6 +1902,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHCLS_scoped(int* handle, byte* arch, int arch_len, int* kill)
     {
         // ZZDDHCLS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2358,6 +2360,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHHLU_scoped(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
         // ZZDDHHLU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -2695,6 +2698,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHUNL_scoped(int* handle, byte* arch, int arch_len)
     {
         // ZZDDHUNL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
@@ -3408,6 +3412,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHFNH_scoped(byte* fname, int fname_len, int* handle, int* found)
     {
         // ZZDDHFNH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -396,6 +396,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _WRITLN_scoped(byte* line, int line_len, int* unit)
     {
         // WRITLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

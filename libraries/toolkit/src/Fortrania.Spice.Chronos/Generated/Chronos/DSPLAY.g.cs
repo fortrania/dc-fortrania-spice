@@ -444,6 +444,7 @@ public unsafe partial class ChronosMain
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DSPLAY_scoped(byte* what, int what_len, byte* action, int action_len)
     {
         // DSPLAY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

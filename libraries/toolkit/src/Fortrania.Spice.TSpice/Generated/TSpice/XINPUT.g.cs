@@ -170,6 +170,7 @@ public unsafe partial class TSpiceMain
         *pass1 = pass1_value;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _XINPUT_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2, double* oview, double* octr1, double* oax1, double* octr2, double* oax2)
     {
         // XINPUT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

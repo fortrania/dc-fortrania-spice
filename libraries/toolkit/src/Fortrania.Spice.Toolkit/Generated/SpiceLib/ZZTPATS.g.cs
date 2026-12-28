@@ -976,6 +976,7 @@ public unsafe partial class SpiceLib
         return zztpats != 0;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private bool _ZZTPATS_scoped(int* room, int* nknown, byte* known, int known_len, byte* meanng, int meanng_len)
     {
         // ZZTPATS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -1074,6 +1074,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EDTERM_scoped(byte* trmtyp, int trmtyp_len, byte* source, int source_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, int* npts, double* trgepc, double* obspos, double* trmpts)
     {
         // EDTERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

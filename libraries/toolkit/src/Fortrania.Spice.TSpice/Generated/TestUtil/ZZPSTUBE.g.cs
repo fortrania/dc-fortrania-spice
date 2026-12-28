@@ -671,6 +671,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPSTUBE_scoped(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
         // ZZPSTUBE called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

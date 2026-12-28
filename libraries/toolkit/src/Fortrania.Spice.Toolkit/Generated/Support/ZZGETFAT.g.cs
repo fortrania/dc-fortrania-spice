@@ -748,6 +748,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGETFAT_scoped(byte* file, int file_len, byte* arch, int arch_len, byte* type, int type_len, int* number)
     {
         // ZZGETFAT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

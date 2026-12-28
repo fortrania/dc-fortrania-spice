@@ -349,6 +349,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPSBOX_scoped(double* a, double* b, double* c, double* vout, int* pout)
     {
         // ZZPSBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

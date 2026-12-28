@@ -436,6 +436,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EKSSUM_scoped(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
         // EKSSUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

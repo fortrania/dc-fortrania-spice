@@ -325,6 +325,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DASIOD_scoped(byte* action, int action_len, int* unit, int* recno, double* record)
     {
         // DASIOD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

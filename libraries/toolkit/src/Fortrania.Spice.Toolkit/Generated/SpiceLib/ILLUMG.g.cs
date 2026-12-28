@@ -1690,6 +1690,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ILLUMG_scoped(byte* method, int method_len, byte* target, int target_len, byte* ilusrc, int ilusrc_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* incdnc, double* emissn)
     {
         // ILLUMG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

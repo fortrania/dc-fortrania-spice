@@ -752,6 +752,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPTPL02_scoped(int* handle, int* dladsc, double* dskdsc, double* point, int* plid, int* plate, double* verts, int* found)
     {
         // ZZPTPL02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

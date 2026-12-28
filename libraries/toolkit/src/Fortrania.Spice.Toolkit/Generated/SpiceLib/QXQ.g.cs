@@ -647,6 +647,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _QXQ_scoped(double* q1, double* q2, double* qout)
     {
         // QXQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -995,6 +995,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZELVUPY_scoped(double* ellips, double* vertex, double* axis, int* n, double* bounds, int* found)
     {
         // ZZELVUPY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

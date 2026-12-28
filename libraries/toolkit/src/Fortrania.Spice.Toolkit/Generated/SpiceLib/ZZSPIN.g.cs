@@ -604,6 +604,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZSPIN_scoped(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len, int* bods, int* frames, double* mxrad, int* obs)
     {
         // ZZSPIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

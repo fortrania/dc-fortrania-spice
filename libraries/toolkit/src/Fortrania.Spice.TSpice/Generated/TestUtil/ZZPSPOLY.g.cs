@@ -297,6 +297,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZPSPOLY_scoped(int* n, double* vrtces, double* vout, int* pout)
     {
         // ZZPSPOLY called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

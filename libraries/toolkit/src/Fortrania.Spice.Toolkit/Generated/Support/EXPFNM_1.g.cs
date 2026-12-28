@@ -471,6 +471,7 @@ public unsafe partial class Support
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _EXPFNM_1_scoped(byte* infil, int infil_len, byte* outfil, int outfil_len)
     {
         // EXPFNM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

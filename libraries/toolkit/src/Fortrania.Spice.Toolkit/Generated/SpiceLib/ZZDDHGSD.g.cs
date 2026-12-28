@@ -283,6 +283,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZDDHGSD_scoped(byte* @class, int class_len, int* id, byte* label, int label_len)
     {
         // ZZDDHGSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

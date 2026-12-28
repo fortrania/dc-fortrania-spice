@@ -394,6 +394,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _XF2RAV_scoped(double* xform, double* rot, double* av)
     {
         // XF2RAV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

@@ -261,6 +261,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _PCKUDS_scoped(double* descr, int* body, int* frame, int* type, double* first, double* last, int* begin, int* end)
     {
         // PCKUDS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

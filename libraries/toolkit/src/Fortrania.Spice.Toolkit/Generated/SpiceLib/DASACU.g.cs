@@ -848,6 +848,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _DASACU_scoped(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
         // DASACU called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

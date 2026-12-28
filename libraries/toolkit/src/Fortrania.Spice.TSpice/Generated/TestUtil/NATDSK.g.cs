@@ -368,6 +368,7 @@ public unsafe partial class TestUtil
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _NATDSK_scoped(byte* dsk, int dsk_len, byte* aframe, int aframe_len, int* anlon, int* anlat, byte* bframe, int bframe_len, int* bnlon, int* bnlat)
     {
         // NATDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

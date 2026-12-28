@@ -375,6 +375,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _SURFNM_scoped(double* a, double* b, double* c, double* point, double* normal)
     {
         // SURFNM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

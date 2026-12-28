@@ -785,6 +785,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _ZZGFCOQ_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, int* trgid, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, int* ctrid, double* re, double* f, byte* crdnam, int crdnam_len, double* value, int* found)
     {
         // ZZGFCOQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.

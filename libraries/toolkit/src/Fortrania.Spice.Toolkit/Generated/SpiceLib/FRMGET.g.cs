@@ -428,6 +428,7 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private void _FRMGET_scoped(int* infrm, double* et, double* xform, int* outfrm, int* found)
     {
         // FRMGET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
