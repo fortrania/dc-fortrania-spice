@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCK03B(int* handle, byte* segid, int segid_len, int* body, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCK03B_with_arena(handle, segid, segid_len, body, frame, frame_len, first, last, chbdeg);
+            _PCK03B_guarded(handle, segid, segid_len, body, frame, frame_len, first, last, chbdeg);
             return;
         }
         _PCK03B_core(handle, segid, segid_len, body, frame, frame_len, first, last, chbdeg);
@@ -500,17 +500,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCK03B_with_arena(int* handle, byte* segid, int segid_len, int* body, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
+    private void _PCK03B_guarded(int* handle, byte* segid, int segid_len, int* body, byte* frame, int frame_len, double* first, double* last, int* chbdeg)
     {
-        // PCK03B called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCK03B called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCK03B_core(handle, segid, segid_len, body, frame, frame_len, first, last, chbdeg);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

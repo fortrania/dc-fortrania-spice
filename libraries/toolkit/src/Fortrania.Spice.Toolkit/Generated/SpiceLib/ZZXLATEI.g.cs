@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZXLATEI(int* inbff, byte* input, int input_len, int* space, int* output)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZXLATEI_with_arena(inbff, input, input_len, space, output);
+            _ZZXLATEI_guarded(inbff, input, input_len, space, output);
             return;
         }
         _ZZXLATEI_core(inbff, input, input_len, space, output);
@@ -893,17 +893,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZXLATEI_with_arena(int* inbff, byte* input, int input_len, int* space, int* output)
+    private void _ZZXLATEI_guarded(int* inbff, byte* input, int input_len, int* space, int* output)
     {
-        // ZZXLATEI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZXLATEI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZXLATEI_core(inbff, input, input_len, space, output);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

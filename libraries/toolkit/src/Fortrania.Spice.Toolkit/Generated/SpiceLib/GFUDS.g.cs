@@ -130,9 +130,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFUDS(void* udfuns, object udfuns_target, void* udqdec, object udqdec_target, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFUDS_with_arena(udfuns, udfuns_target, udqdec, udqdec_target, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
+            _GFUDS_guarded(udfuns, udfuns_target, udqdec, udqdec_target, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
             return;
         }
         _GFUDS_core(udfuns, udfuns_target, udqdec, udqdec_target, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
@@ -1269,17 +1269,17 @@ public unsafe partial class SpiceLib
         _CHKOUT_core(_text + 71528 /* "GFUDS" */, 5);
     }
 
-    private void _GFUDS_with_arena(void* udfuns, object udfuns_target, void* udqdec, object udqdec_target, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
+    private void _GFUDS_guarded(void* udfuns, object udfuns_target, void* udqdec, object udqdec_target, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        // GFUDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFUDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFUDS_core(udfuns, udfuns_target, udqdec, udqdec_target, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

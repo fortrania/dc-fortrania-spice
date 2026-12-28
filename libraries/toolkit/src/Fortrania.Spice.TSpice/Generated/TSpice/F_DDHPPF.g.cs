@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_DDHPPF(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_DDHPPF_with_arena(ok);
+            _F_DDHPPF_guarded(ok);
             return;
         }
         _F_DDHPPF_core(ok);
@@ -326,7 +326,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 120336 /* "TEST/FIL" */, 8);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 120336 /* "TEST/FIL" */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -372,7 +372,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -418,7 +418,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -464,7 +464,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 1), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 1), _text + 118368 /* "DAF/SPK " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -510,7 +510,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 1), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 1), _text + 119496 /* "DAS/EK  " */, 8);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -556,7 +556,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 120568 /* "UNKNOWN-" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 120568 /* "UNKNOWN-" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -602,7 +602,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -648,7 +648,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117440 /* "LTL-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117440 /* "LTL-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -694,7 +694,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117472 /* "VAX-GFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117472 /* "VAX-GFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -740,7 +740,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120320 /* "testdaf.daf" */, 11);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117504 /* "VAX-DFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 117504 /* "VAX-DFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -786,7 +786,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117408 /* "BIG-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -832,7 +832,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117440 /* "LTL-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117440 /* "LTL-IEEE" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -878,7 +878,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117472 /* "VAX-GFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117472 /* "VAX-GFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -924,7 +924,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117504 /* "VAX-DFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 117504 /* "VAX-DFLT" */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -970,7 +970,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(_text + 120432 /* "testdas.das" */, 11);
 
-        _T_CPTFIL_core(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 103568 /* "        " */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120432 /* "testdas.das" */, 11, &arc, Arg(&_i1, 2), _text + 103568 /* "        " */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdas.das"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1032,7 +1032,7 @@ public unsafe partial class TSpiceMain
         *(cni + 2) = *@null;
         *(cni + 3) = *ToCharacter(128);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 116088 /* "       " */, 7, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), _text + 116088 /* "       " */, 7, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 0), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         *(cni + 2) = *@null;
         *(cni + 3) = *ToCharacter(128);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), nulbff, 8, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, Arg(&_i1, 2), nulbff, 8, cni, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1156,7 +1156,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *ToCharacter(64);
         *(cnsum + 7) = *ToCharacter(80);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1229,7 +1229,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *ToCharacter(64);
         *(cnsum + 7) = *ToCharacter(80);
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1302,7 +1302,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1375,7 +1375,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1448,7 +1448,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1521,7 +1521,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1594,7 +1594,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1667,7 +1667,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, nulbff, 8, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 1), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1740,7 +1740,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1813,7 +1813,7 @@ public unsafe partial class TSpiceMain
         *(cnsum + 6) = *@null;
         *(cnsum + 7) = *@null;
 
-        _T_CPTFIL_core(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(_text + 120320 /* "testdaf.daf" */, 11, &arc, &fdrec, _text + 116088 /* "       " */, 7, cni, 4, cfdrec, 4, cnsum, 8, Arg(&_i1, 0), Arg(&_i2, 0), _text + 1072 /* " " */, 1);
 
         iostat = _io.Open(ProgramUnits.F_DDHPPF.Value, unit, file: "testdaf.daf"u8, status: "OLD"u8, access: "DIRECT"u8, recl: recl);
 
@@ -1851,17 +1851,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_DDHPPF_with_arena(int* ok)
+    private void _F_DDHPPF_guarded(int* ok)
     {
-        // F_DDHPPF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_DDHPPF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_DDHPPF_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

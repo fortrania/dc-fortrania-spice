@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CNFIRM_1(byte* prmpt, int prmpt_len, int* torf)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CNFIRM_1_with_arena(prmpt, prmpt_len, torf);
+            _CNFIRM_1_guarded(prmpt, prmpt_len, torf);
             return;
         }
         _CNFIRM_1_core(prmpt, prmpt_len, torf);
@@ -247,17 +247,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _CNFIRM_1_with_arena(byte* prmpt, int prmpt_len, int* torf)
+    private void _CNFIRM_1_guarded(byte* prmpt, int prmpt_len, int* torf)
     {
-        // CNFIRM_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CNFIRM_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CNFIRM_1_core(prmpt, prmpt_len, torf);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

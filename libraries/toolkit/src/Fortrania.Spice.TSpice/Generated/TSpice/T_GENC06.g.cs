@@ -59,9 +59,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_GENC06(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_GENC06_with_arena(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
+            _T_GENC06_guarded(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
             return;
         }
         _T_GENC06_core(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
@@ -223,17 +223,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_GENC06_with_arena(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
+    private void _T_GENC06_guarded(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, double* epochs, double* quats, double* avvs, int* ok)
     {
-        // T_GENC06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_GENC06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_GENC06_core(segno, mnsgno, begrec, n, frame, frame_len, rate, epochs, quats, avvs, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

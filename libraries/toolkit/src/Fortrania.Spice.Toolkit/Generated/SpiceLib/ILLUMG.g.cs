@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ILLUMG(byte* method, int method_len, byte* target, int target_len, byte* ilusrc, int ilusrc_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* incdnc, double* emissn)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ILLUMG_with_arena(method, method_len, target, target_len, ilusrc, ilusrc_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
+            _ILLUMG_guarded(method, method_len, target, target_len, ilusrc, ilusrc_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
             return;
         }
         _ILLUMG_core(method, method_len, target, target_len, ilusrc, ilusrc_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
@@ -1690,17 +1690,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ILLUMG_with_arena(byte* method, int method_len, byte* target, int target_len, byte* ilusrc, int ilusrc_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* incdnc, double* emissn)
+    private void _ILLUMG_guarded(byte* method, int method_len, byte* target, int target_len, byte* ilusrc, int ilusrc_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* trgepc, double* srfvec, double* phase, double* incdnc, double* emissn)
     {
-        // ILLUMG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ILLUMG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ILLUMG_core(method, method_len, target, target_len, ilusrc, ilusrc_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, trgepc, srfvec, phase, incdnc, emissn);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

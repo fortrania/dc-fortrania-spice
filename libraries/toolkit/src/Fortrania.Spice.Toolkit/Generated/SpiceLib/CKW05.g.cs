@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKW05(int* handle, int* subtyp, int* degree, double* begtim, double* endtim, int* inst, byte* @ref, int ref_len, int* avflag, byte* segid, int segid_len, int* n, double* sclkdp, double* packts, double* rate, int* nints, double* starts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKW05_with_arena(handle, subtyp, degree, begtim, endtim, inst, @ref, ref_len, avflag, segid, segid_len, n, sclkdp, packts, rate, nints, starts);
+            _CKW05_guarded(handle, subtyp, degree, begtim, endtim, inst, @ref, ref_len, avflag, segid, segid_len, n, sclkdp, packts, rate, nints, starts);
             return;
         }
         _CKW05_core(handle, subtyp, degree, begtim, endtim, inst, @ref, ref_len, avflag, segid, segid_len, n, sclkdp, packts, rate, nints, starts);
@@ -1128,17 +1128,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKW05_with_arena(int* handle, int* subtyp, int* degree, double* begtim, double* endtim, int* inst, byte* @ref, int ref_len, int* avflag, byte* segid, int segid_len, int* n, double* sclkdp, double* packts, double* rate, int* nints, double* starts)
+    private void _CKW05_guarded(int* handle, int* subtyp, int* degree, double* begtim, double* endtim, int* inst, byte* @ref, int ref_len, int* avflag, byte* segid, int segid_len, int* n, double* sclkdp, double* packts, double* rate, int* nints, double* starts)
     {
-        // CKW05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKW05 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKW05_core(handle, subtyp, degree, begtim, endtim, inst, @ref, ref_len, avflag, segid, segid_len, n, sclkdp, packts, rate, nints, starts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

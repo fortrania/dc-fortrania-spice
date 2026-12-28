@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTANSLV(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZTANSLV_with_arena(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
+            _ZZTANSLV_guarded(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
             return;
         }
         _ZZTANSLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
@@ -1061,17 +1061,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTANSLV_with_arena(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
+    private void _ZZTANSLV_guarded(delegate*<object, double*, int*, double*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* cstep, double* step, double* start, double* finish, double* tol, double* result, double* points, int* endflg)
     {
-        // ZZTANSLV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZTANSLV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZTANSLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, cstep, step, start, finish, tol, result, points, endflg);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -57,9 +57,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ET2LST(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_ET2LST_with_arena(ok);
+            _F_ET2LST_guarded(ok);
             return;
         }
         _F_ET2LST_core(ok);
@@ -276,7 +276,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTLSK_core();
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 4328 /* PCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 4328 /* PCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTSPK_core(_text + 4312 /* SPK = "test.bsp" */, 8, Arg(&_i1, 1), &handle);
@@ -546,17 +546,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ET2LST_with_arena(int* ok)
+    private void _F_ET2LST_guarded(int* ok)
     {
-        // F_ET2LST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_ET2LST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_ET2LST_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

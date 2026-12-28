@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKW19(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* epochs, double* ivlbds, int* sellst)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKW19_with_arena(handle, body, center, frame, frame_len, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
+            _SPKW19_guarded(handle, body, center, frame, frame_len, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
             return;
         }
         _SPKW19_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
@@ -1109,17 +1109,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKW19_with_arena(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* epochs, double* ivlbds, int* sellst)
+    private void _SPKW19_guarded(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* nintvl, int* npkts, int* subtps, int* degres, double* packts, double* epochs, double* ivlbds, int* sellst)
     {
-        // SPKW19 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKW19 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKW19_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, nintvl, npkts, subtps, degres, packts, epochs, ivlbds, sellst);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

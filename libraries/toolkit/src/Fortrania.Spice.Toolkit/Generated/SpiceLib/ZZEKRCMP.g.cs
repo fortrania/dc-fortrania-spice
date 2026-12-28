@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZEKRCMP(int* op, int* ncols, int* han1, int* sgdsc1, int* cdlst1, int* row1, int* elts1, int* han2, int* sgdsc2, int* cdlst2, int* row2, int* elts2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZEKRCMP_with_arena(op, ncols, han1, sgdsc1, cdlst1, row1, elts1, han2, sgdsc2, cdlst2, row2, elts2);
+            return _ZZEKRCMP_guarded(op, ncols, han1, sgdsc1, cdlst1, row1, elts1, han2, sgdsc2, cdlst2, row2, elts2);
         }
         return _ZZEKRCMP_core(op, ncols, han1, sgdsc1, cdlst1, row1, elts1, han2, sgdsc2, cdlst2, row2, elts2);
     }
@@ -412,17 +412,17 @@ public unsafe partial class SpiceLib
         return zzekrcmp != 0;
     }
 
-    private bool _ZZEKRCMP_with_arena(int* op, int* ncols, int* han1, int* sgdsc1, int* cdlst1, int* row1, int* elts1, int* han2, int* sgdsc2, int* cdlst2, int* row2, int* elts2)
+    private bool _ZZEKRCMP_guarded(int* op, int* ncols, int* han1, int* sgdsc1, int* cdlst1, int* row1, int* elts1, int* han2, int* sgdsc2, int* cdlst2, int* row2, int* elts2)
     {
-        // ZZEKRCMP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKRCMP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZEKRCMP_core(op, ncols, han1, sgdsc1, cdlst1, row1, elts1, han2, sgdsc2, cdlst2, row2, elts2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

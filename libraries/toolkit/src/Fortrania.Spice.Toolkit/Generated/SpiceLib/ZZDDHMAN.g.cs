@@ -350,9 +350,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHOPN(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHOPN_with_arena(fname, fname_len, method, method_len, arch, arch_len, handle);
+            _ZZDDHOPN_guarded(fname, fname_len, method, method_len, arch, arch_len, handle);
             return;
         }
         _ZZDDHOPN_core(fname, fname_len, method, method_len, arch, arch_len, handle);
@@ -1256,7 +1256,7 @@ public unsafe partial class SpiceLib
             // and determine the binary file format of the preexisting
             // file LOCFNM.
             //
-            _ZZDDHPPF_core(&utlun[uindex - 1], &filarc, &bff);
+            ZZDDHPPF(&utlun[uindex - 1], &filarc, &bff);
 
             //
             // Set ERROR.
@@ -1429,17 +1429,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHOPN_with_arena(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
+    private void _ZZDDHOPN_guarded(byte* fname, int fname_len, byte* method, int method_len, byte* arch, int arch_len, int* handle)
     {
-        // ZZDDHOPN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHOPN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHOPN_core(fname, fname_len, method, method_len, arch, arch_len, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -1447,9 +1447,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHCLS(int* handle, byte* arch, int arch_len, int* kill)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHCLS_with_arena(handle, arch, arch_len, kill);
+            _ZZDDHCLS_guarded(handle, arch, arch_len, kill);
             return;
         }
         _ZZDDHCLS_core(handle, arch, arch_len, kill);
@@ -1901,17 +1901,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHCLS_with_arena(int* handle, byte* arch, int arch_len, int* kill)
+    private void _ZZDDHCLS_guarded(int* handle, byte* arch, int arch_len, int* kill)
     {
-        // ZZDDHCLS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHCLS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHCLS_core(handle, arch, arch_len, kill);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -1919,9 +1919,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHHLU(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHHLU_with_arena(handle, arch, arch_len, @lock, unit);
+            _ZZDDHHLU_guarded(handle, arch, arch_len, @lock, unit);
             return;
         }
         _ZZDDHHLU_core(handle, arch, arch_len, @lock, unit);
@@ -2358,17 +2358,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHHLU_with_arena(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
+    private void _ZZDDHHLU_guarded(int* handle, byte* arch, int arch_len, int* @lock, int* unit)
     {
-        // ZZDDHHLU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHHLU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHHLU_core(handle, arch, arch_len, @lock, unit);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -2376,9 +2376,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHUNL(int* handle, byte* arch, int arch_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHUNL_with_arena(handle, arch, arch_len);
+            _ZZDDHUNL_guarded(handle, arch, arch_len);
             return;
         }
         _ZZDDHUNL_core(handle, arch, arch_len);
@@ -2695,17 +2695,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHUNL_with_arena(int* handle, byte* arch, int arch_len)
+    private void _ZZDDHUNL_guarded(int* handle, byte* arch, int arch_len)
     {
-        // ZZDDHUNL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHUNL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHUNL_core(handle, arch, arch_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -3173,9 +3173,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHFNH(byte* fname, int fname_len, int* handle, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHFNH_with_arena(fname, fname_len, handle, found);
+            _ZZDDHFNH_guarded(fname, fname_len, handle, found);
             return;
         }
         _ZZDDHFNH_core(fname, fname_len, handle, found);
@@ -3408,17 +3408,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHFNH_with_arena(byte* fname, int fname_len, int* handle, int* found)
+    private void _ZZDDHFNH_guarded(byte* fname, int fname_len, int* handle, int* found)
     {
-        // ZZDDHFNH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHFNH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHFNH_core(fname, fname_len, handle, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

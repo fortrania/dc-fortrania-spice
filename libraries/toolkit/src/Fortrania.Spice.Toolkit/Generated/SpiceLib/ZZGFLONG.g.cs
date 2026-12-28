@@ -151,9 +151,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFLONG(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFLONG_with_arena(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
+            _ZZGFLONG_guarded(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
             return;
         }
         _ZZGFLONG_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
@@ -2911,17 +2911,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFLONG_with_arena(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
+    private void _ZZGFLONG_guarded(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
-        // ZZGFLONG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFLONG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFLONG_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

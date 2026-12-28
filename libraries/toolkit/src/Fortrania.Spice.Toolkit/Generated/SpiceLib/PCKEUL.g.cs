@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKEUL(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKEUL_with_arena(body, et, found, @ref, ref_len, eulang);
+            _PCKEUL_guarded(body, et, found, @ref, ref_len, eulang);
             return;
         }
         _PCKEUL_core(body, et, found, @ref, ref_len, eulang);
@@ -304,17 +304,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKEUL_with_arena(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
+    private void _PCKEUL_guarded(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
     {
-        // PCKEUL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKEUL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKEUL_core(body, et, found, @ref, ref_len, eulang);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

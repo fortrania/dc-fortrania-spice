@@ -42,9 +42,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFACU(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DAFACU_with_arena(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
+            _DAFACU_guarded(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
             return;
         }
         _DAFACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
@@ -830,7 +830,7 @@ public unsafe partial class Support
         //
         if (*insbln != 0 && (ncomr > 0))
         {
-            _SpiceLib._DAFAC_core(handle, Arg(&_i1, 1), _text + 48 /* " " */, 1);
+            _SpiceLib.DAFAC(handle, Arg(&_i1, 1), _text + 48 /* " " */, 1);
 
             if (_SpiceLib.FAILED())
             {
@@ -865,7 +865,7 @@ public unsafe partial class Support
             //
             if (numcom > 0)
             {
-                _SpiceLib._DAFAC_core(handle, &numcom, combuf, 1000);
+                _SpiceLib.DAFAC(handle, &numcom, combuf, 1000);
             }
 
             if (_SpiceLib.FAILED())
@@ -886,17 +886,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _DAFACU_with_arena(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
+    private void _DAFACU_guarded(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        // DAFACU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFACU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DAFACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

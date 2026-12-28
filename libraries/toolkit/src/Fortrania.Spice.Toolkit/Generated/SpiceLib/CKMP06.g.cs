@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKMP06(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKMP06_with_arena(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
+            _CKMP06_guarded(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
             return;
         }
         _CKMP06_core(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
@@ -749,17 +749,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKMP06_with_arena(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
+    private void _CKMP06_guarded(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
     {
-        // CKMP06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKMP06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKMP06_core(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

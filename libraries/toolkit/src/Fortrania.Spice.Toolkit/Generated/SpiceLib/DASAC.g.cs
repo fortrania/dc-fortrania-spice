@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASAC(int* handle, int* n, byte* buffer, int buffer_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASAC_with_arena(handle, n, buffer, buffer_len);
+            _DASAC_guarded(handle, n, buffer, buffer_len);
             return;
         }
         _DASAC_core(handle, n, buffer, buffer_len);
@@ -662,7 +662,7 @@ public unsafe partial class SpiceLib
         //
         ncomc = ncomc + nchars;
 
-        _DASWFR_core(handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
+        DASWFR(handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
 
         //
         // Check out and leave DASAC. A test of FAILED should be done by
@@ -674,17 +674,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASAC_with_arena(int* handle, int* n, byte* buffer, int buffer_len)
+    private void _DASAC_guarded(int* handle, int* n, byte* buffer, int buffer_len)
     {
-        // DASAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASAC_core(handle, n, buffer, buffer_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

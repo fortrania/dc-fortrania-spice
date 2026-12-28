@@ -1136,9 +1136,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFREPF()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFREPF_with_arena();
+            _GFREPF_guarded();
             return;
         }
         _GFREPF_core();
@@ -1334,23 +1334,23 @@ public unsafe partial class SpiceLib
         // interest of minimizing the number of places where I/O is
         // performed, we rely on ZZGFDSPS to do that job.
         //
-        _ZZGFDSPS_core(Arg(&_i1, 1), _text + 488 /* " " */, 1, _text /* "A" */, 1, Arg(&_i2, 1));
+        ZZGFDSPS(Arg(&_i1, 1), _text + 488 /* " " */, 1, _text /* "A" */, 1, Arg(&_i2, 1));
 
         _CHKOUT_core(_text + 71120 /* "GFREPF" */, 6);
         return;
     }
 
-    private void _GFREPF_with_arena()
+    private void _GFREPF_guarded()
     {
-        // GFREPF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFREPF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFREPF_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKBSEG(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKBSEG_with_arena(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, decls, decls_len, segno);
+            _EKBSEG_guarded(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, decls, decls_len, segno);
             return;
         }
         _EKBSEG_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, decls, decls_len, segno);
@@ -715,17 +715,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKBSEG_with_arena(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno)
+    private void _EKBSEG_guarded(int* handle, byte* tabnam, int tabnam_len, int* ncols, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno)
     {
-        // EKBSEG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKBSEG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKBSEG_core(handle, tabnam, tabnam_len, ncols, cnames, cnames_len, decls, decls_len, segno);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

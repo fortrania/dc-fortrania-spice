@@ -606,9 +606,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LXDFID(int* idspec)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LXDFID_with_arena(idspec);
+            _LXDFID_guarded(idspec);
             return;
         }
         _LXDFID_core(idspec);
@@ -859,17 +859,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LXDFID_with_arena(int* idspec)
+    private void _LXDFID_guarded(int* idspec)
     {
-        // LXDFID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LXDFID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LXDFID_core(idspec);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -877,9 +877,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LXCSID(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LXCSID_with_arena(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
+            _LXCSID_guarded(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
             return;
         }
         _LXCSID_core(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
@@ -1195,17 +1195,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LXCSID_with_arena(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
+    private void _LXCSID_guarded(byte* hdchrs, int hdchrs_len, byte* tlchrs, int tlchrs_len, int* idspec)
     {
-        // LXCSID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LXCSID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LXCSID_core(hdchrs, hdchrs_len, tlchrs, tlchrs_len, idspec);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

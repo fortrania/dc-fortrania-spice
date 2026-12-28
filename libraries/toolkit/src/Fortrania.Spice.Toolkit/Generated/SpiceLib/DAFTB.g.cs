@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFTB(int* xfrlun, byte* binfil, int binfil_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DAFTB_with_arena(xfrlun, binfil, binfil_len);
+            _DAFTB_guarded(xfrlun, binfil, binfil_len);
             return;
         }
         _DAFTB_core(xfrlun, binfil, binfil_len);
@@ -525,7 +525,7 @@ public unsafe partial class SpiceLib
         //
         // Read in the ND and NI values for the DAF file.
         //
-        _RDENCI_core(xfrlun, Arg(&_i1, 2), isumry);
+        RDENCI(xfrlun, Arg(&_i1, 2), isumry);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -820,7 +820,7 @@ public unsafe partial class SpiceLib
                 //
                 // Read in the double precision part of the summary.
                 //
-                _RDENCD_core(xfrlun, &nd, dsumry);
+                RDENCD(xfrlun, &nd, dsumry);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -835,7 +835,7 @@ public unsafe partial class SpiceLib
                 // array are not known currently. They will be filled in when
                 // the array is actually written to the DAF file.
                 //
-                _RDENCI_core(xfrlun, Arg(&_i1, ni - 2), isumry);
+                RDENCI(xfrlun, Arg(&_i1, ni - 2), isumry);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -911,7 +911,7 @@ public unsafe partial class SpiceLib
                         // Read and decode a buffer of encoded double precision
                         // data from the DAF transfer file.
                         //
-                        _RDENCD_core(xfrlun, &numdta, buffer);
+                        RDENCD(xfrlun, &numdta, buffer);
                         xfrlun_value = *xfrlun;
 
                         if (FAILED())
@@ -979,17 +979,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFTB_with_arena(int* xfrlun, byte* binfil, int binfil_len)
+    private void _DAFTB_guarded(int* xfrlun, byte* binfil, int binfil_len)
     {
-        // DAFTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFTB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DAFTB_core(xfrlun, binfil, binfil_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

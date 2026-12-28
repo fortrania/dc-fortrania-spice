@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKW21(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* n, int* dlsize, double* dlines, double* epochs)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKW21_with_arena(handle, body, center, frame, frame_len, first, last, segid, segid_len, n, dlsize, dlines, epochs);
+            _SPKW21_guarded(handle, body, center, frame, frame_len, first, last, segid, segid_len, n, dlsize, dlines, epochs);
             return;
         }
         _SPKW21_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, n, dlsize, dlines, epochs);
@@ -611,17 +611,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKW21_with_arena(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* n, int* dlsize, double* dlines, double* epochs)
+    private void _SPKW21_guarded(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* n, int* dlsize, double* dlines, double* epochs)
     {
-        // SPKW21 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKW21 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKW21_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, n, dlsize, dlines, epochs);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPTPL02(int* handle, int* dladsc, double* dskdsc, double* point, int* plid, int* plate, double* verts, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPTPL02_with_arena(handle, dladsc, dskdsc, point, plid, plate, verts, found);
+            _ZZPTPL02_guarded(handle, dladsc, dskdsc, point, plid, plate, verts, found);
             return;
         }
         _ZZPTPL02_core(handle, dladsc, dskdsc, point, plid, plate, verts, found);
@@ -752,17 +752,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPTPL02_with_arena(int* handle, int* dladsc, double* dskdsc, double* point, int* plid, int* plate, double* verts, int* found)
+    private void _ZZPTPL02_guarded(int* handle, int* dladsc, double* dskdsc, double* point, int* plid, int* plate, double* verts, int* found)
     {
-        // ZZPTPL02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPTPL02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPTPL02_core(handle, dladsc, dskdsc, point, plid, plate, verts, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

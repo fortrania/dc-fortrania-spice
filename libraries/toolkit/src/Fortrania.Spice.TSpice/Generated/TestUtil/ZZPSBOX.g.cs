@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSBOX(double* a, double* b, double* c, double* vout, int* pout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPSBOX_with_arena(a, b, c, vout, pout);
+            _ZZPSBOX_guarded(a, b, c, vout, pout);
             return;
         }
         _ZZPSBOX_core(a, b, c, vout, pout);
@@ -349,17 +349,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZPSBOX_with_arena(double* a, double* b, double* c, double* vout, int* pout)
+    private void _ZZPSBOX_guarded(double* a, double* b, double* c, double* vout, int* pout)
     {
-        // ZZPSBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPSBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPSBOX_core(a, b, c, vout, pout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

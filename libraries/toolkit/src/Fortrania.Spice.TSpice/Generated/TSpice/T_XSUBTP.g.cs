@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_XSUBTP(double* quat, double* avv, double* davv, int* subtyp, int* size, double* record)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_XSUBTP_with_arena(quat, avv, davv, subtyp, size, record);
+            _T_XSUBTP_guarded(quat, avv, davv, subtyp, size, record);
             return;
         }
         _T_XSUBTP_core(quat, avv, davv, subtyp, size, record);
@@ -178,17 +178,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_XSUBTP_with_arena(double* quat, double* avv, double* davv, int* subtyp, int* size, double* record)
+    private void _T_XSUBTP_guarded(double* quat, double* avv, double* davv, int* subtyp, int* size, double* record)
     {
-        // T_XSUBTP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_XSUBTP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_XSUBTP_core(quat, avv, davv, subtyp, size, record);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

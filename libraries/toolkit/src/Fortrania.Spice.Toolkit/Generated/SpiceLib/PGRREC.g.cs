@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PGRREC(byte* body, int body_len, double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PGRREC_with_arena(body, body_len, lon, lat, alt, re, f, rectan);
+            _PGRREC_guarded(body, body_len, lon, lat, alt, re, f, rectan);
             return;
         }
         _PGRREC_core(body, body_len, lon, lat, alt, re, f, rectan);
@@ -738,17 +738,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PGRREC_with_arena(byte* body, int body_len, double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
+    private void _PGRREC_guarded(byte* body, int body_len, double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
-        // PGRREC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PGRREC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PGRREC_core(body, body_len, lon, lat, alt, re, f, rectan);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

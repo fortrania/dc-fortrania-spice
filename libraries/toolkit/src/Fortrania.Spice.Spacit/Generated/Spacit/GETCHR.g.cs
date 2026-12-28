@@ -32,9 +32,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETCHR(byte* prmpt, int prmpt_len, byte* value, int value_len, int* gotval, int* error, byte* errmsg, int errmsg_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETCHR_with_arena(prmpt, prmpt_len, value, value_len, gotval, error, errmsg, errmsg_len);
+            _GETCHR_guarded(prmpt, prmpt_len, value, value_len, gotval, error, errmsg, errmsg_len);
             return;
         }
         _GETCHR_core(prmpt, prmpt_len, value, value_len, gotval, error, errmsg, errmsg_len);
@@ -250,17 +250,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _GETCHR_with_arena(byte* prmpt, int prmpt_len, byte* value, int value_len, int* gotval, int* error, byte* errmsg, int errmsg_len)
+    private void _GETCHR_guarded(byte* prmpt, int prmpt_len, byte* value, int value_len, int* gotval, int* error, byte* errmsg, int errmsg_len)
     {
-        // GETCHR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETCHR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETCHR_core(prmpt, prmpt_len, value, value_len, gotval, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

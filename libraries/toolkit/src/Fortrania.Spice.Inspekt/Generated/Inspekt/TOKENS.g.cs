@@ -42,9 +42,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TOKENS(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TOKENS_with_arena(action, action_len, source, source_len, n, token, token_len, length);
+            _TOKENS_guarded(action, action_len, source, source_len, n, token, token_len, length);
             return;
         }
         _TOKENS_core(action, action_len, source, source_len, n, token, token_len, length);
@@ -367,17 +367,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _TOKENS_with_arena(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
+    private void _TOKENS_guarded(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
     {
-        // TOKENS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TOKENS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TOKENS_core(action, action_len, source, source_len, n, token, token_len, length);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

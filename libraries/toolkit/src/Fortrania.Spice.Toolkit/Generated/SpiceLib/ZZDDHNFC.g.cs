@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHNFC(int* natbff)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHNFC_with_arena(natbff);
+            _ZZDDHNFC_guarded(natbff);
             return;
         }
         _ZZDDHNFC_core(natbff);
@@ -265,17 +265,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHNFC_with_arena(int* natbff)
+    private void _ZZDDHNFC_guarded(int* natbff)
     {
-        // ZZDDHNFC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHNFC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHNFC_core(natbff);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

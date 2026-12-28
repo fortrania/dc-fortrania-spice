@@ -59,9 +59,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_SPKCPV(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_SPKCPV_with_arena(ok);
+            _F_SPKCPV_guarded(ok);
             return;
         }
         _F_SPKCPV_core(ok);
@@ -321,7 +321,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
-        _TestUtil._TSTPCK_core(_text + 4328 /* GENPCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 4328 /* GENPCK = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
         ok_value = *ok;
 
@@ -4643,17 +4643,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_SPKCPV_with_arena(int* ok)
+    private void _F_SPKCPV_guarded(int* ok)
     {
-        // F_SPKCPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_SPKCPV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_SPKCPV_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

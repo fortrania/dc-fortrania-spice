@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKW08(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* begtim, double* step)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKW08_with_arena(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, begtim, step);
+            _SPKW08_guarded(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, begtim, step);
             return;
         }
         _SPKW08_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, begtim, step);
@@ -724,17 +724,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKW08_with_arena(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* begtim, double* step)
+    private void _SPKW08_guarded(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* begtim, double* step)
     {
-        // SPKW08 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKW08 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKW08_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, begtim, step);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

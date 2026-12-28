@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFREL(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFREL_with_arena(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
+            _ZZGFREL_guarded(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
             return;
         }
         _ZZGFREL_core(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
@@ -1243,17 +1243,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFREL_with_arena(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
+    private void _ZZGFREL_guarded(void* udstep, object udstep_target, void* udrefn, object udrefn_target, void* udqdec, object udqdec_target, void* udcond, object udcond_target, delegate*<object, double*, double*, void> udfunc, object udfunc_target, delegate*<object, double*, void> udqref, object udqref_target, byte* relate, int relate_len, double* refval, double* tol, double* adjust, double* cnfine, int* mw, int* nw, double* work, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, byte* rptpre, int rptpre_len, byte* rptsuf, int rptsuf_len, int* bail, delegate*<object, bool> udbail, object udbail_target, double* result)
     {
-        // ZZGFREL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFREL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFREL_core(udstep, udstep_target, udrefn, udrefn_target, udqdec, udqdec_target, udcond, udcond_target, udfunc, udfunc_target, udqref, udqref_target, relate, relate_len, refval, tol, adjust, cnfine, mw, nw, work, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, rptpre, rptpre_len, rptsuf, rptsuf_len, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

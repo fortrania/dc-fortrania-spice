@@ -51,9 +51,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZSWFXFM(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_ZZSWFXFM_with_arena(ok);
+            _F_ZZSWFXFM_guarded(ok);
             return;
         }
         _F_ZZSWFXFM_core(ok);
@@ -740,7 +740,7 @@ public unsafe partial class TSpiceMain
             _TestUtil.KILFIL(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18);
         }
 
-        _TestUtil._TSTPCK_core(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 601832 /* PCK0 = "ZZSWFXFM_test0.tpc" */, 18, Arg(&_i1, 0), Arg(&_i2, 1));
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -809,7 +809,7 @@ public unsafe partial class TSpiceMain
             _TestUtil.KILFIL(_text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18);
         }
 
-        _TestUtil._TSTCK3_core(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17, _text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), ckhan);
+        _TestUtil.TSTCK3(_text + 601880 /* CK0 = "ZZSWFXFM_test0.bc" */, 17, _text + 601904 /* SCLK0 = "ZZSWFXFM_test0.tsc" */, 18, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), ckhan);
         *et1 = et1_value;
         *j = j_value;
         *nbases = nbases_value;
@@ -7647,17 +7647,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZSWFXFM_with_arena(int* ok)
+    private void _F_ZZSWFXFM_guarded(int* ok)
     {
-        // F_ZZSWFXFM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_ZZSWFXFM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_ZZSWFXFM_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

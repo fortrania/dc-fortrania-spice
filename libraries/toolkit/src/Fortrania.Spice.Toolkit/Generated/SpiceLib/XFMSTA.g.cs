@@ -52,9 +52,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void XFMSTA(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _XFMSTA_with_arena(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
+            _XFMSTA_guarded(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
             return;
         }
         _XFMSTA_core(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
@@ -1358,17 +1358,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _XFMSTA_with_arena(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
+    private void _XFMSTA_guarded(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
-        // XFMSTA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // XFMSTA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _XFMSTA_core(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

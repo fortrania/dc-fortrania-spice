@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SEPOOL(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SEPOOL_with_arena(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
+            _SEPOOL_guarded(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
             return;
         }
         _SEPOOL_core(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
@@ -510,17 +510,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SEPOOL_with_arena(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
+    private void _SEPOOL_guarded(byte* item, int item_len, int* fidx, byte* contin, int contin_len, byte* @string, int string_len, int* size, int* lidx, int* found)
     {
-        // SEPOOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SEPOOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SEPOOL_core(item, item_len, fidx, contin, contin_len, @string, string_len, size, lidx, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

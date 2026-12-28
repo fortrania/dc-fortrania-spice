@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKRB2(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSKRB2_with_arena(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
+            _DSKRB2_guarded(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
             return;
         }
         _DSKRB2_core(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
@@ -755,17 +755,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKRB2_with_arena(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
+    private void _DSKRB2_guarded(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
     {
-        // DSKRB2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSKRB2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSKRB2_core(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

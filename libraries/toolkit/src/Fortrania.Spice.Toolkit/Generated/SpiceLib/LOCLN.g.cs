@@ -29,7 +29,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure LOCLN ( Locate lines in a text file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LOCLN(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _LOCLN_guarded(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
+            return;
+        }
+        _LOCLN_core(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
+    }
+
+    // What LOCLN does, reached with its guards up.
+    private void _LOCLN_core(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
     {
         // $ Abstract
         //
@@ -636,5 +648,19 @@ public unsafe partial class SpiceLib
         CHKOUT(_text + 83552 /* "LOCLN" */, 5);
         *found = found_value;
         return;
+    }
+
+    private void _LOCLN_guarded(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
+    {
+        // LOCLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _LOCLN_core(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

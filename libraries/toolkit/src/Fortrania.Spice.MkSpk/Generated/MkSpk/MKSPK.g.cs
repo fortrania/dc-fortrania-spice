@@ -83,9 +83,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MKSPK()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MKSPK_with_arena();
+            _MKSPK_guarded();
             return;
         }
         _MKSPK_core();
@@ -3690,17 +3690,17 @@ public unsafe partial class MkSpkMain
         *tmpdp = tmpdp_value;
     }
 
-    private void _MKSPK_with_arena()
+    private void _MKSPK_guarded()
     {
-        // MKSPK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MKSPK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MKSPK_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

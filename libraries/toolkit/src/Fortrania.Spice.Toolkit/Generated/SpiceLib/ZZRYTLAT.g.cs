@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRYTLAT(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZRYTLAT_with_arena(vertex, raydir, bounds, margin, nxpts, xpt);
+            _ZZRYTLAT_guarded(vertex, raydir, bounds, margin, nxpts, xpt);
             return;
         }
         _ZZRYTLAT_core(vertex, raydir, bounds, margin, nxpts, xpt);
@@ -890,17 +890,17 @@ public unsafe partial class SpiceLib
         //
     }
 
-    private void _ZZRYTLAT_with_arena(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
+    private void _ZZRYTLAT_guarded(double* vertex, double* raydir, double* bounds, double* margin, int* nxpts, double* xpt)
     {
-        // ZZRYTLAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZRYTLAT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZRYTLAT_core(vertex, raydir, bounds, margin, nxpts, xpt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

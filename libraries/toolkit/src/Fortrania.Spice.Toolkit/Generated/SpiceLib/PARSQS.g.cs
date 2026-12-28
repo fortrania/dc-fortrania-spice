@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARSQS(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PARSQS_with_arena(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
+            _PARSQS_guarded(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
             return;
         }
         _PARSQS_core(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
@@ -485,17 +485,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PARSQS_with_arena(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
+    private void _PARSQS_guarded(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
-        // PARSQS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PARSQS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PARSQS_core(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

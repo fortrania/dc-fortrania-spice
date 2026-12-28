@@ -74,9 +74,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTANGNT(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZTANGNT_with_arena(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
+            _ZZTANGNT_guarded(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
             return;
         }
         _ZZTANGNT_core(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
@@ -731,17 +731,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTANGNT_with_arena(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
+    private void _ZZTANGNT_guarded(int* curve, double* srcrad, int* shape, int* trgcde, int* nsurf, int* srflst, int* fixfid, double* et, double* plnvec, double* axis, double* schstp, double* soltol, double* result, double* points)
     {
-        // ZZTANGNT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZTANGNT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZTANGNT_core(curve, srcrad, shape, trgcde, nsurf, srflst, fixfid, et, plnvec, axis, schstp, soltol, result, points);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

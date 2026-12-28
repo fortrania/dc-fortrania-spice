@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_SPKEZ(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_SPKEZ_with_arena(ok);
+            _F_SPKEZ_guarded(ok);
             return;
         }
         _F_SPKEZ_core(ok);
@@ -132,7 +132,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._TSTSPK_core(_text + 357848 /* "phoenix2.bsp" */, 12, Arg(&_i1, 1), &handle);
 
-        _TestUtil._TSTPCK_core(_text + 357864 /* "phoenix2.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 357864 /* "phoenix2.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
 
         _TestUtil.TCASE(_text + 357880 /* "Make sure that SPKEZ and SPKGEO return the same information when the correction requested is NONE. " */, 99);
@@ -358,17 +358,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_SPKEZ_with_arena(int* ok)
+    private void _F_SPKEZ_guarded(int* ok)
     {
-        // F_SPKEZ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_SPKEZ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_SPKEZ_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

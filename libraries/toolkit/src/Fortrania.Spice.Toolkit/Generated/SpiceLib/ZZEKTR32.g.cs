@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTR32(int* handle, int* tree, int* left, int* middle, int* right, int* parent, int* lpkidx, int* undrfl)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKTR32_with_arena(handle, tree, left, middle, right, parent, lpkidx, undrfl);
+            _ZZEKTR32_guarded(handle, tree, left, middle, right, parent, lpkidx, undrfl);
             return;
         }
         _ZZEKTR32_core(handle, tree, left, middle, right, parent, lpkidx, undrfl);
@@ -802,17 +802,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTR32_with_arena(int* handle, int* tree, int* left, int* middle, int* right, int* parent, int* lpkidx, int* undrfl)
+    private void _ZZEKTR32_guarded(int* handle, int* tree, int* left, int* middle, int* right, int* parent, int* lpkidx, int* undrfl)
     {
-        // ZZEKTR32 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKTR32 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKTR32_core(handle, tree, left, middle, right, parent, lpkidx, undrfl);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

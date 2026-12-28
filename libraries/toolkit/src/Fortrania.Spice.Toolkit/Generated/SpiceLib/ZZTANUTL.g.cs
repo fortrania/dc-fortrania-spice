@@ -633,9 +633,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTANSTA(double* angle, int* ocultd, double* point)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZTANSTA_with_arena(angle, ocultd, point);
+            _ZZTANSTA_guarded(angle, ocultd, point);
             return;
         }
         _ZZTANSTA_core(angle, ocultd, point);
@@ -936,17 +936,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTANSTA_with_arena(double* angle, int* ocultd, double* point)
+    private void _ZZTANSTA_guarded(double* angle, int* ocultd, double* point)
     {
-        // ZZTANSTA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZTANSTA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZTANSTA_core(angle, ocultd, point);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

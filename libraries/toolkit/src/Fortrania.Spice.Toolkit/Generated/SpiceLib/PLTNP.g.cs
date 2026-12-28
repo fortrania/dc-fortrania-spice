@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTNP(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PLTNP_with_arena(point, v1, v2, v3, pnear, dist);
+            _PLTNP_guarded(point, v1, v2, v3, pnear, dist);
             return;
         }
         _PLTNP_core(point, v1, v2, v3, pnear, dist);
@@ -472,17 +472,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PLTNP_with_arena(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
+    private void _PLTNP_guarded(double* point, double* v1, double* v2, double* v3, double* pnear, double* dist)
     {
-        // PLTNP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PLTNP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PLTNP_core(point, v1, v2, v3, pnear, dist);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

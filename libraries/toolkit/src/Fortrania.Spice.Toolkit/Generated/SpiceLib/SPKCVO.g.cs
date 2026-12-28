@@ -65,9 +65,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKCVO(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obssta, double* obsepc, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKCVO_with_arena(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obssta, obsepc, obsctr, obsctr_len, obsref, obsref_len, state, lt);
+            _SPKCVO_guarded(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obssta, obsepc, obsctr, obsctr_len, obsref, obsref_len, state, lt);
             return;
         }
         _SPKCVO_core(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obssta, obsepc, obsctr, obsctr_len, obsref, obsref_len, state, lt);
@@ -1841,17 +1841,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKCVO_with_arena(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obssta, double* obsepc, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
+    private void _SPKCVO_guarded(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obssta, double* obsepc, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
-        // SPKCVO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKCVO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKCVO_core(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obssta, obsepc, obsctr, obsctr_len, obsref, obsref_len, state, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

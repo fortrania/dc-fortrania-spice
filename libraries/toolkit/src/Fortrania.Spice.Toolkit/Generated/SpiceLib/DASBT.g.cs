@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASBT(byte* binfil, int binfil_len, int* xfrlun)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DASBT_with_arena(binfil, binfil_len, xfrlun);
+            _DASBT_guarded(binfil, binfil_len, xfrlun);
             return;
         }
         _DASBT_core(binfil, binfil_len, xfrlun);
@@ -634,9 +634,9 @@ public unsafe partial class SpiceLib
         // Write the number of reserved records and reserved characters to
         // the DAS transfer file.
         //
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &nresvr);
+        WRENCI(xfrlun, Arg(&_i1, 1), &nresvr);
         xfrlun_value = *xfrlun;
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &nresvc);
+        WRENCI(xfrlun, Arg(&_i1, 1), &nresvc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -655,9 +655,9 @@ public unsafe partial class SpiceLib
         // Write the number of comment records and comment characters to
         // the DAS transfer file.
         //
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &ncomr);
+        WRENCI(xfrlun, Arg(&_i1, 1), &ncomr);
         xfrlun_value = *xfrlun;
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &ncomc);
+        WRENCI(xfrlun, Arg(&_i1, 1), &ncomc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -740,7 +740,7 @@ public unsafe partial class SpiceLib
                 // Read a comment record and then encode and write it.
                 //
                 DASIOC(_text + 6952 /* "READ" */, 4, &daslun, &recno, crecrd, 1024);
-                _WRENCC_core(xfrlun, &numdta, crecrd, 1024);
+                WRENCC(xfrlun, &numdta, crecrd, 1024);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -830,11 +830,11 @@ public unsafe partial class SpiceLib
         // useful in determining which data types to expect in the DAS
         // transfer file when converting it back to binary.
         //
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &ncdata);
+        WRENCI(xfrlun, Arg(&_i1, 1), &ncdata);
         xfrlun_value = *xfrlun;
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &nddata);
+        WRENCI(xfrlun, Arg(&_i1, 1), &nddata);
         xfrlun_value = *xfrlun;
-        _WRENCI_core(xfrlun, Arg(&_i1, 1), &nidata);
+        WRENCI(xfrlun, Arg(&_i1, 1), &nidata);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -909,7 +909,7 @@ public unsafe partial class SpiceLib
                 //
                 // Encode and write out a buffer of characters.
                 //
-                _WRENCC_core(xfrlun, &numdta, cbuffr, 4);
+                WRENCC(xfrlun, &numdta, cbuffr, 4);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -1049,7 +1049,7 @@ public unsafe partial class SpiceLib
                 //
                 // Encode and write out a buffer of double precision numbers.
                 //
-                _WRENCD_core(xfrlun, &numdta, dbuffr);
+                WRENCD(xfrlun, &numdta, dbuffr);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -1189,7 +1189,7 @@ public unsafe partial class SpiceLib
                 //
                 // Encode and write out a buffer of integers.
                 //
-                _WRENCI_core(xfrlun, &numdta, ibuffr);
+                WRENCI(xfrlun, &numdta, ibuffr);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -1278,17 +1278,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASBT_with_arena(byte* binfil, int binfil_len, int* xfrlun)
+    private void _DASBT_guarded(byte* binfil, int binfil_len, int* xfrlun)
     {
-        // DASBT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASBT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DASBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEDTMPT(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEDTMPT_with_arena(umbral, a, b, c, r, axis, plnvec, point);
+            _ZZEDTMPT_guarded(umbral, a, b, c, r, axis, plnvec, point);
             return;
         }
         _ZZEDTMPT_core(umbral, a, b, c, r, axis, plnvec, point);
@@ -582,17 +582,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEDTMPT_with_arena(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
+    private void _ZZEDTMPT_guarded(int* umbral, double* a, double* b, double* c, double* r, double* axis, double* plnvec, double* point)
     {
-        // ZZEDTMPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEDTMPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEDTMPT_core(umbral, a, b, c, r, axis, plnvec, point);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

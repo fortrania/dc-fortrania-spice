@@ -39,7 +39,19 @@ public unsafe partial class TSpiceMain
     }
 
     // $Procedure      F_ZZGFRPWK ( Test ZZGFRPWK entry points )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZGFRPWK(int* ok)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _F_ZZGFRPWK_guarded(ok);
+            return;
+        }
+        _F_ZZGFRPWK_core(ok);
+    }
+
+    // What F_ZZGFRPWK does, reached with its guards up.
+    private void _F_ZZGFRPWK_core(int* ok)
     {
         // $ Abstract
         //
@@ -1244,5 +1256,19 @@ public unsafe partial class TSpiceMain
         *i = i_value;
         *iostat = iostat_value;
         return;
+    }
+
+    private void _F_ZZGFRPWK_guarded(int* ok)
+    {
+        // F_ZZGFRPWK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _F_ZZGFRPWK_core(ok);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

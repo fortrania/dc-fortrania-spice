@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKKEY(int* handle, int* segdsc, int* nrows, int* ncnstr, int* clidxs, int* dsclst, int* ops, int* dtypes, byte* chrbuf, int chrbuf_len, int* cbegs, int* cends, double* dvals, int* ivals, int* active, int* key, int* keydsc, int* begidx, int* endidx, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKKEY_with_arena(handle, segdsc, nrows, ncnstr, clidxs, dsclst, ops, dtypes, chrbuf, chrbuf_len, cbegs, cends, dvals, ivals, active, key, keydsc, begidx, endidx, found);
+            _ZZEKKEY_guarded(handle, segdsc, nrows, ncnstr, clidxs, dsclst, ops, dtypes, chrbuf, chrbuf_len, cbegs, cends, dvals, ivals, active, key, keydsc, begidx, endidx, found);
             return;
         }
         _ZZEKKEY_core(handle, segdsc, nrows, ncnstr, clidxs, dsclst, ops, dtypes, chrbuf, chrbuf_len, cbegs, cends, dvals, ivals, active, key, keydsc, begidx, endidx, found);
@@ -766,17 +766,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKKEY_with_arena(int* handle, int* segdsc, int* nrows, int* ncnstr, int* clidxs, int* dsclst, int* ops, int* dtypes, byte* chrbuf, int chrbuf_len, int* cbegs, int* cends, double* dvals, int* ivals, int* active, int* key, int* keydsc, int* begidx, int* endidx, int* found)
+    private void _ZZEKKEY_guarded(int* handle, int* segdsc, int* nrows, int* ncnstr, int* clidxs, int* dsclst, int* ops, int* dtypes, byte* chrbuf, int chrbuf_len, int* cbegs, int* cends, double* dvals, int* ivals, int* active, int* key, int* keydsc, int* begidx, int* endidx, int* found)
     {
-        // ZZEKKEY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKKEY called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKKEY_core(handle, segdsc, nrows, ncnstr, clidxs, dsclst, ops, dtypes, chrbuf, chrbuf_len, cbegs, cends, dvals, ivals, active, key, keydsc, begidx, endidx, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

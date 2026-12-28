@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DPGRDR(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DPGRDR_with_arena(body, body_len, x, y, z, re, f, jacobi);
+            _DPGRDR_guarded(body, body_len, x, y, z, re, f, jacobi);
             return;
         }
         _DPGRDR_core(body, body_len, x, y, z, re, f, jacobi);
@@ -815,17 +815,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DPGRDR_with_arena(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
+    private void _DPGRDR_guarded(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
-        // DPGRDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DPGRDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DPGRDR_core(body, body_len, x, y, z, re, f, jacobi);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRPRT(byte* op, int op_len, byte* list, int list_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ERRPRT_with_arena(op, op_len, list, list_len);
+            _ERRPRT_guarded(op, op_len, list, list_len);
             return;
         }
         _ERRPRT_core(op, op_len, list, list_len);
@@ -549,17 +549,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ERRPRT_with_arena(byte* op, int op_len, byte* list, int list_len)
+    private void _ERRPRT_guarded(byte* op, int op_len, byte* list, int list_len)
     {
-        // ERRPRT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ERRPRT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ERRPRT_core(op, op_len, list, list_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

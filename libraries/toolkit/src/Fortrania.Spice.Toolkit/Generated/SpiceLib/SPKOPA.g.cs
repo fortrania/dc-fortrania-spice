@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKOPA(byte* file, int file_len, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKOPA_with_arena(file, file_len, handle);
+            _SPKOPA_guarded(file, file_len, handle);
             return;
         }
         _SPKOPA_core(file, file_len, handle);
@@ -398,7 +398,7 @@ public unsafe partial class SpiceLib
         //
         // Next make sure it is an SPK file.
         //
-        _GETFAT_core(file, file_len, arch, 8, type, 8);
+        GETFAT(file, file_len, arch, 8, type, 8);
 
         if (FAILED())
         {
@@ -433,17 +433,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKOPA_with_arena(byte* file, int file_len, int* handle)
+    private void _SPKOPA_guarded(byte* file, int file_len, int* handle)
     {
-        // SPKOPA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKOPA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKOPA_core(file, file_len, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

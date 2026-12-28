@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPMCT(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _REPMCT_with_arena(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
+            _REPMCT_guarded(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
             return;
         }
         _REPMCT_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
@@ -445,17 +445,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPMCT_with_arena(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
+    private void _REPMCT_guarded(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
-        // REPMCT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // REPMCT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _REPMCT_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -65,9 +65,9 @@ public unsafe partial class SpkDiffMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHWCML(byte* line, int line_len, byte* spk, int spk_len, byte* bodnam, int bodnam_len, int* bodid, byte* cennam, int cennam_len, int* cenid, byte* frame, int frame_len, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sample, int* sigdig)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHWCML_with_arena(line, line_len, spk, spk_len, bodnam, bodnam_len, bodid, cennam, cennam_len, cenid, frame, frame_len, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sample, sigdig);
+            _CHWCML_guarded(line, line_len, spk, spk_len, bodnam, bodnam_len, bodid, cennam, cennam_len, cenid, frame, frame_len, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sample, sigdig);
             return;
         }
         _CHWCML_core(line, line_len, spk, spk_len, bodnam, bodnam_len, bodid, cennam, cennam_len, cenid, frame, frame_len, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sample, sigdig);
@@ -2423,17 +2423,17 @@ public unsafe partial class SpkDiffMain
         *nargs = nargs_value;
     }
 
-    private void _CHWCML_with_arena(byte* line, int line_len, byte* spk, int spk_len, byte* bodnam, int bodnam_len, int* bodid, byte* cennam, int cennam_len, int* cenid, byte* frame, int frame_len, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sample, int* sigdig)
+    private void _CHWCML_guarded(byte* line, int line_len, byte* spk, int spk_len, byte* bodnam, int bodnam_len, int* bodid, byte* cennam, int cennam_len, int* cenid, byte* frame, int frame_len, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sample, int* sigdig)
     {
-        // CHWCML called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHWCML called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHWCML_core(line, line_len, spk, spk_len, bodnam, bodnam_len, bodid, cennam, cennam_len, cenid, frame, frame_len, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sample, sigdig);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

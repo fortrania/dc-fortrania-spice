@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFRA(int* handle, int* iorder, int* n)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DAFRA_with_arena(handle, iorder, n);
+            _DAFRA_guarded(handle, iorder, n);
             return;
         }
         _DAFRA_core(handle, iorder, n);
@@ -449,17 +449,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFRA_with_arena(int* handle, int* iorder, int* n)
+    private void _DAFRA_guarded(int* handle, int* iorder, int* n)
     {
-        // DAFRA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFRA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DAFRA_core(handle, iorder, n);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

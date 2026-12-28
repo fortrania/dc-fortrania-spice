@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_DDHFNH(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_DDHFNH_with_arena(ok);
+            _F_DDHFNH_guarded(ok);
             return;
         }
         _F_DDHFNH_core(ok);
@@ -200,7 +200,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
 
         //
         // Open the file.
@@ -308,17 +308,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_DDHFNH_with_arena(int* ok)
+    private void _F_DDHFNH_guarded(int* ok)
     {
-        // F_DDHFNH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_DDHFNH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_DDHFNH_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

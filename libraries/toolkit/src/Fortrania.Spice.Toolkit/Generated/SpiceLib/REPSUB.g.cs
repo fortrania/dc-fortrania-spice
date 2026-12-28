@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPSUB(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _REPSUB_with_arena(@in, in_len, left, right, @string, string_len, @out, out_len);
+            _REPSUB_guarded(@in, in_len, left, right, @string, string_len, @out, out_len);
             return;
         }
         _REPSUB_core(@in, in_len, left, right, @string, string_len, @out, out_len);
@@ -397,17 +397,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPSUB_with_arena(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
+    private void _REPSUB_guarded(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
-        // REPSUB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // REPSUB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _REPSUB_core(@in, in_len, left, right, @string, string_len, @out, out_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

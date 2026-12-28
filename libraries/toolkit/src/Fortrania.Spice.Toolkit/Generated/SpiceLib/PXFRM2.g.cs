@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PXFRM2(byte* from, int from_len, byte* to, int to_len, double* etfrom, double* etto, double* rotate)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PXFRM2_with_arena(from, from_len, to, to_len, etfrom, etto, rotate);
+            _PXFRM2_guarded(from, from_len, to, to_len, etfrom, etto, rotate);
             return;
         }
         _PXFRM2_core(from, from_len, to, to_len, etfrom, etto, rotate);
@@ -776,17 +776,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PXFRM2_with_arena(byte* from, int from_len, byte* to, int to_len, double* etfrom, double* etto, double* rotate)
+    private void _PXFRM2_guarded(byte* from, int from_len, byte* to, int to_len, double* etfrom, double* etto, double* rotate)
     {
-        // PXFRM2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PXFRM2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PXFRM2_core(from, from_len, to, to_len, etfrom, etto, rotate);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

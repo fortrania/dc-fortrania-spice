@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGFRVI(int* handle, double* descr, double* x, double* value, int* indx, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGFRVI_with_arena(handle, descr, x, value, indx, found);
+            _SGFRVI_guarded(handle, descr, x, value, indx, found);
             return;
         }
         _SGFRVI_core(handle, descr, x, value, indx, found);
@@ -1070,17 +1070,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGFRVI_with_arena(int* handle, double* descr, double* x, double* value, int* indx, int* found)
+    private void _SGFRVI_guarded(int* handle, double* descr, double* x, double* value, int* indx, int* found)
     {
-        // SGFRVI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGFRVI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGFRVI_core(handle, descr, x, value, indx, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

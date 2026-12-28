@@ -29,7 +29,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure SPCB2T ( SPK and CK, binary to text )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCB2T(byte* binary, int binary_len, int* unit)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _SPCB2T_guarded(binary, binary_len, unit);
+            return;
+        }
+        _SPCB2T_core(binary, binary_len, unit);
+    }
+
+    // What SPCB2T does, reached with its guards up.
+    private void _SPCB2T_core(byte* binary, int binary_len, int* unit)
     {
         // $ Abstract
         //
@@ -304,5 +316,19 @@ public unsafe partial class SpiceLib
 
         CHKOUT(_text + 108432 /* "SPCB2T" */, 6);
         return;
+    }
+
+    private void _SPCB2T_guarded(byte* binary, int binary_len, int* unit)
+    {
+        // SPCB2T called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _SPCB2T_core(binary, binary_len, unit);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

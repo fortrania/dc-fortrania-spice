@@ -205,9 +205,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCN2ID(byte* clknam, int clknam_len, int* clkid, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SCN2ID_with_arena(clknam, clknam_len, clkid, found);
+            _SCN2ID_guarded(clknam, clknam_len, clkid, found);
             return;
         }
         _SCN2ID_core(clknam, clknam_len, clkid, found);
@@ -416,17 +416,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCN2ID_with_arena(byte* clknam, int clknam_len, int* clkid, int* found)
+    private void _SCN2ID_guarded(byte* clknam, int clknam_len, int* clkid, int* found)
     {
-        // SCN2ID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SCN2ID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SCN2ID_core(clknam, clknam_len, clkid, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

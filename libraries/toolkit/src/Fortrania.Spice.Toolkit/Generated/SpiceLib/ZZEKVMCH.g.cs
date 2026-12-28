@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZEKVMCH(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZEKVMCH_with_arena(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
+            return _ZZEKVMCH_guarded(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
         }
         return _ZZEKVMCH_core(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
     }
@@ -507,17 +507,17 @@ public unsafe partial class SpiceLib
         return zzekvmch != 0;
     }
 
-    private bool _ZZEKVMCH_with_arena(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
+    private bool _ZZEKVMCH_guarded(int* ncnstr, int* active, int* lhans, int* lsdscs, int* lcdscs, int* lrows, int* lelts, int* ops, int* rhans, int* rsdscs, int* rcdscs, int* rrows, int* relts)
     {
-        // ZZEKVMCH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKVMCH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZEKVMCH_core(ncnstr, active, lhans, lsdscs, lcdscs, lrows, lelts, ops, rhans, rsdscs, rcdscs, rrows, relts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

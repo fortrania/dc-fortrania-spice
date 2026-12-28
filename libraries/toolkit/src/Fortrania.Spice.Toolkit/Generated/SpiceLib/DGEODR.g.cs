@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DGEODR(double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DGEODR_with_arena(x, y, z, re, f, jacobi);
+            _DGEODR_guarded(x, y, z, re, f, jacobi);
             return;
         }
         _DGEODR_core(x, y, z, re, f, jacobi);
@@ -541,17 +541,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DGEODR_with_arena(double* x, double* y, double* z, double* re, double* f, double* jacobi)
+    private void _DGEODR_guarded(double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
-        // DGEODR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DGEODR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DGEODR_core(x, y, z, re, f, jacobi);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

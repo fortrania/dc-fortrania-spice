@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZASRYEL(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZASRYEL_with_arena(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
+            _ZZASRYEL_guarded(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
             return;
         }
         _ZZASRYEL_core(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
@@ -960,17 +960,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZASRYEL_with_arena(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
+    private void _ZZASRYEL_guarded(byte* extrem, int extrem_len, double* ellips, double* vertex, double* dir, double* angle, double* extpt)
     {
-        // ZZASRYEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZASRYEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZASRYEL_core(extrem, extrem_len, ellips, vertex, dir, angle, extpt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

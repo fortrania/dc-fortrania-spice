@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKGP_O(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKGP_O_with_arena(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
+            _CKGP_O_guarded(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
             return;
         }
         _CKGP_O_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
@@ -955,17 +955,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _CKGP_O_with_arena(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
+    private void _CKGP_O_guarded(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
-        // CKGP_O called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKGP_O called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKGP_O_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

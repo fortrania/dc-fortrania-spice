@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFT2B(int* text, byte* binary, int binary_len, int* resv)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DAFT2B_with_arena(text, binary, binary_len, resv);
+            _DAFT2B_guarded(text, binary, binary_len, resv);
             return;
         }
         _DAFT2B_core(text, binary, binary_len, resv);
@@ -747,17 +747,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFT2B_with_arena(int* text, byte* binary, int binary_len, int* resv)
+    private void _DAFT2B_guarded(int* text, byte* binary, int binary_len, int* resv)
     {
-        // DAFT2B called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFT2B called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DAFT2B_core(text, binary, binary_len, resv);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

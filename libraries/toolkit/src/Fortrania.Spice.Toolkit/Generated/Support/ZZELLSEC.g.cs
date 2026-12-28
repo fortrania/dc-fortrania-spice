@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZELLSEC(double* a, double* b, double* c, double* minlon, double* maxlon, double* minlat, double* maxlat, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZELLSEC_with_arena(a, b, c, minlon, maxlon, minlat, maxlat, nlon, nlat, maxv, maxp, nv, verts, np, plates);
+            _ZZELLSEC_guarded(a, b, c, minlon, maxlon, minlat, maxlat, nlon, nlat, maxv, maxp, nv, verts, np, plates);
             return;
         }
         _ZZELLSEC_core(a, b, c, minlon, maxlon, minlat, maxlat, nlon, nlat, maxv, maxp, nv, verts, np, plates);
@@ -722,17 +722,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZELLSEC_with_arena(double* a, double* b, double* c, double* minlon, double* maxlon, double* minlat, double* maxlat, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
+    private void _ZZELLSEC_guarded(double* a, double* b, double* c, double* minlon, double* maxlon, double* minlat, double* maxlat, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
-        // ZZELLSEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZELLSEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZELLSEC_core(a, b, c, minlon, maxlon, minlat, maxlat, nlon, nlat, maxv, maxp, nv, verts, np, plates);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

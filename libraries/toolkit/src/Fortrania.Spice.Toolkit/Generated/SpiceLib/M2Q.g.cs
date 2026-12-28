@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2Q(double* r, double* q)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2Q_with_arena(r, q);
+            _M2Q_guarded(r, q);
             return;
         }
         _M2Q_core(r, q);
@@ -706,17 +706,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _M2Q_with_arena(double* r, double* q)
+    private void _M2Q_guarded(double* r, double* q)
     {
-        // M2Q called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2Q called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2Q_core(r, q);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

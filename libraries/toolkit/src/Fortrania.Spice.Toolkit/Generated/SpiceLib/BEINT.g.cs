@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool BEINT(byte* @string, int string_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _BEINT_with_arena(@string, string_len);
+            return _BEINT_guarded(@string, string_len);
         }
         return _BEINT_core(@string, string_len);
     }
@@ -283,17 +283,17 @@ public unsafe partial class SpiceLib
         return beint != 0;
     }
 
-    private bool _BEINT_with_arena(byte* @string, int string_len)
+    private bool _BEINT_guarded(byte* @string, int string_len)
     {
-        // BEINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // BEINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _BEINT_core(@string, string_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

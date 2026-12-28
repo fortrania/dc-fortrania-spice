@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKR02(int* handle, double* descr, double* et, double* record)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKR02_with_arena(handle, descr, et, record);
+            _PCKR02_guarded(handle, descr, et, record);
             return;
         }
         _PCKR02_core(handle, descr, et, record);
@@ -466,17 +466,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKR02_with_arena(int* handle, double* descr, double* et, double* record)
+    private void _PCKR02_guarded(int* handle, double* descr, double* et, double* record)
     {
-        // PCKR02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKR02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKR02_core(handle, descr, et, record);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

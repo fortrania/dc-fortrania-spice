@@ -31,9 +31,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CRDESC(byte* type, int type_len, int* segno, int* body, double* start, double* stop, double* descr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_CRDESC_with_arena(type, type_len, segno, body, start, stop, descr);
+            _T_CRDESC_guarded(type, type_len, segno, body, start, stop, descr);
             return;
         }
         _T_CRDESC_core(type, type_len, segno, body, start, stop, descr);
@@ -151,17 +151,17 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CHKOUT(_text + 631744 /* "T_CRDESC" */, 8);
     }
 
-    private void _T_CRDESC_with_arena(byte* type, int type_len, int* segno, int* body, double* start, double* stop, double* descr)
+    private void _T_CRDESC_guarded(byte* type, int type_len, int* segno, int* body, double* start, double* stop, double* descr)
     {
-        // T_CRDESC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_CRDESC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_CRDESC_core(type, type_len, segno, body, start, stop, descr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

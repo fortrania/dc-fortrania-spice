@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCAC(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _SPCAC_with_arena(handle, unit, bmark, bmark_len, emark, emark_len);
+            _SPCAC_guarded(handle, unit, bmark, bmark_len, emark, emark_len);
             return;
         }
         _SPCAC_core(handle, unit, bmark, bmark_len, emark, emark_len);
@@ -805,17 +805,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCAC_with_arena(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
+    private void _SPCAC_guarded(int* handle, int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len)
     {
-        // SPCAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPCAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _SPCAC_core(handle, unit, bmark, bmark_len, emark, emark_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

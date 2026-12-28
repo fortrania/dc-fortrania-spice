@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EXPAND(byte* buffer, int buffer_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EXPAND_with_arena(buffer, buffer_len);
+            _EXPAND_guarded(buffer, buffer_len);
             return;
         }
         _EXPAND_core(buffer, buffer_len);
@@ -292,17 +292,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _EXPAND_with_arena(byte* buffer, int buffer_len)
+    private void _EXPAND_guarded(byte* buffer, int buffer_len)
     {
-        // EXPAND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EXPAND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EXPAND_core(buffer, buffer_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

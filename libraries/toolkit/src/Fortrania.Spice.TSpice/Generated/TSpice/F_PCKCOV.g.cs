@@ -50,9 +50,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_PCKCOV(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_PCKCOV_with_arena(ok);
+            _F_PCKCOV_guarded(ok);
             return;
         }
         _F_PCKCOV_core(ok);
@@ -321,7 +321,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 269976 /* "Try to find coverage for a CK." */, 30);
 
-        _TestUtil._TSTCK3_core(_text + 270008 /* CK = "pckcov.bc" */, 9, _text + 270024 /* SCLK = "pckcov.tsc" */, 10, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle);
+        _TestUtil.TSTCK3(_text + 270008 /* CK = "pckcov.bc" */, 9, _text + 270024 /* SCLK = "pckcov.tsc" */, 10, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.PCKCOV(_text + 270008 /* CK = "pckcov.bc" */, 9, &frame[0], cover);
@@ -483,17 +483,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_PCKCOV_with_arena(int* ok)
+    private void _F_PCKCOV_guarded(int* ok)
     {
-        // F_PCKCOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_PCKCOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_PCKCOV_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

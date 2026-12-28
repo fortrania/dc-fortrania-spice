@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QMINI(double* init, double* final, double* frac, double* qintrp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _QMINI_with_arena(init, final, frac, qintrp);
+            _QMINI_guarded(init, final, frac, qintrp);
             return;
         }
         _QMINI_core(init, final, frac, qintrp);
@@ -380,17 +380,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _QMINI_with_arena(double* init, double* final, double* frac, double* qintrp)
+    private void _QMINI_guarded(double* init, double* final, double* frac, double* qintrp)
     {
-        // QMINI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // QMINI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _QMINI_core(init, final, frac, qintrp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

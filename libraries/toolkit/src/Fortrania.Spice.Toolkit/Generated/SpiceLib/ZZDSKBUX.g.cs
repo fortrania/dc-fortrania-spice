@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDSKBUX(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* vertex, double* raydir, double* xpt, int* segidx, double* dc, int* ic, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDSKBUX_with_arena(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, vertex, raydir, xpt, segidx, dc, ic, found);
+            _ZZDSKBUX_guarded(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, vertex, raydir, xpt, segidx, dc, ic, found);
             return;
         }
         _ZZDSKBUX_core(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, vertex, raydir, xpt, segidx, dc, ic, found);
@@ -927,17 +927,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDSKBUX_with_arena(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* vertex, double* raydir, double* xpt, int* segidx, double* dc, int* ic, int* found)
+    private void _ZZDSKBUX_guarded(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, int* nseg, int* hanbuf, int* dlabuf, double* dskbuf, double* offbuf, double* ctrbuf, double* radbuf, double* vertex, double* raydir, double* xpt, int* segidx, double* dc, int* ic, int* found)
     {
-        // ZZDSKBUX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDSKBUX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDSKBUX_core(bodyid, nsurf, srflst, et, fixfid, nseg, hanbuf, dlabuf, dskbuf, offbuf, ctrbuf, radbuf, vertex, raydir, xpt, segidx, dc, ic, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

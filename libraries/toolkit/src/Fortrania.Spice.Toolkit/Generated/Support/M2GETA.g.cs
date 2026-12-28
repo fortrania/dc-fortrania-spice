@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2GETA(byte* name, int name_len, byte* @string, int string_len, int* found, byte* word, int word_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2GETA_with_arena(name, name_len, @string, string_len, found, word, word_len);
+            _M2GETA_guarded(name, name_len, @string, string_len, found, word, word_len);
             return;
         }
         _M2GETA_core(name, name_len, @string, string_len, found, word, word_len);
@@ -432,17 +432,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2GETA_with_arena(byte* name, int name_len, byte* @string, int string_len, int* found, byte* word, int word_len)
+    private void _M2GETA_guarded(byte* name, int name_len, byte* @string, int string_len, int* found, byte* word, int word_len)
     {
-        // M2GETA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2GETA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2GETA_core(name, name_len, @string, string_len, found, word, word_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

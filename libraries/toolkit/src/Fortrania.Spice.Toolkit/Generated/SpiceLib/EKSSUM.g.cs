@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKSSUM(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKSSUM_with_arena(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
+            _EKSSUM_guarded(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
             return;
         }
         _EKSSUM_core(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
@@ -436,17 +436,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKSSUM_with_arena(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
+    private void _EKSSUM_guarded(int* handle, int* segno, byte* tabnam, int tabnam_len, int* nrows, int* ncols, byte* cnames, int cnames_len, byte* dtypes, int dtypes_len, int* sizes, int* strlns, int* indexd, int* nullok)
     {
-        // EKSSUM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKSSUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKSSUM_core(handle, segno, tabnam, tabnam_len, nrows, ncols, cnames, cnames_len, dtypes, dtypes_len, sizes, strlns, indexd, nullok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

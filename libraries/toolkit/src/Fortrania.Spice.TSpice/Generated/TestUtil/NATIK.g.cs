@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NATIK(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NATIK_with_arena(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
+            _NATIK_guarded(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
             return;
         }
         _NATIK_core(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
@@ -952,17 +952,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _NATIK_with_arena(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
+    private void _NATIK_guarded(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
     {
-        // NATIK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NATIK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NATIK_core(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

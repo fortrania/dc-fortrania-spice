@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EDLIMB(double* a, double* b, double* c, double* viewpt, double* limb)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EDLIMB_with_arena(a, b, c, viewpt, limb);
+            _EDLIMB_guarded(a, b, c, viewpt, limb);
             return;
         }
         _EDLIMB_core(a, b, c, viewpt, limb);
@@ -662,17 +662,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EDLIMB_with_arena(double* a, double* b, double* c, double* viewpt, double* limb)
+    private void _EDLIMB_guarded(double* a, double* b, double* c, double* viewpt, double* limb)
     {
-        // EDLIMB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EDLIMB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EDLIMB_core(a, b, c, viewpt, limb);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

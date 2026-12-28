@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFSCC(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SRFSCC_with_arena(srfstr, srfstr_len, bodyid, code, found);
+            _SRFSCC_guarded(srfstr, srfstr_len, bodyid, code, found);
             return;
         }
         _SRFSCC_core(srfstr, srfstr_len, bodyid, code, found);
@@ -473,17 +473,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFSCC_with_arena(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
+    private void _SRFSCC_guarded(byte* srfstr, int srfstr_len, int* bodyid, int* code, int* found)
     {
-        // SRFSCC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SRFSCC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SRFSCC_core(srfstr, srfstr_len, bodyid, code, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

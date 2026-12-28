@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETELM(int* frstyr, byte* lines, int lines_len, double* epoch, double* elems)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETELM_with_arena(frstyr, lines, lines_len, epoch, elems);
+            _GETELM_guarded(frstyr, lines, lines_len, epoch, elems);
             return;
         }
         _GETELM_core(frstyr, lines, lines_len, epoch, elems);
@@ -822,17 +822,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GETELM_with_arena(int* frstyr, byte* lines, int lines_len, double* epoch, double* elems)
+    private void _GETELM_guarded(int* frstyr, byte* lines, int lines_len, double* epoch, double* elems)
     {
-        // GETELM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETELM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETELM_core(frstyr, lines, lines_len, epoch, elems);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BODVCD(int* bodyid, byte* item, int item_len, int* maxn, int* dim, double* values)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _BODVCD_with_arena(bodyid, item, item_len, maxn, dim, values);
+            _BODVCD_guarded(bodyid, item, item_len, maxn, dim, values);
             return;
         }
         _BODVCD_core(bodyid, item, item_len, maxn, dim, values);
@@ -441,17 +441,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _BODVCD_with_arena(int* bodyid, byte* item, int item_len, int* maxn, int* dim, double* values)
+    private void _BODVCD_guarded(int* bodyid, byte* item, int item_len, int* maxn, int* dim, double* values)
     {
-        // BODVCD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // BODVCD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _BODVCD_core(bodyid, item, item_len, maxn, dim, values);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZWNINSD(double* left, double* right, byte* context, int context_len, double* window)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZWNINSD_with_arena(left, right, context, context_len, window);
+            _ZZWNINSD_guarded(left, right, context, context_len, window);
             return;
         }
         _ZZWNINSD_core(left, right, context, context_len, window);
@@ -409,17 +409,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZWNINSD_with_arena(double* left, double* right, byte* context, int context_len, double* window)
+    private void _ZZWNINSD_guarded(double* left, double* right, byte* context, int context_len, double* window)
     {
-        // ZZWNINSD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZWNINSD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZWNINSD_core(left, right, context, context_len, window);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKX02(int* handle, int* dladsc, double* vertex, double* raydir, int* plid, double* xpt, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSKX02_with_arena(handle, dladsc, vertex, raydir, plid, xpt, found);
+            _DSKX02_guarded(handle, dladsc, vertex, raydir, plid, xpt, found);
             return;
         }
         _DSKX02_core(handle, dladsc, vertex, raydir, plid, xpt, found);
@@ -1942,17 +1942,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKX02_with_arena(int* handle, int* dladsc, double* vertex, double* raydir, int* plid, double* xpt, int* found)
+    private void _DSKX02_guarded(int* handle, int* dladsc, double* vertex, double* raydir, int* plid, double* xpt, int* found)
     {
-        // DSKX02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSKX02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSKX02_core(handle, dladsc, vertex, raydir, plid, xpt, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

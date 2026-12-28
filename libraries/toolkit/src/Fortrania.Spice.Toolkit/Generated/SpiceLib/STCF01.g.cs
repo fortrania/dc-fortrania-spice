@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STCF01(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _STCF01_with_arena(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
+            _STCF01_guarded(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
             return;
         }
         _STCF01_core(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
@@ -379,17 +379,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STCF01_with_arena(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
+    private void _STCF01_guarded(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
     {
-        // STCF01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // STCF01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _STCF01_core(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

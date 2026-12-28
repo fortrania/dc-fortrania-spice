@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZTPATS(int* room, int* nknown, byte* known, int known_len, byte* meanng, int meanng_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZTPATS_with_arena(room, nknown, known, known_len, meanng, meanng_len);
+            return _ZZTPATS_guarded(room, nknown, known, known_len, meanng, meanng_len);
         }
         return _ZZTPATS_core(room, nknown, known, known_len, meanng, meanng_len);
     }
@@ -976,17 +976,17 @@ public unsafe partial class SpiceLib
         return zztpats != 0;
     }
 
-    private bool _ZZTPATS_with_arena(int* room, int* nknown, byte* known, int known_len, byte* meanng, int meanng_len)
+    private bool _ZZTPATS_guarded(int* room, int* nknown, byte* known, int known_len, byte* meanng, int meanng_len)
     {
-        // ZZTPATS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZTPATS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZTPATS_core(room, nknown, known, known_len, meanng, meanng_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

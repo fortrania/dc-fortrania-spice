@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKAI(byte* name, int name_len, int* array, byte* comp, int comp_len, int* exp, int* size, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHCKAI_with_arena(name, name_len, array, comp, comp_len, exp, size, ok);
+            _CHCKAI_guarded(name, name_len, array, comp, comp_len, exp, size, ok);
             return;
         }
         _CHCKAI_core(name, name_len, array, comp, comp_len, exp, size, ok);
@@ -262,17 +262,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKAI_with_arena(byte* name, int name_len, int* array, byte* comp, int comp_len, int* exp, int* size, int* ok)
+    private void _CHCKAI_guarded(byte* name, int name_len, int* array, byte* comp, int comp_len, int* exp, int* size, int* ok)
     {
-        // CHCKAI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHCKAI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHCKAI_core(name, name_len, array, comp, comp_len, exp, size, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

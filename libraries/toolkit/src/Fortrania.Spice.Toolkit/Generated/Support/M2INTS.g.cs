@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2INTS(int* nsyn, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2INTS_with_arena(nsyn, synkey, synkey_len, synptr, synval, synval_len);
+            _M2INTS_guarded(nsyn, synkey, synkey_len, synptr, synval, synval_len);
             return;
         }
         _M2INTS_core(nsyn, synkey, synkey_len, synptr, synval, synval_len);
@@ -308,17 +308,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2INTS_with_arena(int* nsyn, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len)
+    private void _M2INTS_guarded(int* nsyn, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len)
     {
-        // M2INTS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2INTS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2INTS_core(nsyn, synkey, synkey_len, synptr, synval, synval_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TWOVEC(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TWOVEC_with_arena(axdef, indexa, plndef, indexp, mout);
+            _TWOVEC_guarded(axdef, indexa, plndef, indexp, mout);
             return;
         }
         _TWOVEC_core(axdef, indexa, plndef, indexp, mout);
@@ -374,17 +374,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TWOVEC_with_arena(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
+    private void _TWOVEC_guarded(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
     {
-        // TWOVEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TWOVEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TWOVEC_core(axdef, indexa, plndef, indexp, mout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

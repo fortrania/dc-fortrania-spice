@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_DYN05(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_DYN05_with_arena(ok);
+            _F_DYN05_guarded(ok);
             return;
         }
         _F_DYN05_core(ok);
@@ -361,7 +361,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._T_PCK08_core(_text + 142176 /* TXTPCK = "test_dyn.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTCK3_core(_text + 148576 /* CKNM = "test_ck3.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &handle[1]);
+        _TestUtil.TSTCK3(_text + 148576 /* CKNM = "test_ck3.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &handle[1]);
 
         //
         // Define a CK frame associated with instrument -10001; the pointing
@@ -1832,7 +1832,7 @@ public unsafe partial class TSpiceMain
         //
         // Start with the CK file.  Create but don't load the file.
         //
-        _TestUtil._TSTCK3_core(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle[3]);
+        _TestUtil.TSTCK3(_text + 157552 /* CK2 = "tst_dyn2.bc" */, 11, _text + 148592 /* SCLK = "test_ck3.tsc" */, 12, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 0), &handle[3]);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -2091,17 +2091,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_DYN05_with_arena(int* ok)
+    private void _F_DYN05_guarded(int* ok)
     {
-        // F_DYN05 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_DYN05 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_DYN05_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

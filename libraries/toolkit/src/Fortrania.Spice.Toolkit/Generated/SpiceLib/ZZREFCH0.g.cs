@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZREFCH0(int* frame1, int* frame2, double* et, double* rotate)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZREFCH0_with_arena(frame1, frame2, et, rotate);
+            _ZZREFCH0_guarded(frame1, frame2, et, rotate);
             return;
         }
         _ZZREFCH0_core(frame1, frame2, et, rotate);
@@ -634,17 +634,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZREFCH0_with_arena(int* frame1, int* frame2, double* et, double* rotate)
+    private void _ZZREFCH0_guarded(int* frame1, int* frame2, double* et, double* rotate)
     {
-        // ZZREFCH0 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZREFCH0 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZREFCH0_core(frame1, frame2, et, rotate);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

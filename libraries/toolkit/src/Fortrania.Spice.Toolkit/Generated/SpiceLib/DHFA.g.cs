@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double DHFA(double* state, double* bodyr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _DHFA_with_arena(state, bodyr);
+            return _DHFA_guarded(state, bodyr);
         }
         return _DHFA_core(state, bodyr);
     }
@@ -455,17 +455,17 @@ public unsafe partial class SpiceLib
         return dhfa;
     }
 
-    private double _DHFA_with_arena(double* state, double* bodyr)
+    private double _DHFA_guarded(double* state, double* bodyr)
     {
-        // DHFA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DHFA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _DHFA_core(state, bodyr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

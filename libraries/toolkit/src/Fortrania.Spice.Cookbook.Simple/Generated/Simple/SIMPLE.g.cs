@@ -33,9 +33,9 @@ public unsafe partial class SimpleMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SIMPLE()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _SIMPLE_with_arena();
+            _SIMPLE_guarded();
             return;
         }
         _SIMPLE_core();
@@ -405,17 +405,17 @@ public unsafe partial class SimpleMain
         _SpiceLib.BYEBYE(_text + 872 /* "SUCCESS" */, 7);
     }
 
-    private void _SIMPLE_with_arena()
+    private void _SIMPLE_guarded()
     {
-        // SIMPLE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SIMPLE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _SIMPLE_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

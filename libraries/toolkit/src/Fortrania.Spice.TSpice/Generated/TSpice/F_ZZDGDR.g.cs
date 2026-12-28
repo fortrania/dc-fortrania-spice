@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZDGDR(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _F_ZZDGDR_with_arena(ok);
+            _F_ZZDGDR_guarded(ok);
             return;
         }
         _F_ZZDGDR_core(ok);
@@ -407,12 +407,12 @@ public unsafe partial class TSpiceMain
             //
             // Dump the file record to it.
             //
-            _T_DAFWFR_core(&unit, &supbff[i - 1], idword, 8, &nd, &ni, ifname, 60, &fward, &bward, &free, &addftp);
+            T_DAFWFR(&unit, &supbff[i - 1], idword, 8, &nd, &ni, ifname, 60, &fward, &bward, &free, &addftp);
 
             //
             // Now write the only summary record to the file.
             //
-            _T_DAFWSR_core(&unit, Arg(&_i1, 2), &supbff[i - 1], &nd, &ni, &next, &prev, &nsum, array);
+            T_DAFWSR(&unit, Arg(&_i1, 2), &supbff[i - 1], &nd, &ni, &next, &prev, &nsum, array);
 
             //
             // Insert a blank name record for completeness.
@@ -425,7 +425,7 @@ public unsafe partial class TSpiceMain
             //
             // Lastly, dump the data record and close the file.
             //
-            _T_DAFWDR_core(&unit, Arg(&_i1, 4), &supbff[i - 1], Arg(&_i2, 128), data);
+            T_DAFWDR(&unit, Arg(&_i1, 4), &supbff[i - 1], Arg(&_i2, 128), data);
             _io.Require(_io.Close(ProgramUnits.F_ZZDGDR.Value, unit));
 
             //
@@ -537,17 +537,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZDGDR_with_arena(int* ok)
+    private void _F_ZZDGDR_guarded(int* ok)
     {
-        // F_ZZDGDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_ZZDGDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _F_ZZDGDR_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

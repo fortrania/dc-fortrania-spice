@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSWFFET(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSWFFET_with_arena(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
+            _ZZSWFFET_guarded(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
             return;
         }
         _ZZSWFFET_core(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
@@ -1200,17 +1200,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSWFFET_with_arena(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
+    private void _ZZSWFFET_guarded(int* framid, int* hdfram, int* frpool, int* fidlst, int* basbeg, int* free, int* bascnt, int* usetim, int* binary, int* clsses, int* clsids, int* baslst, double* starts, double* stops, int* framat)
     {
-        // ZZSWFFET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSWFFET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSWFFET_core(framid, hdfram, frpool, fidlst, basbeg, free, bascnt, usetim, binary, clsses, clsids, baslst, starts, stops, framat);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZFTPCHK(byte* @string, int string_len, int* ftperr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZFTPCHK_with_arena(@string, string_len, ftperr);
+            _ZZFTPCHK_guarded(@string, string_len, ftperr);
             return;
         }
         _ZZFTPCHK_core(@string, string_len, ftperr);
@@ -416,17 +416,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZFTPCHK_with_arena(byte* @string, int string_len, int* ftperr)
+    private void _ZZFTPCHK_guarded(byte* @string, int string_len, int* ftperr)
     {
-        // ZZFTPCHK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZFTPCHK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZFTPCHK_core(@string, string_len, ftperr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

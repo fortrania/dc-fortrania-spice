@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZINREC(double* p, double* bounds, double* margin, int* exclud, int* inside)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZINREC_with_arena(p, bounds, margin, exclud, inside);
+            _ZZINREC_guarded(p, bounds, margin, exclud, inside);
             return;
         }
         _ZZINREC_core(p, bounds, margin, exclud, inside);
@@ -352,17 +352,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZINREC_with_arena(double* p, double* bounds, double* margin, int* exclud, int* inside)
+    private void _ZZINREC_guarded(double* p, double* bounds, double* margin, int* exclud, int* inside)
     {
-        // ZZINREC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZINREC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZINREC_core(p, bounds, margin, exclud, inside);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

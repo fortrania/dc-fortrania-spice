@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSRFKER(byte* kernam, int kernam_len, byte* nornam, int nornam_len, int* kersid, int* kerbid, int* extker, int* nkvar, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSRFKER_with_arena(kernam, kernam_len, nornam, nornam_len, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
+            _ZZSRFKER_guarded(kernam, kernam_len, nornam, nornam_len, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
             return;
         }
         _ZZSRFKER_core(kernam, kernam_len, nornam, nornam_len, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
@@ -566,17 +566,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSRFKER_with_arena(byte* kernam, int kernam_len, byte* nornam, int nornam_len, int* kersid, int* kerbid, int* extker, int* nkvar, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
+    private void _ZZSRFKER_guarded(byte* kernam, int kernam_len, byte* nornam, int nornam_len, int* kersid, int* kerbid, int* extker, int* nkvar, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
-        // ZZSRFKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSRFKER called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSRFKER_core(kernam, kernam_len, nornam, nornam_len, kersid, kerbid, extker, nkvar, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

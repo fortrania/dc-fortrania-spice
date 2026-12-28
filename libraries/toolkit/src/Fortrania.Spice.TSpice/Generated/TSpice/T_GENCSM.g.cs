@@ -55,9 +55,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_GENCSM(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, int* subtyp, double* epochs, double* quats, double* avvs, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_GENCSM_with_arena(segno, mnsgno, begrec, n, frame, frame_len, rate, subtyp, epochs, quats, avvs, ok);
+            _T_GENCSM_guarded(segno, mnsgno, begrec, n, frame, frame_len, rate, subtyp, epochs, quats, avvs, ok);
             return;
         }
         _T_GENCSM_core(segno, mnsgno, begrec, n, frame, frame_len, rate, subtyp, epochs, quats, avvs, ok);
@@ -128,7 +128,7 @@ public unsafe partial class TSpiceMain
         //
         if (*pass1 != 0)
         {
-            _TestUtil._TSTPCK_core(_text + 4328 /* PCK0 = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+            _TestUtil.TSTPCK(_text + 4328 /* PCK0 = "test.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
             _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
             *pass1 = 0;
@@ -191,17 +191,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_GENCSM_with_arena(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, int* subtyp, double* epochs, double* quats, double* avvs, int* ok)
+    private void _T_GENCSM_guarded(int* segno, int* mnsgno, int* begrec, int* n, byte* frame, int frame_len, double* rate, int* subtyp, double* epochs, double* quats, double* avvs, int* ok)
     {
-        // T_GENCSM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_GENCSM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_GENCSM_core(segno, mnsgno, begrec, n, frame, frame_len, rate, subtyp, epochs, quats, avvs, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CK3SDN(double* sdntol, int* avflag, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts, double* dparr, int* intarr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CK3SDN_with_arena(sdntol, avflag, nrec, sclkdp, quats, avvs, nints, starts, dparr, intarr);
+            _CK3SDN_guarded(sdntol, avflag, nrec, sclkdp, quats, avvs, nints, starts, dparr, intarr);
             return;
         }
         _CK3SDN_core(sdntol, avflag, nrec, sclkdp, quats, avvs, nints, starts, dparr, intarr);
@@ -757,17 +757,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _CK3SDN_with_arena(double* sdntol, int* avflag, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts, double* dparr, int* intarr)
+    private void _CK3SDN_guarded(double* sdntol, int* avflag, int* nrec, double* sclkdp, double* quats, double* avvs, int* nints, double* starts, double* dparr, int* intarr)
     {
-        // CK3SDN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CK3SDN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CK3SDN_core(sdntol, avflag, nrec, sclkdp, quats, avvs, nints, starts, dparr, intarr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

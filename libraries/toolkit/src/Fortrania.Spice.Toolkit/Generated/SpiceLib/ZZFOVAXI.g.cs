@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZFOVAXI(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZFOVAXI_with_arena(inst, inst_len, n, bounds, axis);
+            _ZZFOVAXI_guarded(inst, inst_len, n, bounds, axis);
             return;
         }
         _ZZFOVAXI_core(inst, inst_len, n, bounds, axis);
@@ -432,17 +432,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZFOVAXI_with_arena(byte* inst, int inst_len, int* n, double* bounds, double* axis)
+    private void _ZZFOVAXI_guarded(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
-        // ZZFOVAXI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZFOVAXI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZFOVAXI_core(inst, inst_len, n, bounds, axis);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

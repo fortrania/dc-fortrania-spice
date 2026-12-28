@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MXV(double* m, double* vin, double* vout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MXV_with_arena(m, vin, vout);
+            _MXV_guarded(m, vin, vout);
             return;
         }
         _MXV_core(m, vin, vout);
@@ -262,17 +262,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _MXV_with_arena(double* m, double* vin, double* vout)
+    private void _MXV_guarded(double* m, double* vin, double* vout)
     {
-        // MXV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MXV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MXV_core(m, vin, vout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

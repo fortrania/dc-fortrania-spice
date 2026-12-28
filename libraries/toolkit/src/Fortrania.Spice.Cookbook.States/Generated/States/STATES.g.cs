@@ -39,7 +39,19 @@ public unsafe partial class StatesMain
     }
 
     // $Procedure   STATES ( Compute state of one body relative to another )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STATES()
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _STATES_guarded();
+            return;
+        }
+        _STATES_core();
+    }
+
+    // What STATES does, reached with its guards up.
+    private void _STATES_core()
     {
         // $ Abstract
         //
@@ -511,5 +523,19 @@ public unsafe partial class StatesMain
         *delta = delta_value;
         *et = et_value;
         *i = i_value;
+    }
+
+    private void _STATES_guarded()
+    {
+        // STATES called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _STATES_core();
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

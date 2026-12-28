@@ -116,9 +116,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFPA(byte* target, int target_len, byte* illmn, int illmn_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFPA_with_arena(target, target_len, illmn, illmn_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
+            _GFPA_guarded(target, target_len, illmn, illmn_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
             return;
         }
         _GFPA_core(target, target_len, illmn, illmn_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
@@ -1234,17 +1234,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFPA_with_arena(byte* target, int target_len, byte* illmn, int illmn_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
+    private void _GFPA_guarded(byte* target, int target_len, byte* illmn, int illmn_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        // GFPA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFPA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFPA_core(target, target_len, illmn, illmn_len, abcorr, abcorr_len, obsrvr, obsrvr_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPKFZO(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSPKFZO_with_arena(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
+            _ZZSPKFZO_guarded(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
             return;
         }
         _ZZSPKFZO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
@@ -1102,17 +1102,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPKFZO_with_arena(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
+    private void _ZZSPKFZO_guarded(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
     {
-        // ZZSPKFZO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSPKFZO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSPKFZO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

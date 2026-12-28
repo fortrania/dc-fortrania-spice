@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GEOREC(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GEOREC_with_arena(lon, lat, alt, re, f, rectan);
+            _GEOREC_guarded(lon, lat, alt, re, f, rectan);
             return;
         }
         _GEOREC_core(lon, lat, alt, re, f, rectan);
@@ -574,17 +574,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GEOREC_with_arena(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
+    private void _GEOREC_guarded(double* lon, double* lat, double* alt, double* re, double* f, double* rectan)
     {
-        // GEOREC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GEOREC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GEOREC_core(lon, lat, alt, re, f, rectan);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

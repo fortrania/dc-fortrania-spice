@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKOC(byte* name, int name_len, byte* array, int array_len, byte* order, int order_len, int* size, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHCKOC_with_arena(name, name_len, array, array_len, order, order_len, size, ok);
+            _CHCKOC_guarded(name, name_len, array, array_len, order, order_len, size, ok);
             return;
         }
         _CHCKOC_core(name, name_len, array, array_len, order, order_len, size, ok);
@@ -331,17 +331,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKOC_with_arena(byte* name, int name_len, byte* array, int array_len, byte* order, int order_len, int* size, int* ok)
+    private void _CHCKOC_guarded(byte* name, int name_len, byte* array, int array_len, byte* order, int order_len, int* size, int* ok)
     {
-        // CHCKOC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHCKOC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHCKOC_core(name, name_len, array, array_len, order, order_len, size, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

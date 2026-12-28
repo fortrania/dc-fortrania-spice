@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASCUD(int* handle, int* type, int* nwords)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASCUD_with_arena(handle, type, nwords);
+            _DASCUD_guarded(handle, type, nwords);
             return;
         }
         _DASCUD_core(handle, type, nwords);
@@ -955,17 +955,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASCUD_with_arena(int* handle, int* type, int* nwords)
+    private void _DASCUD_guarded(int* handle, int* type, int* nwords)
     {
-        // DASCUD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASCUD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASCUD_core(handle, type, nwords);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

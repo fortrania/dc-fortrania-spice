@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_SXFORM(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_SXFORM_with_arena(ok);
+            _F_SXFORM_guarded(ok);
             return;
         }
         _F_SXFORM_core(ok);
@@ -216,8 +216,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.KILFIL(_text + 296304 /* "phoenix.ik" */, 10);
         _TestUtil.KILFIL(_text + 296320 /* "test_pck.ker" */, 12);
 
-        _TestUtil._TSTCK3_core(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &handle);
-        _TestUtil._TSTPCK_core(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTCK3(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &handle);
+        _TestUtil.TSTPCK(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _SpiceLib.CKLPF(_text + 98520 /* "phoenix.bc" */, 10, &handle);
         _TestUtil.TSTTXT(_text + 296304 /* "phoenix.ik" */, 10, lines, 80, Arg(&_i1, nlines), Arg(&_i2, 1), Arg(&_i3, 0));
 
@@ -398,17 +398,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_SXFORM_with_arena(int* ok)
+    private void _F_SXFORM_guarded(int* ok)
     {
-        // F_SXFORM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_SXFORM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_SXFORM_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

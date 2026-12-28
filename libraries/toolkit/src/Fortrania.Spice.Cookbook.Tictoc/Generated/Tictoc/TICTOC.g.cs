@@ -51,9 +51,9 @@ public unsafe partial class TictocMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TICTOC()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TICTOC_with_arena();
+            _TICTOC_guarded();
             return;
         }
         _TICTOC_core();
@@ -314,17 +314,17 @@ public unsafe partial class TictocMain
         *i = i_value;
     }
 
-    private void _TICTOC_with_arena()
+    private void _TICTOC_guarded()
     {
-        // TICTOC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TICTOC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TICTOC_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

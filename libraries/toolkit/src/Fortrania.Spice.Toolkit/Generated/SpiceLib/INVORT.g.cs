@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INVORT(double* m, double* mit)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _INVORT_with_arena(m, mit);
+            _INVORT_guarded(m, mit);
             return;
         }
         _INVORT_core(m, mit);
@@ -404,17 +404,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INVORT_with_arena(double* m, double* mit)
+    private void _INVORT_guarded(double* m, double* mit)
     {
-        // INVORT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // INVORT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _INVORT_core(m, mit);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

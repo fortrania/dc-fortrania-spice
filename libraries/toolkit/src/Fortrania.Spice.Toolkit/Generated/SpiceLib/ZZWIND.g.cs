@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZWIND(double* plane, int* n, double* vertcs, double* point)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZWIND_with_arena(plane, n, vertcs, point);
+            return _ZZWIND_guarded(plane, n, vertcs, point);
         }
         return _ZZWIND_core(plane, n, vertcs, point);
     }
@@ -449,17 +449,17 @@ public unsafe partial class SpiceLib
         return zzwind;
     }
 
-    private int _ZZWIND_with_arena(double* plane, int* n, double* vertcs, double* point)
+    private int _ZZWIND_guarded(double* plane, int* n, double* vertcs, double* point)
     {
-        // ZZWIND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZWIND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZWIND_core(plane, n, vertcs, point);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

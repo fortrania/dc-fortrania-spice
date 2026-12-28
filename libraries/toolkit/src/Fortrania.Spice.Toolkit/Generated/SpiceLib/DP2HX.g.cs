@@ -59,9 +59,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DP2HX(double* number, byte* hxstr, int hxstr_len, int* hxssiz)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DP2HX_with_arena(number, hxstr, hxstr_len, hxssiz);
+            _DP2HX_guarded(number, hxstr, hxstr_len, hxssiz);
             return;
         }
         _DP2HX_core(number, hxstr, hxstr_len, hxssiz);
@@ -745,17 +745,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DP2HX_with_arena(double* number, byte* hxstr, int hxstr_len, int* hxssiz)
+    private void _DP2HX_guarded(double* number, byte* hxstr, int hxstr_len, int* hxssiz)
     {
-        // DP2HX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DP2HX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DP2HX_core(number, hxstr, hxstr_len, hxssiz);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

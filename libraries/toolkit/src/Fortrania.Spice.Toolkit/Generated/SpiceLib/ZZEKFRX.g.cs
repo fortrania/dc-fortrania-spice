@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKFRX(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKFRX_with_arena(handle, segdsc, coldsc, recptr, pos);
+            _ZZEKFRX_guarded(handle, segdsc, coldsc, recptr, pos);
             return;
         }
         _ZZEKFRX_core(handle, segdsc, coldsc, recptr, pos);
@@ -322,17 +322,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKFRX_with_arena(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
+    private void _ZZEKFRX_guarded(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
     {
-        // ZZEKFRX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKFRX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKFRX_core(handle, segdsc, coldsc, recptr, pos);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

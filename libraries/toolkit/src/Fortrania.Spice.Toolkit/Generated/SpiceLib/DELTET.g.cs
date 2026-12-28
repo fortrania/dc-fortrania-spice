@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DELTET(double* epoch, byte* eptype, int eptype_len, double* delta)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DELTET_with_arena(epoch, eptype, eptype_len, delta);
+            _DELTET_guarded(epoch, eptype, eptype_len, delta);
             return;
         }
         _DELTET_core(epoch, eptype, eptype_len, delta);
@@ -505,17 +505,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DELTET_with_arena(double* epoch, byte* eptype, int eptype_len, double* delta)
+    private void _DELTET_guarded(double* epoch, byte* eptype, int eptype_len, double* delta)
     {
-        // DELTET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DELTET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DELTET_core(epoch, eptype, eptype_len, delta);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

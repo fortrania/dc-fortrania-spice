@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFSSIN(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFSSIN_with_arena(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
+            _ZZGFSSIN_guarded(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
             return;
         }
         _ZZGFSSIN_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
@@ -1090,17 +1090,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFSSIN_with_arena(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
+    private void _ZZGFSSIN_guarded(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
     {
-        // ZZGFSSIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFSSIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFSSIN_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKDELR(int* handle, int* segno, int* recno)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKDELR_with_arena(handle, segno, recno);
+            _EKDELR_guarded(handle, segno, recno);
             return;
         }
         _EKDELR_core(handle, segno, recno);
@@ -447,17 +447,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKDELR_with_arena(int* handle, int* segno, int* recno)
+    private void _EKDELR_guarded(int* handle, int* segno, int* recno)
     {
-        // EKDELR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKDELR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKDELR_core(handle, segno, recno);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

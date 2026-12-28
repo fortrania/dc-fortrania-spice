@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TIPBOD(byte* @ref, int ref_len, int* body, double* et, double* tipm)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TIPBOD_with_arena(@ref, ref_len, body, et, tipm);
+            _TIPBOD_guarded(@ref, ref_len, body, et, tipm);
             return;
         }
         _TIPBOD_core(@ref, ref_len, body, et, tipm);
@@ -529,17 +529,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TIPBOD_with_arena(byte* @ref, int ref_len, int* body, double* et, double* tipm)
+    private void _TIPBOD_guarded(byte* @ref, int ref_len, int* body, double* et, double* tipm)
     {
-        // TIPBOD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TIPBOD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TIPBOD_core(@ref, ref_len, body, et, tipm);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

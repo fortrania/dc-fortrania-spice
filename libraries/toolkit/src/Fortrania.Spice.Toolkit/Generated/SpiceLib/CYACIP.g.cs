@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CYACIP(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CYACIP_with_arena(nelt, dir, dir_len, ncycle, array, array_len);
+            _CYACIP_guarded(nelt, dir, dir_len, ncycle, array, array_len);
             return;
         }
         _CYACIP_core(nelt, dir, dir_len, ncycle, array, array_len);
@@ -358,17 +358,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CYACIP_with_arena(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
+    private void _CYACIP_guarded(int* nelt, byte* dir, int dir_len, int* ncycle, byte* array, int array_len)
     {
-        // CYACIP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CYACIP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CYACIP_core(nelt, dir, dir_len, ncycle, array, array_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

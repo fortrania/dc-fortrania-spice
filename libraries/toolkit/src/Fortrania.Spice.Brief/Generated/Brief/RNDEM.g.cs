@@ -58,9 +58,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RNDEM(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _RNDEM_with_arena(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
+            _RNDEM_guarded(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
             return;
         }
         _RNDEM_core(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
@@ -198,17 +198,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _RNDEM_with_arena(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
+    private void _RNDEM_guarded(byte* kertyp, int kertyp_len, int* obnam, int* objlis, int* objsiz, double* intval, double* filwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        // RNDEM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RNDEM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _RNDEM_core(kertyp, kertyp_len, obnam, objlis, objsiz, intval, filwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

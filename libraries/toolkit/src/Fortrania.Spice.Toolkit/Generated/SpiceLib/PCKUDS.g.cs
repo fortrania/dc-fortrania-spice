@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKUDS(double* descr, int* body, int* frame, int* type, double* first, double* last, int* begin, int* end)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKUDS_with_arena(descr, body, frame, type, first, last, begin, end);
+            _PCKUDS_guarded(descr, body, frame, type, first, last, begin, end);
             return;
         }
         _PCKUDS_core(descr, body, frame, type, first, last, begin, end);
@@ -261,17 +261,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKUDS_with_arena(double* descr, int* body, int* frame, int* type, double* first, double* last, int* begin, int* end)
+    private void _PCKUDS_guarded(double* descr, int* body, int* frame, int* type, double* first, double* last, int* begin, int* end)
     {
-        // PCKUDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKUDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKUDS_core(descr, body, frame, type, first, last, begin, end);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

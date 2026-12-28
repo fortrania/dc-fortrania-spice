@@ -42,9 +42,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARAMS(byte* action, int action_len, byte* name, int name_len, int* value)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PARAMS_with_arena(action, action_len, name, name_len, value);
+            _PARAMS_guarded(action, action_len, name, name_len, value);
             return;
         }
         _PARAMS_core(action, action_len, name, name_len, value);
@@ -290,17 +290,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _PARAMS_with_arena(byte* action, int action_len, byte* name, int name_len, int* value)
+    private void _PARAMS_guarded(byte* action, int action_len, byte* name, int name_len, int* value)
     {
-        // PARAMS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PARAMS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PARAMS_core(action, action_len, name, name_len, value);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFNRM(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SRFNRM_with_arena(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
+            _SRFNRM_guarded(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
             return;
         }
         _SRFNRM_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
@@ -1291,17 +1291,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFNRM_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
+    private void _SRFNRM_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
     {
-        // SRFNRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SRFNRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SRFNRM_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

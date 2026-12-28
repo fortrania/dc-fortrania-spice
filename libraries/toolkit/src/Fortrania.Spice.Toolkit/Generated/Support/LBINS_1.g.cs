@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LBINS_1(int* pos, byte* line, int line_len, int* ptrs, byte* buffer, int buffer_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LBINS_1_with_arena(pos, line, line_len, ptrs, buffer, buffer_len);
+            _LBINS_1_guarded(pos, line, line_len, ptrs, buffer, buffer_len);
             return;
         }
         _LBINS_1_core(pos, line, line_len, ptrs, buffer, buffer_len);
@@ -307,17 +307,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _LBINS_1_with_arena(int* pos, byte* line, int line_len, int* ptrs, byte* buffer, int buffer_len)
+    private void _LBINS_1_guarded(int* pos, byte* line, int line_len, int* ptrs, byte* buffer, int buffer_len)
     {
-        // LBINS_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LBINS_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LBINS_1_core(pos, line, line_len, ptrs, buffer, buffer_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRYXSPH(double* vertex, double* udir, double* r, double* xpt, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZRYXSPH_with_arena(vertex, udir, r, xpt, found);
+            _ZZRYXSPH_guarded(vertex, udir, r, xpt, found);
             return;
         }
         _ZZRYXSPH_core(vertex, udir, r, xpt, found);
@@ -271,17 +271,17 @@ public unsafe partial class SpiceLib
         *found = 1;
     }
 
-    private void _ZZRYXSPH_with_arena(double* vertex, double* udir, double* r, double* xpt, int* found)
+    private void _ZZRYXSPH_guarded(double* vertex, double* udir, double* r, double* xpt, int* found)
     {
-        // ZZRYXSPH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZRYXSPH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZRYXSPH_core(vertex, udir, r, xpt, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

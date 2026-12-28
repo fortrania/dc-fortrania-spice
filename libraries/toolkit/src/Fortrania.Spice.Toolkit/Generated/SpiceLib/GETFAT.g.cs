@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETFAT(byte* file, int file_len, byte* arch, int arch_len, byte* kertyp, int kertyp_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _GETFAT_with_arena(file, file_len, arch, arch_len, kertyp, kertyp_len);
+            _GETFAT_guarded(file, file_len, arch, arch_len, kertyp, kertyp_len);
             return;
         }
         _GETFAT_core(file, file_len, arch, arch_len, kertyp, kertyp_len);
@@ -1075,17 +1075,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GETFAT_with_arena(byte* file, int file_len, byte* arch, int arch_len, byte* kertyp, int kertyp_len)
+    private void _GETFAT_guarded(byte* file, int file_len, byte* arch, int arch_len, byte* kertyp, int kertyp_len)
     {
-        // GETFAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETFAT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _GETFAT_core(file, file_len, arch, arch_len, kertyp, kertyp_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

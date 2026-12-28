@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_XFORM(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_XFORM_with_arena(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
+            _T_XFORM_guarded(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
             return;
         }
         _T_XFORM_core(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
@@ -363,17 +363,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_XFORM_with_arena(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
+    private void _T_XFORM_guarded(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
-        // T_XFORM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_XFORM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_XFORM_core(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

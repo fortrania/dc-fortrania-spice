@@ -42,9 +42,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARCML(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PARCML_with_arena(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
+            _PARCML_guarded(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
             return;
         }
         _PARCML_core(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
@@ -518,17 +518,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _PARCML_with_arena(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
+    private void _PARCML_guarded(byte* line, int line_len, int* nkeys, byte* clkeys, int clkeys_len, int* clflag, byte* clvals, int clvals_len, int* found, byte* unprsd, int unprsd_len)
     {
-        // PARCML called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PARCML called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PARCML_core(line, line_len, nkeys, clkeys, clkeys_len, clflag, clvals, clvals_len, found, unprsd, unprsd_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

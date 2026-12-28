@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKPDS(int* body, int* center, byte* frame, int frame_len, int* type, double* first, double* last, double* descr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKPDS_with_arena(body, center, frame, frame_len, type, first, last, descr);
+            _SPKPDS_guarded(body, center, frame, frame_len, type, first, last, descr);
             return;
         }
         _SPKPDS_core(body, center, frame, frame_len, type, first, last, descr);
@@ -350,17 +350,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKPDS_with_arena(int* body, int* center, byte* frame, int frame_len, int* type, double* first, double* last, double* descr)
+    private void _SPKPDS_guarded(int* body, int* center, byte* frame, int frame_len, int* type, double* first, double* last, double* descr)
     {
-        // SPKPDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKPDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKPDS_core(body, center, frame, frame_len, type, first, last, descr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

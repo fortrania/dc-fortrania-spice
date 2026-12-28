@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZREPSUB(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZREPSUB_with_arena(@in, in_len, left, right, @string, string_len, @out, out_len);
+            _ZZREPSUB_guarded(@in, in_len, left, right, @string, string_len, @out, out_len);
             return;
         }
         _ZZREPSUB_core(@in, in_len, left, right, @string, string_len, @out, out_len);
@@ -354,17 +354,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZREPSUB_with_arena(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
+    private void _ZZREPSUB_guarded(byte* @in, int in_len, int* left, int* right, byte* @string, int string_len, byte* @out, int out_len)
     {
-        // ZZREPSUB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZREPSUB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZREPSUB_core(@in, in_len, left, right, @string, string_len, @out, out_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

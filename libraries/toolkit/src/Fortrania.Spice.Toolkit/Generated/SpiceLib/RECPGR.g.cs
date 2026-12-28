@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RECPGR(byte* body, int body_len, double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _RECPGR_with_arena(body, body_len, rectan, re, f, lon, lat, alt);
+            _RECPGR_guarded(body, body_len, rectan, re, f, lon, lat, alt);
             return;
         }
         _RECPGR_core(body, body_len, rectan, re, f, lon, lat, alt);
@@ -781,17 +781,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RECPGR_with_arena(byte* body, int body_len, double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
+    private void _RECPGR_guarded(byte* body, int body_len, double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
-        // RECPGR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RECPGR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _RECPGR_core(body, body_len, rectan, re, f, lon, lat, alt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

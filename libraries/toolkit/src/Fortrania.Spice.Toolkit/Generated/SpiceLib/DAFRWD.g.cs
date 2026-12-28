@@ -1514,7 +1514,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure DAFWDR ( DAF, write double precision record )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFWDR(int* handle, int* recno, double* drec)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DAFWDR_guarded(handle, recno, drec);
+            return;
+        }
+        _DAFWDR_core(handle, recno, drec);
+    }
+
+    // What DAFWDR does, reached with its guards up.
+    private void _DAFWDR_core(int* handle, int* recno, double* drec)
     {
         byte* _text = _textBlock;
         const int rbsize = 100;
@@ -1790,6 +1802,20 @@ public unsafe partial class SpiceLib
 
         CHKOUT(_text + 24360 /* "DAFWDR" */, 6);
         return;
+    }
+
+    private void _DAFWDR_guarded(int* handle, int* recno, double* drec)
+    {
+        // DAFWDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DAFWDR_core(handle, recno, drec);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     // $Procedure DAFNRR ( DAF number of reads, requests )

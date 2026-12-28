@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFDSPS(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZGFDSPS_with_arena(nlead, @string, string_len, fmt, fmt_len, ntrail);
+            _ZZGFDSPS_guarded(nlead, @string, string_len, fmt, fmt_len, ntrail);
             return;
         }
         _ZZGFDSPS_core(nlead, @string, string_len, fmt, fmt_len, ntrail);
@@ -341,17 +341,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFDSPS_with_arena(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
+    private void _ZZGFDSPS_guarded(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
     {
-        // ZZGFDSPS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFDSPS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZGFDSPS_core(nlead, @string, string_len, fmt, fmt_len, ntrail);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

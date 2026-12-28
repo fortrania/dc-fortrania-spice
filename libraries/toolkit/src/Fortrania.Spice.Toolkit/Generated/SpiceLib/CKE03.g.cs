@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKE03(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKE03_with_arena(needav, record, cmat, av, clkout);
+            _CKE03_guarded(needav, record, cmat, av, clkout);
             return;
         }
         _CKE03_core(needav, record, cmat, av, clkout);
@@ -616,17 +616,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKE03_with_arena(int* needav, double* record, double* cmat, double* av, double* clkout)
+    private void _CKE03_guarded(int* needav, double* record, double* cmat, double* av, double* clkout)
     {
-        // CKE03 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKE03 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKE03_core(needav, record, cmat, av, clkout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

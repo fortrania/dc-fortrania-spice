@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKFXFM(int* inst, double* et, double* xform, int* @ref, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKFXFM_with_arena(inst, et, xform, @ref, found);
+            _CKFXFM_guarded(inst, et, xform, @ref, found);
             return;
         }
         _CKFXFM_core(inst, et, xform, @ref, found);
@@ -532,17 +532,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKFXFM_with_arena(int* inst, double* et, double* xform, int* @ref, int* found)
+    private void _CKFXFM_guarded(int* inst, double* et, double* xform, int* @ref, int* found)
     {
-        // CKFXFM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKFXFM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKFXFM_core(inst, et, xform, @ref, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

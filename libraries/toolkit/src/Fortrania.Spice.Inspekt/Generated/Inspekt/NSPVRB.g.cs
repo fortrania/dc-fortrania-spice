@@ -56,9 +56,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPVRB(int* idlist, int* n, int* from, int* to, int* every)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPVRB_with_arena(idlist, n, from, to, every);
+            _NSPVRB_guarded(idlist, n, from, to, every);
             return;
         }
         _NSPVRB_core(idlist, n, from, to, every);
@@ -277,17 +277,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPVRB_with_arena(int* idlist, int* n, int* from, int* to, int* every)
+    private void _NSPVRB_guarded(int* idlist, int* n, int* from, int* to, int* every)
     {
-        // NSPVRB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPVRB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPVRB_core(idlist, n, from, to, every);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

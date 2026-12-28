@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPLWD(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _REPLWD_with_arena(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
+            _REPLWD_guarded(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
             return;
         }
         _REPLWD_core(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
@@ -350,17 +350,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPLWD_with_arena(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
+    private void _REPLWD_guarded(byte* instr, int instr_len, int* nth, byte* @new, int new_len, byte* outstr, int outstr_len)
     {
-        // REPLWD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // REPLWD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _REPLWD_core(instr, instr_len, nth, @new, new_len, outstr, outstr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

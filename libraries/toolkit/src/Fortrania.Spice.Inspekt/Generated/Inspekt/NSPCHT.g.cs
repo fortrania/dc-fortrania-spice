@@ -56,9 +56,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPCHT(byte* format, int format_len, int* width)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPCHT_with_arena(format, format_len, width);
+            _NSPCHT_guarded(format, format_len, width);
             return;
         }
         _NSPCHT_core(format, format_len, width);
@@ -273,17 +273,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPCHT_with_arena(byte* format, int format_len, int* width)
+    private void _NSPCHT_guarded(byte* format, int format_len, int* width)
     {
-        // NSPCHT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPCHT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPCHT_core(format, format_len, width);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

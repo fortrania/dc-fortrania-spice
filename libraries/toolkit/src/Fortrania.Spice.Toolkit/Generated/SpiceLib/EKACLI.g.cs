@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKACLI(int* handle, int* segno, byte* column, int column_len, int* ivals, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKACLI_with_arena(handle, segno, column, column_len, ivals, entszs, nlflgs, rcptrs, wkindx);
+            _EKACLI_guarded(handle, segno, column, column_len, ivals, entszs, nlflgs, rcptrs, wkindx);
             return;
         }
         _EKACLI_core(handle, segno, column, column_len, ivals, entszs, nlflgs, rcptrs, wkindx);
@@ -609,17 +609,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKACLI_with_arena(int* handle, int* segno, byte* column, int column_len, int* ivals, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
+    private void _EKACLI_guarded(int* handle, int* segno, byte* column, int column_len, int* ivals, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
     {
-        // EKACLI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKACLI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKACLI_core(handle, segno, column, column_len, ivals, entszs, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

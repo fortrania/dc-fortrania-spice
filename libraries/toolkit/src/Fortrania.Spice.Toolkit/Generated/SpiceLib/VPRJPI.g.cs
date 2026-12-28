@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VPRJPI(double* vin, double* projpl, double* invpl, double* vout, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _VPRJPI_with_arena(vin, projpl, invpl, vout, found);
+            _VPRJPI_guarded(vin, projpl, invpl, vout, found);
             return;
         }
         _VPRJPI_core(vin, projpl, invpl, vout, found);
@@ -459,17 +459,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _VPRJPI_with_arena(double* vin, double* projpl, double* invpl, double* vout, int* found)
+    private void _VPRJPI_guarded(double* vin, double* projpl, double* invpl, double* vout, int* found)
     {
-        // VPRJPI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // VPRJPI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _VPRJPI_core(vin, projpl, invpl, vout, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

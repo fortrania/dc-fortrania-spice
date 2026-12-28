@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TCLOSE()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TCLOSE_with_arena();
+            _TCLOSE_guarded();
             return;
         }
         _TCLOSE_core();
@@ -371,17 +371,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TCLOSE_with_arena()
+    private void _TCLOSE_guarded()
     {
-        // TCLOSE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TCLOSE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TCLOSE_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

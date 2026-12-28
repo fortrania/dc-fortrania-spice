@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCKCVR5(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCKCVR5_with_arena(handle, arrbeg, arrend, schedl);
+            _ZZCKCVR5_guarded(handle, arrbeg, arrend, schedl);
             return;
         }
         _ZZCKCVR5_core(handle, arrbeg, arrend, schedl);
@@ -391,17 +391,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZCKCVR5_with_arena(int* handle, int* arrbeg, int* arrend, double* schedl)
+    private void _ZZCKCVR5_guarded(int* handle, int* arrbeg, int* arrend, double* schedl)
     {
-        // ZZCKCVR5 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCKCVR5 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCKCVR5_core(handle, arrbeg, arrend, schedl);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

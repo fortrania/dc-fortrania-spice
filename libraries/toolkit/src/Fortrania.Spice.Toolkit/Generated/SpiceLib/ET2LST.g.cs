@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ET2LST(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ET2LST_with_arena(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
+            _ET2LST_guarded(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
             return;
         }
         _ET2LST_core(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
@@ -770,17 +770,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ET2LST_with_arena(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
+    private void _ET2LST_guarded(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
-        // ET2LST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ET2LST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ET2LST_core(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

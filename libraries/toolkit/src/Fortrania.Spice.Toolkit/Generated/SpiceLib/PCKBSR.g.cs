@@ -1703,9 +1703,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKSFS(int* body, double* et, int* handle, double* descr, byte* ident, int ident_len, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKSFS_with_arena(body, et, handle, descr, ident, ident_len, found);
+            _PCKSFS_guarded(body, et, handle, descr, ident, ident_len, found);
             return;
         }
         _PCKSFS_core(body, et, handle, descr, ident, ident_len, found);
@@ -3302,17 +3302,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKSFS_with_arena(int* body, double* et, int* handle, double* descr, byte* ident, int ident_len, int* found)
+    private void _PCKSFS_guarded(int* body, double* et, int* handle, double* descr, byte* ident, int ident_len, int* found)
     {
-        // PCKSFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKSFS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKSFS_core(body, et, handle, descr, ident, ident_len, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

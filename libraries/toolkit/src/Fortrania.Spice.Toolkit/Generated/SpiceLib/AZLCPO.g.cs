@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AZLCPO(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, int* azccw, int* elplsz, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* azlsta, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _AZLCPO_with_arena(method, method_len, target, target_len, et, abcorr, abcorr_len, azccw, elplsz, obspos, obsctr, obsctr_len, obsref, obsref_len, azlsta, lt);
+            _AZLCPO_guarded(method, method_len, target, target_len, et, abcorr, abcorr_len, azccw, elplsz, obspos, obsctr, obsctr_len, obsref, obsref_len, azlsta, lt);
             return;
         }
         _AZLCPO_core(method, method_len, target, target_len, et, abcorr, abcorr_len, azccw, elplsz, obspos, obsctr, obsctr_len, obsref, obsref_len, azlsta, lt);
@@ -1087,17 +1087,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _AZLCPO_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, int* azccw, int* elplsz, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* azlsta, double* lt)
+    private void _AZLCPO_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, int* azccw, int* elplsz, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* azlsta, double* lt)
     {
-        // AZLCPO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // AZLCPO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _AZLCPO_core(method, method_len, target, target_len, et, abcorr, abcorr_len, azccw, elplsz, obspos, obsctr, obsctr_len, obsref, obsref_len, azlsta, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

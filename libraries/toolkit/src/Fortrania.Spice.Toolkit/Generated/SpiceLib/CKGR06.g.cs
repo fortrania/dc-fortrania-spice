@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKGR06(int* handle, double* descr, int* msno, int* recno, double* record)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKGR06_with_arena(handle, descr, msno, recno, record);
+            _CKGR06_guarded(handle, descr, msno, recno, record);
             return;
         }
         _CKGR06_core(handle, descr, msno, recno, record);
@@ -864,17 +864,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKGR06_with_arena(int* handle, double* descr, int* msno, int* recno, double* record)
+    private void _CKGR06_guarded(int* handle, double* descr, int* msno, int* recno, double* record)
     {
-        // CKGR06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKGR06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKGR06_core(handle, descr, msno, recno, record);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

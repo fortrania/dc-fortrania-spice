@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRFNM(byte* marker, int marker_len, int* unit)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ERRFNM_with_arena(marker, marker_len, unit);
+            _ERRFNM_guarded(marker, marker_len, unit);
             return;
         }
         _ERRFNM_core(marker, marker_len, unit);
@@ -303,17 +303,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ERRFNM_with_arena(byte* marker, int marker_len, int* unit)
+    private void _ERRFNM_guarded(byte* marker, int marker_len, int* unit)
     {
-        // ERRFNM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ERRFNM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ERRFNM_core(marker, marker_len, unit);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

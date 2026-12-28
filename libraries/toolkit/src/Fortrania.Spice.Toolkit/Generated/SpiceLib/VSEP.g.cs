@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double VSEP(double* v1, double* v2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _VSEP_with_arena(v1, v2);
+            return _VSEP_guarded(v1, v2);
         }
         return _VSEP_core(v1, v2);
     }
@@ -363,17 +363,17 @@ public unsafe partial class SpiceLib
         return vsep;
     }
 
-    private double _VSEP_with_arena(double* v1, double* v2)
+    private double _VSEP_guarded(double* v1, double* v2)
     {
-        // VSEP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // VSEP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _VSEP_core(v1, v2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

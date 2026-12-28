@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKRD09(int* handle, int* segdsc, int* coldsc, int* recno, int* cvlen, byte* cval, int cval_len, int* isnull)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKRD09_with_arena(handle, segdsc, coldsc, recno, cvlen, cval, cval_len, isnull);
+            _ZZEKRD09_guarded(handle, segdsc, coldsc, recno, cvlen, cval, cval_len, isnull);
             return;
         }
         _ZZEKRD09_core(handle, segdsc, coldsc, recno, cvlen, cval, cval_len, isnull);
@@ -375,17 +375,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKRD09_with_arena(int* handle, int* segdsc, int* coldsc, int* recno, int* cvlen, byte* cval, int cval_len, int* isnull)
+    private void _ZZEKRD09_guarded(int* handle, int* segdsc, int* coldsc, int* recno, int* cvlen, byte* cval, int cval_len, int* isnull)
     {
-        // ZZEKRD09 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKRD09 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKRD09_core(handle, segdsc, coldsc, recno, cvlen, cval, cval_len, isnull);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

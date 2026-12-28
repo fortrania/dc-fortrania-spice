@@ -52,9 +52,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETFOV(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETFOV_with_arena(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
+            _GETFOV_guarded(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
             return;
         }
         _GETFOV_core(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
@@ -1550,17 +1550,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GETFOV_with_arena(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
+    private void _GETFOV_guarded(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
     {
-        // GETFOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETFOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETFOV_core(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFS2C(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SRFS2C_with_arena(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
+            _SRFS2C_guarded(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
             return;
         }
         _SRFS2C_core(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
@@ -516,17 +516,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFS2C_with_arena(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
+    private void _SRFS2C_guarded(byte* srfstr, int srfstr_len, byte* bodstr, int bodstr_len, int* code, int* found)
     {
-        // SRFS2C called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SRFS2C called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SRFS2C_core(srfstr, srfstr_len, bodstr, bodstr_len, code, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

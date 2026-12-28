@@ -31,9 +31,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MKDSK()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MKDSK_with_arena();
+            _MKDSK_guarded();
             return;
         }
         _MKDSK_core();
@@ -242,17 +242,17 @@ public unsafe partial class MkDskMain
         _SpiceLib.BYEBYE(_text + 688 /* "SUCCESS" */, 7);
     }
 
-    private void _MKDSK_with_arena()
+    private void _MKDSK_guarded()
     {
-        // MKDSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MKDSK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MKDSK_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKW06(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nmini, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKW06_with_arena(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nmini, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
+            _CKW06_guarded(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nmini, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
             return;
         }
         _CKW06_core(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nmini, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
@@ -1512,17 +1512,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKW06_with_arena(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nmini, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
+    private void _CKW06_guarded(int* handle, int* inst, byte* @ref, int ref_len, int* avflag, double* first, double* last, byte* segid, int segid_len, int* nmini, int* npkts, int* subtps, int* degres, double* packts, double* rates, double* sclkdp, double* ivlbds, int* sellst)
     {
-        // CKW06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKW06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKW06_core(handle, inst, @ref, ref_len, avflag, first, last, segid, segid_len, nmini, npkts, subtps, degres, packts, rates, sclkdp, ivlbds, sellst);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

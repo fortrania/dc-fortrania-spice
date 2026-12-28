@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TWRK()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TWRK_with_arena();
+            _TWRK_guarded();
             return;
         }
         _TWRK_core();
@@ -214,17 +214,17 @@ public unsafe partial class TSpiceMain
         _SpiceLib.ZZGFDSPS(Arg(&_i1, 1), _text + 1072 /* " " */, 1, _text + 1832 /* "A" */, 1, Arg(&_i2, 1));
     }
 
-    private void _TWRK_with_arena()
+    private void _TWRK_guarded()
     {
-        // TWRK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TWRK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TWRK_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

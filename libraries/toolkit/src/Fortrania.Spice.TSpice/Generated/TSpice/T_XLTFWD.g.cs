@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_XLTFWD(double* input, int* numdp, int* outbff, byte* output, int output_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_XLTFWD_with_arena(input, numdp, outbff, output, output_len);
+            _T_XLTFWD_guarded(input, numdp, outbff, output, output_len);
             return;
         }
         _T_XLTFWD_core(input, numdp, outbff, output, output_len);
@@ -602,17 +602,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_XLTFWD_with_arena(double* input, int* numdp, int* outbff, byte* output, int output_len)
+    private void _T_XLTFWD_guarded(double* input, int* numdp, int* outbff, byte* output, int output_len)
     {
-        // T_XLTFWD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_XLTFWD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_XLTFWD_core(input, numdp, outbff, output, output_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

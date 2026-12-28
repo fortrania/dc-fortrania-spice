@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASEC(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASEC_with_arena(handle, bufsiz, n, buffer, buffer_len, done);
+            _DASEC_guarded(handle, bufsiz, n, buffer, buffer_len, done);
             return;
         }
         _DASEC_core(handle, bufsiz, n, buffer, buffer_len, done);
@@ -890,17 +890,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASEC_with_arena(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
+    private void _DASEC_guarded(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
-        // DASEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASEC_core(handle, bufsiz, n, buffer, buffer_len, done);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

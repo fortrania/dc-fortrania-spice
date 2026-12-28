@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKCLS(int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKCLS_with_arena(handle);
+            _CKCLS_guarded(handle);
             return;
         }
         _CKCLS_core(handle);
@@ -460,17 +460,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKCLS_with_arena(int* handle)
+    private void _CKCLS_guarded(int* handle)
     {
-        // CKCLS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKCLS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKCLS_core(handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

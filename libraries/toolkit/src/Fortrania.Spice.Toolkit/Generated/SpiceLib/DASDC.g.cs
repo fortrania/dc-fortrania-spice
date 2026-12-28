@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASDC(int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASDC_with_arena(handle);
+            _DASDC_guarded(handle);
             return;
         }
         _DASDC_core(handle);
@@ -290,7 +290,7 @@ public unsafe partial class SpiceLib
             //
             ncomc = 0;
 
-            _DASWFR_core(handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
+            DASWFR(handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
 
             if (FAILED())
             {
@@ -306,17 +306,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASDC_with_arena(int* handle)
+    private void _DASDC_guarded(int* handle)
     {
-        // DASDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASDC_core(handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

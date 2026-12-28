@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CPTFIL(byte* name, int name_len, int* arch, int* fdrec, byte* bffid, int bffid_len, byte* cni, int cni_len, byte* cfdrec, int cfdrec_len, byte* cnsum, int cnsum_len, int* addftp, int* brkftp, byte* newidw, int newidw_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _T_CPTFIL_with_arena(name, name_len, arch, fdrec, bffid, bffid_len, cni, cni_len, cfdrec, cfdrec_len, cnsum, cnsum_len, addftp, brkftp, newidw, newidw_len);
+            _T_CPTFIL_guarded(name, name_len, arch, fdrec, bffid, bffid_len, cni, cni_len, cfdrec, cfdrec_len, cnsum, cnsum_len, addftp, brkftp, newidw, newidw_len);
             return;
         }
         _T_CPTFIL_core(name, name_len, arch, fdrec, bffid, bffid_len, cni, cni_len, cfdrec, cfdrec_len, cnsum, cnsum_len, addftp, brkftp, newidw, newidw_len);
@@ -452,17 +452,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CPTFIL_with_arena(byte* name, int name_len, int* arch, int* fdrec, byte* bffid, int bffid_len, byte* cni, int cni_len, byte* cfdrec, int cfdrec_len, byte* cnsum, int cnsum_len, int* addftp, int* brkftp, byte* newidw, int newidw_len)
+    private void _T_CPTFIL_guarded(byte* name, int name_len, int* arch, int* fdrec, byte* bffid, int bffid_len, byte* cni, int cni_len, byte* cfdrec, int cfdrec_len, byte* cnsum, int cnsum_len, int* addftp, int* brkftp, byte* newidw, int newidw_len)
     {
-        // T_CPTFIL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_CPTFIL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _T_CPTFIL_core(name, name_len, arch, fdrec, bffid, bffid_len, cni, cni_len, cfdrec, cfdrec_len, cnsum, cnsum_len, addftp, brkftp, newidw, newidw_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

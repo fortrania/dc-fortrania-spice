@@ -39,9 +39,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _ZZPLATFM_base(byte* key, int key_len, byte* value, int value_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPLATFM_base_with_arena(key, key_len, value, value_len);
+            _ZZPLATFM_base_guarded(key, key_len, value, value_len);
             return;
         }
         _ZZPLATFM_base_core(key, key_len, value, value_len);
@@ -477,17 +477,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPLATFM_base_with_arena(byte* key, int key_len, byte* value, int value_len)
+    private void _ZZPLATFM_base_guarded(byte* key, int key_len, byte* value, int value_len)
     {
-        // _ZZPLATFM_base called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // _ZZPLATFM_base called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPLATFM_base_core(key, key_len, value, value_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKS10(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKS10_with_arena(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
+            _SPKS10_guarded(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
             return;
         }
         _SPKS10_core(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
@@ -321,17 +321,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKS10_with_arena(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
+    private void _SPKS10_guarded(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
     {
-        // SPKS10 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKS10 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKS10_core(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

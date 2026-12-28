@@ -184,9 +184,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2MTCH(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2MTCH_with_arena(temp, temp_len, tbeg, keywds, keywds_len, @string, string_len, sbeg, reason, cutoff, m2code, score, cause, cause_len);
+            _M2MTCH_guarded(temp, temp_len, tbeg, keywds, keywds_len, @string, string_len, sbeg, reason, cutoff, m2code, score, cause, cause_len);
             return;
         }
         _M2MTCH_core(temp, temp_len, tbeg, keywds, keywds_len, @string, string_len, sbeg, reason, cutoff, m2code, score, cause, cause_len);
@@ -2243,17 +2243,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2MTCH_with_arena(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
+    private void _M2MTCH_guarded(byte* temp, int temp_len, int* tbeg, byte* keywds, int keywds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* m2code, int* score, byte* cause, int cause_len)
     {
-        // M2MTCH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2MTCH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2MTCH_core(temp, temp_len, tbeg, keywds, keywds_len, @string, string_len, sbeg, reason, cutoff, m2code, score, cause, cause_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

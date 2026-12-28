@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MXMT(double* m1, double* m2, double* mout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MXMT_with_arena(m1, m2, mout);
+            _MXMT_guarded(m1, m2, mout);
             return;
         }
         _MXMT_core(m1, m2, mout);
@@ -308,17 +308,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _MXMT_with_arena(double* m1, double* m2, double* mout)
+    private void _MXMT_guarded(double* m1, double* m2, double* mout)
     {
-        // MXMT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MXMT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MXMT_core(m1, m2, mout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

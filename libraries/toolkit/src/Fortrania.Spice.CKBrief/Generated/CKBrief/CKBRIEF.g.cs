@@ -43,9 +43,9 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKBRIEF()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKBRIEF_with_arena();
+            _CKBRIEF_guarded();
             return;
         }
         _CKBRIEF_core();
@@ -2008,17 +2008,17 @@ public unsafe partial class CKBriefMain
         throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
     }
 
-    private void _CKBRIEF_with_arena()
+    private void _CKBRIEF_guarded()
     {
-        // CKBRIEF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKBRIEF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKBRIEF_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

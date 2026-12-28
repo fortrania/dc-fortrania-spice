@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRINT(byte* marker, int marker_len, int* intnum)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ERRINT_with_arena(marker, marker_len, intnum);
+            _ERRINT_guarded(marker, marker_len, intnum);
             return;
         }
         _ERRINT_core(marker, marker_len, intnum);
@@ -376,17 +376,17 @@ public unsafe partial class SpiceLib
         }
     }
 
-    private void _ERRINT_with_arena(byte* marker, int marker_len, int* intnum)
+    private void _ERRINT_guarded(byte* marker, int marker_len, int* intnum)
     {
-        // ERRINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ERRINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ERRINT_core(marker, marker_len, intnum);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

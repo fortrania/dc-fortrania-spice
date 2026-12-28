@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKIID1(int* handle, int* segdsc, int* coldsc, double* dkey, int* recptr, int* @null)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKIID1_with_arena(handle, segdsc, coldsc, dkey, recptr, @null);
+            _ZZEKIID1_guarded(handle, segdsc, coldsc, dkey, recptr, @null);
             return;
         }
         _ZZEKIID1_core(handle, segdsc, coldsc, dkey, recptr, @null);
@@ -299,17 +299,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKIID1_with_arena(int* handle, int* segdsc, int* coldsc, double* dkey, int* recptr, int* @null)
+    private void _ZZEKIID1_guarded(int* handle, int* segdsc, int* coldsc, double* dkey, int* recptr, int* @null)
     {
-        // ZZEKIID1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKIID1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKIID1_core(handle, segdsc, coldsc, dkey, recptr, @null);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

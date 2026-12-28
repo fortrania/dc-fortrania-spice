@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETOPT(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETOPT_with_arena(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
+            _GETOPT_guarded(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
             return;
         }
         _GETOPT_core(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
@@ -411,17 +411,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETOPT_with_arena(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
+    private void _GETOPT_guarded(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, byte* opttxt, int opttxt_len, int* option)
     {
-        // GETOPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETOPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETOPT_core(title, title_len, nopt, optnam, optnam_len, opttxt, opttxt_len, option);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

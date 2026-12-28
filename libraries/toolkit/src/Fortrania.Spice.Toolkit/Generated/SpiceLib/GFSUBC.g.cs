@@ -129,9 +129,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFSUBC(byte* target, int target_len, byte* fixref, int fixref_len, byte* method, int method_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* crdsys, int crdsys_len, byte* coord, int coord_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFSUBC_with_arena(target, target_len, fixref, fixref_len, method, method_len, abcorr, abcorr_len, obsrvr, obsrvr_len, crdsys, crdsys_len, coord, coord_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
+            _GFSUBC_guarded(target, target_len, fixref, fixref_len, method, method_len, abcorr, abcorr_len, obsrvr, obsrvr_len, crdsys, crdsys_len, coord, coord_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
             return;
         }
         _GFSUBC_core(target, target_len, fixref, fixref_len, method, method_len, abcorr, abcorr_len, obsrvr, obsrvr_len, crdsys, crdsys_len, coord, coord_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
@@ -1482,17 +1482,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFSUBC_with_arena(byte* target, int target_len, byte* fixref, int fixref_len, byte* method, int method_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* crdsys, int crdsys_len, byte* coord, int coord_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
+    private void _GFSUBC_guarded(byte* target, int target_len, byte* fixref, int fixref_len, byte* method, int method_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* crdsys, int crdsys_len, byte* coord, int coord_len, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        // GFSUBC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFSUBC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFSUBC_core(target, target_len, fixref, fixref_len, method, method_len, abcorr, abcorr_len, obsrvr, obsrvr_len, crdsys, crdsys_len, coord, coord_len, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

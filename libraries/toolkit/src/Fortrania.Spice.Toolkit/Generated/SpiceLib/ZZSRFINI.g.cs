@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSRFINI(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSRFINI_with_arena(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
+            _ZZSRFINI_guarded(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
             return;
         }
         _ZZSRFINI_core(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
@@ -555,17 +555,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSRFINI_with_arena(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
+    private void _ZZSRFINI_guarded(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
-        // ZZSRFINI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSRFINI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSRFINI_core(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

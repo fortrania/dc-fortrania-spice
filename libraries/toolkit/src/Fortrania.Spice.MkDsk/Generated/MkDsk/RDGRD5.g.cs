@@ -44,9 +44,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDGRD5(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _RDGRD5_with_arena(infile, infile_len, nmax, n, values, done);
+            _RDGRD5_guarded(infile, infile_len, nmax, n, values, done);
             return;
         }
         _RDGRD5_core(infile, infile_len, nmax, n, values, done);
@@ -534,17 +534,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _RDGRD5_with_arena(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
+    private void _RDGRD5_guarded(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
-        // RDGRD5 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RDGRD5 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _RDGRD5_core(infile, infile_len, nmax, n, values, done);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

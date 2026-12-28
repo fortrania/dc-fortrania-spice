@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHBINT(double* cp, int* degp, double* x2s, double* x, double* p, double* dpdx)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHBINT_with_arena(cp, degp, x2s, x, p, dpdx);
+            _CHBINT_guarded(cp, degp, x2s, x, p, dpdx);
             return;
         }
         _CHBINT_core(cp, degp, x2s, x, p, dpdx);
@@ -411,17 +411,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHBINT_with_arena(double* cp, int* degp, double* x2s, double* x, double* p, double* dpdx)
+    private void _CHBINT_guarded(double* cp, int* degp, double* x2s, double* x, double* p, double* dpdx)
     {
-        // CHBINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHBINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHBINT_core(cp, degp, x2s, x, p, dpdx);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

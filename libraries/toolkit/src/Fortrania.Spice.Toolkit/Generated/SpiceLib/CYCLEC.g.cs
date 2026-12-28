@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CYCLEC(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CYCLEC_with_arena(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
+            _CYCLEC_guarded(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
             return;
         }
         _CYCLEC_core(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
@@ -401,17 +401,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CYCLEC_with_arena(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
+    private void _CYCLEC_guarded(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
     {
-        // CYCLEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CYCLEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CYCLEC_core(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

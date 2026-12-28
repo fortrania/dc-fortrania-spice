@@ -32,9 +32,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSPLAY(byte* what, int what_len, byte* action, int action_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSPLAY_with_arena(what, what_len, action, action_len);
+            _DSPLAY_guarded(what, what_len, action, action_len);
             return;
         }
         _DSPLAY_core(what, what_len, action, action_len);
@@ -444,17 +444,17 @@ public unsafe partial class ChronosMain
         return;
     }
 
-    private void _DSPLAY_with_arena(byte* what, int what_len, byte* action, int action_len)
+    private void _DSPLAY_guarded(byte* what, int what_len, byte* action, int action_len)
     {
-        // DSPLAY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSPLAY called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSPLAY_core(what, what_len, action, action_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

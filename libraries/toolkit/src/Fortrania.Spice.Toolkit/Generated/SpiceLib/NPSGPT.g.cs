@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NPSGPT(double* ep1, double* ep2, double* point, double* pnear, double* dist)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NPSGPT_with_arena(ep1, ep2, point, pnear, dist);
+            _NPSGPT_guarded(ep1, ep2, point, pnear, dist);
             return;
         }
         _NPSGPT_core(ep1, ep2, point, pnear, dist);
@@ -335,17 +335,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NPSGPT_with_arena(double* ep1, double* ep2, double* point, double* pnear, double* dist)
+    private void _NPSGPT_guarded(double* ep1, double* ep2, double* point, double* pnear, double* dist)
     {
-        // NPSGPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NPSGPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NPSGPT_core(ep1, ep2, point, pnear, dist);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INEDPL(double* a, double* b, double* c, double* plane, double* ellips, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _INEDPL_with_arena(a, b, c, plane, ellips, found);
+            _INEDPL_guarded(a, b, c, plane, ellips, found);
             return;
         }
         _INEDPL_core(a, b, c, plane, ellips, found);
@@ -694,17 +694,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INEDPL_with_arena(double* a, double* b, double* c, double* plane, double* ellips, int* found)
+    private void _INEDPL_guarded(double* a, double* b, double* c, double* plane, double* ellips, int* found)
     {
-        // INEDPL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // INEDPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _INEDPL_core(a, b, c, plane, ellips, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

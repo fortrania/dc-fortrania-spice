@@ -63,7 +63,19 @@ public unsafe partial class TestUtil
     //      CALTECH AND NASA FOR ALL THIRD-PARTY CLAIMS RESULTING FROM THE
     //      ACTIONS OF RECIPIENT IN THE USE OF THE SOFTWARE.
     //
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTOPL(byte* lognam, int lognam_len, byte* versn, int versn_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _TSTOPL_guarded(lognam, lognam_len, versn, versn_len);
+            return;
+        }
+        _TSTOPL_core(lognam, lognam_len, versn, versn_len);
+    }
+
+    // What TSTOPL does, reached with its guards up.
+    private void _TSTOPL_core(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
         //
         // $ Version
@@ -145,5 +157,19 @@ public unsafe partial class TestUtil
         TSTSAV(env, 80, versn, versn_len, time, 32);
 
         return;
+    }
+
+    private void _TSTOPL_guarded(byte* lognam, int lognam_len, byte* versn, int versn_len)
+    {
+        // TSTOPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _TSTOPL_core(lognam, lognam_len, versn, versn_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

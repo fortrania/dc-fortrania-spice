@@ -67,9 +67,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSCAD01(int* sc, int* hdsclk, int* scpool, int* clklst, int* dpfree, double* dpbuff, int* ifree, int* intbuf, int* scbase, int* sclkat)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSCAD01_with_arena(sc, hdsclk, scpool, clklst, dpfree, dpbuff, ifree, intbuf, scbase, sclkat);
+            _ZZSCAD01_guarded(sc, hdsclk, scpool, clklst, dpfree, dpbuff, ifree, intbuf, scbase, sclkat);
             return;
         }
         _ZZSCAD01_core(sc, hdsclk, scpool, clklst, dpfree, dpbuff, ifree, intbuf, scbase, sclkat);
@@ -743,17 +743,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSCAD01_with_arena(int* sc, int* hdsclk, int* scpool, int* clklst, int* dpfree, double* dpbuff, int* ifree, int* intbuf, int* scbase, int* sclkat)
+    private void _ZZSCAD01_guarded(int* sc, int* hdsclk, int* scpool, int* clklst, int* dpfree, double* dpbuff, int* ifree, int* intbuf, int* scbase, int* sclkat)
     {
-        // ZZSCAD01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSCAD01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSCAD01_core(sc, hdsclk, scpool, clklst, dpfree, dpbuff, ifree, intbuf, scbase, sclkat);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

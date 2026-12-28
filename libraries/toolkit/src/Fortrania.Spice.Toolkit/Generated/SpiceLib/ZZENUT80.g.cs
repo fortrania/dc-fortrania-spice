@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZENUT80(double* et, double* nutxf)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZENUT80_with_arena(et, nutxf);
+            _ZZENUT80_guarded(et, nutxf);
             return;
         }
         _ZZENUT80_core(et, nutxf);
@@ -253,17 +253,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZENUT80_with_arena(double* et, double* nutxf)
+    private void _ZZENUT80_guarded(double* et, double* nutxf)
     {
-        // ZZENUT80 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZENUT80 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZENUT80_core(et, nutxf);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

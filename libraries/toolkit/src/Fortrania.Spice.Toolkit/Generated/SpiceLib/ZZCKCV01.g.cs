@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCKCV01(int* handle, int* arrbeg, int* arrend, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCKCV01_with_arena(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
+            _ZZCKCV01_guarded(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
             return;
         }
         _ZZCKCV01_core(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
@@ -420,17 +420,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCKCV01_with_arena(int* handle, int* arrbeg, int* arrend, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
+    private void _ZZCKCV01_guarded(int* handle, int* arrbeg, int* arrend, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        // ZZCKCV01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCKCV01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCKCV01_core(handle, arrbeg, arrend, sclkid, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

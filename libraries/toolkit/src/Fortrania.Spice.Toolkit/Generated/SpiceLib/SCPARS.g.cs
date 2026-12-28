@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCPARS(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SCPARS_with_arena(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
+            _SCPARS_guarded(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
             return;
         }
         _SCPARS_core(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
@@ -810,17 +810,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCPARS_with_arena(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
+    private void _SCPARS_guarded(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
     {
-        // SCPARS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SCPARS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SCPARS_core(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKSEMC(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKSEMC_with_arena(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
+            _ZZEKSEMC_guarded(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
             return;
         }
         _ZZEKSEMC_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
@@ -596,17 +596,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKSEMC_with_arena(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
+    private void _ZZEKSEMC_guarded(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        // ZZEKSEMC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKSEMC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKSEMC_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

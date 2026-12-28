@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool HAVE(byte* error, int error_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _HAVE_with_arena(error, error_len);
+            return _HAVE_guarded(error, error_len);
         }
         return _HAVE_core(error, error_len);
     }
@@ -235,17 +235,17 @@ public unsafe partial class Support
         return have != 0;
     }
 
-    private bool _HAVE_with_arena(byte* error, int error_len)
+    private bool _HAVE_guarded(byte* error, int error_len)
     {
-        // HAVE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // HAVE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _HAVE_core(error, error_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNOAD(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDYNOAD_with_arena(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
+            _ZZDYNOAD_guarded(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
             return;
         }
         _ZZDYNOAD_core(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
@@ -470,17 +470,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNOAD_with_arena(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
+    private void _ZZDYNOAD_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
     {
-        // ZZDYNOAD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDYNOAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDYNOAD_core(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

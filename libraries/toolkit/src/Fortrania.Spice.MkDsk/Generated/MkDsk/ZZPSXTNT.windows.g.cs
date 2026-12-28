@@ -26,9 +26,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _ZZPSXTNT_windows(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPSXTNT_windows_with_arena(nv, verts, np, plates, extent, avplex);
+            _ZZPSXTNT_windows_guarded(nv, verts, np, plates, extent, avplex);
             return;
         }
         _ZZPSXTNT_windows_core(nv, verts, np, plates, extent, avplex);
@@ -302,17 +302,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _ZZPSXTNT_windows_with_arena(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
+    private void _ZZPSXTNT_windows_guarded(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
-        // _ZZPSXTNT_windows called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // _ZZPSXTNT_windows called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPSXTNT_windows_core(nv, verts, np, plates, extent, avplex);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

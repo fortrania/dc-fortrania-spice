@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NEARPT(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NEARPT_with_arena(positn, a, b, c, npoint, alt);
+            _NEARPT_guarded(positn, a, b, c, npoint, alt);
             return;
         }
         _NEARPT_core(positn, a, b, c, npoint, alt);
@@ -2141,17 +2141,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NEARPT_with_arena(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
+    private void _NEARPT_guarded(double* positn, double* a, double* b, double* c, double* npoint, double* alt)
     {
-        // NEARPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NEARPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NEARPT_core(positn, a, b, c, npoint, alt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

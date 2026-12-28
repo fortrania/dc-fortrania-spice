@@ -39,9 +39,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ETERM(byte* title, int title_len, int* umbral, double* srcpos, double* srcrad, double* a, double* b, double* c, double* x, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_ETERM_with_arena(title, title_len, umbral, srcpos, srcrad, a, b, c, x, ok);
+            _T_ETERM_guarded(title, title_len, umbral, srcpos, srcrad, a, b, c, x, ok);
             return;
         }
         _T_ETERM_core(title, title_len, umbral, srcpos, srcrad, a, b, c, x, ok);
@@ -148,17 +148,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_ETERM_with_arena(byte* title, int title_len, int* umbral, double* srcpos, double* srcrad, double* a, double* b, double* c, double* x, int* ok)
+    private void _T_ETERM_guarded(byte* title, int title_len, int* umbral, double* srcpos, double* srcrad, double* a, double* b, double* c, double* x, int* ok)
     {
-        // T_ETERM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ETERM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_ETERM_core(title, title_len, umbral, srcpos, srcrad, a, b, c, x, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

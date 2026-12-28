@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDASRFR(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZDASRFR_with_arena(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
+            _ZZDASRFR_guarded(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
             return;
         }
         _ZZDASRFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
@@ -352,7 +352,7 @@ public unsafe partial class SpiceLib
         //
         // Get the integer code for the file's binary format.
         //
-        _ZZDDHPPF_core(&unit, Arg(&_i1, das), &ibff);
+        ZZDDHPPF(&unit, Arg(&_i1, das), &ibff);
 
         if (FAILED())
         {
@@ -436,17 +436,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDASRFR_with_arena(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
+    private void _ZZDASRFR_guarded(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
-        // ZZDASRFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDASRFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZDASRFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

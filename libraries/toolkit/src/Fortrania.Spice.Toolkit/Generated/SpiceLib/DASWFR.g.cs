@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASWFR(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DASWFR_with_arena(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
+            _DASWFR_guarded(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
             return;
         }
         _DASWFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
@@ -464,17 +464,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASWFR_with_arena(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
+    private void _DASWFR_guarded(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
-        // DASWFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASWFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DASWFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

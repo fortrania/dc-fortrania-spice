@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKIFLD(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKIFLD_with_arena(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
+            _EKIFLD_guarded(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
             return;
         }
         _EKIFLD_core(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
@@ -699,17 +699,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKIFLD_with_arena(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
+    private void _EKIFLD_guarded(int* handle, byte* tabnam, int tabnam_len, int* ncols, int* nrows, byte* cnames, int cnames_len, byte* decls, int decls_len, int* segno, int* rcptrs)
     {
-        // EKIFLD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKIFLD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKIFLD_core(handle, tabnam, tabnam_len, ncols, nrows, cnames, cnames_len, decls, decls_len, segno, rcptrs);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

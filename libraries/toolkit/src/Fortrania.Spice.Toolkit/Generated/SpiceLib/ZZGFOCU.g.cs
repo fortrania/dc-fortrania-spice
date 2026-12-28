@@ -346,9 +346,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFOCIN(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFOCIN_with_arena(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
+            _ZZGFOCIN_guarded(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
             return;
         }
         _ZZGFOCIN_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
@@ -1324,17 +1324,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFOCIN_with_arena(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
+    private void _ZZGFOCIN_guarded(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        // ZZGFOCIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFOCIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFOCIN_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -1342,9 +1342,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFOCST(double* time, int* ocstat)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFOCST_with_arena(time, ocstat);
+            _ZZGFOCST_guarded(time, ocstat);
             return;
         }
         _ZZGFOCST_core(time, ocstat);
@@ -2059,17 +2059,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFOCST_with_arena(double* time, int* ocstat)
+    private void _ZZGFOCST_guarded(double* time, int* ocstat)
     {
-        // ZZGFOCST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFOCST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFOCST_core(time, ocstat);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

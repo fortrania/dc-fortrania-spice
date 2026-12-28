@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFSOLV(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFSOLV_with_arena(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
+            _ZZGFSOLV_guarded(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
             return;
         }
         _ZZGFSOLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
@@ -930,17 +930,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFSOLV_with_arena(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
+    private void _ZZGFSOLV_guarded(delegate*<object, double*, int*, void> udcond, object udcond_target, delegate*<object, double*, double*, void> udstep, object udstep_target, delegate*<object, double*, double*, int*, int*, double*, void> udrefn, object udrefn_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* cstep, double* step, double* start, double* finish, double* tol, int* rpt, delegate*<object, double*, double*, double*, void> udrepu, object udrepu_target, double* result)
     {
-        // ZZGFSOLV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFSOLV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFSOLV_core(udcond, udcond_target, udstep, udstep_target, udrefn, udrefn_target, bail, udbail, udbail_target, cstep, step, start, finish, tol, rpt, udrepu, udrepu_target, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STCL01(byte* catfnm, int catfnm_len, byte* tabnam, int tabnam_len, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _STCL01_with_arena(catfnm, catfnm_len, tabnam, tabnam_len, handle);
+            _STCL01_guarded(catfnm, catfnm_len, tabnam, tabnam_len, handle);
             return;
         }
         _STCL01_core(catfnm, catfnm_len, tabnam, tabnam_len, handle);
@@ -284,17 +284,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STCL01_with_arena(byte* catfnm, int catfnm_len, byte* tabnam, int tabnam_len, int* handle)
+    private void _STCL01_guarded(byte* catfnm, int catfnm_len, byte* tabnam, int tabnam_len, int* handle)
     {
-        // STCL01 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // STCL01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _STCL01_core(catfnm, catfnm_len, tabnam, tabnam_len, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

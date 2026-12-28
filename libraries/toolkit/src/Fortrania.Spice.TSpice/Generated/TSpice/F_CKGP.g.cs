@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_CKGP(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_CKGP_with_arena(ok);
+            _F_CKGP_guarded(ok);
             return;
         }
         _F_CKGP_core(ok);
@@ -144,8 +144,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.KILFIL(pcknm, 80);
         _TestUtil.KILFIL(sclknm, 80);
 
-        _TestUtil._TSTCKN_core(cknm, 80, sclknm, 80, &loadck, &loadsc, &keepsc, &handle);
-        _TestUtil._TSTPCK_core(pcknm, 80, &loadpc, &keeppc);
+        _TestUtil.TSTCKN(cknm, 80, sclknm, 80, &loadck, &loadsc, &keepsc, &handle);
+        _TestUtil.TSTPCK(pcknm, 80, &loadpc, &keeppc);
         _SpiceLib.CKMETA(Arg(&_i1, -10000), _text + 1584 /* "SCLK" */, 4, &sclk);
 
         _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 80);
@@ -225,17 +225,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_CKGP_with_arena(int* ok)
+    private void _F_CKGP_guarded(int* ok)
     {
-        // F_CKGP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_CKGP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_CKGP_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DCYLDR(double* x, double* y, double* z, double* jacobi)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DCYLDR_with_arena(x, y, z, jacobi);
+            _DCYLDR_guarded(x, y, z, jacobi);
             return;
         }
         _DCYLDR_core(x, y, z, jacobi);
@@ -466,17 +466,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DCYLDR_with_arena(double* x, double* y, double* z, double* jacobi)
+    private void _DCYLDR_guarded(double* x, double* y, double* z, double* jacobi)
     {
-        // DCYLDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DCYLDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DCYLDR_core(x, y, z, jacobi);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

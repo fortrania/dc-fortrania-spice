@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGETENV(byte* envvar, int envvar_len, byte* value, int value_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGETENV_with_arena(envvar, envvar_len, value, value_len);
+            _ZZGETENV_guarded(envvar, envvar_len, value, value_len);
             return;
         }
         _ZZGETENV_core(envvar, envvar_len, value, value_len);
@@ -402,17 +402,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZGETENV_with_arena(byte* envvar, int envvar_len, byte* value, int value_len)
+    private void _ZZGETENV_guarded(byte* envvar, int envvar_len, byte* value, int value_len)
     {
-        // ZZGETENV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGETENV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGETENV_core(envvar, envvar_len, value, value_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

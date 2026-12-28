@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_DAFWDR(int* unit, int* recno, int* outbff, int* numdp, double* array)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _T_DAFWDR_with_arena(unit, recno, outbff, numdp, array);
+            _T_DAFWDR_guarded(unit, recno, outbff, numdp, array);
             return;
         }
         _T_DAFWDR_core(unit, recno, outbff, numdp, array);
@@ -387,17 +387,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_DAFWDR_with_arena(int* unit, int* recno, int* outbff, int* numdp, double* array)
+    private void _T_DAFWDR_guarded(int* unit, int* recno, int* outbff, int* numdp, double* array)
     {
-        // T_DAFWDR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_DAFWDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _T_DAFWDR_core(unit, recno, outbff, numdp, array);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WNINTD(double* a, double* b, double* c)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _WNINTD_with_arena(a, b, c);
+            _WNINTD_guarded(a, b, c);
             return;
         }
         _WNINTD_core(a, b, c);
@@ -345,17 +345,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WNINTD_with_arena(double* a, double* b, double* c)
+    private void _WNINTD_guarded(double* a, double* b, double* c)
     {
-        // WNINTD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // WNINTD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _WNINTD_core(a, b, c);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

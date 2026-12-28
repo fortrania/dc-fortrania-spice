@@ -32,9 +32,9 @@ public unsafe partial class SubptMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUBPT()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SUBPT_with_arena();
+            _SUBPT_guarded();
             return;
         }
         _SUBPT_core();
@@ -478,17 +478,17 @@ public unsafe partial class SubptMain
         _SpiceLib.BYEBYE(_text + 1072 /* "SUCCESS" */, 7);
     }
 
-    private void _SUBPT_with_arena()
+    private void _SUBPT_guarded()
     {
-        // SUBPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SUBPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SUBPT_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

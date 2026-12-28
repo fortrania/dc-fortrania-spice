@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZEKRP2N(int* handle, int* segno, int* recptr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZEKRP2N_with_arena(handle, segno, recptr);
+            return _ZZEKRP2N_guarded(handle, segno, recptr);
         }
         return _ZZEKRP2N_core(handle, segno, recptr);
     }
@@ -236,17 +236,17 @@ public unsafe partial class SpiceLib
         return zzekrp2n;
     }
 
-    private int _ZZEKRP2N_with_arena(int* handle, int* segno, int* recptr)
+    private int _ZZEKRP2N_guarded(int* handle, int* segno, int* recptr)
     {
-        // ZZEKRP2N called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKRP2N called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZEKRP2N_core(handle, segno, recptr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

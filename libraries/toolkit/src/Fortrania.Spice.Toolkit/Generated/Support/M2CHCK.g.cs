@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2CHCK(byte* statmn, int statmn_len, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len, byte* error, int error_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2CHCK_with_arena(statmn, statmn_len, synkey, synkey_len, synptr, synval, synval_len, error, error_len);
+            _M2CHCK_guarded(statmn, statmn_len, synkey, synkey_len, synptr, synval, synval_len, error, error_len);
             return;
         }
         _M2CHCK_core(statmn, statmn_len, synkey, synkey_len, synptr, synval, synval_len, error, error_len);
@@ -321,17 +321,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2CHCK_with_arena(byte* statmn, int statmn_len, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len, byte* error, int error_len)
+    private void _M2CHCK_guarded(byte* statmn, int statmn_len, byte* synkey, int synkey_len, int* synptr, byte* synval, int synval_len, byte* error, int error_len)
     {
-        // M2CHCK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2CHCK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2CHCK_core(statmn, statmn_len, synkey, synkey_len, synptr, synval, synval_len, error, error_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

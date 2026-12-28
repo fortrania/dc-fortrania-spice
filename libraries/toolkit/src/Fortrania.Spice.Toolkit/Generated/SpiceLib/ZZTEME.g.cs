@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTEME(double* et, double* j2tm, double* tm2j)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZTEME_with_arena(et, j2tm, tm2j);
+            _ZZTEME_guarded(et, j2tm, tm2j);
             return;
         }
         _ZZTEME_core(et, j2tm, tm2j);
@@ -222,17 +222,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTEME_with_arena(double* et, double* j2tm, double* tm2j)
+    private void _ZZTEME_guarded(double* et, double* j2tm, double* tm2j)
     {
-        // ZZTEME called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZTEME called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZTEME_core(et, j2tm, tm2j);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

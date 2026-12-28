@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZT_CG(double* vout, int* pout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZT_CG_with_arena(vout, pout);
+            _ZZT_CG_guarded(vout, pout);
             return;
         }
         _ZZT_CG_core(vout, pout);
@@ -246,17 +246,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZT_CG_with_arena(double* vout, int* pout)
+    private void _ZZT_CG_guarded(double* vout, int* pout)
     {
-        // ZZT_CG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZT_CG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZT_CG_core(vout, pout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NEWFIL(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NEWFIL_with_arena(pattrn, pattrn_len, port, port_len, file, file_len);
+            _NEWFIL_guarded(pattrn, pattrn_len, port, port_len, file, file_len);
             return;
         }
         _NEWFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
@@ -343,17 +343,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NEWFIL_with_arena(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
+    private void _NEWFIL_guarded(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
-        // NEWFIL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NEWFIL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NEWFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

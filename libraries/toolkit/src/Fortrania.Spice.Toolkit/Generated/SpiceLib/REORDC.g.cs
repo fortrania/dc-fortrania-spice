@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REORDC(int* iorder, int* ndim, byte* array, int array_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _REORDC_with_arena(iorder, ndim, array, array_len);
+            _REORDC_guarded(iorder, ndim, array, array_len);
             return;
         }
         _REORDC_core(iorder, ndim, array, array_len);
@@ -398,17 +398,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REORDC_with_arena(int* iorder, int* ndim, byte* array, int array_len)
+    private void _REORDC_guarded(int* iorder, int* ndim, byte* array, int array_len)
     {
-        // REORDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // REORDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _REORDC_core(iorder, ndim, array, array_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZXLATED(int* inbff, byte* input, int input_len, int* space, double* output)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZXLATED_with_arena(inbff, input, input_len, space, output);
+            _ZZXLATED_guarded(inbff, input, input_len, space, output);
             return;
         }
         _ZZXLATED_core(inbff, input, input_len, space, output);
@@ -1132,17 +1132,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZXLATED_with_arena(int* inbff, byte* input, int input_len, int* space, double* output)
+    private void _ZZXLATED_guarded(int* inbff, byte* input, int input_len, int* space, double* output)
     {
-        // ZZXLATED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZXLATED called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZXLATED_core(inbff, input, input_len, space, output);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

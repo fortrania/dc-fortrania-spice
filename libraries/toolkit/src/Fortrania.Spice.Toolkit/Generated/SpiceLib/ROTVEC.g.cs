@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ROTVEC(double* v1, double* angle, int* iaxis, double* vout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ROTVEC_with_arena(v1, angle, iaxis, vout);
+            _ROTVEC_guarded(v1, angle, iaxis, vout);
             return;
         }
         _ROTVEC_core(v1, angle, iaxis, vout);
@@ -367,17 +367,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ROTVEC_with_arena(double* v1, double* angle, int* iaxis, double* vout)
+    private void _ROTVEC_guarded(double* v1, double* angle, int* iaxis, double* vout)
     {
-        // ROTVEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ROTVEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ROTVEC_core(v1, angle, iaxis, vout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

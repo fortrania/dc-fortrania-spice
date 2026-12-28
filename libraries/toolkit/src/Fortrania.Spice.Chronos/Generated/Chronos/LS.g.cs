@@ -32,9 +32,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double LS(int* body, double* et, byte* corr, int corr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _LS_with_arena(body, et, corr, corr_len);
+            return _LS_guarded(body, et, corr, corr_len);
         }
         return _LS_core(body, et, corr, corr_len);
     }
@@ -404,17 +404,17 @@ public unsafe partial class ChronosMain
         return ls;
     }
 
-    private double _LS_with_arena(int* body, double* et, byte* corr, int corr_len)
+    private double _LS_guarded(int* body, double* et, byte* corr, int corr_len)
     {
-        // LS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _LS_core(body, et, corr, corr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

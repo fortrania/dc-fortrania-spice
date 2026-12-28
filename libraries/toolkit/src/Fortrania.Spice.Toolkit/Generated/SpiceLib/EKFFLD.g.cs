@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKFFLD(int* handle, int* segno, int* rcptrs)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKFFLD_with_arena(handle, segno, rcptrs);
+            _EKFFLD_guarded(handle, segno, rcptrs);
             return;
         }
         _EKFFLD_core(handle, segno, rcptrs);
@@ -528,17 +528,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKFFLD_with_arena(int* handle, int* segno, int* rcptrs)
+    private void _EKFFLD_guarded(int* handle, int* segno, int* rcptrs)
     {
-        // EKFFLD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKFFLD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKFFLD_core(handle, segno, rcptrs);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

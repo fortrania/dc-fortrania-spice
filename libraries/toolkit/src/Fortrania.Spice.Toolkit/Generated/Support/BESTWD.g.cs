@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BESTWD(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _BESTWD_with_arena(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
+            _BESTWD_guarded(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
             return;
         }
         _BESTWD_core(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
@@ -770,17 +770,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _BESTWD_with_arena(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
+    private void _BESTWD_guarded(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
-        // BESTWD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // BESTWD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _BESTWD_core(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

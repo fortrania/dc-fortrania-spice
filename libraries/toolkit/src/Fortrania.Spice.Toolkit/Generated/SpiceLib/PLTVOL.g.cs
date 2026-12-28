@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double PLTVOL(int* nv, double* vrtces, int* np, int* plates)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _PLTVOL_with_arena(nv, vrtces, np, plates);
+            return _PLTVOL_guarded(nv, vrtces, np, plates);
         }
         return _PLTVOL_core(nv, vrtces, np, plates);
     }
@@ -645,17 +645,17 @@ public unsafe partial class SpiceLib
         return pltvol;
     }
 
-    private double _PLTVOL_with_arena(int* nv, double* vrtces, int* np, int* plates)
+    private double _PLTVOL_guarded(int* nv, double* vrtces, int* np, int* plates)
     {
-        // PLTVOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PLTVOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _PLTVOL_core(nv, vrtces, np, plates);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_REFCHG(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_REFCHG_with_arena(ok);
+            _F_REFCHG_guarded(ok);
             return;
         }
         _F_REFCHG_core(ok);
@@ -246,8 +246,8 @@ public unsafe partial class TSpiceMain
         // this test.
         //
         _TestUtil.TSTTXT(_text + 186568 /* "phoenix2.tk" */, 11, lines, 80, Arg(&_i1, nlines), Arg(&_i2, 1), Arg(&_i3, 1));
-        _TestUtil._TSTPCK_core(_text + 186584 /* "test.pck" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._TSTCKN_core(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &handle);
+        _TestUtil.TSTPCK(_text + 186584 /* "test.pck" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTCKN(_text + 98520 /* "phoenix.bc" */, 10, _text + 186600 /* "phoenix.tsc" */, 11, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &handle);
 
         _SpiceLib.CKLPF(_text + 98520 /* "phoenix.bc" */, 10, &handle);
         _SpiceLib.TPARSE(_text + 186616 /* "1 Jan 2195" */, 10, &et, error, 80);
@@ -474,17 +474,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_REFCHG_with_arena(int* ok)
+    private void _F_REFCHG_guarded(int* ok)
     {
-        // F_REFCHG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_REFCHG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_REFCHG_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

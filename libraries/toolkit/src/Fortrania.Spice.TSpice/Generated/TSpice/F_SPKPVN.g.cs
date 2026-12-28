@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_SPKPVN(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_SPKPVN_with_arena(ok);
+            _F_SPKPVN_guarded(ok);
             return;
         }
         _F_SPKPVN_core(ok);
@@ -151,8 +151,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.KILFIL(_text + 296320 /* "test_pck.ker" */, 12);
         _TestUtil.TSTTXT(_text + 363352 /* "frames.ker" */, 10, buffer, 80, &nlines, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._TSTSPK_core(_text + 348176 /* "test_spk.bsp" */, 12, Arg(&_i1, 1), &spkhan);
-        _TestUtil._TSTPCK_core(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
-        _TestUtil._TSTCK3_core(_text + 363368 /* "test_ck.bc" */, 10, _text + 363384 /* "test_sclk.ker" */, 13, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &ckhan);
+        _TestUtil.TSTPCK(_text + 296320 /* "test_pck.ker" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTCK3(_text + 363368 /* "test_ck.bc" */, 10, _text + 363384 /* "test_sclk.ker" */, 13, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 0), &ckhan);
         _SpiceLib.CKLPF(_text + 363368 /* "test_ck.bc" */, 10, &ckhan);
 
         _TestUtil.TCASE(_text + 363400 /* "Make sure that we can get the recorded states that are written from TSTSPK. " */, 76);
@@ -247,17 +247,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_SPKPVN_with_arena(int* ok)
+    private void _F_SPKPVN_guarded(int* ok)
     {
-        // F_SPKPVN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_SPKPVN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_SPKPVN_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

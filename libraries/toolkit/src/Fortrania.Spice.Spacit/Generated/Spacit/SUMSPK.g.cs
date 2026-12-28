@@ -60,7 +60,19 @@ public unsafe partial class SpacitMain
     }
 
     // $Procedure      SUMSPK ( Summarize an SPK file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUMSPK(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _SUMSPK_guarded(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+            return;
+        }
+        _SUMSPK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+    }
+
+    // What SUMSPK does, reached with its guards up.
+    private void _SUMSPK_core(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
     {
         // $ Abstract
         //
@@ -964,5 +976,19 @@ public unsafe partial class SpacitMain
         *segfnd = segfnd_value;
         *tryagn = tryagn_value;
         return;
+    }
+
+    private void _SUMSPK_guarded(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
+    {
+        // SUMSPK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _SUMSPK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

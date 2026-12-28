@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSGLATX(double* p1, double* p2, double* minlat, double* minp, double* maxlat, double* maxp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSGLATX_with_arena(p1, p2, minlat, minp, maxlat, maxp);
+            _ZZSGLATX_guarded(p1, p2, minlat, minp, maxlat, maxp);
             return;
         }
         _ZZSGLATX_core(p1, p2, minlat, minp, maxlat, maxp);
@@ -538,17 +538,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSGLATX_with_arena(double* p1, double* p2, double* minlat, double* minp, double* maxlat, double* maxp)
+    private void _ZZSGLATX_guarded(double* p1, double* p2, double* minlat, double* minp, double* maxlat, double* maxp)
     {
-        // ZZSGLATX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSGLATX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSGLATX_core(p1, p2, minlat, minp, maxlat, maxp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

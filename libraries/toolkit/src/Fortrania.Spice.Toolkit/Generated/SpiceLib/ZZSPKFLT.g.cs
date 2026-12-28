@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPKFLT(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSPKFLT_with_arena(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
+            _ZZSPKFLT_guarded(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
             return;
         }
         _ZZSPKFLT_core(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
@@ -803,17 +803,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPKFLT_with_arena(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
+    private void _ZZSPKFLT_guarded(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
     {
-        // ZZSPKFLT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSPKFLT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSPKFLT_core(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

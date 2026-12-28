@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RAXISA(double* matrix, double* axis, double* angle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _RAXISA_with_arena(matrix, axis, angle);
+            _RAXISA_guarded(matrix, axis, angle);
             return;
         }
         _RAXISA_core(matrix, axis, angle);
@@ -542,17 +542,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RAXISA_with_arena(double* matrix, double* axis, double* angle)
+    private void _RAXISA_guarded(double* matrix, double* axis, double* angle)
     {
-        // RAXISA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RAXISA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _RAXISA_core(matrix, axis, angle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

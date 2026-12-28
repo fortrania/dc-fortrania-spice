@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2CAL(byte* utcstr, int utcstr_len, byte* mssg, int mssg_len, int* tcode)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2CAL_with_arena(utcstr, utcstr_len, mssg, mssg_len, tcode);
+            _M2CAL_guarded(utcstr, utcstr_len, mssg, mssg_len, tcode);
             return;
         }
         _M2CAL_core(utcstr, utcstr_len, mssg, mssg_len, tcode);
@@ -305,17 +305,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2CAL_with_arena(byte* utcstr, int utcstr_len, byte* mssg, int mssg_len, int* tcode)
+    private void _M2CAL_guarded(byte* utcstr, int utcstr_len, byte* mssg, int mssg_len, int* tcode)
     {
-        // M2CAL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2CAL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2CAL_core(utcstr, utcstr_len, mssg, mssg_len, tcode);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

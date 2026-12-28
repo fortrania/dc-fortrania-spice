@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSTELAB(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSTELAB_with_arena(xmit, accobs, vobs, starg, scorr, dscorr);
+            _ZZSTELAB_guarded(xmit, accobs, vobs, starg, scorr, dscorr);
             return;
         }
         _ZZSTELAB_core(xmit, accobs, vobs, starg, scorr, dscorr);
@@ -643,17 +643,17 @@ public unsafe partial class SpiceLib
         //
     }
 
-    private void _ZZSTELAB_with_arena(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
+    private void _ZZSTELAB_guarded(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
-        // ZZSTELAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSTELAB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSTELAB_core(xmit, accobs, vobs, starg, scorr, dscorr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

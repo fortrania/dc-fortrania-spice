@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TERMPT(byte* method, int method_len, byte* ilusrc, int ilusrc_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, double* refvec, double* rolstp, int* ncuts, double* schstp, double* soltol, int* maxn, int* npts, double* points, double* epochs, double* trmvcs)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TERMPT_with_arena(method, method_len, ilusrc, ilusrc_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, trmvcs);
+            _TERMPT_guarded(method, method_len, ilusrc, ilusrc_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, trmvcs);
             return;
         }
         _TERMPT_core(method, method_len, ilusrc, ilusrc_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, trmvcs);
@@ -3632,17 +3632,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TERMPT_with_arena(byte* method, int method_len, byte* ilusrc, int ilusrc_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, double* refvec, double* rolstp, int* ncuts, double* schstp, double* soltol, int* maxn, int* npts, double* points, double* epochs, double* trmvcs)
+    private void _TERMPT_guarded(byte* method, int method_len, byte* ilusrc, int ilusrc_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, double* refvec, double* rolstp, int* ncuts, double* schstp, double* soltol, int* maxn, int* npts, double* points, double* epochs, double* trmvcs)
     {
-        // TERMPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TERMPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TERMPT_core(method, method_len, ilusrc, ilusrc_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, refvec, rolstp, ncuts, schstp, soltol, maxn, npts, points, epochs, trmvcs);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

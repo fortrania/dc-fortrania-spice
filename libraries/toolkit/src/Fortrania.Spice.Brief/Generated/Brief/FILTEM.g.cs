@@ -58,9 +58,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FILTEM(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _FILTEM_with_arena(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
+            _FILTEM_guarded(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
             return;
         }
         _FILTEM_core(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
@@ -137,17 +137,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _FILTEM_with_arena(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
+    private void _FILTEM_guarded(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        // FILTEM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // FILTEM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _FILTEM_core(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

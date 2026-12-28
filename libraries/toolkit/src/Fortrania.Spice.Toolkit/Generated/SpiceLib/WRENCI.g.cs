@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRENCI(int* unit, int* n, int* data)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _WRENCI_with_arena(unit, n, data);
+            _WRENCI_guarded(unit, n, data);
             return;
         }
         _WRENCI_core(unit, n, data);
@@ -421,17 +421,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRENCI_with_arena(int* unit, int* n, int* data)
+    private void _WRENCI_guarded(int* unit, int* n, int* data)
     {
-        // WRENCI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // WRENCI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _WRENCI_core(unit, n, data);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

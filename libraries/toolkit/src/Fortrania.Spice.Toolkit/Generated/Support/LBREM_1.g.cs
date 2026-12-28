@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LBREM_1(int* pos, int* ptrs, byte* buffer, int buffer_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LBREM_1_with_arena(pos, ptrs, buffer, buffer_len);
+            _LBREM_1_guarded(pos, ptrs, buffer, buffer_len);
             return;
         }
         _LBREM_1_core(pos, ptrs, buffer, buffer_len);
@@ -298,17 +298,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _LBREM_1_with_arena(int* pos, int* ptrs, byte* buffer, int buffer_len)
+    private void _LBREM_1_guarded(int* pos, int* ptrs, byte* buffer, int buffer_len)
     {
-        // LBREM_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LBREM_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LBREM_1_core(pos, ptrs, buffer, buffer_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

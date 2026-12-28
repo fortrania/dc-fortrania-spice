@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCDECD(int* sc, double* sclkdp, byte* sclkch, int sclkch_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SCDECD_with_arena(sc, sclkdp, sclkch, sclkch_len);
+            _SCDECD_guarded(sc, sclkdp, sclkch, sclkch_len);
             return;
         }
         _SCDECD_core(sc, sclkdp, sclkch, sclkch_len);
@@ -726,17 +726,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCDECD_with_arena(int* sc, double* sclkdp, byte* sclkch, int sclkch_len)
+    private void _SCDECD_guarded(int* sc, double* sclkdp, byte* sclkch, int sclkch_len)
     {
-        // SCDECD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SCDECD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SCDECD_core(sc, sclkdp, sclkch, sclkch_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHBVAL(double* cp, int* degp, double* x2s, double* x, double* p)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHBVAL_with_arena(cp, degp, x2s, x, p);
+            _CHBVAL_guarded(cp, degp, x2s, x, p);
             return;
         }
         _CHBVAL_core(cp, degp, x2s, x, p);
@@ -366,17 +366,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHBVAL_with_arena(double* cp, int* degp, double* x2s, double* x, double* p)
+    private void _CHBVAL_guarded(double* cp, int* degp, double* x2s, double* x, double* p)
     {
-        // CHBVAL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHBVAL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHBVAL_core(cp, degp, x2s, x, p);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

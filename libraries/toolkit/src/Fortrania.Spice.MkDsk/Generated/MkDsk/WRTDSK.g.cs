@@ -32,9 +32,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRTDSK(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _WRTDSK_with_arena(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, handle);
+            _WRTDSK_guarded(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, handle);
             return;
         }
         _WRTDSK_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, handle);
@@ -294,17 +294,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _WRTDSK_with_arena(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len, int* handle)
+    private void _WRTDSK_guarded(byte* setup, int setup_len, byte* input, int input_len, byte* output, int output_len, byte* cmtfil, int cmtfil_len, int* handle)
     {
-        // WRTDSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // WRTDSK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _WRTDSK_core(setup, setup_len, input, input_len, output, output_len, cmtfil, cmtfil_len, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

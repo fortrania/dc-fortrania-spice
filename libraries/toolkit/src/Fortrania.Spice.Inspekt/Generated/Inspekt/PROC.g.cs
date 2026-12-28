@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PROC(byte* buffer, int buffer_len, int* first, int* last)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PROC_with_arena(buffer, buffer_len, first, last);
+            _PROC_guarded(buffer, buffer_len, first, last);
             return;
         }
         _PROC_core(buffer, buffer_len, first, last);
@@ -231,17 +231,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _PROC_with_arena(byte* buffer, int buffer_len, int* first, int* last)
+    private void _PROC_guarded(byte* buffer, int buffer_len, int* first, int* last)
     {
-        // PROC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PROC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PROC_core(buffer, buffer_len, first, last);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

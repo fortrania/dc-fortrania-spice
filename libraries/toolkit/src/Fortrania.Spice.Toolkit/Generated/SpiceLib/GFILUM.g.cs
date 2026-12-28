@@ -116,9 +116,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFILUM(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illmn, int illmn_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFILUM_with_arena(method, method_len, angtyp, angtyp_len, target, target_len, illmn, illmn_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
+            _GFILUM_guarded(method, method_len, angtyp, angtyp_len, target, target_len, illmn, illmn_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
             return;
         }
         _GFILUM_core(method, method_len, angtyp, angtyp_len, target, target_len, illmn, illmn_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
@@ -1542,17 +1542,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFILUM_with_arena(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illmn, int illmn_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
+    private void _GFILUM_guarded(byte* method, int method_len, byte* angtyp, int angtyp_len, byte* target, int target_len, byte* illmn, int illmn_len, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, byte* relate, int relate_len, double* refval, double* adjust, double* step, double* cnfine, int* mw, int* nw, double* work, double* result)
     {
-        // GFILUM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFILUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFILUM_core(method, method_len, angtyp, angtyp_len, target, target_len, illmn, illmn_len, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, relate, relate_len, refval, adjust, step, cnfine, mw, nw, work, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

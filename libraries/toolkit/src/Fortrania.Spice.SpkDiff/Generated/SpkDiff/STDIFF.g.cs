@@ -42,9 +42,9 @@ public unsafe partial class SpkDiffMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STDIFF(double* sta, double* stb, double* cmpwin, int* nitr, double* times, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, int* sample, int* sigdig)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _STDIFF_with_arena(sta, stb, cmpwin, nitr, times, diftyp, diftyp_len, timfmt, timfmt_len, sample, sigdig);
+            _STDIFF_guarded(sta, stb, cmpwin, nitr, times, diftyp, diftyp_len, timfmt, timfmt_len, sample, sigdig);
             return;
         }
         _STDIFF_core(sta, stb, cmpwin, nitr, times, diftyp, diftyp_len, timfmt, timfmt_len, sample, sigdig);
@@ -1282,17 +1282,17 @@ public unsafe partial class SpkDiffMain
         return;
     }
 
-    private void _STDIFF_with_arena(double* sta, double* stb, double* cmpwin, int* nitr, double* times, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, int* sample, int* sigdig)
+    private void _STDIFF_guarded(double* sta, double* stb, double* cmpwin, int* nitr, double* times, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, int* sample, int* sigdig)
     {
-        // STDIFF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // STDIFF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _STDIFF_core(sta, stb, cmpwin, nitr, times, diftyp, diftyp_len, timfmt, timfmt_len, sample, sigdig);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -2736,7 +2736,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure WRPOOL ( Write the variables in pool to a specified unit )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRPOOL(int* unit)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _WRPOOL_guarded(unit);
+            return;
+        }
+        _WRPOOL_core(unit);
+    }
+
+    // What WRPOOL does, reached with its guards up.
+    private void _WRPOOL_core(int* unit)
     {
         byte* _text = _textBlock;
         const int maxlen = 32;
@@ -3403,6 +3415,20 @@ public unsafe partial class SpiceLib
         *dp = dp_value;
         *vector = vector_value;
         return;
+    }
+
+    private void _WRPOOL_guarded(int* unit)
+    {
+        // WRPOOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _WRPOOL_core(unit);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     // $Procedure SWPOOL ( Set watch on a pool variable )

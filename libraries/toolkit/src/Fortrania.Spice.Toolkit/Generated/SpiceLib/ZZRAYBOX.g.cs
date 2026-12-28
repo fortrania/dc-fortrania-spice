@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRAYBOX(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZRAYBOX_with_arena(vertex, raydir, boxori, extent, xpt, found);
+            _ZZRAYBOX_guarded(vertex, raydir, boxori, extent, xpt, found);
             return;
         }
         _ZZRAYBOX_core(vertex, raydir, boxori, extent, xpt, found);
@@ -535,17 +535,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZRAYBOX_with_arena(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
+    private void _ZZRAYBOX_guarded(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
     {
-        // ZZRAYBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZRAYBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZRAYBOX_core(vertex, raydir, boxori, extent, xpt, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

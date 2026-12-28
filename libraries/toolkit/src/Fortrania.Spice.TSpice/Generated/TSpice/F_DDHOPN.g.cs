@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_DDHOPN(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_DDHOPN_with_arena(ok);
+            _F_DDHOPN_guarded(ok);
             return;
         }
         _F_DDHOPN_core(ok);
@@ -612,7 +612,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME and attach it to a logical unit.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         _SpiceLib.GETLUN(&unit);
 
@@ -663,7 +663,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME and attach it to a logical unit.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         _SpiceLib.GETLUN(&unit);
 
@@ -719,7 +719,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(altfnm, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(altfnm, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Open the file as a DAS to prepare for the conflict.
@@ -771,7 +771,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Open the file as a DAS to prepare for the conflict.
@@ -823,7 +823,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         //
         // Open the file as a DAF to prepare for the conflict.
@@ -875,7 +875,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         //
         // Open the file as a DAF to prepare for the conflict.
@@ -927,7 +927,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         //
         // Open the file for READ access to prepare for the conflict.
@@ -979,7 +979,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Open the file for READ access to prepare for the conflict.
@@ -1031,7 +1031,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 118368 /* "DAF/SPK " */, 8);
 
         //
         // Open the file for READ access to prepare for the conflict.
@@ -1083,7 +1083,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Open the file for READ access to prepare for the conflict.
@@ -1183,7 +1183,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Invoke the module.
@@ -1228,7 +1228,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 1), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 1), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Invoke the module.
@@ -1273,7 +1273,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, das), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 119496 /* "DAS/EK  " */, 8);
 
         //
         // Invoke the module.
@@ -1325,7 +1325,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
 
         //
         // Invoke the module.
@@ -1376,7 +1376,7 @@ public unsafe partial class TSpiceMain
         //
         // Create FNAME.
         //
-        _T_CPTFIL_core(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
+        T_CPTFIL(fname, 255, Arg(&_i1, daf), Arg(&_i2, 2), binfmt, 20, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 1), Arg(&_i4, 0), _text + 116000 /* "DAF/CK  " */, 8);
 
         //
         // Invoke the module.
@@ -1459,7 +1459,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Create FNAME.
                     //
-                    _T_CPTFIL_core(fname, 255, &j, Arg(&_i1, 2), strbff + (i - 1) * 8, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), idwary + (j - 1) * 8, 8);
+                    T_CPTFIL(fname, 255, &j, Arg(&_i1, 2), strbff + (i - 1) * 8, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i2, 1), Arg(&_i3, 0), idwary + (j - 1) * 8, 8);
 
                     //
                     // Begin the test by attempting to open the
@@ -1525,17 +1525,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_DDHOPN_with_arena(int* ok)
+    private void _F_DDHOPN_guarded(int* ok)
     {
-        // F_DDHOPN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_DDHOPN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_DDHOPN_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

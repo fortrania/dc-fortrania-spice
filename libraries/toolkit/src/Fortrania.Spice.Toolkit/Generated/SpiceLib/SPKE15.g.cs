@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKE15(double* et, double* recin, double* state)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKE15_with_arena(et, recin, state);
+            _SPKE15_guarded(et, recin, state);
             return;
         }
         _SPKE15_core(et, recin, state);
@@ -634,17 +634,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKE15_with_arena(double* et, double* recin, double* state)
+    private void _SPKE15_guarded(double* et, double* recin, double* state)
     {
-        // SPKE15 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKE15 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKE15_core(et, recin, state);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -413,9 +413,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double T_ILUPHS(double* et)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _T_ILUPHS_with_arena(et);
+            return _T_ILUPHS_guarded(et);
         }
         return _T_ILUPHS_core(et);
     }
@@ -577,17 +577,17 @@ public unsafe partial class TSpiceMain
         return t_iluphs;
     }
 
-    private double _T_ILUPHS_with_arena(double* et)
+    private double _T_ILUPHS_guarded(double* et)
     {
-        // T_ILUPHS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ILUPHS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _T_ILUPHS_core(et);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -595,9 +595,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double T_ILUINC(double* et)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _T_ILUINC_with_arena(et);
+            return _T_ILUINC_guarded(et);
         }
         return _T_ILUINC_core(et);
     }
@@ -759,17 +759,17 @@ public unsafe partial class TSpiceMain
         return t_iluinc;
     }
 
-    private double _T_ILUINC_with_arena(double* et)
+    private double _T_ILUINC_guarded(double* et)
     {
-        // T_ILUINC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ILUINC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _T_ILUINC_core(et);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -777,9 +777,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double T_ILUEMI(double* et)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _T_ILUEMI_with_arena(et);
+            return _T_ILUEMI_guarded(et);
         }
         return _T_ILUEMI_core(et);
     }
@@ -941,17 +941,17 @@ public unsafe partial class TSpiceMain
         return t_iluemi;
     }
 
-    private double _T_ILUEMI_with_arena(double* et)
+    private double _T_ILUEMI_guarded(double* et)
     {
-        // T_ILUEMI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ILUEMI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _T_ILUEMI_core(et);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

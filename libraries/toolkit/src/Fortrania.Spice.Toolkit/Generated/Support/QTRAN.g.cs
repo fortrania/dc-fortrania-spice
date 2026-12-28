@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QTRAN(byte* input, int input_len, byte* output, int output_len, int* tran)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _QTRAN_with_arena(input, input_len, output, output_len, tran);
+            _QTRAN_guarded(input, input_len, output, output_len, tran);
             return;
         }
         _QTRAN_core(input, input_len, output, output_len, tran);
@@ -232,17 +232,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _QTRAN_with_arena(byte* input, int input_len, byte* output, int output_len, int* tran)
+    private void _QTRAN_guarded(byte* input, int input_len, byte* output, int output_len, int* tran)
     {
-        // QTRAN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // QTRAN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _QTRAN_core(input, input_len, output, output_len, tran);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

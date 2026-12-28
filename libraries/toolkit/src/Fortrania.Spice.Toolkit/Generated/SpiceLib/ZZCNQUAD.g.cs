@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCNQUAD(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCNQUAD_with_arena(a, b, c, ub, n, r1, r2);
+            _ZZCNQUAD_guarded(a, b, c, ub, n, r1, r2);
             return;
         }
         _ZZCNQUAD_core(a, b, c, ub, n, r1, r2);
@@ -592,17 +592,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCNQUAD_with_arena(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
+    private void _ZZCNQUAD_guarded(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
     {
-        // ZZCNQUAD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCNQUAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCNQUAD_core(a, b, c, ub, n, r1, r2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

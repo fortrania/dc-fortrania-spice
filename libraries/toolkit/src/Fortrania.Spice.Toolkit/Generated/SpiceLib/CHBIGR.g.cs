@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHBIGR(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHBIGR_with_arena(degp, cp, x2s, x, p, itgrlp);
+            _CHBIGR_guarded(degp, cp, x2s, x, p, itgrlp);
             return;
         }
         _CHBIGR_core(degp, cp, x2s, x, p, itgrlp);
@@ -811,17 +811,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHBIGR_with_arena(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
+    private void _CHBIGR_guarded(int* degp, double* cp, double* x2s, double* x, double* p, double* itgrlp)
     {
-        // CHBIGR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHBIGR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHBIGR_core(degp, cp, x2s, x, p, itgrlp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

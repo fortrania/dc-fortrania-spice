@@ -42,9 +42,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_PCK11(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_PCK11_with_arena(namepc, namepc_len, loadpc, keeppc);
+            _T_PCK11_guarded(namepc, namepc_len, loadpc, keeppc);
             return;
         }
         _T_PCK11_core(namepc, namepc_len, loadpc, keeppc);
@@ -3713,17 +3713,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_PCK11_with_arena(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
+    private void _T_PCK11_guarded(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
-        // T_PCK11 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_PCK11 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_PCK11_core(namepc, namepc_len, loadpc, keeppc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

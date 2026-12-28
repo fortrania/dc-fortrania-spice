@@ -239,9 +239,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFDIIN(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFDIIN_with_arena(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
+            _ZZGFDIIN_guarded(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
             return;
         }
         _ZZGFDIIN_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
@@ -496,17 +496,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFDIIN_with_arena(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
+    private void _ZZGFDIIN_guarded(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
-        // ZZGFDIIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFDIIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFDIIN_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -514,9 +514,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFDIDC(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFDIDC_with_arena(udfunc, udfunc_target, et, decres);
+            _ZZGFDIDC_guarded(udfunc, udfunc_target, et, decres);
             return;
         }
         _ZZGFDIDC_core(udfunc, udfunc_target, et, decres);
@@ -717,17 +717,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFDIDC_with_arena(void* udfunc, object udfunc_target, double* et, int* decres)
+    private void _ZZGFDIDC_guarded(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        // ZZGFDIDC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFDIDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFDIDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

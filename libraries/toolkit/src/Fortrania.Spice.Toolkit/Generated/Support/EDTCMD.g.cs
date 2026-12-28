@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EDTCMD(byte* cmd, int cmd_len, byte* file, int file_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EDTCMD_with_arena(cmd, cmd_len, file, file_len);
+            _EDTCMD_guarded(cmd, cmd_len, file, file_len);
             return;
         }
         _EDTCMD_core(cmd, cmd_len, file, file_len);
@@ -436,17 +436,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _EDTCMD_with_arena(byte* cmd, int cmd_len, byte* file, int file_len)
+    private void _EDTCMD_guarded(byte* cmd, int cmd_len, byte* file, int file_len)
     {
-        // EDTCMD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EDTCMD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EDTCMD_core(cmd, cmd_len, file, file_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

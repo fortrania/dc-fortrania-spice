@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKPDEC(byte* decl, int decl_len, int* pardsc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKPDEC_with_arena(decl, decl_len, pardsc);
+            _ZZEKPDEC_guarded(decl, decl_len, pardsc);
             return;
         }
         _ZZEKPDEC_core(decl, decl_len, pardsc);
@@ -924,17 +924,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKPDEC_with_arena(byte* decl, int decl_len, int* pardsc)
+    private void _ZZEKPDEC_guarded(byte* decl, int decl_len, int* pardsc)
     {
-        // ZZEKPDEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKPDEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKPDEC_core(decl, decl_len, pardsc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

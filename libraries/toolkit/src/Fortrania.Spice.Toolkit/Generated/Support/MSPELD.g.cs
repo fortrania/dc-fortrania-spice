@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MSPELD(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MSPELD_with_arena(word, word_len, guess, guess_len, cause, cause_len);
+            _MSPELD_guarded(word, word_len, guess, guess_len, cause, cause_len);
             return;
         }
         _MSPELD_core(word, word_len, guess, guess_len, cause, cause_len);
@@ -306,17 +306,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _MSPELD_with_arena(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
+    private void _MSPELD_guarded(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
-        // MSPELD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MSPELD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MSPELD_core(word, word_len, guess, guess_len, cause, cause_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

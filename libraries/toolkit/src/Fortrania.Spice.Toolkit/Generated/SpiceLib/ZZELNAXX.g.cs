@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZELNAXX(double* a, double* b, double* lat, double* xxpt, double* yxpt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZELNAXX_with_arena(a, b, lat, xxpt, yxpt);
+            _ZZELNAXX_guarded(a, b, lat, xxpt, yxpt);
             return;
         }
         _ZZELNAXX_core(a, b, lat, xxpt, yxpt);
@@ -320,17 +320,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZELNAXX_with_arena(double* a, double* b, double* lat, double* xxpt, double* yxpt)
+    private void _ZZELNAXX_guarded(double* a, double* b, double* lat, double* xxpt, double* yxpt)
     {
-        // ZZELNAXX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZELNAXX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZELNAXX_core(a, b, lat, xxpt, yxpt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

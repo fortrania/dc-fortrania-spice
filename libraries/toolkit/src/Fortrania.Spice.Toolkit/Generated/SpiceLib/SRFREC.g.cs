@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFREC(int* body, double* lon, double* lat, double* rectan)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SRFREC_with_arena(body, lon, lat, rectan);
+            _SRFREC_guarded(body, lon, lat, rectan);
             return;
         }
         _SRFREC_core(body, lon, lat, rectan);
@@ -418,17 +418,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFREC_with_arena(int* body, double* lon, double* lat, double* rectan)
+    private void _SRFREC_guarded(int* body, double* lon, double* lat, double* rectan)
     {
-        // SRFREC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SRFREC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SRFREC_core(body, lon, lat, rectan);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

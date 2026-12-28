@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZELVUPY(double* ellips, double* vertex, double* axis, int* n, double* bounds, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZELVUPY_with_arena(ellips, vertex, axis, n, bounds, found);
+            _ZZELVUPY_guarded(ellips, vertex, axis, n, bounds, found);
             return;
         }
         _ZZELVUPY_core(ellips, vertex, axis, n, bounds, found);
@@ -995,17 +995,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZELVUPY_with_arena(double* ellips, double* vertex, double* axis, int* n, double* bounds, int* found)
+    private void _ZZELVUPY_guarded(double* ellips, double* vertex, double* axis, int* n, double* bounds, int* found)
     {
-        // ZZELVUPY called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZELVUPY called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZELVUPY_core(ellips, vertex, axis, n, bounds, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

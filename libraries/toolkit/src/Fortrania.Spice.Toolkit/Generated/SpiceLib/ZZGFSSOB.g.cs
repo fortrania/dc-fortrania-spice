@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFSSOB(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, double* radii, double* state)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFSSOB_with_arena(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, radii, state);
+            _ZZGFSSOB_guarded(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, radii, state);
             return;
         }
         _ZZGFSSOB_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, radii, state);
@@ -933,17 +933,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFSSOB_with_arena(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, double* radii, double* state)
+    private void _ZZGFSSOB_guarded(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, double* radii, double* state)
     {
-        // ZZGFSSOB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFSSOB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFSSOB_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, radii, state);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

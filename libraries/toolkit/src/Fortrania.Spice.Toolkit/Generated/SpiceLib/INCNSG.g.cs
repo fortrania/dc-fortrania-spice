@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INCNSG(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _INCNSG_with_arena(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
+            _INCNSG_guarded(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
             return;
         }
         _INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -984,17 +984,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INCNSG_with_arena(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
+    private void _INCNSG_guarded(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
-        // INCNSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // INCNSG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

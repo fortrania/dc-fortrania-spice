@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OCCULT(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* et, int* ocltid)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _OCCULT_with_arena(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, abcorr, abcorr_len, obsrvr, obsrvr_len, et, ocltid);
+            _OCCULT_guarded(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, abcorr, abcorr_len, obsrvr, obsrvr_len, et, ocltid);
             return;
         }
         _OCCULT_core(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, abcorr, abcorr_len, obsrvr, obsrvr_len, et, ocltid);
@@ -1206,17 +1206,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _OCCULT_with_arena(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* et, int* ocltid)
+    private void _OCCULT_guarded(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* et, int* ocltid)
     {
-        // OCCULT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // OCCULT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _OCCULT_core(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, abcorr, abcorr_len, obsrvr, obsrvr_len, et, ocltid);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

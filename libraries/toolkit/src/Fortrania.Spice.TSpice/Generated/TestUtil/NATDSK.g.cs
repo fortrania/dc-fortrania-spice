@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NATDSK(byte* dsk, int dsk_len, byte* aframe, int aframe_len, int* anlon, int* anlat, byte* bframe, int bframe_len, int* bnlon, int* bnlat)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NATDSK_with_arena(dsk, dsk_len, aframe, aframe_len, anlon, anlat, bframe, bframe_len, bnlon, bnlat);
+            _NATDSK_guarded(dsk, dsk_len, aframe, aframe_len, anlon, anlat, bframe, bframe_len, bnlon, bnlat);
             return;
         }
         _NATDSK_core(dsk, dsk_len, aframe, aframe_len, anlon, anlat, bframe, bframe_len, bnlon, bnlat);
@@ -368,17 +368,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _NATDSK_with_arena(byte* dsk, int dsk_len, byte* aframe, int aframe_len, int* anlon, int* anlat, byte* bframe, int bframe_len, int* bnlon, int* bnlat)
+    private void _NATDSK_guarded(byte* dsk, int dsk_len, byte* aframe, int aframe_len, int* anlon, int* anlat, byte* bframe, int bframe_len, int* bnlon, int* bnlat)
     {
-        // NATDSK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NATDSK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NATDSK_core(dsk, dsk_len, aframe, aframe_len, anlon, anlat, bframe, bframe_len, bnlon, bnlat);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }
