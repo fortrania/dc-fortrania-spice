@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKP02(int* handle, int* dladsc, int* start, int* room, int* n, int* plates)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKP02_guarded(handle, dladsc, start, room, n, plates);
+            _DSKP02_scoped(handle, dladsc, start, room, n, plates);
             return;
         }
         _DSKP02_core(handle, dladsc, start, room, n, plates);
@@ -515,17 +515,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKP02_guarded(int* handle, int* dladsc, int* start, int* room, int* n, int* plates)
+    private void _DSKP02_scoped(int* handle, int* dladsc, int* start, int* room, int* n, int* plates)
     {
-        // DSKP02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKP02 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKP02_core(handle, dladsc, start, room, n, plates);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZNATPCK(byte* namepc, int namepc_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZNATPCK_guarded(namepc, namepc_len);
+            _ZZNATPCK_scoped(namepc, namepc_len);
             return;
         }
         _ZZNATPCK_core(namepc, namepc_len);
@@ -675,17 +675,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZNATPCK_guarded(byte* namepc, int namepc_len)
+    private void _ZZNATPCK_scoped(byte* namepc, int namepc_len)
     {
-        // ZZNATPCK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZNATPCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZNATPCK_core(namepc, namepc_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

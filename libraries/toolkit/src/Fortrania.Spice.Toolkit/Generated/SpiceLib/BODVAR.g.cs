@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BODVAR(int* body, byte* item, int item_len, int* dim, double* values)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _BODVAR_guarded(body, item, item_len, dim, values);
+            _BODVAR_scoped(body, item, item_len, dim, values);
             return;
         }
         _BODVAR_core(body, item, item_len, dim, values);
@@ -331,17 +331,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _BODVAR_guarded(int* body, byte* item, int item_len, int* dim, double* values)
+    private void _BODVAR_scoped(int* body, byte* item, int item_len, int* dim, double* values)
     {
-        // BODVAR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BODVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BODVAR_core(body, item, item_len, dim, values);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

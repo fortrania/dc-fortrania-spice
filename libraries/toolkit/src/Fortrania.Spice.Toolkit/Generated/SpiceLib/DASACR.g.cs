@@ -50,9 +50,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASACR(int* handle, int* n)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DASACR_guarded(handle, n);
+            _DASACR_scoped(handle, n);
             return;
         }
         _DASACR_core(handle, n);
@@ -618,17 +618,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASACR_guarded(int* handle, int* n)
+    private void _DASACR_scoped(int* handle, int* n)
     {
-        // DASACR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DASACR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASACR_core(handle, n);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

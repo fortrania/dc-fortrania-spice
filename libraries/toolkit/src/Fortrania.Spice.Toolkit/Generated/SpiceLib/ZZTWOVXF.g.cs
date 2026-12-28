@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTWOVXF(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZTWOVXF_guarded(axdef, indexa, plndef, indexp, xform);
+            _ZZTWOVXF_scoped(axdef, indexa, plndef, indexp, xform);
             return;
         }
         _ZZTWOVXF_core(axdef, indexa, plndef, indexp, xform);
@@ -517,17 +517,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZTWOVXF_guarded(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
+    private void _ZZTWOVXF_scoped(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
-        // ZZTWOVXF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZTWOVXF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZTWOVXF_core(axdef, indexa, plndef, indexp, xform);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

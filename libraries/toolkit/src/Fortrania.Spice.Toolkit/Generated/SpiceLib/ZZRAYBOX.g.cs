@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRAYBOX(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZRAYBOX_guarded(vertex, raydir, boxori, extent, xpt, found);
+            _ZZRAYBOX_scoped(vertex, raydir, boxori, extent, xpt, found);
             return;
         }
         _ZZRAYBOX_core(vertex, raydir, boxori, extent, xpt, found);
@@ -535,17 +535,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZRAYBOX_guarded(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
+    private void _ZZRAYBOX_scoped(double* vertex, double* raydir, double* boxori, double* extent, double* xpt, int* found)
     {
-        // ZZRAYBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZRAYBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRAYBOX_core(vertex, raydir, boxori, extent, xpt, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

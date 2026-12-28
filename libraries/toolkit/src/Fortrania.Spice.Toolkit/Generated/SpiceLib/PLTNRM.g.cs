@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTNRM(double* v1, double* v2, double* v3, double* normal)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PLTNRM_guarded(v1, v2, v3, normal);
+            _PLTNRM_scoped(v1, v2, v3, normal);
             return;
         }
         _PLTNRM_core(v1, v2, v3, normal);
@@ -234,17 +234,17 @@ public unsafe partial class SpiceLib
         _VCRSS_core(edge1, edge2, normal);
     }
 
-    private void _PLTNRM_guarded(double* v1, double* v2, double* v3, double* normal)
+    private void _PLTNRM_scoped(double* v1, double* v2, double* v3, double* normal)
     {
-        // PLTNRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PLTNRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTNRM_core(v1, v2, v3, normal);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -66,15 +66,15 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTOPL(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _TSTOPL_guarded(lognam, lognam_len, versn, versn_len);
+            _TSTOPL_scoped(lognam, lognam_len, versn, versn_len);
             return;
         }
         _TSTOPL_core(lognam, lognam_len, versn, versn_len);
     }
 
-    // What TSTOPL does, reached with its guards up.
+    // What TSTOPL does, reached in its call scope.
     private void _TSTOPL_core(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
         //
@@ -159,17 +159,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TSTOPL_guarded(byte* lognam, int lognam_len, byte* versn, int versn_len)
+    private void _TSTOPL_scoped(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
-        // TSTOPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // TSTOPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _TSTOPL_core(lognam, lognam_len, versn, versn_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

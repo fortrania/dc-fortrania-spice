@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKSD(byte* name, int name_len, double* val, byte* comp, int comp_len, double* exp, double* tol, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKSD_guarded(name, name_len, val, comp, comp_len, exp, tol, ok);
+            _CHCKSD_scoped(name, name_len, val, comp, comp_len, exp, tol, ok);
             return;
         }
         _CHCKSD_core(name, name_len, val, comp, comp_len, exp, tol, ok);
@@ -446,17 +446,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKSD_guarded(byte* name, int name_len, double* val, byte* comp, int comp_len, double* exp, double* tol, int* ok)
+    private void _CHCKSD_scoped(byte* name, int name_len, double* val, byte* comp, int comp_len, double* exp, double* tol, int* ok)
     {
-        // CHCKSD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKSD_core(name, name_len, val, comp, comp_len, exp, tol, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

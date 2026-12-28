@@ -31,9 +31,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CRDAF(byte* type, int type_len, byte* name, int name_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_CRDAF_guarded(type, type_len, name, name_len, nseg, ids, tbegs, tends, segids, segids_len);
+            _T_CRDAF_scoped(type, type_len, name, name_len, nseg, ids, tbegs, tends, segids, segids_len);
             return;
         }
         _T_CRDAF_core(type, type_len, name, name_len, nseg, ids, tbegs, tends, segids, segids_len);
@@ -138,17 +138,17 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CHKOUT(_text + 631720 /* "T_CRDAF" */, 7);
     }
 
-    private void _T_CRDAF_guarded(byte* type, int type_len, byte* name, int name_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)
+    private void _T_CRDAF_scoped(byte* type, int type_len, byte* name, int name_len, int* nseg, int* ids, double* tbegs, double* tends, byte* segids, int segids_len)
     {
-        // T_CRDAF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_CRDAF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CRDAF_core(type, type_len, name, name_len, nseg, ids, tbegs, tends, segids, segids_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

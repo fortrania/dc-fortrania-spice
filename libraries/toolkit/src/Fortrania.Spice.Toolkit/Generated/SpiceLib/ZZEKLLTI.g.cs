@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKLLTI(int* handle, int* segdsc, int* coldsc, int* ikey, int* prvloc, int* prvptr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKLLTI_guarded(handle, segdsc, coldsc, ikey, prvloc, prvptr);
+            _ZZEKLLTI_scoped(handle, segdsc, coldsc, ikey, prvloc, prvptr);
             return;
         }
         _ZZEKLLTI_core(handle, segdsc, coldsc, ikey, prvloc, prvptr);
@@ -354,17 +354,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKLLTI_guarded(int* handle, int* segdsc, int* coldsc, int* ikey, int* prvloc, int* prvptr)
+    private void _ZZEKLLTI_scoped(int* handle, int* segdsc, int* coldsc, int* ikey, int* prvloc, int* prvptr)
     {
-        // ZZEKLLTI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKLLTI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKLLTI_core(handle, segdsc, coldsc, ikey, prvloc, prvptr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

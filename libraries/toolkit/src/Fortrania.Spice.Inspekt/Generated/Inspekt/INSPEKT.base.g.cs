@@ -25,51 +25,27 @@ public unsafe partial class InspektMain
     private static void _INSPEKT_base_passes_NSPINT(object target, byte* a1, int a1_len)
     {
         InspektMain owner = Unsafe.As<InspektMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPINT(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPINT(a1, a1_len);
     }
 
     private static void _INSPEKT_base_passes_PREPRC(object target, byte* a1, int a1_len, byte* a2, int a2_len)
     {
         InspektMain owner = Unsafe.As<InspektMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.PREPRC(a1, a1_len, a2, a2_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.PREPRC(a1, a1_len, a2, a2_len);
     }
 
     private static void _INSPEKT_base_passes_INSPKN(object target, byte* a1, int a1_len, byte* a2, int a2_len)
     {
         InspektMain owner = Unsafe.As<InspektMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.INSPKN(a1, a1_len, a2, a2_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.INSPKN(a1, a1_len, a2, a2_len);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _INSPEKT_base()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _INSPEKT_base_guarded();
+            _INSPEKT_base_scoped();
             return;
         }
         _INSPEKT_base_core();
@@ -367,17 +343,17 @@ public unsafe partial class InspektMain
         _SpiceLib.BYEBYE(_text + 4192 /* "SUCCESS" */, 7);
     }
 
-    private void _INSPEKT_base_guarded()
+    private void _INSPEKT_base_scoped()
     {
-        // _INSPEKT_base called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // _INSPEKT_base called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INSPEKT_base_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

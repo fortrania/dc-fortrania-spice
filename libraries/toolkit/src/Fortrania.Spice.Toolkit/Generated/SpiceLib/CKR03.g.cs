@@ -50,9 +50,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKR03(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* record, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKR03_guarded(handle, descr, sclkdp, tol, needav, record, found);
+            _CKR03_scoped(handle, descr, sclkdp, tol, needav, record, found);
             return;
         }
         _CKR03_core(handle, descr, sclkdp, tol, needav, record, found);
@@ -1225,17 +1225,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKR03_guarded(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* record, int* found)
+    private void _CKR03_scoped(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* record, int* found)
     {
-        // CKR03 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKR03 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKR03_core(handle, descr, sclkdp, tol, needav, record, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

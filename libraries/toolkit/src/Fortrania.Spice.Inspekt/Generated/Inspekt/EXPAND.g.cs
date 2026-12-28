@@ -32,9 +32,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EXPAND(byte* buffer, int buffer_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EXPAND_guarded(buffer, buffer_len);
+            _EXPAND_scoped(buffer, buffer_len);
             return;
         }
         _EXPAND_core(buffer, buffer_len);
@@ -292,17 +292,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _EXPAND_guarded(byte* buffer, int buffer_len)
+    private void _EXPAND_scoped(byte* buffer, int buffer_len)
     {
-        // EXPAND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EXPAND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXPAND_core(buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPIN(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len, int* bods, int* frames, double* mxrad, int* obs)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSPIN_guarded(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, obsrvr, obsrvr_len, abcorr, abcorr_len, bods, frames, mxrad, obs);
+            _ZZSPIN_scoped(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, obsrvr, obsrvr_len, abcorr, abcorr_len, bods, frames, mxrad, obs);
             return;
         }
         _ZZSPIN_core(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, obsrvr, obsrvr_len, abcorr, abcorr_len, bods, frames, mxrad, obs);
@@ -604,17 +604,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPIN_guarded(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len, int* bods, int* frames, double* mxrad, int* obs)
+    private void _ZZSPIN_scoped(byte* targ1, int targ1_len, byte* shape1, int shape1_len, byte* frame1, int frame1_len, byte* targ2, int targ2_len, byte* shape2, int shape2_len, byte* frame2, int frame2_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len, int* bods, int* frames, double* mxrad, int* obs)
     {
-        // ZZSPIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSPIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPIN_core(targ1, targ1_len, shape1, shape1_len, frame1, frame1_len, targ2, targ2_len, shape2, shape2_len, frame2, frame2_len, obsrvr, obsrvr_len, abcorr, abcorr_len, bods, frames, mxrad, obs);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

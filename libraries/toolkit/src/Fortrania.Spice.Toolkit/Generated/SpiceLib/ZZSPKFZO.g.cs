@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPKFZO(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSPKFZO_guarded(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
+            _ZZSPKFZO_scoped(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
             return;
         }
         _ZZSPKFZO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
@@ -944,7 +944,8 @@ public unsafe partial class SpiceLib
             // center of motion; subtract this from the state of the target
             // with respect to this center.
             //
-            obssub(obssub_target, et, @ref, ref_len, &obsctr, stoctr);
+            obssub(_context.SuspendCallScope(obssub_target), et, @ref, ref_len, &obsctr, stoctr);
+            _context.ResumeCallScope();
 
             _SPKGEO_core(targ, et, @ref, ref_len, &obsctr, stemp, &ltcent);
 
@@ -1029,7 +1030,8 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                obssub(obssub_target, et, _text + 2944 /* "J2000" */, 5, &obsctr, stoctr);
+                obssub(_context.SuspendCallScope(obssub_target), et, _text + 2944 /* "J2000" */, 5, &obsctr, stoctr);
+                _context.ResumeCallScope();
                 SPKSSB(&obsctr, et, _text + 2944 /* "J2000" */, 5, stemp);
 
                 if (FAILED())
@@ -1102,17 +1104,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPKFZO_guarded(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
+    private void _ZZSPKFZO_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt)
     {
-        // ZZSPKFZO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSPKFZO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKFZO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

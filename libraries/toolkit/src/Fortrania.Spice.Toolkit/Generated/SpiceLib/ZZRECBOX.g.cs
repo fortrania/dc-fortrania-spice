@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRECBOX(double* bounds, double* center, double* lx, double* ly, double* lz, double* radius)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZRECBOX_guarded(bounds, center, lx, ly, lz, radius);
+            _ZZRECBOX_scoped(bounds, center, lx, ly, lz, radius);
             return;
         }
         _ZZRECBOX_core(bounds, center, lx, ly, lz, radius);
@@ -280,17 +280,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZRECBOX_guarded(double* bounds, double* center, double* lx, double* ly, double* lz, double* radius)
+    private void _ZZRECBOX_scoped(double* bounds, double* center, double* lx, double* ly, double* lz, double* radius)
     {
-        // ZZRECBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZRECBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZRECBOX_core(bounds, center, lx, ly, lz, radius);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

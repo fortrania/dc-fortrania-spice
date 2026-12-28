@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSBOX(double* a, double* b, double* c, double* vout, int* pout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPSBOX_guarded(a, b, c, vout, pout);
+            _ZZPSBOX_scoped(a, b, c, vout, pout);
             return;
         }
         _ZZPSBOX_core(a, b, c, vout, pout);
@@ -349,17 +349,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZPSBOX_guarded(double* a, double* b, double* c, double* vout, int* pout)
+    private void _ZZPSBOX_scoped(double* a, double* b, double* c, double* vout, int* pout)
     {
-        // ZZPSBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZPSBOX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSBOX_core(a, b, c, vout, pout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

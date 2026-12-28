@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NPEDLN(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NPEDLN_guarded(a, b, c, linept, linedr, pnear, dist);
+            _NPEDLN_scoped(a, b, c, linept, linedr, pnear, dist);
             return;
         }
         _NPEDLN_core(a, b, c, linept, linedr, pnear, dist);
@@ -655,17 +655,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NPEDLN_guarded(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
+    private void _NPEDLN_scoped(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
     {
-        // NPEDLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NPEDLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NPEDLN_core(a, b, c, linept, linedr, pnear, dist);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

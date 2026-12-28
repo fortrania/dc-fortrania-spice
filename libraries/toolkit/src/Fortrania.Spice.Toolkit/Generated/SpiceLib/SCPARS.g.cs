@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCPARS(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SCPARS_guarded(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
+            _SCPARS_scoped(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
             return;
         }
         _SCPARS_core(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
@@ -810,17 +810,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCPARS_guarded(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
+    private void _SCPARS_scoped(int* sc, byte* sclkch, int sclkch_len, int* error, byte* msg, int msg_len, double* sclkdp)
     {
-        // SCPARS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SCPARS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SCPARS_core(sc, sclkch, sclkch_len, error, msg, msg_len, sclkdp);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

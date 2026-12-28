@@ -32,9 +32,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CMLARG(byte* cmdfil, int cmdfil_len, byte* inpfn, int inpfn_len, byte* outfn, int outfn_len, int* appflg)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CMLARG_guarded(cmdfil, cmdfil_len, inpfn, inpfn_len, outfn, outfn_len, appflg);
+            _CMLARG_scoped(cmdfil, cmdfil_len, inpfn, inpfn_len, outfn, outfn_len, appflg);
             return;
         }
         _CMLARG_core(cmdfil, cmdfil_len, inpfn, inpfn_len, outfn, outfn_len, appflg);
@@ -887,17 +887,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _CMLARG_guarded(byte* cmdfil, int cmdfil_len, byte* inpfn, int inpfn_len, byte* outfn, int outfn_len, int* appflg)
+    private void _CMLARG_scoped(byte* cmdfil, int cmdfil_len, byte* inpfn, int inpfn_len, byte* outfn, int outfn_len, int* appflg)
     {
-        // CMLARG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CMLARG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CMLARG_core(cmdfil, cmdfil_len, inpfn, inpfn_len, outfn, outfn_len, appflg);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

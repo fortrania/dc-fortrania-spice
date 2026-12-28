@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTRPI(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKTRPI_guarded(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
+            _ZZEKTRPI_scoped(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
             return;
         }
         _ZZEKTRPI_core(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
@@ -473,17 +473,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTRPI_guarded(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
+    private void _ZZEKTRPI_scoped(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
-        // ZZEKTRPI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKTRPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTRPI_core(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

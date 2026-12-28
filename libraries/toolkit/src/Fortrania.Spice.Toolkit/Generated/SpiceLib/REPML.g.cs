@@ -54,9 +54,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPML(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _REPML_guarded(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
+            _REPML_scoped(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
             return;
         }
         _REPML_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
@@ -456,17 +456,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPML_guarded(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
+    private void _REPML_scoped(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* rtcase, int rtcase_len, byte* @out, int out_len)
     {
-        // REPML called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // REPML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPML_core(@in, in_len, marker, marker_len, value, rtcase, rtcase_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

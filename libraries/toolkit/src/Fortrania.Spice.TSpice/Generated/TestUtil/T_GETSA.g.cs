@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_GETSA(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obs, double* pcorr, double* dpcorr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_GETSA_guarded(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, pcorr, dpcorr);
+            _T_GETSA_scoped(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, pcorr, dpcorr);
             return;
         }
         _T_GETSA_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, pcorr, dpcorr);
@@ -405,17 +405,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_GETSA_guarded(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obs, double* pcorr, double* dpcorr)
+    private void _T_GETSA_scoped(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obs, double* pcorr, double* dpcorr)
     {
-        // T_GETSA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_GETSA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_GETSA_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obs, pcorr, dpcorr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

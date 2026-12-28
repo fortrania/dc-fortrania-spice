@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EXPFNM_1(byte* infil, int infil_len, byte* outfil, int outfil_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EXPFNM_1_guarded(infil, infil_len, outfil, outfil_len);
+            _EXPFNM_1_scoped(infil, infil_len, outfil, outfil_len);
             return;
         }
         _EXPFNM_1_core(infil, infil_len, outfil, outfil_len);
@@ -471,17 +471,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _EXPFNM_1_guarded(byte* infil, int infil_len, byte* outfil, int outfil_len)
+    private void _EXPFNM_1_scoped(byte* infil, int infil_len, byte* outfil, int outfil_len)
     {
-        // EXPFNM_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EXPFNM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EXPFNM_1_core(infil, infil_len, outfil, outfil_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

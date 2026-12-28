@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKGP(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKGP_guarded(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
+            _CKGP_scoped(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
             return;
         }
         _CKGP_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
@@ -1110,17 +1110,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKGP_guarded(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
+    private void _CKGP_scoped(int* inst, double* sclkdp, double* tol, byte* @ref, int ref_len, double* cmat, double* clkout, int* found)
     {
-        // CKGP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKGP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGP_core(inst, sclkdp, tol, @ref, ref_len, cmat, clkout, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

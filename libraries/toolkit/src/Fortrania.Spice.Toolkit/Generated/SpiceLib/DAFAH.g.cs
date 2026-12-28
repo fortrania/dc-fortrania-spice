@@ -1980,15 +1980,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFONW(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DAFONW_guarded(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
+            _DAFONW_scoped(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
             return;
         }
         _DAFONW_core(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
     }
 
-    // What DAFONW does, reached with its guards up.
+    // What DAFONW does, reached in its call scope.
     private void _DAFONW_core(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         byte* _text = _textBlock;
@@ -2767,17 +2767,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFONW_guarded(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
+    private void _DAFONW_scoped(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
-        // DAFONW called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DAFONW called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFONW_core(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -2785,15 +2785,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFOPN(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DAFOPN_guarded(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
+            _DAFOPN_scoped(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
             return;
         }
         _DAFOPN_core(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
     }
 
-    // What DAFOPN does, reached with its guards up.
+    // What DAFOPN does, reached in its call scope.
     private void _DAFOPN_core(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         byte* _text = _textBlock;
@@ -3460,17 +3460,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFOPN_guarded(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
+    private void _DAFOPN_scoped(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
-        // DAFOPN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DAFOPN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFOPN_core(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

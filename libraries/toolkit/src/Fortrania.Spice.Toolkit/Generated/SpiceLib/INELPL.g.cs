@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INELPL(double* ellips, double* plane, int* nxpts, double* xpt1, double* xpt2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _INELPL_guarded(ellips, plane, nxpts, xpt1, xpt2);
+            _INELPL_scoped(ellips, plane, nxpts, xpt1, xpt2);
             return;
         }
         _INELPL_core(ellips, plane, nxpts, xpt1, xpt2);
@@ -624,17 +624,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INELPL_guarded(double* ellips, double* plane, int* nxpts, double* xpt1, double* xpt2)
+    private void _INELPL_scoped(double* ellips, double* plane, int* nxpts, double* xpt1, double* xpt2)
     {
-        // INELPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // INELPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INELPL_core(ellips, plane, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

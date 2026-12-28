@@ -63,15 +63,15 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUMSPK(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SUMSPK_guarded(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+            _SUMSPK_scoped(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
             return;
         }
         _SUMSPK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
     }
 
-    // What SUMSPK does, reached with its guards up.
+    // What SUMSPK does, reached in its call scope.
     private void _SUMSPK_core(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
     {
         // $ Abstract
@@ -978,17 +978,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SUMSPK_guarded(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
+    private void _SUMSPK_scoped(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
     {
-        // SUMSPK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // SUMSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SUMSPK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

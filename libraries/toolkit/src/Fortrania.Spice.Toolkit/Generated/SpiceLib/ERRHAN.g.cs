@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRHAN(byte* marker, int marker_len, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ERRHAN_guarded(marker, marker_len, handle);
+            _ERRHAN_scoped(marker, marker_len, handle);
             return;
         }
         _ERRHAN_core(marker, marker_len, handle);
@@ -241,17 +241,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ERRHAN_guarded(byte* marker, int marker_len, int* handle)
+    private void _ERRHAN_scoped(byte* marker, int marker_len, int* handle)
     {
-        // ERRHAN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ERRHAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRHAN_core(marker, marker_len, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

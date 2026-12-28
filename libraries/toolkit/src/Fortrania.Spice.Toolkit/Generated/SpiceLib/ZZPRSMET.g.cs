@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPRSMET(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPRSMET_guarded(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
+            _ZZPRSMET_scoped(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
             return;
         }
         _ZZPRSMET_core(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
@@ -1089,17 +1089,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPRSMET_guarded(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
+    private void _ZZPRSMET_scoped(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
-        // ZZPRSMET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZPRSMET called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPRSMET_core(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

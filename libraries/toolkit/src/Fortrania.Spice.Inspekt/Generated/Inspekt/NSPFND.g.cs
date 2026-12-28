@@ -53,15 +53,7 @@ public unsafe partial class InspektMain
     private static void _NSPFND_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         global::Fortrania.Spice.Toolkit.Support owner = Unsafe.As<global::Fortrania.Spice.Toolkit.Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPWLN(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPWLN(a1, a1_len);
     }
 
     // $ Disclaimer

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFT2B(int* text, byte* binary, int binary_len, int* resv)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DAFT2B_guarded(text, binary, binary_len, resv);
+            _DAFT2B_scoped(text, binary, binary_len, resv);
             return;
         }
         _DAFT2B_core(text, binary, binary_len, resv);
@@ -747,17 +747,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFT2B_guarded(int* text, byte* binary, int binary_len, int* resv)
+    private void _DAFT2B_scoped(int* text, byte* binary, int binary_len, int* resv)
     {
-        // DAFT2B called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // DAFT2B called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFT2B_core(text, binary, binary_len, resv);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

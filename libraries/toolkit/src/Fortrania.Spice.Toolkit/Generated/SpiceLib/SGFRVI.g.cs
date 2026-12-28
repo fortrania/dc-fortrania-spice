@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGFRVI(int* handle, double* descr, double* x, double* value, int* indx, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SGFRVI_guarded(handle, descr, x, value, indx, found);
+            _SGFRVI_scoped(handle, descr, x, value, indx, found);
             return;
         }
         _SGFRVI_core(handle, descr, x, value, indx, found);
@@ -1070,17 +1070,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGFRVI_guarded(int* handle, double* descr, double* x, double* value, int* indx, int* found)
+    private void _SGFRVI_scoped(int* handle, double* descr, double* x, double* value, int* indx, int* found)
     {
-        // SGFRVI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SGFRVI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SGFRVI_core(handle, descr, x, value, indx, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

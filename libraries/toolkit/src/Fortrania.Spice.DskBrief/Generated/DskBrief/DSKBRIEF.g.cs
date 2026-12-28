@@ -53,24 +53,16 @@ public unsafe partial class DskBriefMain
     private static void _DSKBRIEF_passes_ATTCMP(object target, int* a1, int* a2, int* a3, int* a4, double* a5, int* a6, int* a7)
     {
         DskBriefMain owner = Unsafe.As<DskBriefMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ATTCMP(a1, a2, a3, a4, a5, a6, a7);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ATTCMP(a1, a2, a3, a4, a5, a6, a7);
     }
 
     // $Program    DSKBRIEF ( BRIEF DSK summary )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKBRIEF()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKBRIEF_guarded();
+            _DSKBRIEF_scoped();
             return;
         }
         _DSKBRIEF_core();
@@ -1388,17 +1380,17 @@ public unsafe partial class DskBriefMain
         *ust = ust_value;
     }
 
-    private void _DSKBRIEF_guarded()
+    private void _DSKBRIEF_scoped()
     {
-        // DSKBRIEF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKBRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKBRIEF_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

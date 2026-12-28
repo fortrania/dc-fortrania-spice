@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_T13XMD(double* t13rec, double* mdabeg, double* mdaend, double* t21rec, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_T13XMD_guarded(t13rec, mdabeg, mdaend, t21rec, found);
+            _T_T13XMD_scoped(t13rec, mdabeg, mdaend, t21rec, found);
             return;
         }
         _T_T13XMD_core(t13rec, mdabeg, mdaend, t21rec, found);
@@ -590,17 +590,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_T13XMD_guarded(double* t13rec, double* mdabeg, double* mdaend, double* t21rec, int* found)
+    private void _T_T13XMD_scoped(double* t13rec, double* mdabeg, double* mdaend, double* t21rec, int* found)
     {
-        // T_T13XMD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_T13XMD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_T13XMD_core(t13rec, mdabeg, mdaend, t21rec, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

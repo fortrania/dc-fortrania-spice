@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFRFR(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DAFRFR_guarded(handle, nd, ni, ifname, ifname_len, fward, bward, free);
+            _DAFRFR_scoped(handle, nd, ni, ifname, ifname_len, fward, bward, free);
             return;
         }
         _DAFRFR_core(handle, nd, ni, ifname, ifname_len, fward, bward, free);
@@ -331,17 +331,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFRFR_guarded(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
+    private void _DAFRFR_scoped(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
     {
-        // DAFRFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DAFRFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DAFRFR_core(handle, nd, ni, ifname, ifname_len, fward, bward, free);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

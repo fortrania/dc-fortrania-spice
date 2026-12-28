@@ -61,9 +61,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRENCC(int* unit, int* n, byte* data, int data_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _WRENCC_guarded(unit, n, data, data_len);
+            _WRENCC_scoped(unit, n, data, data_len);
             return;
         }
         _WRENCC_core(unit, n, data, data_len);
@@ -894,17 +894,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRENCC_guarded(int* unit, int* n, byte* data, int data_len)
+    private void _WRENCC_scoped(int* unit, int* n, byte* data, int data_len)
     {
-        // WRENCC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // WRENCC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRENCC_core(unit, n, data, data_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

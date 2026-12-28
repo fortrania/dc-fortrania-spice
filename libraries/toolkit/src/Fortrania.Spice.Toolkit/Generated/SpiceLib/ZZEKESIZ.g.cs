@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZEKESIZ(int* handle, int* segdsc, int* coldsc, int* recptr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZEKESIZ_guarded(handle, segdsc, coldsc, recptr);
+            return _ZZEKESIZ_scoped(handle, segdsc, coldsc, recptr);
         }
         return _ZZEKESIZ_core(handle, segdsc, coldsc, recptr);
     }
@@ -260,17 +260,17 @@ public unsafe partial class SpiceLib
         return zzekesiz;
     }
 
-    private int _ZZEKESIZ_guarded(int* handle, int* segdsc, int* coldsc, int* recptr)
+    private int _ZZEKESIZ_scoped(int* handle, int* segdsc, int* coldsc, int* recptr)
     {
-        // ZZEKESIZ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKESIZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZEKESIZ_core(handle, segdsc, coldsc, recptr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

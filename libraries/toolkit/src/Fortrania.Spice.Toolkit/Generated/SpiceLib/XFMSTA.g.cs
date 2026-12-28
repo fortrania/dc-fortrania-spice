@@ -52,9 +52,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void XFMSTA(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _XFMSTA_guarded(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
+            _XFMSTA_scoped(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
             return;
         }
         _XFMSTA_core(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
@@ -1358,17 +1358,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _XFMSTA_guarded(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
+    private void _XFMSTA_scoped(double* istate, byte* icosys, int icosys_len, byte* ocosys, int ocosys_len, byte* body, int body_len, double* ostate)
     {
-        // XFMSTA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // XFMSTA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XFMSTA_core(istate, icosys, icosys_len, ocosys, ocosys_len, body, body_len, ostate);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

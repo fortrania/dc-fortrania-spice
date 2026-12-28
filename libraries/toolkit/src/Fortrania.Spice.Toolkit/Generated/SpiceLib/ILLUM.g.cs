@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ILLUM(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ILLUM_guarded(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
+            _ILLUM_scoped(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
             return;
         }
         _ILLUM_core(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
@@ -919,17 +919,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ILLUM_guarded(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
+    private void _ILLUM_scoped(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
-        // ILLUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ILLUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ILLUM_core(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

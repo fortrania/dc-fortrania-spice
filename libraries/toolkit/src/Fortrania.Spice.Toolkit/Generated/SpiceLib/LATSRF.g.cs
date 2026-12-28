@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LATSRF(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* lonlat, double* srfpts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LATSRF_guarded(method, method_len, target, target_len, et, fixref, fixref_len, npts, lonlat, srfpts);
+            _LATSRF_scoped(method, method_len, target, target_len, et, fixref, fixref_len, npts, lonlat, srfpts);
             return;
         }
         _LATSRF_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, lonlat, srfpts);
@@ -1268,17 +1268,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LATSRF_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* lonlat, double* srfpts)
+    private void _LATSRF_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* lonlat, double* srfpts)
     {
-        // LATSRF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LATSRF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LATSRF_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, lonlat, srfpts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

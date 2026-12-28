@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PL2PSV(double* plane, double* point, double* span1, double* span2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PL2PSV_guarded(plane, point, span1, span2);
+            _PL2PSV_scoped(plane, point, span1, span2);
             return;
         }
         _PL2PSV_core(plane, point, span1, span2);
@@ -328,17 +328,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PL2PSV_guarded(double* plane, double* point, double* span1, double* span2)
+    private void _PL2PSV_scoped(double* plane, double* point, double* span1, double* span2)
     {
-        // PL2PSV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PL2PSV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PL2PSV_core(plane, point, span1, span2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

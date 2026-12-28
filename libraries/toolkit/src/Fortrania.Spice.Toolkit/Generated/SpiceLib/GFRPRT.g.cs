@@ -1136,9 +1136,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFREPF()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GFREPF_guarded();
+            _GFREPF_scoped();
             return;
         }
         _GFREPF_core();
@@ -1340,17 +1340,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFREPF_guarded()
+    private void _GFREPF_scoped()
     {
-        // GFREPF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GFREPF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFREPF_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PROMPT(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _PROMPT_guarded(dspmsg, dspmsg_len, buffer, buffer_len);
+            _PROMPT_scoped(dspmsg, dspmsg_len, buffer, buffer_len);
             return;
         }
         _PROMPT_core(dspmsg, dspmsg_len, buffer, buffer_len);
     }
 
-    // What PROMPT does, reached with its guards up.
+    // What PROMPT does, reached in its call scope.
     private void _PROMPT_core(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
     {
         // $ Abstract
@@ -552,17 +552,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PROMPT_guarded(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
+    private void _PROMPT_scoped(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
     {
-        // PROMPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // PROMPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _PROMPT_core(dspmsg, dspmsg_len, buffer, buffer_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INSANG(double* v, double* e1, double* e2, double* e3, int* found, double* scale)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _INSANG_guarded(v, e1, e2, e3, found, scale);
+            _INSANG_scoped(v, e1, e2, e3, found, scale);
             return;
         }
         _INSANG_core(v, e1, e2, e3, found, scale);
@@ -404,17 +404,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INSANG_guarded(double* v, double* e1, double* e2, double* e3, int* found, double* scale)
+    private void _INSANG_scoped(double* v, double* e1, double* e2, double* e3, int* found, double* scale)
     {
-        // INSANG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // INSANG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INSANG_core(v, e1, e2, e3, found, scale);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

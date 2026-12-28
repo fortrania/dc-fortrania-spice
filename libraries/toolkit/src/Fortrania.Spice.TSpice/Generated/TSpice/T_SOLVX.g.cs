@@ -162,7 +162,8 @@ public unsafe partial class TSpiceMain
         double x = 0;
         *in_con = 0;
 
-        udfuncx(udfuncx_target, et, &x);
+        udfuncx(_context.SuspendCallScope(udfuncx_target), et, &x);
+        _context.ResumeCallScope();
 
         //
         // The function returns true after the CRIT value.

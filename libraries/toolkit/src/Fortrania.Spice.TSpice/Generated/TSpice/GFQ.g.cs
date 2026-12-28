@@ -40,9 +40,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFQ(double* et, double* value)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GFQ_guarded(et, value);
+            _GFQ_scoped(et, value);
             return;
         }
         _GFQ_core(et, value);
@@ -180,17 +180,17 @@ public unsafe partial class TSpiceMain
         *value = _SpiceLib.DVNORM(state);
     }
 
-    private void _GFQ_guarded(double* et, double* value)
+    private void _GFQ_scoped(double* et, double* value)
     {
-        // GFQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GFQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFQ_core(et, value);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

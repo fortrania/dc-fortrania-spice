@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SWAPAD(int* n, int* locn, int* m, int* locm, double* array)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SWAPAD_guarded(n, locn, m, locm, array);
+            _SWAPAD_scoped(n, locn, m, locm, array);
             return;
         }
         _SWAPAD_core(n, locn, m, locm, array);
@@ -529,17 +529,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SWAPAD_guarded(int* n, int* locn, int* m, int* locm, double* array)
+    private void _SWAPAD_scoped(int* n, int* locn, int* m, int* locm, double* array)
     {
-        // SWAPAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SWAPAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SWAPAD_core(n, locn, m, locm, array);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

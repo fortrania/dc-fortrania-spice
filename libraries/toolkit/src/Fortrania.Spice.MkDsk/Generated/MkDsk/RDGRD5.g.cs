@@ -44,9 +44,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDGRD5(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RDGRD5_guarded(infile, infile_len, nmax, n, values, done);
+            _RDGRD5_scoped(infile, infile_len, nmax, n, values, done);
             return;
         }
         _RDGRD5_core(infile, infile_len, nmax, n, values, done);
@@ -534,17 +534,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _RDGRD5_guarded(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
+    private void _RDGRD5_scoped(byte* infile, int infile_len, int* nmax, int* n, double* values, int* done)
     {
-        // RDGRD5 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RDGRD5 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RDGRD5_core(infile, infile_len, nmax, n, values, done);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

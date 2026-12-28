@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASDC(int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DASDC_guarded(handle);
+            _DASDC_scoped(handle);
             return;
         }
         _DASDC_core(handle);
@@ -306,17 +306,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASDC_guarded(int* handle)
+    private void _DASDC_scoped(int* handle)
     {
-        // DASDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DASDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DASDC_core(handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

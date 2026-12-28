@@ -42,9 +42,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_PCK11D(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_PCK11D_guarded(namepc, namepc_len, loadpc, keeppc);
+            _T_PCK11D_scoped(namepc, namepc_len, loadpc, keeppc);
             return;
         }
         _T_PCK11D_core(namepc, namepc_len, loadpc, keeppc);
@@ -3736,17 +3736,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_PCK11D_guarded(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
+    private void _T_PCK11D_scoped(byte* namepc, int namepc_len, int* loadpc, int* keeppc)
     {
-        // T_PCK11D called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_PCK11D called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_PCK11D_core(namepc, namepc_len, loadpc, keeppc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

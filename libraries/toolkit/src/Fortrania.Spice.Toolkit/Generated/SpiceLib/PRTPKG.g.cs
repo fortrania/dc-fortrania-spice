@@ -52,9 +52,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool PRTPKG(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _PRTPKG_guarded(@short, @long, expl, trace, dfault, type, type_len);
+            return _PRTPKG_scoped(@short, @long, expl, trace, dfault, type, type_len);
         }
         return _PRTPKG_core(@short, @long, expl, trace, dfault, type, type_len);
     }
@@ -418,17 +418,17 @@ public unsafe partial class SpiceLib
         return prtpkg != 0;
     }
 
-    private bool _PRTPKG_guarded(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
+    private bool _PRTPKG_scoped(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
-        // PRTPKG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PRTPKG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _PRTPKG_core(@short, @long, expl, trace, dfault, type, type_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -709,9 +709,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool MSGSEL(byte* type, int type_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _MSGSEL_guarded(type, type_len);
+            return _MSGSEL_scoped(type, type_len);
         }
         return _MSGSEL_core(type, type_len);
     }
@@ -974,17 +974,17 @@ public unsafe partial class SpiceLib
         return msgsel != 0;
     }
 
-    private bool _MSGSEL_guarded(byte* type, int type_len)
+    private bool _MSGSEL_scoped(byte* type, int type_len)
     {
-        // MSGSEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // MSGSEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _MSGSEL_core(type, type_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

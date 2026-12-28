@@ -52,108 +52,52 @@ public unsafe partial class SpiceLib
     private static void _ZZGFLONG_passes_ZZGFCOSD(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOSD(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOSD(a1, a1_target, a2, a3);
     }
 
     private static void _ZZGFLONG_passes_ZZGFUDLT(object target, delegate*<object, double*, double*, void> a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFUDLT(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFUDLT(a1, a1_target, a2, a3);
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOSG(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOSG(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOSG(a1, a2);
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOCD(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOCD(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOCD(a1, a1_target, a2, a3);
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOCG(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOCG(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOCG(a1, a2);
     }
 
     private static void _ZZGFLONG_passes_ZZGFCODC(object target, void* a1, object a1_target, double* a2, int* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCODC(a1, a1_target, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCODC(a1, a1_target, a2, a3);
     }
 
     private static void _ZZGFLONG_passes_ZZGFCOG(object target, double* a1, double* a2)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZGFCOG(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZGFCOG(a1, a2);
     }
 
     // $Procedure ZZGFLONG ( GF, longitude solver )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFLONG(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFLONG_guarded(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
+            _ZZGFLONG_scoped(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
             return;
         }
         _ZZGFLONG_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
@@ -1856,7 +1800,7 @@ public unsafe partial class SpiceLib
             //
             if (bail_value != 0)
             {
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                     return;
@@ -1951,7 +1895,7 @@ public unsafe partial class SpiceLib
             //
             if (bail_value != 0)
             {
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                     return;
@@ -1987,7 +1931,7 @@ public unsafe partial class SpiceLib
             //
             if (bail_value != 0)
             {
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                     return;
@@ -2048,7 +1992,7 @@ public unsafe partial class SpiceLib
                 //
                 if (bail_value != 0)
                 {
-                    if (udbail(udbail_target))
+                    if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
                         _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                         return;
@@ -2145,7 +2089,7 @@ public unsafe partial class SpiceLib
 
         if (bail_value != 0)
         {
-            if (udbail(udbail_target))
+            if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
             {
                 _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                 return;
@@ -2184,7 +2128,7 @@ public unsafe partial class SpiceLib
 
         if (bail_value != 0)
         {
-            if (udbail(udbail_target))
+            if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
             {
                 _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                 return;
@@ -2226,7 +2170,7 @@ public unsafe partial class SpiceLib
 
         if (bail_value != 0)
         {
-            if (udbail(udbail_target))
+            if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
             {
                 _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                 return;
@@ -2400,7 +2344,7 @@ public unsafe partial class SpiceLib
 
                 if (bail_value != 0)
                 {
-                    if (udbail(udbail_target))
+                    if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                     {
                         _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                         return;
@@ -2853,7 +2797,7 @@ public unsafe partial class SpiceLib
             //
             if (bail_value != 0)
             {
-                if (udbail(udbail_target))
+                if (_context.ResumeCallScope(udbail(_context.SuspendCallScope(udbail_target))))
                 {
                     _CHKOUT_core(_text + 208200 /* "ZZGFLONG" */, 8);
                     return;
@@ -2911,17 +2855,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFLONG_guarded(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
+    private void _ZZGFLONG_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, byte* target, int target_len, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, byte* crdnam, int crdnam_len, byte* relate, int relate_len, double* refval, double* tol, double* adjust, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, int* mw, int* nw, double* work, double* cnfine, double* result)
     {
-        // ZZGFLONG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFLONG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFLONG_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, crdsys, crdsys_len, crdnam, crdnam_len, relate, relate_len, refval, tol, adjust, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, mw, nw, work, cnfine, result);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

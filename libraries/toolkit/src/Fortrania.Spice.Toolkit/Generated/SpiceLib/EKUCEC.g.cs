@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKUCEC(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, byte* cvals, int cvals_len, int* isnull)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKUCEC_guarded(handle, segno, recno, column, column_len, nvals, cvals, cvals_len, isnull);
+            _EKUCEC_scoped(handle, segno, recno, column, column_len, nvals, cvals, cvals_len, isnull);
             return;
         }
         _EKUCEC_core(handle, segno, recno, column, column_len, nvals, cvals, cvals_len, isnull);
@@ -621,17 +621,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKUCEC_guarded(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, byte* cvals, int cvals_len, int* isnull)
+    private void _EKUCEC_scoped(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, byte* cvals, int cvals_len, int* isnull)
     {
-        // EKUCEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKUCEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKUCEC_core(handle, segno, recno, column, column_len, nvals, cvals, cvals_len, isnull);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

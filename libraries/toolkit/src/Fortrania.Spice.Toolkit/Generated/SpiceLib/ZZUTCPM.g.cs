@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZUTCPM(byte* @string, int string_len, int* start, double* hoff, double* moff, int* last, int* succes)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZUTCPM_guarded(@string, string_len, start, hoff, moff, last, succes);
+            _ZZUTCPM_scoped(@string, string_len, start, hoff, moff, last, succes);
             return;
         }
         _ZZUTCPM_core(@string, string_len, start, hoff, moff, last, succes);
@@ -295,17 +295,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZUTCPM_guarded(byte* @string, int string_len, int* start, double* hoff, double* moff, int* last, int* succes)
+    private void _ZZUTCPM_scoped(byte* @string, int string_len, int* start, double* hoff, double* moff, int* last, int* succes)
     {
-        // ZZUTCPM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZUTCPM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZUTCPM_core(@string, string_len, start, hoff, moff, last, succes);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

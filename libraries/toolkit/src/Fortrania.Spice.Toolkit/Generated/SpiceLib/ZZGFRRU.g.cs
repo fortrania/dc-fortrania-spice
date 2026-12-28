@@ -307,9 +307,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFRRIN(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* dt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFRRIN_guarded(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dt);
+            _ZZGFRRIN_scoped(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dt);
             return;
         }
         _ZZGFRRIN_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dt);
@@ -624,17 +624,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFRRIN_guarded(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* dt)
+    private void _ZZGFRRIN_scoped(byte* target, int target_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* dt)
     {
-        // ZZGFRRIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFRRIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFRRIN_core(target, target_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -642,9 +642,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFRRDC(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFRRDC_guarded(udfunc, udfunc_target, et, decres);
+            _ZZGFRRDC_scoped(udfunc, udfunc_target, et, decres);
             return;
         }
         _ZZGFRRDC_core(udfunc, udfunc_target, et, decres);
@@ -876,17 +876,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFRRDC_guarded(void* udfunc, object udfunc_target, double* et, int* decres)
+    private void _ZZGFRRDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        // ZZGFRRDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFRRDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFRRDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

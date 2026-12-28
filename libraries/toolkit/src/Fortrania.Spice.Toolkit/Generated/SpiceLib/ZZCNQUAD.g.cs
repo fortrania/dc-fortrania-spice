@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCNQUAD(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZCNQUAD_guarded(a, b, c, ub, n, r1, r2);
+            _ZZCNQUAD_scoped(a, b, c, ub, n, r1, r2);
             return;
         }
         _ZZCNQUAD_core(a, b, c, ub, n, r1, r2);
@@ -592,17 +592,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCNQUAD_guarded(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
+    private void _ZZCNQUAD_scoped(double* a, double* b, double* c, double* ub, int* n, double* r1, double* r2)
     {
-        // ZZCNQUAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZCNQUAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCNQUAD_core(a, b, c, ub, n, r1, r2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

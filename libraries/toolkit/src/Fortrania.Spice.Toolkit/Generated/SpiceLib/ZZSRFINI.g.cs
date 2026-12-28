@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSRFINI(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSRFINI_guarded(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
+            _ZZSRFINI_scoped(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
             return;
         }
         _ZZSRFINI_core(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
@@ -555,17 +555,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSRFINI_guarded(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
+    private void _ZZSRFINI_scoped(byte* nornam, int nornam_len, int* codes, int* bodies, int* nvals, int* maxval, int* snmhls, int* snmpol, int* snmidx, int* sidhls, int* sidpol, int* sididx)
     {
-        // ZZSRFINI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSRFINI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSRFINI_core(nornam, nornam_len, codes, bodies, nvals, maxval, snmhls, snmpol, snmidx, sidhls, sidpol, sididx);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

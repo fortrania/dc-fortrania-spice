@@ -42,15 +42,15 @@ public unsafe partial class StatesMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STATES()
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _STATES_guarded();
+            _STATES_scoped();
             return;
         }
         _STATES_core();
     }
 
-    // What STATES does, reached with its guards up.
+    // What STATES does, reached in its call scope.
     private void _STATES_core()
     {
         // $ Abstract
@@ -525,17 +525,17 @@ public unsafe partial class StatesMain
         *i = i_value;
     }
 
-    private void _STATES_guarded()
+    private void _STATES_scoped()
     {
-        // STATES called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // STATES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _STATES_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTSPK(byte* file, int file_len, int* load, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TSTSPK_guarded(file, file_len, load, handle);
+            _TSTSPK_scoped(file, file_len, load, handle);
             return;
         }
         _TSTSPK_core(file, file_len, load, handle);
@@ -338,17 +338,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TSTSPK_guarded(byte* file, int file_len, int* load, int* handle)
+    private void _TSTSPK_scoped(byte* file, int file_len, int* load, int* handle)
     {
-        // TSTSPK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TSTSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TSTSPK_core(file, file_len, load, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

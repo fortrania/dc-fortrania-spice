@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RAV2XF(double* rot, double* av, double* xform)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RAV2XF_guarded(rot, av, xform);
+            _RAV2XF_scoped(rot, av, xform);
             return;
         }
         _RAV2XF_core(rot, av, xform);
@@ -481,17 +481,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RAV2XF_guarded(double* rot, double* av, double* xform)
+    private void _RAV2XF_scoped(double* rot, double* av, double* xform)
     {
-        // RAV2XF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RAV2XF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RAV2XF_core(rot, av, xform);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

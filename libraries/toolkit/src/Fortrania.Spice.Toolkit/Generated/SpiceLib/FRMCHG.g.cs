@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FRMCHG(int* frame1, int* frame2, double* et, double* xform)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _FRMCHG_guarded(frame1, frame2, et, xform);
+            _FRMCHG_scoped(frame1, frame2, et, xform);
             return;
         }
         _FRMCHG_core(frame1, frame2, et, xform);
@@ -809,17 +809,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _FRMCHG_guarded(int* frame1, int* frame2, double* et, double* xform)
+    private void _FRMCHG_scoped(int* frame1, int* frame2, double* et, double* xform)
     {
-        // FRMCHG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // FRMCHG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FRMCHG_core(frame1, frame2, et, xform);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

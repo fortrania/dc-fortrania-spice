@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKXC(int* except, byte* @short, int short_len, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKXC_guarded(except, @short, short_len, ok);
+            _CHCKXC_scoped(except, @short, short_len, ok);
             return;
         }
         _CHCKXC_core(except, @short, short_len, ok);
@@ -297,17 +297,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKXC_guarded(int* except, byte* @short, int short_len, int* ok)
+    private void _CHCKXC_scoped(int* except, byte* @short, int short_len, int* ok)
     {
-        // CHCKXC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKXC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKXC_core(except, @short, short_len, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

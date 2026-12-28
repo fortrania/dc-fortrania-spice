@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BODVRD(byte* bodynm, int bodynm_len, byte* item, int item_len, int* maxn, int* dim, double* values)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _BODVRD_guarded(bodynm, bodynm_len, item, item_len, maxn, dim, values);
+            _BODVRD_scoped(bodynm, bodynm_len, item, item_len, maxn, dim, values);
             return;
         }
         _BODVRD_core(bodynm, bodynm_len, item, item_len, maxn, dim, values);
@@ -565,17 +565,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _BODVRD_guarded(byte* bodynm, int bodynm_len, byte* item, int item_len, int* maxn, int* dim, double* values)
+    private void _BODVRD_scoped(byte* bodynm, int bodynm_len, byte* item, int item_len, int* maxn, int* dim, double* values)
     {
-        // BODVRD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BODVRD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BODVRD_core(bodynm, bodynm_len, item, item_len, maxn, dim, values);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

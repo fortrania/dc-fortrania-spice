@@ -32,9 +32,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKGSS(byte* segid, int segid_len, int* segins, int* segfrm, int* segtyp, int* segrts, double* segbtm, double* segetm, int* segbad, int* segead)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKGSS_guarded(segid, segid_len, segins, segfrm, segtyp, segrts, segbtm, segetm, segbad, segead);
+            _CKGSS_scoped(segid, segid_len, segins, segfrm, segtyp, segrts, segbtm, segetm, segbad, segead);
             return;
         }
         _CKGSS_core(segid, segid_len, segins, segfrm, segtyp, segrts, segbtm, segetm, segbad, segead);
@@ -282,17 +282,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _CKGSS_guarded(byte* segid, int segid_len, int* segins, int* segfrm, int* segtyp, int* segrts, double* segbtm, double* segetm, int* segbad, int* segead)
+    private void _CKGSS_scoped(byte* segid, int segid_len, int* segins, int* segfrm, int* segtyp, int* segrts, double* segbtm, double* segetm, int* segbad, int* segead)
     {
-        // CKGSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKGSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKGSS_core(segid, segid_len, segins, segfrm, segtyp, segrts, segbtm, segetm, segbad, segead);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

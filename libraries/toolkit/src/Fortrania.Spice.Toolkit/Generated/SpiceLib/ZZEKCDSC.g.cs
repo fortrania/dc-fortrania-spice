@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKCDSC(int* handle, int* segdsc, byte* column, int column_len, int* coldsc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKCDSC_guarded(handle, segdsc, column, column_len, coldsc);
+            _ZZEKCDSC_scoped(handle, segdsc, column, column_len, coldsc);
             return;
         }
         _ZZEKCDSC_core(handle, segdsc, column, column_len, coldsc);
@@ -253,17 +253,17 @@ public unsafe partial class SpiceLib
         }
     }
 
-    private void _ZZEKCDSC_guarded(int* handle, int* segdsc, byte* column, int column_len, int* coldsc)
+    private void _ZZEKCDSC_scoped(int* handle, int* segdsc, byte* column, int column_len, int* coldsc)
     {
-        // ZZEKCDSC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKCDSC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKCDSC_core(handle, segdsc, column, column_len, coldsc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

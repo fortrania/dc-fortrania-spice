@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ZZCKCV06(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_ZZCKCV06_guarded(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
+            _T_ZZCKCV06_scoped(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
             return;
         }
         _T_ZZCKCV06_core(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
@@ -418,17 +418,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_ZZCKCV06_guarded(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
+    private void _T_ZZCKCV06_scoped(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        // T_ZZCKCV06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ZZCKCV06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ZZCKCV06_core(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

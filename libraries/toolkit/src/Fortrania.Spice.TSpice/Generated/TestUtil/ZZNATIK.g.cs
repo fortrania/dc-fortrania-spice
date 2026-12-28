@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZNATIK(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZNATIK_guarded(nameik, nameik_len, spk, spk_len, pck, pck_len);
+            _ZZNATIK_scoped(nameik, nameik_len, spk, spk_len, pck, pck_len);
             return;
         }
         _ZZNATIK_core(nameik, nameik_len, spk, spk_len, pck, pck_len);
@@ -827,17 +827,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZNATIK_guarded(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
+    private void _ZZNATIK_scoped(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
     {
-        // ZZNATIK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZNATIK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZNATIK_core(nameik, nameik_len, spk, spk_len, pck, pck_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

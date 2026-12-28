@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDAFNFR(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZDAFNFR_guarded(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
+            _ZZDAFNFR_scoped(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
             return;
         }
         _ZZDAFNFR_core(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
@@ -392,17 +392,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDAFNFR_guarded(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
+    private void _ZZDAFNFR_scoped(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
     {
-        // ZZDAFNFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZDAFNFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDAFNFR_core(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

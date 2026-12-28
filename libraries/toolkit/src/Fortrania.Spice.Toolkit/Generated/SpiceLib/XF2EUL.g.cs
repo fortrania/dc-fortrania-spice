@@ -53,9 +53,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void XF2EUL(double* xform, int* axisa, int* axisb, int* axisc, double* eulang, int* unique)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _XF2EUL_guarded(xform, axisa, axisb, axisc, eulang, unique);
+            _XF2EUL_scoped(xform, axisa, axisb, axisc, eulang, unique);
             return;
         }
         _XF2EUL_core(xform, axisa, axisb, axisc, eulang, unique);
@@ -1024,17 +1024,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _XF2EUL_guarded(double* xform, int* axisa, int* axisb, int* axisc, double* eulang, int* unique)
+    private void _XF2EUL_scoped(double* xform, int* axisa, int* axisb, int* axisc, double* eulang, int* unique)
     {
-        // XF2EUL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // XF2EUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _XF2EUL_core(xform, axisa, axisb, axisc, eulang, unique);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1042,9 +1042,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EUL2XF(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EUL2XF_guarded(eulang, axisa, axisb, axisc, xform);
+            _EUL2XF_scoped(eulang, axisa, axisb, axisc, xform);
             return;
         }
         _EUL2XF_core(eulang, axisa, axisb, axisc, xform);
@@ -1664,17 +1664,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EUL2XF_guarded(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
+    private void _EUL2XF_scoped(double* eulang, int* axisa, int* axisb, int* axisc, double* xform)
     {
-        // EUL2XF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EUL2XF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EUL2XF_core(eulang, axisa, axisb, axisc, xform);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

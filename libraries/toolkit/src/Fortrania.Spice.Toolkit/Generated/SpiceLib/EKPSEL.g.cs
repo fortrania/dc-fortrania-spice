@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKPSEL(byte* query, int query_len, int* n, int* xbegs, int* xends, byte* xtypes, int xtypes_len, byte* xclass, int xclass_len, byte* tabs, int tabs_len, byte* cols, int cols_len, int* error, byte* errmsg, int errmsg_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKPSEL_guarded(query, query_len, n, xbegs, xends, xtypes, xtypes_len, xclass, xclass_len, tabs, tabs_len, cols, cols_len, error, errmsg, errmsg_len);
+            _EKPSEL_scoped(query, query_len, n, xbegs, xends, xtypes, xtypes_len, xclass, xclass_len, tabs, tabs_len, cols, cols_len, error, errmsg, errmsg_len);
             return;
         }
         _EKPSEL_core(query, query_len, n, xbegs, xends, xtypes, xtypes_len, xclass, xclass_len, tabs, tabs_len, cols, cols_len, error, errmsg, errmsg_len);
@@ -734,17 +734,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKPSEL_guarded(byte* query, int query_len, int* n, int* xbegs, int* xends, byte* xtypes, int xtypes_len, byte* xclass, int xclass_len, byte* tabs, int tabs_len, byte* cols, int cols_len, int* error, byte* errmsg, int errmsg_len)
+    private void _EKPSEL_scoped(byte* query, int query_len, int* n, int* xbegs, int* xends, byte* xtypes, int xtypes_len, byte* xclass, int xclass_len, byte* tabs, int tabs_len, byte* cols, int cols_len, int* error, byte* errmsg, int errmsg_len)
     {
-        // EKPSEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKPSEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKPSEL_core(query, query_len, n, xbegs, xends, xtypes, xtypes_len, xclass, xclass_len, tabs, tabs_len, cols, cols_len, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

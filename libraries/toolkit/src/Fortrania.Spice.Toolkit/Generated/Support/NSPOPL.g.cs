@@ -31,15 +31,7 @@ public unsafe partial class Support
     private static void _NSPOPL_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         Support owner = Unsafe.As<Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPWLN(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPWLN(a1, a1_len);
     }
 
     // $ Disclaimer
@@ -70,9 +62,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPOPL(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NSPOPL_guarded(lognam, lognam_len, versn, versn_len);
+            _NSPOPL_scoped(lognam, lognam_len, versn, versn_len);
             return;
         }
         _NSPOPL_core(lognam, lognam_len, versn, versn_len);
@@ -213,17 +205,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NSPOPL_guarded(byte* lognam, int lognam_len, byte* versn, int versn_len)
+    private void _NSPOPL_scoped(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
-        // NSPOPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NSPOPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPOPL_core(lognam, lognam_len, versn, versn_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

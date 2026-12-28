@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZSCLK(int* ckid, int* sclkid)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZSCLK_guarded(ckid, sclkid);
+            return _ZZSCLK_scoped(ckid, sclkid);
         }
         return _ZZSCLK_core(ckid, sclkid);
     }
@@ -356,17 +356,17 @@ public unsafe partial class SpiceLib
         return zzsclk != 0;
     }
 
-    private bool _ZZSCLK_guarded(int* ckid, int* sclkid)
+    private bool _ZZSCLK_scoped(int* ckid, int* sclkid)
     {
-        // ZZSCLK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSCLK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZSCLK_core(ckid, sclkid);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

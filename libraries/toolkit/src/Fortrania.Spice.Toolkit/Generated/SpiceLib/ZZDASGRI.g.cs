@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDASGRI(int* handle, int* recno, int* record)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZDASGRI_guarded(handle, recno, record);
+            _ZZDASGRI_scoped(handle, recno, record);
             return;
         }
         _ZZDASGRI_core(handle, recno, record);
@@ -339,17 +339,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDASGRI_guarded(int* handle, int* recno, int* record)
+    private void _ZZDASGRI_scoped(int* handle, int* recno, int* record)
     {
-        // ZZDASGRI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZDASGRI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDASGRI_core(handle, recno, record);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

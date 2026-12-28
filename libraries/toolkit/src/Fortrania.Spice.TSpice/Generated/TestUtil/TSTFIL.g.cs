@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTFIL(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TSTFIL_guarded(pattrn, pattrn_len, port, port_len, file, file_len);
+            _TSTFIL_scoped(pattrn, pattrn_len, port, port_len, file, file_len);
             return;
         }
         _TSTFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
@@ -348,17 +348,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TSTFIL_guarded(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
+    private void _TSTFIL_scoped(byte* pattrn, int pattrn_len, byte* port, int port_len, byte* file, int file_len)
     {
-        // TSTFIL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TSTFIL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TSTFIL_core(pattrn, pattrn_len, port, port_len, file, file_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

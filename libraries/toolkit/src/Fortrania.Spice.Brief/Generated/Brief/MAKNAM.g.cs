@@ -32,9 +32,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MAKNAM(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _MAKNAM_guarded(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
+            _MAKNAM_scoped(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
             return;
         }
         _MAKNAM_core(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
@@ -252,17 +252,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _MAKNAM_guarded(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
+    private void _MAKNAM_scoped(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
-        // MAKNAM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // MAKNAM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MAKNAM_core(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

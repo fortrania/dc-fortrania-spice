@@ -26,9 +26,9 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _ZZPSXTNT_base(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPSXTNT_base_guarded(nv, verts, np, plates, extent, avplex);
+            _ZZPSXTNT_base_scoped(nv, verts, np, plates, extent, avplex);
             return;
         }
         _ZZPSXTNT_base_core(nv, verts, np, plates, extent, avplex);
@@ -302,17 +302,17 @@ public unsafe partial class MkDskMain
         return;
     }
 
-    private void _ZZPSXTNT_base_guarded(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
+    private void _ZZPSXTNT_base_scoped(int* nv, double* verts, int* np, int* plates, double* extent, double* avplex)
     {
-        // _ZZPSXTNT_base called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // _ZZPSXTNT_base called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPSXTNT_base_core(nv, verts, np, plates, extent, avplex);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

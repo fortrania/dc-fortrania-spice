@@ -32,9 +32,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSPGAP(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSPGAP_guarded(gap, corsys, nsig, ncomp, bds1, bds2);
+            _DSPGAP_scoped(gap, corsys, nsig, ncomp, bds1, bds2);
             return;
         }
         _DSPGAP_core(gap, corsys, nsig, ncomp, bds1, bds2);
@@ -419,17 +419,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _DSPGAP_guarded(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
+    private void _DSPGAP_scoped(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
     {
-        // DSPGAP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSPGAP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPGAP_core(gap, corsys, nsig, ncomp, bds1, bds2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

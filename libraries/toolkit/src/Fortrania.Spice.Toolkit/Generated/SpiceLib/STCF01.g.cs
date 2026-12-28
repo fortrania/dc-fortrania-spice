@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STCF01(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _STCF01_guarded(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
+            _STCF01_scoped(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
             return;
         }
         _STCF01_core(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
@@ -379,17 +379,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STCF01_guarded(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
+    private void _STCF01_scoped(byte* catnam, int catnam_len, double* westra, double* eastra, double* sthdec, double* nthdec, int* nstars)
     {
-        // STCF01 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // STCF01 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STCF01_core(catnam, catnam_len, westra, eastra, sthdec, nthdec, nstars);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

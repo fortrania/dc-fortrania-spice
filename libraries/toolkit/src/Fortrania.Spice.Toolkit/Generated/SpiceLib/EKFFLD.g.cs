@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKFFLD(int* handle, int* segno, int* rcptrs)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKFFLD_guarded(handle, segno, rcptrs);
+            _EKFFLD_scoped(handle, segno, rcptrs);
             return;
         }
         _EKFFLD_core(handle, segno, rcptrs);
@@ -528,17 +528,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKFFLD_guarded(int* handle, int* segno, int* rcptrs)
+    private void _EKFFLD_scoped(int* handle, int* segno, int* rcptrs)
     {
-        // EKFFLD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKFFLD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKFFLD_core(handle, segno, rcptrs);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

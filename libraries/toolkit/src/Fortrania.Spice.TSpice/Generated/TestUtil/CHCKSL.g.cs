@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKSL(byte* name, int name_len, int* val, int* exp, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKSL_guarded(name, name_len, val, exp, ok);
+            _CHCKSL_scoped(name, name_len, val, exp, ok);
             return;
         }
         _CHCKSL_core(name, name_len, val, exp, ok);
@@ -264,17 +264,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKSL_guarded(byte* name, int name_len, int* val, int* exp, int* ok)
+    private void _CHCKSL_scoped(byte* name, int name_len, int* val, int* exp, int* ok)
     {
-        // CHCKSL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKSL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKSL_core(name, name_len, val, exp, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

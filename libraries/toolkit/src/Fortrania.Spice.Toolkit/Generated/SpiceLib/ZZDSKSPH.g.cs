@@ -52,24 +52,16 @@ public unsafe partial class SpiceLib
     private static bool _ZZDSKSPH_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.ZZDSKBDC(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.ZZDSKBDC(a1, a2, a3);
     }
 
     // $Procedure ZZDSKSPH ( DSK, bounding spheres for target body )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDSKSPH(int* bodyid, int* nsurf, int* srflst, double* minrad, double* maxrad)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDSKSPH_guarded(bodyid, nsurf, srflst, minrad, maxrad);
+            _ZZDSKSPH_scoped(bodyid, nsurf, srflst, minrad, maxrad);
             return;
         }
         _ZZDSKSPH_core(bodyid, nsurf, srflst, minrad, maxrad);
@@ -790,17 +782,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDSKSPH_guarded(int* bodyid, int* nsurf, int* srflst, double* minrad, double* maxrad)
+    private void _ZZDSKSPH_scoped(int* bodyid, int* nsurf, int* srflst, double* minrad, double* maxrad)
     {
-        // ZZDSKSPH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDSKSPH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKSPH_core(bodyid, nsurf, srflst, minrad, maxrad);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

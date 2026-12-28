@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKFIND(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKFIND_guarded(query, query_len, nmrows, error, errmsg, errmsg_len);
+            _EKFIND_scoped(query, query_len, nmrows, error, errmsg, errmsg_len);
             return;
         }
         _EKFIND_core(query, query_len, nmrows, error, errmsg, errmsg_len);
@@ -881,17 +881,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKFIND_guarded(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
+    private void _EKFIND_scoped(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
     {
-        // EKFIND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKFIND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKFIND_core(query, query_len, nmrows, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

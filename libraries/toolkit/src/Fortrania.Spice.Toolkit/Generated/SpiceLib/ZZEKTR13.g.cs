@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTR13(int* handle, int* tree)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKTR13_guarded(handle, tree);
+            _ZZEKTR13_scoped(handle, tree);
             return;
         }
         _ZZEKTR13_core(handle, tree);
@@ -350,17 +350,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTR13_guarded(int* handle, int* tree)
+    private void _ZZEKTR13_scoped(int* handle, int* tree)
     {
-        // ZZEKTR13 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKTR13 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKTR13_core(handle, tree);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

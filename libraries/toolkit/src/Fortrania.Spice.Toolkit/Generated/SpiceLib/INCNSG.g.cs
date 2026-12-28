@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INCNSG(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _INCNSG_guarded(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
+            _INCNSG_scoped(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
             return;
         }
         _INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
@@ -984,17 +984,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INCNSG_guarded(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
+    private void _INCNSG_scoped(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, int* nxpts, double* xpt1, double* xpt2)
     {
-        // INCNSG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // INCNSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INCNSG_core(apex, axis, angle, endpt1, endpt2, nxpts, xpt1, xpt2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

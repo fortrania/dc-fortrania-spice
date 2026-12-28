@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKS14(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKS14_guarded(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
+            _SPKS14_scoped(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
             return;
         }
         _SPKS14_core(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
@@ -339,17 +339,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKS14_guarded(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
+    private void _SPKS14_scoped(int* srchan, double* srcdsc, int* dsthan, double* dstdsc, byte* dstsid, int dstsid_len)
     {
-        // SPKS14 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKS14 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKS14_core(srchan, srcdsc, dsthan, dstdsc, dstsid, dstsid_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

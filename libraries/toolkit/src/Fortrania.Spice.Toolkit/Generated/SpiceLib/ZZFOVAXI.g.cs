@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZFOVAXI(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZFOVAXI_guarded(inst, inst_len, n, bounds, axis);
+            _ZZFOVAXI_scoped(inst, inst_len, n, bounds, axis);
             return;
         }
         _ZZFOVAXI_core(inst, inst_len, n, bounds, axis);
@@ -432,17 +432,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZFOVAXI_guarded(byte* inst, int inst_len, int* n, double* bounds, double* axis)
+    private void _ZZFOVAXI_scoped(byte* inst, int inst_len, int* n, double* bounds, double* axis)
     {
-        // ZZFOVAXI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZFOVAXI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZFOVAXI_core(inst, inst_len, n, bounds, axis);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

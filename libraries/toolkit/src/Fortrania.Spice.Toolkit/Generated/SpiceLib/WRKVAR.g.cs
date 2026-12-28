@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRKVAR(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _WRKVAR_guarded(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
+            _WRKVAR_scoped(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
             return;
         }
         _WRKVAR_core(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
@@ -326,17 +326,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRKVAR_guarded(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
+    private void _WRKVAR_scoped(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
-        // WRKVAR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // WRKVAR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _WRKVAR_core(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

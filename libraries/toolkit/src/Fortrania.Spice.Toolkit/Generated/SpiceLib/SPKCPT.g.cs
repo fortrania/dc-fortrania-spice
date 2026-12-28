@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKCPT(double* trgpos, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKCPT_guarded(trgpos, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
+            _SPKCPT_scoped(trgpos, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
             return;
         }
         _SPKCPT_core(trgpos, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
@@ -1116,17 +1116,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKCPT_guarded(double* trgpos, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
+    private void _SPKCPT_scoped(double* trgpos, byte* trgctr, int trgctr_len, byte* trgref, int trgref_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* state, double* lt)
     {
-        // SPKCPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKCPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKCPT_core(trgpos, trgctr, trgctr_len, trgref, trgref_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obsrvr, obsrvr_len, state, lt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

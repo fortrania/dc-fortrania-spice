@@ -42,9 +42,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPASUM(int* logfil, int* loglun)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPASUM_guarded(logfil, loglun);
+            _SPASUM_scoped(logfil, loglun);
             return;
         }
         _SPASUM_core(logfil, loglun);
@@ -485,17 +485,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SPASUM_guarded(int* logfil, int* loglun)
+    private void _SPASUM_scoped(int* logfil, int* loglun)
     {
-        // SPASUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPASUM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPASUM_core(logfil, loglun);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

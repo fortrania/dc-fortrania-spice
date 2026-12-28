@@ -43,15 +43,7 @@ public unsafe partial class TestUtil
     private static void _T_WRDSK2_passes_T_TORCRV(object target, double* a1, double* a2, double* a3, double* a4)
     {
         TestUtil owner = Unsafe.As<TestUtil>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.T_TORCRV(a1, a2, a3, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.T_TORCRV(a1, a2, a3, a4);
     }
 
     // $Procedure T_WRDSK2 ( DSK test utilities, type 2 writer umbrella )
@@ -288,9 +280,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_WRTPLT(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_WRTPLT_guarded(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, nv, np, usrvrt, usrplt, makvtl, dsk, dsk_len);
+            _T_WRTPLT_scoped(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, nv, np, usrvrt, usrplt, makvtl, dsk, dsk_len);
             return;
         }
         _T_WRTPLT_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, nv, np, usrvrt, usrplt, makvtl, dsk, dsk_len);
@@ -625,17 +617,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_WRTPLT_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
+    private void _T_WRTPLT_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
-        // T_WRTPLT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_WRTPLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_WRTPLT_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, nv, np, usrvrt, usrplt, makvtl, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -643,9 +635,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_WRTPLZ(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_WRTPLZ_guarded(bodyid, surfid, frname, frname_len, nv, np, usrvrt, usrplt, dsk, dsk_len);
+            _T_WRTPLZ_scoped(bodyid, surfid, frname, frname_len, nv, np, usrvrt, usrplt, dsk, dsk_len);
             return;
         }
         _T_WRTPLZ_core(bodyid, surfid, frname, frname_len, nv, np, usrvrt, usrplt, dsk, dsk_len);
@@ -957,17 +949,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_WRTPLZ_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
+    private void _T_WRTPLZ_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
-        // T_WRTPLZ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_WRTPLZ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_WRTPLZ_core(bodyid, surfid, frname, frname_len, nv, np, usrvrt, usrplt, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -975,9 +967,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ELDSK2(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_ELDSK2_guarded(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, dsk, dsk_len);
+            _T_ELDSK2_scoped(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, dsk, dsk_len);
             return;
         }
         _T_ELDSK2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, dsk, dsk_len);
@@ -1345,17 +1337,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_ELDSK2_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
+    private void _T_ELDSK2_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
-        // T_ELDSK2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ELDSK2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ELDSK2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1363,9 +1355,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ELDS2Z(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_ELDS2Z_guarded(bodyid, surfid, frname, frname_len, nlon, nlat, dsk, dsk_len);
+            _T_ELDS2Z_scoped(bodyid, surfid, frname, frname_len, nlon, nlat, dsk, dsk_len);
             return;
         }
         _T_ELDS2Z_core(bodyid, surfid, frname, frname_len, nlon, nlat, dsk, dsk_len);
@@ -1717,17 +1709,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_ELDS2Z_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
+    private void _T_ELDS2Z_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
-        // T_ELDS2Z called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ELDS2Z called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ELDS2Z_core(bodyid, surfid, frname, frname_len, nlon, nlat, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1735,9 +1727,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_SMLDSK(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_SMLDSK_guarded(bodyid, surfid, frname, frname_len, dsk, dsk_len);
+            _T_SMLDSK_scoped(bodyid, surfid, frname, frname_len, dsk, dsk_len);
             return;
         }
         _T_SMLDSK_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
@@ -2030,17 +2022,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_SMLDSK_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
+    private void _T_SMLDSK_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
-        // T_SMLDSK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_SMLDSK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SMLDSK_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -2048,9 +2040,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CG(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_CG_guarded(bodyid, surfid, frname, frname_len, dsk, dsk_len);
+            _T_CG_scoped(bodyid, surfid, frname, frname_len, dsk, dsk_len);
             return;
         }
         _T_CG_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
@@ -2349,17 +2341,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_CG_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
+    private void _T_CG_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
-        // T_CG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_CG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CG_core(bodyid, surfid, frname, frname_len, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -2367,9 +2359,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_SECDS2(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_SECDS2_guarded(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsk, dsk_len);
+            _T_SECDS2_scoped(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsk, dsk_len);
             return;
         }
         _T_SECDS2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsk, dsk_len);
@@ -3005,17 +2997,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_SECDS2_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
+    private void _T_SECDS2_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, int* usepad, byte* dsk, int dsk_len)
     {
-        // T_SECDS2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_SECDS2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SECDS2_core(bodyid, surfid, frname, frname_len, first, last, corsys, corpar, bounds, a, b, c, nlon, nlat, makvtl, usepad, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -3023,9 +3015,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_TORUS(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_TORUS_guarded(bodyid, surfid, frname, frname_len, npolyv, ncross, r, rcross, center, normal, dsk, dsk_len);
+            _T_TORUS_scoped(bodyid, surfid, frname, frname_len, npolyv, ncross, r, rcross, center, normal, dsk, dsk_len);
             return;
         }
         _T_TORUS_core(bodyid, surfid, frname, frname_len, npolyv, ncross, r, rcross, center, normal, dsk, dsk_len);
@@ -3443,17 +3435,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_TORUS_guarded(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
+    private void _T_TORUS_scoped(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
-        // T_TORUS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_TORUS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_TORUS_core(bodyid, surfid, frname, frname_len, npolyv, ncross, r, rcross, center, normal, dsk, dsk_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

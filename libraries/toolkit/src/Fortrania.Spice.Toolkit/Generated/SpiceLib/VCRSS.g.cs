@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VCRSS(double* v1, double* v2, double* vout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _VCRSS_guarded(v1, v2, vout);
+            _VCRSS_scoped(v1, v2, vout);
             return;
         }
         _VCRSS_core(v1, v2, vout);
@@ -284,17 +284,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _VCRSS_guarded(double* v1, double* v2, double* vout)
+    private void _VCRSS_scoped(double* v1, double* v2, double* vout)
     {
-        // VCRSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // VCRSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VCRSS_core(v1, v2, vout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

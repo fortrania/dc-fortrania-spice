@@ -58,24 +58,16 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZSPKFUN_passes_F_ZZSPKGET(object target, double* a1, byte* a2, int a2_len, int* a3, double* a4)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.F_ZZSPKGET(a1, a2, a2_len, a3, a4);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.F_ZZSPKGET(a1, a2, a2_len, a3, a4);
     }
 
     // $Procedure F_ZZSPKFUN ( Family of tests for SPK function routines )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZSPKFUN(int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _F_ZZSPKFUN_guarded(ok);
+            _F_ZZSPKFUN_scoped(ok);
             return;
         }
         _F_ZZSPKFUN_core(ok);
@@ -2083,17 +2075,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZSPKFUN_guarded(int* ok)
+    private void _F_ZZSPKFUN_scoped(int* ok)
     {
-        // F_ZZSPKFUN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // F_ZZSPKFUN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZSPKFUN_core(ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

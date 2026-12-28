@@ -925,7 +925,8 @@ public unsafe partial class SpiceLib
             // Add the state of the target's center to obtain the state
             // of the target with respect to the observer.
             //
-            trgsub(trgsub_target, et, @ref, ref_len, trgctr, sttctr);
+            trgsub(_context.SuspendCallScope(trgsub_target), et, @ref, ref_len, trgctr, sttctr);
+            _context.ResumeCallScope();
 
             SPKGEO(trgctr, et, @ref, ref_len, obs, stemp, ltcent);
 

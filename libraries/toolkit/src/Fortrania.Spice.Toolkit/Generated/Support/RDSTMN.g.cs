@@ -45,9 +45,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDSTMN(byte* prmpt, int prmpt_len, byte* delim, int delim_len, byte* stmt, int stmt_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _RDSTMN_guarded(prmpt, prmpt_len, delim, delim_len, stmt, stmt_len);
+            _RDSTMN_scoped(prmpt, prmpt_len, delim, delim_len, stmt, stmt_len);
             return;
         }
         _RDSTMN_core(prmpt, prmpt_len, delim, delim_len, stmt, stmt_len);
@@ -271,17 +271,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _RDSTMN_guarded(byte* prmpt, int prmpt_len, byte* delim, int delim_len, byte* stmt, int stmt_len)
+    private void _RDSTMN_scoped(byte* prmpt, int prmpt_len, byte* delim, int delim_len, byte* stmt, int stmt_len)
     {
-        // RDSTMN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // RDSTMN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _RDSTMN_core(prmpt, prmpt_len, delim, delim_len, stmt, stmt_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

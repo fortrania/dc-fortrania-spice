@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public byte* CRTPTR(byte* crtptr, int crtptr_len, byte* @base, int base_len, int* index, byte* pnter, int pnter_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _CRTPTR_guarded(crtptr, crtptr_len, @base, base_len, index, pnter, pnter_len);
+            return _CRTPTR_scoped(crtptr, crtptr_len, @base, base_len, index, pnter, pnter_len);
         }
         return _CRTPTR_core(crtptr, crtptr_len, @base, base_len, index, pnter, pnter_len);
     }
@@ -239,17 +239,17 @@ public unsafe partial class Support
         return crtptr;
     }
 
-    private byte* _CRTPTR_guarded(byte* crtptr, int crtptr_len, byte* @base, int base_len, int* index, byte* pnter, int pnter_len)
+    private byte* _CRTPTR_scoped(byte* crtptr, int crtptr_len, byte* @base, int base_len, int* index, byte* pnter, int pnter_len)
     {
-        // CRTPTR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CRTPTR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _CRTPTR_core(crtptr, crtptr_len, @base, base_len, index, pnter, pnter_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LSTMID(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _LSTMID_guarded(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
+            _LSTMID_scoped(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
             return;
         }
         _LSTMID_core(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
@@ -404,17 +404,17 @@ public unsafe partial class ChronosMain
         return;
     }
 
-    private void _LSTMID_guarded(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
+    private void _LSTMID_scoped(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
-        // LSTMID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // LSTMID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _LSTMID_core(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

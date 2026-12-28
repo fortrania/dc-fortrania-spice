@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ELAPSD(int* report, byte* title, int title_len, byte* kind, int kind_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_ELAPSD_guarded(report, title, title_len, kind, kind_len);
+            _T_ELAPSD_scoped(report, title, title_len, kind, kind_len);
             return;
         }
         _T_ELAPSD_core(report, title, title_len, kind, kind_len);
@@ -246,17 +246,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_ELAPSD_guarded(int* report, byte* title, int title_len, byte* kind, int kind_len)
+    private void _T_ELAPSD_scoped(int* report, byte* title, int title_len, byte* kind, int kind_len)
     {
-        // T_ELAPSD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ELAPSD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ELAPSD_core(report, title, title_len, kind, kind_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

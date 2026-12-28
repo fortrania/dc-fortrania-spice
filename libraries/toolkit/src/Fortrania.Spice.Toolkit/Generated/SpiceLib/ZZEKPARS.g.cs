@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKPARS(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKPARS_guarded(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
+            _ZZEKPARS_scoped(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
             return;
         }
         _ZZEKPARS_core(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
@@ -1682,17 +1682,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKPARS_guarded(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
+    private void _ZZEKPARS_scoped(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
     {
-        // ZZEKPARS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKPARS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKPARS_core(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

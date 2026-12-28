@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEDTERM(byte* type, int type_len, double* a, double* b, double* c, double* srcrad, double* srcpos, int* npts, double* trmpts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEDTERM_guarded(type, type_len, a, b, c, srcrad, srcpos, npts, trmpts);
+            _ZZEDTERM_scoped(type, type_len, a, b, c, srcrad, srcpos, npts, trmpts);
             return;
         }
         _ZZEDTERM_core(type, type_len, a, b, c, srcrad, srcpos, npts, trmpts);
@@ -653,17 +653,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEDTERM_guarded(byte* type, int type_len, double* a, double* b, double* c, double* srcrad, double* srcpos, int* npts, double* trmpts)
+    private void _ZZEDTERM_scoped(byte* type, int type_len, double* a, double* b, double* c, double* srcrad, double* srcpos, int* npts, double* trmpts)
     {
-        // ZZEDTERM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEDTERM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEDTERM_core(type, type_len, a, b, c, srcrad, srcpos, npts, trmpts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

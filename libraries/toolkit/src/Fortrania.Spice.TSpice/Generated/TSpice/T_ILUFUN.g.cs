@@ -413,9 +413,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double T_ILUPHS(double* et)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ILUPHS_guarded(et);
+            return _T_ILUPHS_scoped(et);
         }
         return _T_ILUPHS_core(et);
     }
@@ -577,17 +577,17 @@ public unsafe partial class TSpiceMain
         return t_iluphs;
     }
 
-    private double _T_ILUPHS_guarded(double* et)
+    private double _T_ILUPHS_scoped(double* et)
     {
-        // T_ILUPHS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ILUPHS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ILUPHS_core(et);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -595,9 +595,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double T_ILUINC(double* et)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ILUINC_guarded(et);
+            return _T_ILUINC_scoped(et);
         }
         return _T_ILUINC_core(et);
     }
@@ -759,17 +759,17 @@ public unsafe partial class TSpiceMain
         return t_iluinc;
     }
 
-    private double _T_ILUINC_guarded(double* et)
+    private double _T_ILUINC_scoped(double* et)
     {
-        // T_ILUINC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ILUINC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ILUINC_core(et);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -777,9 +777,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double T_ILUEMI(double* et)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ILUEMI_guarded(et);
+            return _T_ILUEMI_scoped(et);
         }
         return _T_ILUEMI_core(et);
     }
@@ -941,17 +941,17 @@ public unsafe partial class TSpiceMain
         return t_iluemi;
     }
 
-    private double _T_ILUEMI_guarded(double* et)
+    private double _T_ILUEMI_scoped(double* et)
     {
-        // T_ILUEMI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ILUEMI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ILUEMI_core(et);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

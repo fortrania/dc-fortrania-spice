@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFNRM(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SRFNRM_guarded(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
+            _SRFNRM_scoped(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
             return;
         }
         _SRFNRM_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
@@ -1291,17 +1291,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFNRM_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
+    private void _SRFNRM_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, int* npts, double* srfpts, double* normls)
     {
-        // SRFNRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SRFNRM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SRFNRM_core(method, method_len, target, target_len, et, fixref, fixref_len, npts, srfpts, normls);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

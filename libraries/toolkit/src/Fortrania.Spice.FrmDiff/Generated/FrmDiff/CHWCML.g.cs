@@ -69,9 +69,9 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHWCML(byte* line, int line_len, byte* kernam, int kernam_len, byte* ffrnam, int ffrnam_len, int* ffrid, byte* tfrnam, int tfrnam_len, int* tfrid, int* avflg, int* avfflg, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sclkid, int* axes, byte* aunits, int aunits_len, int* sigdig)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHWCML_guarded(line, line_len, kernam, kernam_len, ffrnam, ffrnam_len, ffrid, tfrnam, tfrnam_len, tfrid, avflg, avfflg, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sclkid, axes, aunits, aunits_len, sigdig);
+            _CHWCML_scoped(line, line_len, kernam, kernam_len, ffrnam, ffrnam_len, ffrid, tfrnam, tfrnam_len, tfrid, avflg, avfflg, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sclkid, axes, aunits, aunits_len, sigdig);
             return;
         }
         _CHWCML_core(line, line_len, kernam, kernam_len, ffrnam, ffrnam_len, ffrid, tfrnam, tfrnam_len, tfrid, avflg, avfflg, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sclkid, axes, aunits, aunits_len, sigdig);
@@ -3678,17 +3678,17 @@ public unsafe partial class FrmDiffMain
         *found = found_value;
     }
 
-    private void _CHWCML_guarded(byte* line, int line_len, byte* kernam, int kernam_len, byte* ffrnam, int ffrnam_len, int* ffrid, byte* tfrnam, int tfrnam_len, int* tfrid, int* avflg, int* avfflg, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sclkid, int* axes, byte* aunits, int aunits_len, int* sigdig)
+    private void _CHWCML_scoped(byte* line, int line_len, byte* kernam, int kernam_len, byte* ffrnam, int ffrnam_len, int* ffrid, byte* tfrnam, int tfrnam_len, int* tfrid, int* avflg, int* avfflg, double* cmpwin, int* nitr, double* step, byte* diftyp, int diftyp_len, byte* timfmt, int timfmt_len, byte* kernls, int kernls_len, int* sclkid, int* axes, byte* aunits, int aunits_len, int* sigdig)
     {
-        // CHWCML called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHWCML called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHWCML_core(line, line_len, kernam, kernam_len, ffrnam, ffrnam_len, ffrid, tfrnam, tfrnam_len, tfrid, avflg, avfflg, cmpwin, nitr, step, diftyp, diftyp_len, timfmt, timfmt_len, kernls, kernls_len, sclkid, axes, aunits, aunits_len, sigdig);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

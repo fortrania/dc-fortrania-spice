@@ -47,9 +47,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCKE06(double* record, double* qstate, double* clkout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZCKE06_guarded(record, qstate, clkout);
+            _ZZCKE06_scoped(record, qstate, clkout);
             return;
         }
         _ZZCKE06_core(record, qstate, clkout);
@@ -812,17 +812,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZCKE06_guarded(double* record, double* qstate, double* clkout)
+    private void _ZZCKE06_scoped(double* record, double* qstate, double* clkout)
     {
-        // ZZCKE06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZCKE06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZCKE06_core(record, qstate, clkout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

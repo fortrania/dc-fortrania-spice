@@ -41,141 +41,61 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZGFREL_passes_GFSTEP(object target, double* a1, double* a2)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFSTEP(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFSTEP(a1, a2);
     }
 
     private static void _F_ZZGFREL_passes_GFREFN(object target, double* a1, double* a2, int* a3, int* a4, double* a5)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREFN(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREFN(a1, a2, a3, a4, a5);
     }
 
     private static void _F_ZZGFREL_passes_T_ZZGFREL_DEC(object target, double* a1, int* a2)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.T_ZZGFREL_DEC(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.T_ZZGFREL_DEC(a1, a2);
     }
 
     private static void _F_ZZGFREL_passes_T_ZZGFREL_LT(object target, double* a1, int* a2)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.T_ZZGFREL_LT(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.T_ZZGFREL_LT(a1, a2);
     }
 
     private static void _F_ZZGFREL_passes_T_ZZGFREL_GET(object target, double* a1, double* a2)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.T_ZZGFREL_GET(a1, a2);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.T_ZZGFREL_GET(a1, a2);
     }
 
     private static void _F_ZZGFREL_passes_T_ZZGFREL_UP(object target, double* a1)
     {
         TSpiceMain owner = Unsafe.As<TSpiceMain>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.T_ZZGFREL_UP(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.T_ZZGFREL_UP(a1);
     }
 
     private static void _F_ZZGFREL_passes_GFREPI(object target, double* a1, byte* a2, int a2_len, byte* a3, int a3_len)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREPI(a1, a2, a2_len, a3, a3_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREPI(a1, a2, a2_len, a3, a3_len);
     }
 
     private static void _F_ZZGFREL_passes_GFREPU(object target, double* a1, double* a2, double* a3)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREPU(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREPU(a1, a2, a3);
     }
 
     private static void _F_ZZGFREL_passes_GFREPF(object target)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.GFREPF();
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.GFREPF();
     }
 
     private static bool _F_ZZGFREL_passes_GFBAIL(object target)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.GFBAIL();
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.GFBAIL();
     }
 
     // $Procedure      F_ZZGFREL ( Test ZZGFREL )

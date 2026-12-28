@@ -42,9 +42,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_SUBSOL(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_SUBSOL_guarded(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
+            _T_SUBSOL_scoped(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
             return;
         }
         _T_SUBSOL_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
@@ -628,17 +628,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_SUBSOL_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
+    private void _T_SUBSOL_scoped(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
-        // T_SUBSOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_SUBSOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_SUBSOL_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

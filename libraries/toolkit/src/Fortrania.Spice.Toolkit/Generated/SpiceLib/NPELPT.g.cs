@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NPELPT(double* point, double* ellips, double* pnear, double* dist)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NPELPT_guarded(point, ellips, pnear, dist);
+            _NPELPT_scoped(point, ellips, pnear, dist);
             return;
         }
         _NPELPT_core(point, ellips, pnear, dist);
@@ -407,17 +407,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NPELPT_guarded(double* point, double* ellips, double* pnear, double* dist)
+    private void _NPELPT_scoped(double* point, double* ellips, double* pnear, double* dist)
     {
-        // NPELPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NPELPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NPELPT_core(point, ellips, pnear, dist);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

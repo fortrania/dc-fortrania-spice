@@ -43,9 +43,9 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKBRIEF()
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKBRIEF_guarded();
+            _CKBRIEF_scoped();
             return;
         }
         _CKBRIEF_core();
@@ -2008,17 +2008,17 @@ public unsafe partial class CKBriefMain
         throw new FortranStopException(this, ProgramUnits.CKBRIEF.Value, 0);
     }
 
-    private void _CKBRIEF_guarded()
+    private void _CKBRIEF_scoped()
     {
-        // CKBRIEF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKBRIEF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKBRIEF_core();
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

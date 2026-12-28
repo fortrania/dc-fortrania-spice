@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKE15(double* et, double* recin, double* state)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKE15_guarded(et, recin, state);
+            _SPKE15_scoped(et, recin, state);
             return;
         }
         _SPKE15_core(et, recin, state);
@@ -634,17 +634,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKE15_guarded(double* et, double* recin, double* state)
+    private void _SPKE15_scoped(double* et, double* recin, double* state)
     {
-        // SPKE15 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKE15 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKE15_core(et, recin, state);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

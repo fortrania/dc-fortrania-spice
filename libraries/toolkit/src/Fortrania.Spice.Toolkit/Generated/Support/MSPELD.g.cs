@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MSPELD(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _MSPELD_guarded(word, word_len, guess, guess_len, cause, cause_len);
+            _MSPELD_scoped(word, word_len, guess, guess_len, cause, cause_len);
             return;
         }
         _MSPELD_core(word, word_len, guess, guess_len, cause, cause_len);
@@ -306,17 +306,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _MSPELD_guarded(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
+    private void _MSPELD_scoped(byte* word, int word_len, byte* guess, int guess_len, byte* cause, int cause_len)
     {
-        // MSPELD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // MSPELD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _MSPELD_core(word, word_len, guess, guess_len, cause, cause_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

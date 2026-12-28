@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NATIK(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NATIK_guarded(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
+            _NATIK_scoped(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
             return;
         }
         _NATIK_core(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
@@ -952,17 +952,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _NATIK_guarded(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
+    private void _NATIK_scoped(byte* ik, int ik_len, byte* spk, int spk_len, byte* pck, int pck_len, int* loadik, int* keepik)
     {
-        // NATIK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NATIK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NATIK_core(ik, ik_len, spk, spk_len, pck, pck_len, loadik, keepik);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

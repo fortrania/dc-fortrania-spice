@@ -48,9 +48,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NATSPK(byte* file, int file_len, int* load, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NATSPK_guarded(file, file_len, load, handle);
+            _NATSPK_scoped(file, file_len, load, handle);
             return;
         }
         _NATSPK_core(file, file_len, load, handle);
@@ -649,17 +649,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _NATSPK_guarded(byte* file, int file_len, int* load, int* handle)
+    private void _NATSPK_scoped(byte* file, int file_len, int* load, int* handle)
     {
-        // NATSPK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NATSPK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NATSPK_core(file, file_len, load, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

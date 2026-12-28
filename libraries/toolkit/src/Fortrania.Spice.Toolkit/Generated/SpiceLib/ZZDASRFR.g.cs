@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDASRFR(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZDASRFR_guarded(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
+            _ZZDASRFR_scoped(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
             return;
         }
         _ZZDASRFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
@@ -436,17 +436,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDASRFR_guarded(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
+    private void _ZZDASRFR_scoped(int* handle, byte* idword, int idword_len, byte* ifname, int ifname_len, int* nresvr, int* nresvc, int* ncomr, int* ncomc)
     {
-        // ZZDASRFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZDASRFR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDASRFR_core(handle, idword, idword_len, ifname, ifname_len, nresvr, nresvc, ncomr, ncomc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

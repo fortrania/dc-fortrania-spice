@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNVAC(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDYNVAC_guarded(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
+            _ZZDYNVAC_scoped(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
             return;
         }
         _ZZDYNVAC_core(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
@@ -485,17 +485,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNVAC_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
+    private void _ZZDYNVAC_scoped(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
     {
-        // ZZDYNVAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDYNVAC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNVAC_core(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

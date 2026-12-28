@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKWPAL(int* handle, int* segdsc, int* nvals, int* lvals, int* p, int* @base)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKWPAL_guarded(handle, segdsc, nvals, lvals, p, @base);
+            _ZZEKWPAL_scoped(handle, segdsc, nvals, lvals, p, @base);
             return;
         }
         _ZZEKWPAL_core(handle, segdsc, nvals, lvals, p, @base);
@@ -286,17 +286,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKWPAL_guarded(int* handle, int* segdsc, int* nvals, int* lvals, int* p, int* @base)
+    private void _ZZEKWPAL_scoped(int* handle, int* segdsc, int* nvals, int* lvals, int* p, int* @base)
     {
-        // ZZEKWPAL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKWPAL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKWPAL_core(handle, segdsc, nvals, lvals, p, @base);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

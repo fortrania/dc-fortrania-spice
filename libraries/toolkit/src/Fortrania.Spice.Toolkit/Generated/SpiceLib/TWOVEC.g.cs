@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TWOVEC(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TWOVEC_guarded(axdef, indexa, plndef, indexp, mout);
+            _TWOVEC_scoped(axdef, indexa, plndef, indexp, mout);
             return;
         }
         _TWOVEC_core(axdef, indexa, plndef, indexp, mout);
@@ -374,17 +374,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TWOVEC_guarded(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
+    private void _TWOVEC_scoped(double* axdef, int* indexa, double* plndef, int* indexp, double* mout)
     {
-        // TWOVEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TWOVEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TWOVEC_core(axdef, indexa, plndef, indexp, mout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

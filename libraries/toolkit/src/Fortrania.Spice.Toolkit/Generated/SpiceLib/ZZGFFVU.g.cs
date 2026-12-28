@@ -308,9 +308,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFFVIN(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFFVIN_guarded(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
+            _ZZGFFVIN_scoped(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
             return;
         }
         _ZZGFFVIN_core(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
@@ -1561,17 +1561,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFFVIN_guarded(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
+    private void _ZZGFFVIN_scoped(byte* inst, int inst_len, byte* tshape, int tshape_len, double* raydir, byte* target, int target_len, byte* tframe, int tframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len)
     {
-        // ZZGFFVIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFFVIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFFVIN_core(inst, inst_len, tshape, tshape_len, raydir, target, target_len, tframe, tframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1579,9 +1579,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFFVST(double* time, int* vistat)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFFVST_guarded(time, vistat);
+            _ZZGFFVST_scoped(time, vistat);
             return;
         }
         _ZZGFFVST_core(time, vistat);
@@ -2233,17 +2233,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFFVST_guarded(double* time, int* vistat)
+    private void _ZZGFFVST_scoped(double* time, int* vistat)
     {
-        // ZZGFFVST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFFVST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFFVST_core(time, vistat);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

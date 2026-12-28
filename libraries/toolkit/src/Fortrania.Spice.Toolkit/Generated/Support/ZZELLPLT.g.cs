@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZELLPLT(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZELLPLT_guarded(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
+            _ZZELLPLT_scoped(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
             return;
         }
         _ZZELLPLT_core(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
@@ -502,17 +502,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZELLPLT_guarded(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
+    private void _ZZELLPLT_scoped(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
-        // ZZELLPLT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZELLPLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZELLPLT_core(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

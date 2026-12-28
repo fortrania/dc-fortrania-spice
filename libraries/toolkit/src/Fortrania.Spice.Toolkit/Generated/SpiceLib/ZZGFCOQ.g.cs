@@ -79,9 +79,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFCOQ(byte* vecdef, int vecdef_len, byte* method, int method_len, int* trgid, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, int* ctrid, double* re, double* f, byte* crdnam, int crdnam_len, double* value, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFCOQ_guarded(vecdef, vecdef_len, method, method_len, trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, dref, dref_len, dvec, crdsys, crdsys_len, ctrid, re, f, crdnam, crdnam_len, value, found);
+            _ZZGFCOQ_scoped(vecdef, vecdef_len, method, method_len, trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, dref, dref_len, dvec, crdsys, crdsys_len, ctrid, re, f, crdnam, crdnam_len, value, found);
             return;
         }
         _ZZGFCOQ_core(vecdef, vecdef_len, method, method_len, trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, dref, dref_len, dvec, crdsys, crdsys_len, ctrid, re, f, crdnam, crdnam_len, value, found);
@@ -785,17 +785,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFCOQ_guarded(byte* vecdef, int vecdef_len, byte* method, int method_len, int* trgid, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, int* ctrid, double* re, double* f, byte* crdnam, int crdnam_len, double* value, int* found)
+    private void _ZZGFCOQ_scoped(byte* vecdef, int vecdef_len, byte* method, int method_len, int* trgid, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, double* dvec, byte* crdsys, int crdsys_len, int* ctrid, double* re, double* f, byte* crdnam, int crdnam_len, double* value, int* found)
     {
-        // ZZGFCOQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFCOQ called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFCOQ_core(vecdef, vecdef_len, method, method_len, trgid, et, @ref, ref_len, abcorr, abcorr_len, obsid, dref, dref_len, dvec, crdsys, crdsys_len, ctrid, re, f, crdnam, crdnam_len, value, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

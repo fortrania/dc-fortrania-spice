@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKNRES(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKNRES_guarded(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
+            _ZZEKNRES_scoped(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
             return;
         }
         _ZZEKNRES_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
@@ -534,17 +534,17 @@ public unsafe partial class SpiceLib
         *error = error_value;
     }
 
-    private void _ZZEKNRES_guarded(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
+    private void _ZZEKNRES_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        // ZZEKNRES called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKNRES called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKNRES_core(query, query_len, eqryi, eqryc, eqryc_len, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -56,9 +56,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_BGODAS(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_BGODAS_guarded(iname, iname_len, oname, oname_len, obff);
+            _T_BGODAS_scoped(iname, iname_len, oname, oname_len, obff);
             return;
         }
         _T_BGODAS_core(iname, iname_len, oname, oname_len, obff);
@@ -618,17 +618,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_BGODAS_guarded(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
+    private void _T_BGODAS_scoped(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        // T_BGODAS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_BGODAS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_BGODAS_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

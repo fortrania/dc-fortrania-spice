@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STDIO(byte* name, int name_len, int* unit)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _STDIO_guarded(name, name_len, unit);
+            _STDIO_scoped(name, name_len, unit);
             return;
         }
         _STDIO_core(name, name_len, unit);
@@ -211,17 +211,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STDIO_guarded(byte* name, int name_len, int* unit)
+    private void _STDIO_scoped(byte* name, int name_len, int* unit)
     {
-        // STDIO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // STDIO called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _STDIO_core(name, name_len, unit);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

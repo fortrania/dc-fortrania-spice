@@ -52,9 +52,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETFOV(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GETFOV_guarded(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
+            _GETFOV_scoped(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
             return;
         }
         _GETFOV_core(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
@@ -1550,17 +1550,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GETFOV_guarded(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
+    private void _GETFOV_scoped(int* instid, int* room, byte* shape, int shape_len, byte* frame, int frame_len, double* bsight, int* n, double* bounds)
     {
-        // GETFOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GETFOV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GETFOV_core(instid, room, shape, shape_len, frame, frame_len, bsight, n, bounds);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

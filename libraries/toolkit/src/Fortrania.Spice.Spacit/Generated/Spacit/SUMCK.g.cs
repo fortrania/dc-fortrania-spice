@@ -66,15 +66,15 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUMCK(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SUMCK_guarded(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
+            _SUMCK_scoped(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
             return;
         }
         _SUMCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
     }
 
-    // What SUMCK does, reached with its guards up.
+    // What SUMCK does, reached in its call scope.
     private void _SUMCK_core(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
     {
         // $ Abstract
@@ -1399,17 +1399,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SUMCK_guarded(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
+    private void _SUMCK_scoped(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
     {
-        // SUMCK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // SUMCK called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SUMCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

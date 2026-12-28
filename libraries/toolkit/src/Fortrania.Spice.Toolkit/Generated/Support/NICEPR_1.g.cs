@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NICEPR_1(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NICEPR_1_guarded(@string, string_len, style, style_len, myio, myio_target);
+            _NICEPR_1_scoped(@string, string_len, style, style_len, myio, myio_target);
             return;
         }
         _NICEPR_1_core(@string, string_len, style, style_len, myio, myio_target);
@@ -936,7 +936,8 @@ public unsafe partial class Support
                     _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
                 }
 
-                myio(myio_target, line, rmarg);
+                myio(_context.SuspendCallScope(myio_target), line, rmarg);
+                _context.ResumeCallScope();
 
                 Assign(line, 512, _text + 48 /* " " */, 1);
 
@@ -1058,7 +1059,8 @@ public unsafe partial class Support
                     _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
                 }
 
-                myio(myio_target, line, rmarg);
+                myio(_context.SuspendCallScope(myio_target), line, rmarg);
+                _context.ResumeCallScope();
 
                 Assign(line, 512, _text + 48 /* " " */, 1);
 
@@ -1228,7 +1230,8 @@ public unsafe partial class Support
                             _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
                         }
 
-                        myio(myio_target, line, rmarg);
+                        myio(_context.SuspendCallScope(myio_target), line, rmarg);
+                        _context.ResumeCallScope();
                     }
 
                     b = Math.Max(b, _SpiceLib.NCPOS(@string, string_len, _text + 48 /* " " */, 1, &b));
@@ -1261,7 +1264,8 @@ public unsafe partial class Support
                         _SpiceLib.REPLCH(line, rmarg, hspchr, 1, _text + 48 /* " " */, 1, line, rmarg);
                     }
 
-                    myio(myio_target, line, rmarg);
+                    myio(_context.SuspendCallScope(myio_target), line, rmarg);
+                    _context.ResumeCallScope();
                 }
             }
             else
@@ -1274,17 +1278,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NICEPR_1_guarded(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
+    private void _NICEPR_1_scoped(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
     {
-        // NICEPR_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NICEPR_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NICEPR_1_core(@string, string_len, style, style_len, myio, myio_target);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

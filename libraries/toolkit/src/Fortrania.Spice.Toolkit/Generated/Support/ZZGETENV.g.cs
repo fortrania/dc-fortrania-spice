@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGETENV(byte* envvar, int envvar_len, byte* value, int value_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGETENV_guarded(envvar, envvar_len, value, value_len);
+            _ZZGETENV_scoped(envvar, envvar_len, value, value_len);
             return;
         }
         _ZZGETENV_core(envvar, envvar_len, value, value_len);
@@ -402,17 +402,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZGETENV_guarded(byte* envvar, int envvar_len, byte* value, int value_len)
+    private void _ZZGETENV_scoped(byte* envvar, int envvar_len, byte* value, int value_len)
     {
-        // ZZGETENV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGETENV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGETENV_core(envvar, envvar_len, value, value_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

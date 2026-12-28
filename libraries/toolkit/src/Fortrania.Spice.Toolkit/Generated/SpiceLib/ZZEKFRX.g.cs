@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKFRX(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKFRX_guarded(handle, segdsc, coldsc, recptr, pos);
+            _ZZEKFRX_scoped(handle, segdsc, coldsc, recptr, pos);
             return;
         }
         _ZZEKFRX_core(handle, segdsc, coldsc, recptr, pos);
@@ -322,17 +322,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKFRX_guarded(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
+    private void _ZZEKFRX_scoped(int* handle, int* segdsc, int* coldsc, int* recptr, int* pos)
     {
-        // ZZEKFRX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKFRX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKFRX_core(handle, segdsc, coldsc, recptr, pos);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

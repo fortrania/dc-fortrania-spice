@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZXLATEI(int* inbff, byte* input, int input_len, int* space, int* output)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZXLATEI_guarded(inbff, input, input_len, space, output);
+            _ZZXLATEI_scoped(inbff, input, input_len, space, output);
             return;
         }
         _ZZXLATEI_core(inbff, input, input_len, space, output);
@@ -893,17 +893,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZXLATEI_guarded(int* inbff, byte* input, int input_len, int* space, int* output)
+    private void _ZZXLATEI_scoped(int* inbff, byte* input, int input_len, int* space, int* output)
     {
-        // ZZXLATEI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZXLATEI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZXLATEI_core(inbff, input, input_len, space, output);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

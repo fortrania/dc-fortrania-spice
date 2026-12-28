@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CONICS(double* elts, double* et, double* state)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CONICS_guarded(elts, et, state);
+            _CONICS_scoped(elts, et, state);
             return;
         }
         _CONICS_core(elts, et, state);
@@ -516,17 +516,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CONICS_guarded(double* elts, double* et, double* state)
+    private void _CONICS_scoped(double* elts, double* et, double* state)
     {
-        // CONICS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CONICS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CONICS_core(elts, et, state);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

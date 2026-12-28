@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKW09(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* epochs)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKW09_guarded(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, epochs);
+            _SPKW09_scoped(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, epochs);
             return;
         }
         _SPKW09_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, epochs);
@@ -773,17 +773,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKW09_guarded(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* epochs)
+    private void _SPKW09_scoped(int* handle, int* body, int* center, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, int* degree, int* n, double* states, double* epochs)
     {
-        // SPKW09 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKW09 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKW09_core(handle, body, center, frame, frame_len, first, last, segid, segid_len, degree, n, states, epochs);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

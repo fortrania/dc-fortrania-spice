@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZOCCED(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZOCCED_guarded(viewpt, centr1, semax1, centr2, semax2);
+            return _ZZOCCED_scoped(viewpt, centr1, semax1, centr2, semax2);
         }
         return _ZZOCCED_core(viewpt, centr1, semax1, centr2, semax2);
     }
@@ -1535,17 +1535,17 @@ public unsafe partial class SpiceLib
         return zzocced;
     }
 
-    private int _ZZOCCED_guarded(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
+    private int _ZZOCCED_scoped(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
-        // ZZOCCED called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZOCCED called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZOCCED_core(viewpt, centr1, semax1, centr2, semax2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

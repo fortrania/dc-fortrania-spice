@@ -58,9 +58,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OBJFND(int* @object, int* start, int* objlis, int* obj, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _OBJFND_guarded(@object, start, objlis, obj, found);
+            _OBJFND_scoped(@object, start, objlis, obj, found);
             return;
         }
         _OBJFND_core(@object, start, objlis, obj, found);
@@ -131,17 +131,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _OBJFND_guarded(int* @object, int* start, int* objlis, int* obj, int* found)
+    private void _OBJFND_scoped(int* @object, int* start, int* objlis, int* obj, int* found)
     {
-        // OBJFND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // OBJFND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OBJFND_core(@object, start, objlis, obj, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

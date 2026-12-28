@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DXTRCT(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DXTRCT_guarded(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
+            _DXTRCT_scoped(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
             return;
         }
         _DXTRCT_core(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
@@ -441,17 +441,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DXTRCT_guarded(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
+    private void _DXTRCT_scoped(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
-        // DXTRCT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DXTRCT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DXTRCT_core(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

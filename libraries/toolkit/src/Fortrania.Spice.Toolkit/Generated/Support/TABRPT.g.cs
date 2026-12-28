@@ -419,7 +419,7 @@ public unsafe partial class Support
                         *finish = finish_value;
                         *full = full_value;
                         *noroom = noroom_value;
-                        fetch(fetch_target, &item[*id - 1], &count[*id - 1], getstr, 1024, wdth);
+                        fetch(_context.SuspendCallScope(fetch_target), &item[*id - 1], &count[*id - 1], getstr, 1024, wdth);
                         did_value = *did;
                         i_value = *i;
                         j_value = *j;
@@ -438,6 +438,7 @@ public unsafe partial class Support
                         finish_value = *finish;
                         full_value = *full;
                         noroom_value = *noroom;
+                        _context.ResumeCallScope();
 
                         if (_SpiceLib.FAILED())
                         {

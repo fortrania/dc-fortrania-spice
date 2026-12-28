@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_XFORM(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_XFORM_guarded(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
+            _T_XFORM_scoped(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
             return;
         }
         _T_XFORM_core(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
@@ -363,17 +363,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_XFORM_guarded(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
+    private void _T_XFORM_scoped(double* xform, double* rminus, double* rplus, double* delta, double* nrmerr, double* deterr, double* drverr, double* drlerr, double* drdiff)
     {
-        // T_XFORM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_XFORM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_XFORM_core(xform, rminus, rplus, delta, nrmerr, deterr, drverr, drlerr, drdiff);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

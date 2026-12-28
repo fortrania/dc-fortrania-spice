@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double VSEP(double* v1, double* v2)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _VSEP_guarded(v1, v2);
+            return _VSEP_scoped(v1, v2);
         }
         return _VSEP_core(v1, v2);
     }
@@ -363,17 +363,17 @@ public unsafe partial class SpiceLib
         return vsep;
     }
 
-    private double _VSEP_guarded(double* v1, double* v2)
+    private double _VSEP_scoped(double* v1, double* v2)
     {
-        // VSEP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // VSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _VSEP_core(v1, v2);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

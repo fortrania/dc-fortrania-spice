@@ -32,9 +32,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPARDC(int* logfil, int* loglun)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPARDC_guarded(logfil, loglun);
+            _SPARDC_scoped(logfil, loglun);
             return;
         }
         _SPARDC_core(logfil, loglun);
@@ -438,17 +438,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SPARDC_guarded(int* logfil, int* loglun)
+    private void _SPARDC_scoped(int* logfil, int* loglun)
     {
-        // SPARDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPARDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPARDC_core(logfil, loglun);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

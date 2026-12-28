@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKOI(byte* name, int name_len, int* array, byte* order, int order_len, int* size, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CHCKOI_guarded(name, name_len, array, order, order_len, size, ok);
+            _CHCKOI_scoped(name, name_len, array, order, order_len, size, ok);
             return;
         }
         _CHCKOI_core(name, name_len, array, order, order_len, size, ok);
@@ -332,17 +332,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKOI_guarded(byte* name, int name_len, int* array, byte* order, int order_len, int* size, int* ok)
+    private void _CHCKOI_scoped(byte* name, int name_len, int* array, byte* order, int order_len, int* size, int* ok)
     {
-        // CHCKOI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CHCKOI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CHCKOI_core(name, name_len, array, order, order_len, size, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

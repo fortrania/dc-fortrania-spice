@@ -48,9 +48,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSPDSC(double* dskdsc, int* n, int* items, int* nsig)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSPDSC_guarded(dskdsc, n, items, nsig);
+            _DSPDSC_scoped(dskdsc, n, items, nsig);
             return;
         }
         _DSPDSC_core(dskdsc, n, items, nsig);
@@ -662,17 +662,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _DSPDSC_guarded(double* dskdsc, int* n, int* items, int* nsig)
+    private void _DSPDSC_scoped(double* dskdsc, int* n, int* items, int* nsig)
     {
-        // DSPDSC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSPDSC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSPDSC_core(dskdsc, n, items, nsig);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

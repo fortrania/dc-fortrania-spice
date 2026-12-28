@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DPGRDR(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DPGRDR_guarded(body, body_len, x, y, z, re, f, jacobi);
+            _DPGRDR_scoped(body, body_len, x, y, z, re, f, jacobi);
             return;
         }
         _DPGRDR_core(body, body_len, x, y, z, re, f, jacobi);
@@ -815,17 +815,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DPGRDR_guarded(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
+    private void _DPGRDR_scoped(byte* body, int body_len, double* x, double* y, double* z, double* re, double* f, double* jacobi)
     {
-        // DPGRDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DPGRDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DPGRDR_core(body, body_len, x, y, z, re, f, jacobi);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

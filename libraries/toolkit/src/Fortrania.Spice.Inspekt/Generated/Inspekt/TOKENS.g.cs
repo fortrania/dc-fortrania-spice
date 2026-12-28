@@ -42,9 +42,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TOKENS(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _TOKENS_guarded(action, action_len, source, source_len, n, token, token_len, length);
+            _TOKENS_scoped(action, action_len, source, source_len, n, token, token_len, length);
             return;
         }
         _TOKENS_core(action, action_len, source, source_len, n, token, token_len, length);
@@ -367,17 +367,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _TOKENS_guarded(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
+    private void _TOKENS_scoped(byte* action, int action_len, byte* source, int source_len, int* n, byte* token, int token_len, int* length)
     {
-        // TOKENS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // TOKENS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _TOKENS_core(action, action_len, source, source_len, n, token, token_len, length);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

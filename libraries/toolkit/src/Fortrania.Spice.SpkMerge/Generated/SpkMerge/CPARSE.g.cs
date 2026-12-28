@@ -757,9 +757,9 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EVALCP(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EVALCP_guarded(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
+            _EVALCP_scoped(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
             return;
         }
         _EVALCP_core(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
@@ -1437,17 +1437,17 @@ public unsafe partial class SpkMergeMain
         return;
     }
 
-    private void _EVALCP_guarded(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
+    private void _EVALCP_scoped(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
-        // EVALCP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EVALCP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EVALCP_core(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARSQS(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PARSQS_guarded(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
+            _PARSQS_scoped(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
             return;
         }
         _PARSQS_core(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
@@ -485,17 +485,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PARSQS_guarded(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
+    private void _PARSQS_scoped(byte* @string, int string_len, byte* qchar, int qchar_len, byte* value, int value_len, int* length, int* error, byte* errmsg, int errmsg_len, int* ptr)
     {
-        // PARSQS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PARSQS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PARSQS_core(@string, string_len, qchar, qchar_len, value, value_len, length, error, errmsg, errmsg_len, ptr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

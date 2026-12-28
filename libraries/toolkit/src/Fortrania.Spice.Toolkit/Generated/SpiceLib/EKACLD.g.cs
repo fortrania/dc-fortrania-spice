@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKACLD(int* handle, int* segno, byte* column, int column_len, double* dvals, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EKACLD_guarded(handle, segno, column, column_len, dvals, entszs, nlflgs, rcptrs, wkindx);
+            _EKACLD_scoped(handle, segno, column, column_len, dvals, entszs, nlflgs, rcptrs, wkindx);
             return;
         }
         _EKACLD_core(handle, segno, column, column_len, dvals, entszs, nlflgs, rcptrs, wkindx);
@@ -611,17 +611,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKACLD_guarded(int* handle, int* segno, byte* column, int column_len, double* dvals, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
+    private void _EKACLD_scoped(int* handle, int* segno, byte* column, int column_len, double* dvals, int* entszs, int* nlflgs, int* rcptrs, int* wkindx)
     {
-        // EKACLD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EKACLD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EKACLD_core(handle, segno, column, column_len, dvals, entszs, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CNFIRM_1(byte* prmpt, int prmpt_len, int* torf)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CNFIRM_1_guarded(prmpt, prmpt_len, torf);
+            _CNFIRM_1_scoped(prmpt, prmpt_len, torf);
             return;
         }
         _CNFIRM_1_core(prmpt, prmpt_len, torf);
@@ -247,17 +247,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _CNFIRM_1_guarded(byte* prmpt, int prmpt_len, int* torf)
+    private void _CNFIRM_1_scoped(byte* prmpt, int prmpt_len, int* torf)
     {
-        // CNFIRM_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CNFIRM_1 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CNFIRM_1_core(prmpt, prmpt_len, torf);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

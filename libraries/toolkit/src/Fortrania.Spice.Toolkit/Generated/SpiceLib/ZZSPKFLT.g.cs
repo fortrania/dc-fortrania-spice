@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPKFLT(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSPKFLT_guarded(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
+            _ZZSPKFLT_scoped(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
             return;
         }
         _ZZSPKFLT_core(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
@@ -563,8 +563,9 @@ public unsafe partial class SpiceLib
         // observer to get the relative state. Use this to compute the
         // one-way light time.
         //
-        trgsub(trgsub_target, et, @ref, ref_len, &trgctr, sttctr);
+        trgsub(_context.SuspendCallScope(trgsub_target), et, @ref, ref_len, &trgctr, sttctr);
         et_value = *et;
+        _context.ResumeCallScope();
         SPKSSB(&trgctr, et, @ref, ref_len, ctrssb);
         et_value = *et;
 
@@ -657,7 +658,8 @@ public unsafe partial class SpiceLib
             //
             epoch = TOUCHD(Arg(&_d1, et_value + (ltsign * lt_value)));
 
-            trgsub(trgsub_target, &epoch, @ref, ref_len, &trgctr, sttctr);
+            trgsub(_context.SuspendCallScope(trgsub_target), &epoch, @ref, ref_len, &trgctr, sttctr);
+            _context.ResumeCallScope();
             SPKSSB(&trgctr, &epoch, @ref, ref_len, ctrssb);
 
             if (FAILED())
@@ -803,17 +805,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPKFLT_guarded(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
+    private void _ZZSPKFLT_scoped(delegate*<object, double*, byte*, int, int*, double*, void> trgsub, object trgsub_target, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, double* stobs, double* starg, double* lt, double* dlt)
     {
-        // ZZSPKFLT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSPKFLT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSPKFLT_core(trgsub, trgsub_target, et, @ref, ref_len, abcorr, abcorr_len, stobs, starg, lt, dlt);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

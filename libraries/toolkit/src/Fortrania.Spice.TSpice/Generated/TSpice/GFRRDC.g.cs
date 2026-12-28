@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFRRDC(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _GFRRDC_guarded(udfunc, udfunc_target, et, decres);
+            _GFRRDC_scoped(udfunc, udfunc_target, et, decres);
             return;
         }
         _GFRRDC_core(udfunc, udfunc_target, et, decres);
@@ -203,17 +203,17 @@ public unsafe partial class TSpiceMain
         *decres = drvel < 0.0 ? 1 : 0;
     }
 
-    private void _GFRRDC_guarded(void* udfunc, object udfunc_target, double* et, int* decres)
+    private void _GFRRDC_scoped(void* udfunc, object udfunc_target, double* et, int* decres)
     {
-        // GFRRDC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // GFRRDC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _GFRRDC_core(udfunc, udfunc_target, et, decres);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

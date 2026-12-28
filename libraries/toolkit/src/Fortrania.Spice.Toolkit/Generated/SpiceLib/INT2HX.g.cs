@@ -59,9 +59,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INT2HX(int* number, byte* @string, int string_len, int* length)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _INT2HX_guarded(number, @string, string_len, length);
+            _INT2HX_scoped(number, @string, string_len, length);
             return;
         }
         _INT2HX_core(number, @string, string_len, length);
@@ -419,17 +419,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INT2HX_guarded(int* number, byte* @string, int string_len, int* length)
+    private void _INT2HX_scoped(int* number, byte* @string, int string_len, int* length)
     {
-        // INT2HX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // INT2HX called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _INT2HX_core(number, @string, string_len, length);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

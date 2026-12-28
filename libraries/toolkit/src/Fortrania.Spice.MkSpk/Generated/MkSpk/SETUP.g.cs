@@ -431,9 +431,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SETUPC(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SETUPC_guarded(flag, flag_len, chval, chval_len, found);
+            _SETUPC_scoped(flag, flag_len, chval, chval_len, found);
             return;
         }
         _SETUPC_core(flag, flag_len, chval, chval_len, found);
@@ -958,17 +958,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _SETUPC_guarded(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
+    private void _SETUPC_scoped(byte* flag, int flag_len, byte* chval, int chval_len, int* found)
     {
-        // SETUPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SETUPC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPC_core(flag, flag_len, chval, chval_len, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -976,9 +976,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SETUPI(byte* flag, int flag_len, int* intval, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SETUPI_guarded(flag, flag_len, intval, found);
+            _SETUPI_scoped(flag, flag_len, intval, found);
             return;
         }
         _SETUPI_core(flag, flag_len, intval, found);
@@ -1449,17 +1449,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _SETUPI_guarded(byte* flag, int flag_len, int* intval, int* found)
+    private void _SETUPI_scoped(byte* flag, int flag_len, int* intval, int* found)
     {
-        // SETUPI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SETUPI called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPI_core(flag, flag_len, intval, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1467,9 +1467,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SETUPD(byte* flag, int flag_len, double* dpval, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SETUPD_guarded(flag, flag_len, dpval, found);
+            _SETUPD_scoped(flag, flag_len, dpval, found);
             return;
         }
         _SETUPD_core(flag, flag_len, dpval, found);
@@ -1923,17 +1923,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _SETUPD_guarded(byte* flag, int flag_len, double* dpval, int* found)
+    private void _SETUPD_scoped(byte* flag, int flag_len, double* dpval, int* found)
     {
-        // SETUPD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SETUPD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPD_core(flag, flag_len, dpval, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 
@@ -1941,9 +1941,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SETUPA(byte* flag, int flag_len, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SETUPA_guarded(flag, flag_len, found);
+            _SETUPA_scoped(flag, flag_len, found);
             return;
         }
         _SETUPA_core(flag, flag_len, found);
@@ -2184,17 +2184,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _SETUPA_guarded(byte* flag, int flag_len, int* found)
+    private void _SETUPA_scoped(byte* flag, int flag_len, int* found)
     {
-        // SETUPA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SETUPA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SETUPA_core(flag, flag_len, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

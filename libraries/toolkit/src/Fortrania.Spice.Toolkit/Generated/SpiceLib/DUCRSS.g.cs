@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DUCRSS(double* s1, double* s2, double* sout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DUCRSS_guarded(s1, s2, sout);
+            _DUCRSS_scoped(s1, s2, sout);
             return;
         }
         _DUCRSS_core(s1, s2, sout);
@@ -426,17 +426,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DUCRSS_guarded(double* s1, double* s2, double* sout)
+    private void _DUCRSS_scoped(double* s1, double* s2, double* sout)
     {
-        // DUCRSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DUCRSS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DUCRSS_core(s1, s2, sout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

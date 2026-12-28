@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKRB2(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _DSKRB2_guarded(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
+            _DSKRB2_scoped(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
             return;
         }
         _DSKRB2_core(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
@@ -755,17 +755,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKRB2_guarded(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
+    private void _DSKRB2_scoped(int* nv, double* vrtces, int* np, int* plates, int* corsys, double* corpar, double* mncor3, double* mxcor3)
     {
-        // DSKRB2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // DSKRB2 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _DSKRB2_core(nv, vrtces, np, plates, corsys, corpar, mncor3, mxcor3);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

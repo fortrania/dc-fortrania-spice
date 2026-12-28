@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNBID(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDYNBID_guarded(frname, frname_len, frcode, item, item_len, idcode);
+            _ZZDYNBID_scoped(frname, frname_len, frcode, item, item_len, idcode);
             return;
         }
         _ZZDYNBID_core(frname, frname_len, frcode, item, item_len, idcode);
@@ -564,17 +564,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNBID_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
+    private void _ZZDYNBID_scoped(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
     {
-        // ZZDYNBID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDYNBID called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNBID_core(frname, frname_len, frcode, item, item_len, idcode);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

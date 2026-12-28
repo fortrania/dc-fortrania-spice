@@ -50,15 +50,7 @@ public unsafe partial class Support
     private static void _NSPLG_passes_NSPWLN(object target, byte* a1, int a1_len)
     {
         Support owner = Unsafe.As<Support>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.NSPWLN(a1, a1_len);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.NSPWLN(a1, a1_len);
     }
 
     // $ Disclaimer

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRDEV(byte* op, int op_len, byte* device, int device_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ERRDEV_guarded(op, op_len, device, device_len);
+            _ERRDEV_scoped(op, op_len, device, device_len);
             return;
         }
         _ERRDEV_core(op, op_len, device, device_len);
@@ -493,17 +493,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ERRDEV_guarded(byte* op, int op_len, byte* device, int device_len)
+    private void _ERRDEV_scoped(byte* op, int op_len, byte* device, int device_len)
     {
-        // ERRDEV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ERRDEV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ERRDEV_core(op, op_len, device, device_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

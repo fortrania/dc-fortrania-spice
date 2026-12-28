@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VROTV(double* v, double* axis, double* theta, double* r)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _VROTV_guarded(v, axis, theta, r);
+            _VROTV_scoped(v, axis, theta, r);
             return;
         }
         _VROTV_core(v, axis, theta, r);
@@ -286,17 +286,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _VROTV_guarded(double* v, double* axis, double* theta, double* r)
+    private void _VROTV_scoped(double* v, double* axis, double* theta, double* r)
     {
-        // VROTV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // VROTV called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _VROTV_core(v, axis, theta, r);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

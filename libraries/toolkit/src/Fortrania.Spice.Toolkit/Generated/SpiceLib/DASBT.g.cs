@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASBT(byte* binfil, int binfil_len, int* xfrlun)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DASBT_guarded(binfil, binfil_len, xfrlun);
+            _DASBT_scoped(binfil, binfil_len, xfrlun);
             return;
         }
         _DASBT_core(binfil, binfil_len, xfrlun);
@@ -1278,17 +1278,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASBT_guarded(byte* binfil, int binfil_len, int* xfrlun)
+    private void _DASBT_scoped(byte* binfil, int binfil_len, int* xfrlun)
     {
-        // DASBT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // DASBT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

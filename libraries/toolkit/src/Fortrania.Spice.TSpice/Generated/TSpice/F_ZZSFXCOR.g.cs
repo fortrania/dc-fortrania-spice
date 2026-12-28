@@ -65,52 +65,28 @@ public unsafe partial class TSpiceMain
     private static void _F_ZZSFXCOR_passes_ZZRAYNP(object target, double* a1, double* a2, double* a3, double* a4, double* a5)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZRAYNP(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZRAYNP(a1, a2, a3, a4, a5);
     }
 
     private static void _F_ZZSFXCOR_passes_ZZMAXRAD(object target, double* a1)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZMAXRAD(a1);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZMAXRAD(a1);
     }
 
     private static void _F_ZZSFXCOR_passes_ZZRAYSFX(object target, double* a1, double* a2, double* a3, double* a4, int* a5)
     {
         global::Fortrania.Spice.Toolkit.SpiceLib owner = Unsafe.As<global::Fortrania.Spice.Toolkit.SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            owner.ZZRAYSFX(a1, a2, a3, a4, a5);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        owner.ZZRAYSFX(a1, a2, a3, a4, a5);
     }
 
     // $Procedure      F_ZZSFXCOR ( ZZSFXCOR family tests )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZSFXCOR(int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _F_ZZSFXCOR_guarded(ok);
+            _F_ZZSFXCOR_scoped(ok);
             return;
         }
         _F_ZZSFXCOR_core(ok);
@@ -1388,17 +1364,17 @@ public unsafe partial class TSpiceMain
         _TestUtil.T_SUCCESS(ok);
     }
 
-    private void _F_ZZSFXCOR_guarded(int* ok)
+    private void _F_ZZSFXCOR_scoped(int* ok)
     {
-        // F_ZZSFXCOR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // F_ZZSFXCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_ZZSFXCOR_core(ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

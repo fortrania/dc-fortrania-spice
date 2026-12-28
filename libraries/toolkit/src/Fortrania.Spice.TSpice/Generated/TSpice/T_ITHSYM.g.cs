@@ -42,9 +42,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ITHSYM(int* n, int* nmax, byte* name, int name_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_ITHSYM_guarded(n, nmax, name, name_len);
+            _T_ITHSYM_scoped(n, nmax, name, name_len);
             return;
         }
         _T_ITHSYM_core(n, nmax, name, name_len);
@@ -122,17 +122,17 @@ public unsafe partial class TSpiceMain
         }
     }
 
-    private void _T_ITHSYM_guarded(int* n, int* nmax, byte* name, int name_len)
+    private void _T_ITHSYM_scoped(int* n, int* nmax, byte* name, int name_len)
     {
-        // T_ITHSYM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ITHSYM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ITHSYM_core(n, nmax, name, name_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

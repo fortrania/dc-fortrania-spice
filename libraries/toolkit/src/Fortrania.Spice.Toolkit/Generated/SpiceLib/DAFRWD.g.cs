@@ -1517,15 +1517,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFWDR(int* handle, int* recno, double* drec)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DAFWDR_guarded(handle, recno, drec);
+            _DAFWDR_scoped(handle, recno, drec);
             return;
         }
         _DAFWDR_core(handle, recno, drec);
     }
 
-    // What DAFWDR does, reached with its guards up.
+    // What DAFWDR does, reached in its call scope.
     private void _DAFWDR_core(int* handle, int* recno, double* drec)
     {
         byte* _text = _textBlock;
@@ -1804,17 +1804,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFWDR_guarded(int* handle, int* recno, double* drec)
+    private void _DAFWDR_scoped(int* handle, int* recno, double* drec)
     {
-        // DAFWDR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DAFWDR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DAFWDR_core(handle, recno, drec);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

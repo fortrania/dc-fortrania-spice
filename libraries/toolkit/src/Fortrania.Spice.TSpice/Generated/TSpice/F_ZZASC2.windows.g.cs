@@ -26,9 +26,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _F_ZZASC2_windows(int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _F_ZZASC2_windows_guarded(ok);
+            _F_ZZASC2_windows_scoped(ok);
             return;
         }
         _F_ZZASC2_windows_core(ok);
@@ -541,17 +541,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZASC2_windows_guarded(int* ok)
+    private void _F_ZZASC2_windows_scoped(int* ok)
     {
-        // _F_ZZASC2_windows called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // _F_ZZASC2_windows called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _F_ZZASC2_windows_core(ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void READLN(int* unit, byte* line, int line_len, int* eof)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _READLN_guarded(unit, line, line_len, eof);
+            _READLN_scoped(unit, line, line_len, eof);
             return;
         }
         _READLN_core(unit, line, line_len, eof);
     }
 
-    // What READLN does, reached with its guards up.
+    // What READLN does, reached in its call scope.
     private void _READLN_core(int* unit, byte* line, int line_len, int* eof)
     {
         // $ Abstract
@@ -231,17 +231,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _READLN_guarded(int* unit, byte* line, int line_len, int* eof)
+    private void _READLN_scoped(int* unit, byte* line, int line_len, int* eof)
     {
-        // READLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // READLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _READLN_core(unit, line, line_len, eof);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -56,9 +56,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPINT(byte* versn, int versn_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _NSPINT_guarded(versn, versn_len);
+            _NSPINT_scoped(versn, versn_len);
             return;
         }
         _NSPINT_core(versn, versn_len);
@@ -205,17 +205,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPINT_guarded(byte* versn, int versn_len)
+    private void _NSPINT_scoped(byte* versn, int versn_len)
     {
-        // NSPINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // NSPINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _NSPINT_core(versn, versn_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

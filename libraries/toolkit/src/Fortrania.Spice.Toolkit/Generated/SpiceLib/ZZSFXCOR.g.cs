@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSFXCOR(delegate*<object, double*, double*, double*, double*, double*, void> udnear, object udnear_target, delegate*<object, double*, void> udmaxr, object udmaxr_target, delegate*<object, double*, double*, double*, double*, int*, void> udrayx, object udrayx_target, int* trgcde, double* et, byte* abcorr, int abcorr_len, int* uselt, int* usecn, int* usestl, int* xmit, byte* fixref, int fixref_len, int* obscde, int* dfrcde, int* dclass, int* dcentr, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZSFXCOR_guarded(udnear, udnear_target, udmaxr, udmaxr_target, udrayx, udrayx_target, trgcde, et, abcorr, abcorr_len, uselt, usecn, usestl, xmit, fixref, fixref_len, obscde, dfrcde, dclass, dcentr, dvec, spoint, trgepc, srfvec, found);
+            _ZZSFXCOR_scoped(udnear, udnear_target, udmaxr, udmaxr_target, udrayx, udrayx_target, trgcde, et, abcorr, abcorr_len, uselt, usecn, usestl, xmit, fixref, fixref_len, obscde, dfrcde, dclass, dcentr, dvec, spoint, trgepc, srfvec, found);
             return;
         }
         _ZZSFXCOR_core(udnear, udnear_target, udmaxr, udmaxr_target, udrayx, udrayx_target, trgcde, et, abcorr, abcorr_len, uselt, usecn, usestl, xmit, fixref, fixref_len, obscde, dfrcde, dclass, dcentr, dvec, spoint, trgepc, srfvec, found);
@@ -1056,7 +1056,8 @@ public unsafe partial class SpiceLib
         // target radius), we're done. Let REJECT be the angular
         // separation limit.
         //
-        udmaxr(udmaxr_target, &maxrad);
+        udmaxr(_context.SuspendCallScope(udmaxr_target), &maxrad);
+        _context.ResumeCallScope();
 
         range = VNORM(obspos);
 
@@ -1105,9 +1106,10 @@ public unsafe partial class SpiceLib
         //
         *trgepc = trgepc_value;
         *found = found_value;
-        udrayx(udrayx_target, obspos, trgdir, trgepc, spoint, found);
+        udrayx(_context.SuspendCallScope(udrayx_target), obspos, trgdir, trgepc, spoint, found);
         trgepc_value = *trgepc;
         found_value = *found;
+        _context.ResumeCallScope();
 
         if (FAILED())
         {
@@ -1164,8 +1166,9 @@ public unsafe partial class SpiceLib
 
             while ((i <= nitr) && (!(found_value != 0)))
             {
-                udnear(udnear_target, obspos, trgdir, et, pnear, &rayalt);
+                udnear(_context.SuspendCallScope(udnear_target), obspos, trgdir, et, pnear, &rayalt);
                 et_value = *et;
+                _context.ResumeCallScope();
 
                 if (FAILED())
                 {
@@ -1235,9 +1238,10 @@ public unsafe partial class SpiceLib
                 //
                 *trgepc = trgepc_value;
                 *found = found_value;
-                udrayx(udrayx_target, obspos, trgdir, trgepc, spoint, found);
+                udrayx(_context.SuspendCallScope(udrayx_target), obspos, trgdir, trgepc, spoint, found);
                 trgepc_value = *trgepc;
                 found_value = *found;
+                _context.ResumeCallScope();
 
                 if (FAILED())
                 {
@@ -1352,9 +1356,10 @@ public unsafe partial class SpiceLib
             //
             *trgepc = trgepc_value;
             *found = found_value;
-            udrayx(udrayx_target, obspos, trgdir, trgepc, spoint, found);
+            udrayx(_context.SuspendCallScope(udrayx_target), obspos, trgdir, trgepc, spoint, found);
             trgepc_value = *trgepc;
             found_value = *found;
+            _context.ResumeCallScope();
 
             if (FAILED())
             {
@@ -1384,8 +1389,9 @@ public unsafe partial class SpiceLib
                     // SPOINT is the nearest point to the ellipsoid on the
                     // line containing the ray.
                     //
-                    udnear(udnear_target, obspos, trgdir, et, pnear, &rayalt);
+                    udnear(_context.SuspendCallScope(udnear_target), obspos, trgdir, et, pnear, &rayalt);
                     et_value = *et;
+                    _context.ResumeCallScope();
 
                     _NPLNPT_core(obspos, trgdir, pnear, spoint, &rayalt);
                 }
@@ -1461,17 +1467,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSFXCOR_guarded(delegate*<object, double*, double*, double*, double*, double*, void> udnear, object udnear_target, delegate*<object, double*, void> udmaxr, object udmaxr_target, delegate*<object, double*, double*, double*, double*, int*, void> udrayx, object udrayx_target, int* trgcde, double* et, byte* abcorr, int abcorr_len, int* uselt, int* usecn, int* usestl, int* xmit, byte* fixref, int fixref_len, int* obscde, int* dfrcde, int* dclass, int* dcentr, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
+    private void _ZZSFXCOR_scoped(delegate*<object, double*, double*, double*, double*, double*, void> udnear, object udnear_target, delegate*<object, double*, void> udmaxr, object udmaxr_target, delegate*<object, double*, double*, double*, double*, int*, void> udrayx, object udrayx_target, int* trgcde, double* et, byte* abcorr, int abcorr_len, int* uselt, int* usecn, int* usestl, int* xmit, byte* fixref, int fixref_len, int* obscde, int* dfrcde, int* dclass, int* dcentr, double* dvec, double* spoint, double* trgepc, double* srfvec, int* found)
     {
-        // ZZSFXCOR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZSFXCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZSFXCOR_core(udnear, udnear_target, udmaxr, udmaxr_target, udrayx, udrayx_target, trgcde, et, abcorr, abcorr_len, uselt, usecn, usestl, xmit, fixref, fixref_len, obscde, dfrcde, dclass, dcentr, dvec, spoint, trgepc, srfvec, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

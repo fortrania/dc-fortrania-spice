@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BESTWD(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _BESTWD_guarded(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
+            _BESTWD_scoped(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
             return;
         }
         _BESTWD_core(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
@@ -770,17 +770,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _BESTWD_guarded(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
+    private void _BESTWD_scoped(byte* word, int word_len, byte* known, int known_len, int* cutoff, int* best, int* scores, byte* mssg, int mssg_len)
     {
-        // BESTWD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BESTWD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BESTWD_core(word, word_len, known, known_len, cutoff, best, scores, mssg, mssg_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

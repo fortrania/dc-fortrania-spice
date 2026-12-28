@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNOAD(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDYNOAD_guarded(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
+            _ZZDYNOAD_scoped(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
             return;
         }
         _ZZDYNOAD_core(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
@@ -470,17 +470,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNOAD_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
+    private void _ZZDYNOAD_scoped(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, double* values, int* found)
     {
-        // ZZDYNOAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDYNOAD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDYNOAD_core(frname, frname_len, frcode, item, item_len, maxn, n, values, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

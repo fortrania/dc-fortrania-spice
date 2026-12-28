@@ -574,7 +574,7 @@ public unsafe partial class Support
         for (k = 1; k <= _last6; k += 1)
         {
             x = radius * rtab[k + n_value * 25 - 26] + midpt;
-            work[k - 1] = func(func_target, &x);
+            work[k - 1] = _context.ResumeCallScope(func(_context.SuspendCallScope(func_target), &x));
         }
 
         //

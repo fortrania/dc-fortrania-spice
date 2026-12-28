@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ZZSTLABN(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_ZZSTLABN_guarded(xmit, accobs, vobs, starg, scorr, dscorr);
+            _T_ZZSTLABN_scoped(xmit, accobs, vobs, starg, scorr, dscorr);
             return;
         }
         _T_ZZSTLABN_core(xmit, accobs, vobs, starg, scorr, dscorr);
@@ -636,17 +636,17 @@ public unsafe partial class TestUtil
         //
     }
 
-    private void _T_ZZSTLABN_guarded(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
+    private void _T_ZZSTLABN_scoped(int* xmit, double* accobs, double* vobs, double* starg, double* scorr, double* dscorr)
     {
-        // T_ZZSTLABN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ZZSTLABN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_ZZSTLABN_core(xmit, accobs, vobs, starg, scorr, dscorr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

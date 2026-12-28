@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKEUL(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PCKEUL_guarded(body, et, found, @ref, ref_len, eulang);
+            _PCKEUL_scoped(body, et, found, @ref, ref_len, eulang);
             return;
         }
         _PCKEUL_core(body, et, found, @ref, ref_len, eulang);
@@ -304,17 +304,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKEUL_guarded(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
+    private void _PCKEUL_scoped(int* body, double* et, int* found, byte* @ref, int ref_len, double* eulang)
     {
-        // PCKEUL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PCKEUL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PCKEUL_core(body, et, found, @ref, ref_len, eulang);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

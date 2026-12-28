@@ -34,9 +34,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISPXEL(double* ellips, double* plane, int* n, double* xpts, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ISPXEL_guarded(ellips, plane, n, xpts, ok);
+            return _T_ISPXEL_scoped(ellips, plane, n, xpts, ok);
         }
         return _T_ISPXEL_core(ellips, plane, n, xpts, ok);
     }
@@ -222,17 +222,17 @@ public unsafe partial class TSpiceMain
         return t_ispxel != 0;
     }
 
-    private bool _T_ISPXEL_guarded(double* ellips, double* plane, int* n, double* xpts, int* ok)
+    private bool _T_ISPXEL_scoped(double* ellips, double* plane, int* n, double* xpts, int* ok)
     {
-        // T_ISPXEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ISPXEL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISPXEL_core(ellips, plane, n, xpts, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

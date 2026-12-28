@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTCK3(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _TSTCK3_guarded(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
+            _TSTCK3_scoped(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
             return;
         }
         _TSTCK3_core(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
@@ -648,17 +648,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TSTCK3_guarded(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
+    private void _TSTCK3_scoped(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
     {
-        // TSTCK3 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // TSTCK3 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _TSTCK3_core(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

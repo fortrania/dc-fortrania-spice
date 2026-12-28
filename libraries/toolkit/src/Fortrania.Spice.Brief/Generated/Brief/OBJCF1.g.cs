@@ -86,7 +86,7 @@ public unsafe partial class BriefMain
         ptr = obj[0] + *comp;
         val = objlis[ptr + 5];
 
-        objlis[ptr + 5] = f(f_target, &val);
+        objlis[ptr + 5] = _context.ResumeCallScope(f(_context.SuspendCallScope(f_target), &val));
 
         return;
     }

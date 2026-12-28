@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKENCD(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKENCD_guarded(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
+            _ZZEKENCD_scoped(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
             return;
         }
         _ZZEKENCD_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
@@ -295,17 +295,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKENCD_guarded(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
+    private void _ZZEKENCD_scoped(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        // ZZEKENCD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKENCD called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKENCD_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

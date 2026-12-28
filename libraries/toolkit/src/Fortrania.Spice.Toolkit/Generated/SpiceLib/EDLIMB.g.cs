@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EDLIMB(double* a, double* b, double* c, double* viewpt, double* limb)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _EDLIMB_guarded(a, b, c, viewpt, limb);
+            _EDLIMB_scoped(a, b, c, viewpt, limb);
             return;
         }
         _EDLIMB_core(a, b, c, viewpt, limb);
@@ -662,17 +662,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EDLIMB_guarded(double* a, double* b, double* c, double* viewpt, double* limb)
+    private void _EDLIMB_scoped(double* a, double* b, double* c, double* viewpt, double* limb)
     {
-        // EDLIMB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // EDLIMB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _EDLIMB_core(a, b, c, viewpt, limb);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

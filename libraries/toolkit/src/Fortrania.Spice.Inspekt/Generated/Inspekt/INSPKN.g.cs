@@ -82,15 +82,15 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INSPKN(byte* commnd, int commnd_len, byte* error, int error_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _INSPKN_guarded(commnd, commnd_len, error, error_len);
+            _INSPKN_scoped(commnd, commnd_len, error, error_len);
             return;
         }
         _INSPKN_core(commnd, commnd_len, error, error_len);
     }
 
-    // What INSPKN does, reached with its guards up.
+    // What INSPKN does, reached in its call scope.
     private void _INSPKN_core(byte* commnd, int commnd_len, byte* error, int error_len)
     {
         // Nov 21, 1995 (WLT)
@@ -273,17 +273,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _INSPKN_guarded(byte* commnd, int commnd_len, byte* error, int error_len)
+    private void _INSPKN_scoped(byte* commnd, int commnd_len, byte* error, int error_len)
     {
-        // INSPKN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // INSPKN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _INSPKN_core(commnd, commnd_len, error, error_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

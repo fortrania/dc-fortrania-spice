@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKPCOL(byte* qcol, int qcol_len, int* eqryi, byte* eqryc, int eqryc_len, byte* table, int table_len, byte* alias, int alias_len, int* tabidx, byte* column, int column_len, int* colidx, int* error, byte* errmsg, int errmsg_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKPCOL_guarded(qcol, qcol_len, eqryi, eqryc, eqryc_len, table, table_len, alias, alias_len, tabidx, column, column_len, colidx, error, errmsg, errmsg_len);
+            _ZZEKPCOL_scoped(qcol, qcol_len, eqryi, eqryc, eqryc_len, table, table_len, alias, alias_len, tabidx, column, column_len, colidx, error, errmsg, errmsg_len);
             return;
         }
         _ZZEKPCOL_core(qcol, qcol_len, eqryi, eqryc, eqryc_len, table, table_len, alias, alias_len, tabidx, column, column_len, colidx, error, errmsg, errmsg_len);
@@ -558,17 +558,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKPCOL_guarded(byte* qcol, int qcol_len, int* eqryi, byte* eqryc, int eqryc_len, byte* table, int table_len, byte* alias, int alias_len, int* tabidx, byte* column, int column_len, int* colidx, int* error, byte* errmsg, int errmsg_len)
+    private void _ZZEKPCOL_scoped(byte* qcol, int qcol_len, int* eqryi, byte* eqryc, int eqryc_len, byte* table, int table_len, byte* alias, int alias_len, int* tabidx, byte* column, int column_len, int* colidx, int* error, byte* errmsg, int errmsg_len)
     {
-        // ZZEKPCOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKPCOL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKPCOL_core(qcol, qcol_len, eqryi, eqryc, eqryc_len, table, table_len, alias, alias_len, tabidx, column, column_len, colidx, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

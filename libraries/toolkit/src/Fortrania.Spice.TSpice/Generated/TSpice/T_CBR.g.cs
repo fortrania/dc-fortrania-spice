@@ -2428,9 +2428,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CSN(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _T_CSN_guarded(handle, descr, segid, segid_len, found);
+            _T_CSN_scoped(handle, descr, segid, segid_len, found);
             return;
         }
         _T_CSN_core(handle, descr, segid, segid_len, found);
@@ -4537,17 +4537,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CSN_guarded(int* handle, double* descr, byte* segid, int segid_len, int* found)
+    private void _T_CSN_scoped(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
-        // T_CSN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_CSN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _T_CSN_core(handle, descr, segid, segid_len, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

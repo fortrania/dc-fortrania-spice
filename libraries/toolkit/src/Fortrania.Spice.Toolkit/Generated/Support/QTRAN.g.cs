@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QTRAN(byte* input, int input_len, byte* output, int output_len, int* tran)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _QTRAN_guarded(input, input_len, output, output_len, tran);
+            _QTRAN_scoped(input, input_len, output, output_len, tran);
             return;
         }
         _QTRAN_core(input, input_len, output, output_len, tran);
@@ -232,17 +232,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _QTRAN_guarded(byte* input, int input_len, byte* output, int output_len, int* tran)
+    private void _QTRAN_scoped(byte* input, int input_len, byte* output, int output_len, int* tran)
     {
-        // QTRAN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // QTRAN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _QTRAN_core(input, input_len, output, output_len, tran);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

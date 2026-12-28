@@ -637,9 +637,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZBODLST(byte* device, int device_len, byte* reqst, int reqst_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZBODLST_guarded(device, device_len, reqst, reqst_len);
+            _ZZBODLST_scoped(device, device_len, reqst, reqst_len);
             return;
         }
         _ZZBODLST_core(device, device_len, reqst, reqst_len);
@@ -917,17 +917,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZBODLST_guarded(byte* device, int device_len, byte* reqst, int reqst_len)
+    private void _ZZBODLST_scoped(byte* device, int device_len, byte* reqst, int reqst_len)
     {
-        // ZZBODLST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZBODLST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZBODLST_core(device, device_len, reqst, reqst_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

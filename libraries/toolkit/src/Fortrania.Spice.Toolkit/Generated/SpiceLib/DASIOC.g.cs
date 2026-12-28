@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASIOC(byte* action, int action_len, int* unit, int* recno, byte* record, int record_len)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _DASIOC_guarded(action, action_len, unit, recno, record, record_len);
+            _DASIOC_scoped(action, action_len, unit, recno, record, record_len);
             return;
         }
         _DASIOC_core(action, action_len, unit, recno, record, record_len);
     }
 
-    // What DASIOC does, reached with its guards up.
+    // What DASIOC does, reached in its call scope.
     private void _DASIOC_core(byte* action, int action_len, int* unit, int* recno, byte* record, int record_len)
     {
         // $ Abstract
@@ -319,17 +319,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASIOC_guarded(byte* action, int action_len, int* unit, int* recno, byte* record, int record_len)
+    private void _DASIOC_scoped(byte* action, int action_len, int* unit, int* recno, byte* record, int record_len)
     {
-        // DASIOC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // DASIOC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _DASIOC_core(action, action_len, unit, recno, record, record_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

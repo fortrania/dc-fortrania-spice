@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LOCLN(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _LOCLN_guarded(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
+            _LOCLN_scoped(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
             return;
         }
         _LOCLN_core(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
     }
 
-    // What LOCLN does, reached with its guards up.
+    // What LOCLN does, reached in its call scope.
     private void _LOCLN_core(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
     {
         // $ Abstract
@@ -650,17 +650,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LOCLN_guarded(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
+    private void _LOCLN_scoped(int* unit, byte* bmark, int bmark_len, byte* emark, int emark_len, byte* line, int line_len, int* bline, int* eline, int* found)
     {
-        // LOCLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // LOCLN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _LOCLN_core(unit, bmark, bmark_len, emark, emark_len, line, line_len, bline, eline, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

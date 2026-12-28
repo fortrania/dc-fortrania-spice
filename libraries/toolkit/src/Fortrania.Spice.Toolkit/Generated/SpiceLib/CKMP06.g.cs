@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKMP06(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CKMP06_guarded(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
+            _CKMP06_scoped(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
             return;
         }
         _CKMP06_core(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
@@ -749,17 +749,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKMP06_guarded(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
+    private void _CKMP06_scoped(int* handle, double* descr, int* msno, double* rate, int* subtyp, int* winsiz, int* nrec, double* ivlbds, double* lstepc)
     {
-        // CKMP06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CKMP06 called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CKMP06_core(handle, descr, msno, rate, subtyp, winsiz, nrec, ivlbds, lstepc);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

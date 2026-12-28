@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BODS2C(byte* name, int name_len, int* code, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _BODS2C_guarded(name, name_len, code, found);
+            _BODS2C_scoped(name, name_len, code, found);
             return;
         }
         _BODS2C_core(name, name_len, code, found);
@@ -377,17 +377,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _BODS2C_guarded(byte* name, int name_len, int* code, int* found)
+    private void _BODS2C_scoped(byte* name, int name_len, int* code, int* found)
     {
-        // BODS2C called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // BODS2C called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _BODS2C_core(name, name_len, code, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

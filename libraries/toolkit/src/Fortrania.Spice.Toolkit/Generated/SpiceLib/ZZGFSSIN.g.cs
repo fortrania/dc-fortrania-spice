@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFSSIN(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZGFSSIN_guarded(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
+            _ZZGFSSIN_scoped(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
             return;
         }
         _ZZGFSSIN_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
@@ -1090,17 +1090,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFSSIN_guarded(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
+    private void _ZZGFSSIN_scoped(byte* method, int method_len, int* trgid, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, int* obsid, byte* dref, int dref_len, int* dctr, double* dvec, double* radii, double* state, int* found)
     {
-        // ZZGFSSIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZGFSSIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZGFSSIN_core(method, method_len, trgid, et, fixref, fixref_len, abcorr, abcorr_len, obsid, dref, dref_len, dctr, dvec, radii, state, found);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHPPF(int* unit, int* arch, int* bff)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZDDHPPF_guarded(unit, arch, bff);
+            _ZZDDHPPF_scoped(unit, arch, bff);
             return;
         }
         _ZZDDHPPF_core(unit, arch, bff);
@@ -905,17 +905,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHPPF_guarded(int* unit, int* arch, int* bff)
+    private void _ZZDDHPPF_scoped(int* unit, int* arch, int* bff)
     {
-        // ZZDDHPPF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZDDHPPF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZDDHPPF_core(unit, arch, bff);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

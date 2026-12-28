@@ -97,7 +97,7 @@ public unsafe partial class BriefMain
             //
             if (found_value != 0)
             {
-                if (f(f_target, &objlis[ptr + 5], &size))
+                if (_context.ResumeCallScope(f(_context.SuspendCallScope(f_target), &objlis[ptr + 5], &size)))
                 {
                     *found = found_value;
                     return;

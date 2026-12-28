@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CONVTB(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _CONVTB_guarded(txtfil, txtfil_len, binfil, binfil_len);
+            _CONVTB_scoped(txtfil, txtfil_len, binfil, binfil_len);
             return;
         }
         _CONVTB_core(txtfil, txtfil_len, binfil, binfil_len);
@@ -686,17 +686,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _CONVTB_guarded(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
+    private void _CONVTB_scoped(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
     {
-        // CONVTB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // CONVTB called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _CONVTB_core(txtfil, txtfil_len, binfil, binfil_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

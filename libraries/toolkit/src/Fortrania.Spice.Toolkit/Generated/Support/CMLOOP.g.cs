@@ -424,12 +424,13 @@ public unsafe partial class Support
         *l = l_value;
         *rest = rest_value;
         *trap = trap_value;
-        greet(greet_target, versn, versn_len);
+        greet(_context.SuspendCallScope(greet_target), versn, versn_len);
         from_value = *from;
         l_value = *l;
         rest_value = *rest;
         trap_value = *trap;
         hit_value = *hit;
+        _context.ResumeCallScope();
 
         //
         // Get the input command line.  This may have
@@ -519,12 +520,13 @@ public unsafe partial class Support
         *l = l_value;
         *rest = rest_value;
         *trap = trap_value;
-        preprc(preprc_target, com2do, 1024, commnd, 1024);
+        preprc(_context.SuspendCallScope(preprc_target), com2do, 1024, commnd, 1024);
         from_value = *from;
         l_value = *l;
         rest_value = *rest;
         trap_value = *trap;
         hit_value = *hit;
+        _context.ResumeCallScope();
 
         //
         // Now process commands until we get an EXIT command.
@@ -559,12 +561,13 @@ public unsafe partial class Support
                     *l = l_value;
                     *rest = rest_value;
                     *trap = trap_value;
-                    action(action_target, commnd, 1024, error, 1760);
+                    action(_context.SuspendCallScope(action_target), commnd, 1024, error, 1760);
                     from_value = *from;
                     l_value = *l;
                     rest_value = *rest;
                     trap_value = *trap;
                     hit_value = *hit;
+                    _context.ResumeCallScope();
                 }
             }
 
@@ -651,12 +654,13 @@ public unsafe partial class Support
             *l = l_value;
             *rest = rest_value;
             *trap = trap_value;
-            preprc(preprc_target, com2do, 1024, commnd, 1024);
+            preprc(_context.SuspendCallScope(preprc_target), com2do, 1024, commnd, 1024);
             from_value = *from;
             l_value = *l;
             rest_value = *rest;
             trap_value = *trap;
             hit_value = *hit;
+            _context.ResumeCallScope();
         }
 
         //

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTEXP(double* iverts, double* delta, double* overts)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PLTEXP_guarded(iverts, delta, overts);
+            _PLTEXP_scoped(iverts, delta, overts);
             return;
         }
         _PLTEXP_core(iverts, delta, overts);
@@ -329,17 +329,17 @@ public unsafe partial class SpiceLib
         overts[8] = (s * iverts[8]) - sclctr[2];
     }
 
-    private void _PLTEXP_guarded(double* iverts, double* delta, double* overts)
+    private void _PLTEXP_scoped(double* iverts, double* delta, double* overts)
     {
-        // PLTEXP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PLTEXP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PLTEXP_core(iverts, delta, overts);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

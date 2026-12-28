@@ -58,9 +58,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OUTMSG(byte* list, int list_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _OUTMSG_guarded(list, list_len);
+            _OUTMSG_scoped(list, list_len);
             return;
         }
         _OUTMSG_core(list, list_len);
@@ -1054,17 +1054,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _OUTMSG_guarded(byte* list, int list_len)
+    private void _OUTMSG_scoped(byte* list, int list_len)
     {
-        // OUTMSG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // OUTMSG called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _OUTMSG_core(list, list_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

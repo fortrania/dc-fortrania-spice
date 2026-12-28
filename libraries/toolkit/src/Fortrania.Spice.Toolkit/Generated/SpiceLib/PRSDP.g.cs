@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRSDP(byte* @string, int string_len, double* dpval)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PRSDP_guarded(@string, string_len, dpval);
+            _PRSDP_scoped(@string, string_len, dpval);
             return;
         }
         _PRSDP_core(@string, string_len, dpval);
@@ -298,17 +298,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PRSDP_guarded(byte* @string, int string_len, double* dpval)
+    private void _PRSDP_scoped(byte* @string, int string_len, double* dpval)
     {
-        // PRSDP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PRSDP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRSDP_core(@string, string_len, dpval);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

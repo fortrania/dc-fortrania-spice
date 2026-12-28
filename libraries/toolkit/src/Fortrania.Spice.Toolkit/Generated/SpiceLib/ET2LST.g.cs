@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ET2LST(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ET2LST_guarded(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
+            _ET2LST_scoped(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
             return;
         }
         _ET2LST_core(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
@@ -770,17 +770,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ET2LST_guarded(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
+    private void _ET2LST_scoped(double* et, int* body, double* lon, byte* type, int type_len, int* hr, int* mn, int* sc, byte* time, int time_len, byte* ampm, int ampm_len)
     {
-        // ET2LST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ET2LST called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ET2LST_core(et, body, lon, type, type_len, hr, mn, sc, time, time_len, ampm, ampm_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

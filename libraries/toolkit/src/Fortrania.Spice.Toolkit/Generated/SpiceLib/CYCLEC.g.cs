@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CYCLEC(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _CYCLEC_guarded(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
+            _CYCLEC_scoped(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
             return;
         }
         _CYCLEC_core(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
@@ -401,17 +401,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CYCLEC_guarded(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
+    private void _CYCLEC_scoped(byte* instr, int instr_len, byte* dir, int dir_len, int* ncycle, byte* outstr, int outstr_len)
     {
-        // CYCLEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // CYCLEC called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _CYCLEC_core(instr, instr_len, dir, dir_len, ncycle, outstr, outstr_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

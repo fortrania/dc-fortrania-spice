@@ -76,9 +76,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_TRGSEP(int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _F_TRGSEP_guarded(ok);
+            _F_TRGSEP_scoped(ok);
             return;
         }
         _F_TRGSEP_core(ok);
@@ -1689,17 +1689,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_TRGSEP_guarded(int* ok)
+    private void _F_TRGSEP_scoped(int* ok)
     {
-        // F_TRGSEP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // F_TRGSEP called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _F_TRGSEP_core(ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

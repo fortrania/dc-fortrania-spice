@@ -31,24 +31,16 @@ public unsafe partial class SpiceLib
     private static bool _ZZDSKSBA_passes_ZZDSKBDC(object target, int* a1, int* a2, double* a3)
     {
         SpiceLib owner = Unsafe.As<SpiceLib>(target);
-        owner.Context.StaticLayoutArena.Push();
-        try
-        {
-            return owner.ZZDSKBDC(a1, a2, a3);
-        }
-        finally
-        {
-            owner.Context.StaticLayoutArena.Pop();
-        }
+        return owner.ZZDSKBDC(a1, a2, a3);
     }
 
     // $Procedure ZZDSKSBA ( DSK, add entry to API segment buffer )
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDSKSBA(int* bodyid, int* maxbod, int* stsize, int* btbody, int* btnbod, int* btsegp, int* btstsz, int* sthan, double* stdscr, int* stdlad, int* stfree, double* stoff, double* stctr, double* strad)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZDSKSBA_guarded(bodyid, maxbod, stsize, btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
+            _ZZDSKSBA_scoped(bodyid, maxbod, stsize, btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
             return;
         }
         _ZZDSKSBA_core(bodyid, maxbod, stsize, btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
@@ -683,17 +675,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDSKSBA_guarded(int* bodyid, int* maxbod, int* stsize, int* btbody, int* btnbod, int* btsegp, int* btstsz, int* sthan, double* stdscr, int* stdlad, int* stfree, double* stoff, double* stctr, double* strad)
+    private void _ZZDSKSBA_scoped(int* bodyid, int* maxbod, int* stsize, int* btbody, int* btnbod, int* btsegp, int* btstsz, int* sthan, double* stdscr, int* stdlad, int* stfree, double* stoff, double* stctr, double* strad)
     {
-        // ZZDSKSBA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZDSKSBA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZDSKSBA_core(bodyid, maxbod, stsize, btbody, btnbod, btsegp, btstsz, sthan, stdscr, stdlad, stfree, stoff, stctr, strad);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

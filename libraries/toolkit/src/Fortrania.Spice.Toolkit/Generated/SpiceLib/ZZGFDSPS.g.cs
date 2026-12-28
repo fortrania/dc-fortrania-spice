@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFDSPS(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
     {
-        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _ZZGFDSPS_guarded(nlead, @string, string_len, fmt, fmt_len, ntrail);
+            _ZZGFDSPS_scoped(nlead, @string, string_len, fmt, fmt_len, ntrail);
             return;
         }
         _ZZGFDSPS_core(nlead, @string, string_len, fmt, fmt_len, ntrail);
@@ -341,17 +341,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFDSPS_guarded(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
+    private void _ZZGFDSPS_scoped(int* nlead, byte* @string, int string_len, byte* fmt, int fmt_len, int* ntrail)
     {
-        // ZZGFDSPS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
+        // ZZGFDSPS called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena | CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _ZZGFDSPS_core(nlead, @string, string_len, fmt, fmt_len, ntrail);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

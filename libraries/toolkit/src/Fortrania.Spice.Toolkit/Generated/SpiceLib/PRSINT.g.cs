@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRSINT(byte* @string, int string_len, int* intval)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PRSINT_guarded(@string, string_len, intval);
+            _PRSINT_scoped(@string, string_len, intval);
             return;
         }
         _PRSINT_core(@string, string_len, intval);
@@ -296,17 +296,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PRSINT_guarded(byte* @string, int string_len, int* intval)
+    private void _PRSINT_scoped(byte* @string, int string_len, int* intval)
     {
-        // PRSINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PRSINT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PRSINT_core(@string, string_len, intval);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

@@ -103,9 +103,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPRSCOR(byte* abcorr, int abcorr_len, int* attblk)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZPRSCOR_guarded(abcorr, abcorr_len, attblk);
+            _ZZPRSCOR_scoped(abcorr, abcorr_len, attblk);
             return;
         }
         _ZZPRSCOR_core(abcorr, abcorr_len, attblk);
@@ -411,17 +411,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPRSCOR_guarded(byte* abcorr, int abcorr_len, int* attblk)
+    private void _ZZPRSCOR_scoped(byte* abcorr, int abcorr_len, int* attblk)
     {
-        // ZZPRSCOR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZPRSCOR called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZPRSCOR_core(abcorr, abcorr_len, attblk);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

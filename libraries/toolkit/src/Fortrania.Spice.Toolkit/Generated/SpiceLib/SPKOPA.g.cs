@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKOPA(byte* file, int file_len, int* handle)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _SPKOPA_guarded(file, file_len, handle);
+            _SPKOPA_scoped(file, file_len, handle);
             return;
         }
         _SPKOPA_core(file, file_len, handle);
@@ -433,17 +433,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKOPA_guarded(byte* file, int file_len, int* handle)
+    private void _SPKOPA_scoped(byte* file, int file_len, int* handle)
     {
-        // SPKOPA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // SPKOPA called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _SPKOPA_core(file, file_len, handle);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

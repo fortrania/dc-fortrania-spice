@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKJOIN(int* jbase1, int* jbase2, int* njcnst, int* active, int* cpidx1, int* clidx1, int* elts1, int* ops, int* cpidx2, int* clidx2, int* elts2, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* jbase3, int* nrows)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _ZZEKJOIN_guarded(jbase1, jbase2, njcnst, active, cpidx1, clidx1, elts1, ops, cpidx2, clidx2, elts2, sthan, stsdsc, stdtpt, dtpool, dtdscs, jbase3, nrows);
+            _ZZEKJOIN_scoped(jbase1, jbase2, njcnst, active, cpidx1, clidx1, elts1, ops, cpidx2, clidx2, elts2, sthan, stsdsc, stdtpt, dtpool, dtdscs, jbase3, nrows);
             return;
         }
         _ZZEKJOIN_core(jbase1, jbase2, njcnst, active, cpidx1, clidx1, elts1, ops, cpidx2, clidx2, elts2, sthan, stsdsc, stdtpt, dtpool, dtdscs, jbase3, nrows);
@@ -655,17 +655,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKJOIN_guarded(int* jbase1, int* jbase2, int* njcnst, int* active, int* cpidx1, int* clidx1, int* elts1, int* ops, int* cpidx2, int* clidx2, int* elts2, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* jbase3, int* nrows)
+    private void _ZZEKJOIN_scoped(int* jbase1, int* jbase2, int* njcnst, int* active, int* cpidx1, int* clidx1, int* elts1, int* ops, int* cpidx2, int* clidx2, int* elts2, int* sthan, int* stsdsc, int* stdtpt, int* dtpool, int* dtdscs, int* jbase3, int* nrows)
     {
-        // ZZEKJOIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZEKJOIN called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _ZZEKJOIN_core(jbase1, jbase2, njcnst, active, cpidx1, clidx1, elts1, ops, cpidx2, clidx2, elts2, sthan, stsdsc, stdtpt, dtpool, dtdscs, jbase3, nrows);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

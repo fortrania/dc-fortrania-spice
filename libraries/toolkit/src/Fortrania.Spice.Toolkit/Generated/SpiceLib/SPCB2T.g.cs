@@ -32,15 +32,15 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCB2T(byte* binary, int binary_len, int* unit)
     {
-        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.UnitDataTransfer, _region))
         {
-            _SPCB2T_guarded(binary, binary_len, unit);
+            _SPCB2T_scoped(binary, binary_len, unit);
             return;
         }
         _SPCB2T_core(binary, binary_len, unit);
     }
 
-    // What SPCB2T does, reached with its guards up.
+    // What SPCB2T does, reached in its call scope.
     private void _SPCB2T_core(byte* binary, int binary_len, int* unit)
     {
         // $ Abstract
@@ -318,17 +318,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCB2T_guarded(byte* binary, int binary_len, int* unit)
+    private void _SPCB2T_scoped(byte* binary, int binary_len, int* unit)
     {
-        // SPCB2T called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        // SPCB2T called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.UnitDataTransfer, _region);
         try
         {
             _SPCB2T_core(binary, binary_len, unit);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

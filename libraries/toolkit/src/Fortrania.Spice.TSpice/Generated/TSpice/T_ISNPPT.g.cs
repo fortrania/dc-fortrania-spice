@@ -37,9 +37,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISNPPT(double* v, double* a, double* b, double* c, double* x, double* alt, double* atol, double* stol, int* ok)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _T_ISNPPT_guarded(v, a, b, c, x, alt, atol, stol, ok);
+            return _T_ISNPPT_scoped(v, a, b, c, x, alt, atol, stol, ok);
         }
         return _T_ISNPPT_core(v, a, b, c, x, alt, atol, stol, ok);
     }
@@ -146,17 +146,17 @@ public unsafe partial class TSpiceMain
         return t_isnppt != 0;
     }
 
-    private bool _T_ISNPPT_guarded(double* v, double* a, double* b, double* c, double* x, double* alt, double* atol, double* stol, int* ok)
+    private bool _T_ISNPPT_scoped(double* v, double* a, double* b, double* c, double* x, double* alt, double* atol, double* stol, int* ok)
     {
-        // T_ISNPPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // T_ISNPPT called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _T_ISNPPT_core(v, a, b, c, x, alt, atol, stol, ok);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 

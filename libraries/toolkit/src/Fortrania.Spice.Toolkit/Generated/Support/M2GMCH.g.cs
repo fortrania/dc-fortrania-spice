@@ -44,9 +44,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2GMCH(byte* temp, int temp_len, byte* thnwds, int thnwds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* pssthn, int* m2code, int* score, byte* cause, int cause_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _M2GMCH_guarded(temp, temp_len, thnwds, thnwds_len, @string, string_len, sbeg, reason, cutoff, pssthn, m2code, score, cause, cause_len);
+            _M2GMCH_scoped(temp, temp_len, thnwds, thnwds_len, @string, string_len, sbeg, reason, cutoff, pssthn, m2code, score, cause, cause_len);
             return;
         }
         _M2GMCH_core(temp, temp_len, thnwds, thnwds_len, @string, string_len, sbeg, reason, cutoff, pssthn, m2code, score, cause, cause_len);
@@ -1345,17 +1345,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2GMCH_guarded(byte* temp, int temp_len, byte* thnwds, int thnwds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* pssthn, int* m2code, int* score, byte* cause, int cause_len)
+    private void _M2GMCH_scoped(byte* temp, int temp_len, byte* thnwds, int thnwds_len, byte* @string, int string_len, int* sbeg, int* reason, int* cutoff, int* pssthn, int* m2code, int* score, byte* cause, int cause_len)
     {
-        // M2GMCH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // M2GMCH called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _M2GMCH_core(temp, temp_len, thnwds, thnwds_len, @string, string_len, sbeg, reason, cutoff, pssthn, m2code, score, cause, cause_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

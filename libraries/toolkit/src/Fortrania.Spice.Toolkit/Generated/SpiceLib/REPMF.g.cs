@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPMF(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* format, int format_len, byte* @out, int out_len)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _REPMF_guarded(@in, in_len, marker, marker_len, value, sigdig, format, format_len, @out, out_len);
+            _REPMF_scoped(@in, in_len, marker, marker_len, value, sigdig, format, format_len, @out, out_len);
             return;
         }
         _REPMF_core(@in, in_len, marker, marker_len, value, sigdig, format, format_len, @out, out_len);
@@ -455,17 +455,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPMF_guarded(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* format, int format_len, byte* @out, int out_len)
+    private void _REPMF_scoped(byte* @in, int in_len, byte* marker, int marker_len, double* value, int* sigdig, byte* format, int format_len, byte* @out, int out_len)
     {
-        // REPMF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // REPMF called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _REPMF_core(@in, in_len, marker, marker_len, value, sigdig, format, format_len, @out, out_len);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

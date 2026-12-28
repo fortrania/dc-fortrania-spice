@@ -58,9 +58,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FILTEM(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _FILTEM_guarded(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
+            _FILTEM_scoped(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
             return;
         }
         _FILTEM_core(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
@@ -137,17 +137,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _FILTEM_guarded(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
+    private void _FILTEM_scoped(byte* kertyp, int kertyp_len, int* obnam, int* objlis, double* from, double* to, double* filwin, double* tmpwin, byte* winsym, int winsym_len, int* winptr, double* winval)
     {
-        // FILTEM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // FILTEM called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _FILTEM_core(kertyp, kertyp_len, obnam, objlis, from, to, filwin, tmpwin, winsym, winsym_len, winptr, winval);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

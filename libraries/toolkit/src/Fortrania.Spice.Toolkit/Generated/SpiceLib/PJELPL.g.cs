@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PJELPL(double* elin, double* plane, double* elout)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            _PJELPL_guarded(elin, plane, elout);
+            _PJELPL_scoped(elin, plane, elout);
             return;
         }
         _PJELPL_core(elin, plane, elout);
@@ -424,17 +424,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PJELPL_guarded(double* elin, double* plane, double* elout)
+    private void _PJELPL_scoped(double* elin, double* plane, double* elout)
     {
-        // PJELPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // PJELPL called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             _PJELPL_core(elin, plane, elout);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }

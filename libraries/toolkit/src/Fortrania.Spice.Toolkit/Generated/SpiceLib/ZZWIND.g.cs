@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZWIND(double* plane, int* n, double* vertcs, double* point)
     {
-        if (_context.NeedsGuards(CallGuards.Arena, _region))
+        if (_context.NeedsCallScope(CallScopeFeatures.Arena, _region))
         {
-            return _ZZWIND_guarded(plane, n, vertcs, point);
+            return _ZZWIND_scoped(plane, n, vertcs, point);
         }
         return _ZZWIND_core(plane, n, vertcs, point);
     }
@@ -449,17 +449,17 @@ public unsafe partial class SpiceLib
         return zzwind;
     }
 
-    private int _ZZWIND_guarded(double* plane, int* n, double* vertcs, double* point)
+    private int _ZZWIND_scoped(double* plane, int* n, double* vertcs, double* point)
     {
-        // ZZWIND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
-        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
+        // ZZWIND called with a feature of a call scope it needs not open: a scope is entered, and left however the call ends.
+        var _scope = _context.EnterCallScope(CallScopeFeatures.Arena, _region);
         try
         {
             return _ZZWIND_core(plane, n, vertcs, point);
         }
         finally
         {
-            _context.LeaveGuards(_guards);
+            _context.LeaveCallScope(_scope);
         }
     }
 }
