@@ -108,6 +108,12 @@ arguments:
   machines, and were seen to differ by half with nothing changed.
 - **The same build given twice says how far two runs of one build
   differ**, which is what a difference between two is read against.
+- **A family that reads slower among all of them is run again alone
+  before it is believed**: the workflow's `families` takes names, and
+  more `rounds` are then quick. Most such readings are the family's
+  own spread. A developer's machine may not tell at all: on the one
+  this was written on, one build against itself differed by a third
+  in two small families.
 
 ## Compare with the reference compiler's build
 

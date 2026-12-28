@@ -43,6 +43,13 @@ on:
         description: Rounds each of the two runs, when timing against a base
         type: string
         default: '5'
+      # A family that reads slower among all of them is run again alone,
+      # for more rounds, before it is believed: most such readings are
+      # its own spread.
+      families:
+        description: Families to time alone against the base, by name with blanks between; empty for the whole set
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -155,22 +162,28 @@ jobs:
           SET: ${{ inputs.set }}
           LOCAL_BUFFERS: ${{ inputs.local-buffers }}
           ROUNDS: ${{ inputs.rounds }}
+          FAMILIES: ${{ inputs.families }}
         run: |
           arguments="--jobs 1 --local-buffers $LOCAL_BUFFERS"
           [ "$SET" = all ] || arguments="--quick $arguments"
+          # Names are letters, digits and the underscore; anything else
+          # given is no family, and is not passed on.
+          case "$FAMILIES" in *[!A-Za-z0-9_\ ]*) echo "families: names with blanks between, nothing else" >&2; exit 2 ;; esac
+          arguments="$arguments $FAMILIES"
           runner=bin/Release/net10.0/Fortrania.Spice.TestRunner.dll
           sh "$PROGRAM/compare-times.sh" "base/$PROGRAM/$runner" "$PROGRAM/$runner" "$ROUNDS" compared $arguments
       - name: Put what they found on the run's page
         if: always()
         env:
           BASE: ${{ inputs.base }}
+          FAMILIES: ${{ inputs.families }}
           SET: ${{ inputs.set }}
           LOCAL_BUFFERS: ${{ inputs.local-buffers }}
         run: |
           {
             echo '## Two translations, timed in turn'
             echo
-            echo "The head is $GITHUB_SHA, and the base $(git -C base rev-parse HEAD), given as \`$BASE\`: the $SET set, local buffers $LOCAL_BUFFERS, each family alone, on $(grep -m 1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')."
+            echo "The head is $GITHUB_SHA, and the base $(git -C base rev-parse HEAD), given as \`$BASE\`: the $SET set, local buffers $LOCAL_BUFFERS, each family alone, ${FAMILIES:+of $FAMILIES alone, }on $(grep -m 1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')."
             echo
             cat compared/compared.md 2> /dev/null
           } >> "$GITHUB_STEP_SUMMARY"
