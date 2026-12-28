@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZNAMFRM(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_ZZNAMFRM_with_arena(ok);
+            _F_ZZNAMFRM_guarded(ok);
             return;
         }
         _F_ZZNAMFRM_core(ok);
@@ -467,8 +467,8 @@ public unsafe partial class TSpiceMain
         _TestUtil.KILFIL(_text + 539920 /* "fun.tsc" */, 7);
 
         _TestUtil._TSTSPK_core(_text + 539896 /* "fun.bsp" */, 7, Arg(&_i1, 1), &handle);
-        _TestUtil._TSTPCK_core(_text + 539904 /* "fun.ker" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
-        _TestUtil._TSTCK3_core(_text + 539912 /* "fun.bc" */, 6, _text + 539920 /* "fun.tsc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), &handl1);
+        _TestUtil.TSTPCK(_text + 539904 /* "fun.ker" */, 7, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTCK3(_text + 539912 /* "fun.bc" */, 6, _text + 539920 /* "fun.tsc" */, 7, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 1), &handl1);
 
         //
         // Test all routines that call ZZNAMFRM. Do it by computing two
@@ -891,17 +891,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZNAMFRM_with_arena(int* ok)
+    private void _F_ZZNAMFRM_guarded(int* ok)
     {
-        // F_ZZNAMFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_ZZNAMFRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_ZZNAMFRM_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

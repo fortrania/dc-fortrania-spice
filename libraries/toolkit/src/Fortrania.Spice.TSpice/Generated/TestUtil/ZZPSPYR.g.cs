@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSPYR(int* n, double* vrtces, double* h, double* vout, int* pout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPSPYR_with_arena(n, vrtces, h, vout, pout);
+            _ZZPSPYR_guarded(n, vrtces, h, vout, pout);
             return;
         }
         _ZZPSPYR_core(n, vrtces, h, vout, pout);
@@ -333,17 +333,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZPSPYR_with_arena(int* n, double* vrtces, double* h, double* vout, int* pout)
+    private void _ZZPSPYR_guarded(int* n, double* vrtces, double* h, double* vout, int* pout)
     {
-        // ZZPSPYR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPSPYR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPSPYR_core(n, vrtces, h, vout, pout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

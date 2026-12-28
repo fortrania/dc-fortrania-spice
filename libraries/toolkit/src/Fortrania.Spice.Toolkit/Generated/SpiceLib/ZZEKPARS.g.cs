@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKPARS(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKPARS_with_arena(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
+            _ZZEKPARS_guarded(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
             return;
         }
         _ZZEKPARS_core(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
@@ -1682,17 +1682,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKPARS_with_arena(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
+    private void _ZZEKPARS_guarded(byte* query, int query_len, int* ntoken, int* lxbegs, int* lxends, int* tokens, int* values, double* numvls, byte* chrbuf, int chrbuf_len, int* chbegs, int* chends, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* prserr, int prserr_len)
     {
-        // ZZEKPARS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKPARS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKPARS_core(query, query_len, ntoken, lxbegs, lxends, tokens, values, numvls, chrbuf, chrbuf_len, chbegs, chends, eqryi, eqryc, eqryc_len, eqryd, error, prserr, prserr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

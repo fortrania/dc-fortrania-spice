@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGFREF(int* handle, double* descr, int* first, int* last, double* values)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGFREF_with_arena(handle, descr, first, last, values);
+            _SGFREF_guarded(handle, descr, first, last, values);
             return;
         }
         _SGFREF_core(handle, descr, first, last, values);
@@ -374,17 +374,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGFREF_with_arena(int* handle, double* descr, int* first, int* last, double* values)
+    private void _SGFREF_guarded(int* handle, double* descr, int* first, int* last, double* values)
     {
-        // SGFREF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGFREF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGFREF_core(handle, descr, first, last, values);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

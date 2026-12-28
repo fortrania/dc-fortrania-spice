@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_DAFNN(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _F_DAFNN_with_arena(ok);
+            _F_DAFNN_guarded(ok);
             return;
         }
         _F_DAFNN_core(ok);
@@ -278,7 +278,7 @@ public unsafe partial class TSpiceMain
             // Convert the native source DAF into the appropriate
             // format.
             //
-            _T_BINGO_core(native, 255, fname, 255, &nnbff[i - 1]);
+            T_BINGO(native, 255, fname, 255, &nnbff[i - 1]);
         }
 
         //
@@ -626,17 +626,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_DAFNN_with_arena(int* ok)
+    private void _F_DAFNN_guarded(int* ok)
     {
-        // F_DAFNN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_DAFNN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _F_DAFNN_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

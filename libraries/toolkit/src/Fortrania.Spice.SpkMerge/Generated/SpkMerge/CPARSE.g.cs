@@ -757,9 +757,9 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EVALCP(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EVALCP_with_arena(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
+            _EVALCP_guarded(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
             return;
         }
         _EVALCP_core(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
@@ -1437,17 +1437,17 @@ public unsafe partial class SpkMergeMain
         return;
     }
 
-    private void _EVALCP_with_arena(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
+    private void _EVALCP_guarded(byte* line, int line_len, int* eoc, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len, int* err)
     {
-        // EVALCP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EVALCP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EVALCP_core(line, line_len, eoc, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len, err);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTCKN(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _TSTCKN_with_arena(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
+            _TSTCKN_guarded(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
             return;
         }
         _TSTCKN_core(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
@@ -600,17 +600,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TSTCKN_with_arena(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
+    private void _TSTCKN_guarded(byte* cknm, int cknm_len, byte* sclknm, int sclknm_len, int* loadck, int* loadsc, int* keepsc, int* handle)
     {
-        // TSTCKN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TSTCKN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _TSTCKN_core(cknm, cknm_len, sclknm, sclknm_len, loadck, loadsc, keepsc, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

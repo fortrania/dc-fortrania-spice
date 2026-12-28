@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LPARSE(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LPARSE_with_arena(list, list_len, delim, delim_len, nmax, n, items, items_len);
+            _LPARSE_guarded(list, list_len, delim, delim_len, nmax, n, items, items_len);
             return;
         }
         _LPARSE_core(list, list_len, delim, delim_len, nmax, n, items, items_len);
@@ -551,17 +551,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LPARSE_with_arena(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
+    private void _LPARSE_guarded(byte* list, int list_len, byte* delim, int delim_len, int* nmax, int* n, byte* items, int items_len)
     {
-        // LPARSE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LPARSE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LPARSE_core(list, list_len, delim, delim_len, nmax, n, items, items_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

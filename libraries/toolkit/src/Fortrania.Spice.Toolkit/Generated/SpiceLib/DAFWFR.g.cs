@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFWFR(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DAFWFR_with_arena(handle, nd, ni, ifname, ifname_len, fward, bward, free);
+            _DAFWFR_guarded(handle, nd, ni, ifname, ifname_len, fward, bward, free);
             return;
         }
         _DAFWFR_core(handle, nd, ni, ifname, ifname_len, fward, bward, free);
@@ -460,17 +460,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFWFR_with_arena(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
+    private void _DAFWFR_guarded(int* handle, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free)
     {
-        // DAFWFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFWFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DAFWFR_core(handle, nd, ni, ifname, ifname_len, fward, bward, free);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

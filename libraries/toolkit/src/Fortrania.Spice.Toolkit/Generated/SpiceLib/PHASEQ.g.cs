@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double PHASEQ(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _PHASEQ_with_arena(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
+            return _PHASEQ_guarded(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         return _PHASEQ_core(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
     }
@@ -756,17 +756,17 @@ public unsafe partial class SpiceLib
         return phaseq;
     }
 
-    private double _PHASEQ_with_arena(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
+    private double _PHASEQ_guarded(double* et, byte* target, int target_len, byte* illmn, int illmn_len, byte* obsrvr, int obsrvr_len, byte* abcorr, int abcorr_len)
     {
-        // PHASEQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PHASEQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _PHASEQ_core(et, target, target_len, illmn, illmn_len, obsrvr, obsrvr_len, abcorr, abcorr_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

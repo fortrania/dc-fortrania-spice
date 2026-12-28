@@ -50,9 +50,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDNPT(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDNPT_with_arena(state, nearp, a, b, c, dnear, dalt, found);
+            _ZZDNPT_guarded(state, nearp, a, b, c, dnear, dalt, found);
             return;
         }
         _ZZDNPT_core(state, nearp, a, b, c, dnear, dalt, found);
@@ -509,17 +509,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDNPT_with_arena(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
+    private void _ZZDNPT_guarded(double* state, double* nearp, double* a, double* b, double* c, double* dnear, double* dalt, int* found)
     {
-        // ZZDNPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDNPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDNPT_core(state, nearp, a, b, c, dnear, dalt, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

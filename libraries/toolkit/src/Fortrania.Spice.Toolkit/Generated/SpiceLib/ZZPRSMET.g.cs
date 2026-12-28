@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPRSMET(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPRSMET_with_arena(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
+            _ZZPRSMET_guarded(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
             return;
         }
         _ZZPRSMET_core(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
@@ -1089,17 +1089,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPRSMET_with_arena(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
+    private void _ZZPRSMET_guarded(int* bodyid, byte* method, int method_len, int* mxnsrf, byte* shape, int shape_len, byte* subtyp, int subtyp_len, int* pri, int* nsurf, int* srflst, byte* pntdef, int pntdef_len, byte* trmtyp, int trmtyp_len)
     {
-        // ZZPRSMET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPRSMET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPRSMET_core(bodyid, method, method_len, mxnsrf, shape, shape_len, subtyp, subtyp_len, pri, nsurf, srflst, pntdef, pntdef_len, trmtyp, trmtyp_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

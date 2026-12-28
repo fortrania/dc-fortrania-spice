@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STPOOL(byte* item, int item_len, int* nth, byte* contin, int contin_len, byte* nthstr, int nthstr_len, int* size, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _STPOOL_with_arena(item, item_len, nth, contin, contin_len, nthstr, nthstr_len, size, found);
+            _STPOOL_guarded(item, item_len, nth, contin, contin_len, nthstr, nthstr_len, size, found);
             return;
         }
         _STPOOL_core(item, item_len, nth, contin, contin_len, nthstr, nthstr_len, size, found);
@@ -525,17 +525,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STPOOL_with_arena(byte* item, int item_len, int* nth, byte* contin, int contin_len, byte* nthstr, int nthstr_len, int* size, int* found)
+    private void _STPOOL_guarded(byte* item, int item_len, int* nth, byte* contin, int contin_len, byte* nthstr, int nthstr_len, int* size, int* found)
     {
-        // STPOOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // STPOOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _STPOOL_core(item, item_len, nth, contin, contin_len, nthstr, nthstr_len, size, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

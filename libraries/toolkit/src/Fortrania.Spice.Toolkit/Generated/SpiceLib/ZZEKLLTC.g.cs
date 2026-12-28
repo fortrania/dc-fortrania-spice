@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKLLTC(int* handle, int* segdsc, int* coldsc, byte* ckey, int ckey_len, int* prvloc, int* prvptr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKLLTC_with_arena(handle, segdsc, coldsc, ckey, ckey_len, prvloc, prvptr);
+            _ZZEKLLTC_guarded(handle, segdsc, coldsc, ckey, ckey_len, prvloc, prvptr);
             return;
         }
         _ZZEKLLTC_core(handle, segdsc, coldsc, ckey, ckey_len, prvloc, prvptr);
@@ -356,17 +356,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKLLTC_with_arena(int* handle, int* segdsc, int* coldsc, byte* ckey, int ckey_len, int* prvloc, int* prvptr)
+    private void _ZZEKLLTC_guarded(int* handle, int* segdsc, int* coldsc, byte* ckey, int ckey_len, int* prvloc, int* prvptr)
     {
-        // ZZEKLLTC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKLLTC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKLLTC_core(handle, segdsc, coldsc, ckey, ckey_len, prvloc, prvptr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

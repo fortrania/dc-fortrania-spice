@@ -34,9 +34,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISEDPT(double* pt, double* a, double* b, double* c, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _T_ISEDPT_with_arena(pt, a, b, c, ok);
+            return _T_ISEDPT_guarded(pt, a, b, c, ok);
         }
         return _T_ISEDPT_core(pt, a, b, c, ok);
     }
@@ -105,17 +105,17 @@ public unsafe partial class TSpiceMain
         return t_isedpt != 0;
     }
 
-    private bool _T_ISEDPT_with_arena(double* pt, double* a, double* b, double* c, int* ok)
+    private bool _T_ISEDPT_guarded(double* pt, double* a, double* b, double* c, int* ok)
     {
-        // T_ISEDPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ISEDPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _T_ISEDPT_core(pt, a, b, c, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

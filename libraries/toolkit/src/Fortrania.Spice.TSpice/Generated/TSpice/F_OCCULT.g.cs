@@ -54,9 +54,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_OCCULT(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_OCCULT_with_arena(ok);
+            _F_OCCULT_guarded(ok);
             return;
         }
         _F_OCCULT_core(ok);
@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._NATPCK_core(_text + 178712 /* PCK = "nat.tpc" */, 7, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 218248 /* PCK2 = "generic.tpc" */, 11, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTLSK_core();
@@ -1014,17 +1014,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_OCCULT_with_arena(int* ok)
+    private void _F_OCCULT_guarded(int* ok)
     {
-        // F_OCCULT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_OCCULT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_OCCULT_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

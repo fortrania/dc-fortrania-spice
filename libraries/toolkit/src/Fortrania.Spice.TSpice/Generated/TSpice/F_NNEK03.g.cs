@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_NNEK03(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_NNEK03_with_arena(ok);
+            _F_NNEK03_guarded(ok);
             return;
         }
         _F_NNEK03_core(ok);
@@ -256,7 +256,7 @@ public unsafe partial class TSpiceMain
         //
         // Replace the EK with a non-native version.
         //
-        _T_BINGO_core(_text + 167960 /* EK1NAT = "test1.ek" */, 8, _text + 259880 /* EK1 = "test1nn.ek" */, 10, &nnbff);
+        T_BINGO(_text + 167960 /* EK1NAT = "test1.ek" */, 8, _text + 259880 /* EK1 = "test1nn.ek" */, 10, &nnbff);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DELFIL(_text + 167960 /* EK1NAT = "test1.ek" */, 8);
@@ -310,7 +310,7 @@ public unsafe partial class TSpiceMain
         //
         // Replace the EK with a non-native version.
         //
-        _T_BINGO_core(_text + 169624 /* EK2NAT = "test2.ek" */, 8, _text + 260000 /* EK2 = "test2nn.ek" */, 10, &nnbff);
+        T_BINGO(_text + 169624 /* EK2NAT = "test2.ek" */, 8, _text + 260000 /* EK2 = "test2nn.ek" */, 10, &nnbff);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.DELFIL(_text + 169624 /* EK2NAT = "test2.ek" */, 8);
@@ -459,17 +459,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_NNEK03_with_arena(int* ok)
+    private void _F_NNEK03_guarded(int* ok)
     {
-        // F_NNEK03 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_NNEK03 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_NNEK03_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

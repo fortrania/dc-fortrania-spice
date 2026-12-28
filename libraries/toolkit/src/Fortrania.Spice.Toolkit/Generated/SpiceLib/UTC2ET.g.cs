@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UTC2ET(byte* utcstr, int utcstr_len, double* et)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _UTC2ET_with_arena(utcstr, utcstr_len, et);
+            _UTC2ET_guarded(utcstr, utcstr_len, et);
             return;
         }
         _UTC2ET_core(utcstr, utcstr_len, et);
@@ -554,17 +554,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _UTC2ET_with_arena(byte* utcstr, int utcstr_len, double* et)
+    private void _UTC2ET_guarded(byte* utcstr, int utcstr_len, double* et)
     {
-        // UTC2ET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // UTC2ET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _UTC2ET_core(utcstr, utcstr_len, et);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

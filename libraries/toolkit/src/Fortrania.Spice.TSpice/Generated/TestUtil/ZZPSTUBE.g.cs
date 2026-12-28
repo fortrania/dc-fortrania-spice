@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPSTUBE(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPSTUBE_with_arena(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
+            _ZZPSTUBE_guarded(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
             return;
         }
         _ZZPSTUBE_core(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
@@ -669,17 +669,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZPSTUBE_with_arena(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
+    private void _ZZPSTUBE_guarded(int* n, double* vrtces, delegate*<object, double*, double*, double*, double*, void> crvsub, object crvsub_target, int* nsamp, int* closed, double* vout, int* pout)
     {
-        // ZZPSTUBE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPSTUBE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPSTUBE_core(n, vrtces, crvsub, crvsub_target, nsamp, closed, vout, pout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

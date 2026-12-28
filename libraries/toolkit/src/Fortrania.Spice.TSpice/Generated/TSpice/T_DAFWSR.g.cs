@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_DAFWSR(int* unit, int* recno, int* outbff, int* nd, int* ni, int* next, int* prev, int* nsum, double* array)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _T_DAFWSR_with_arena(unit, recno, outbff, nd, ni, next, prev, nsum, array);
+            _T_DAFWSR_guarded(unit, recno, outbff, nd, ni, next, prev, nsum, array);
             return;
         }
         _T_DAFWSR_core(unit, recno, outbff, nd, ni, next, prev, nsum, array);
@@ -470,17 +470,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_DAFWSR_with_arena(int* unit, int* recno, int* outbff, int* nd, int* ni, int* next, int* prev, int* nsum, double* array)
+    private void _T_DAFWSR_guarded(int* unit, int* recno, int* outbff, int* nd, int* ni, int* next, int* prev, int* nsum, double* array)
     {
-        // T_DAFWSR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_DAFWSR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _T_DAFWSR_core(unit, recno, outbff, nd, ni, next, prev, nsum, array);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

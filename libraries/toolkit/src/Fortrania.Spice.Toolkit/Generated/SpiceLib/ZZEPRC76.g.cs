@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEPRC76(double* et, double* precxf)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEPRC76_with_arena(et, precxf);
+            _ZZEPRC76_guarded(et, precxf);
             return;
         }
         _ZZEPRC76_core(et, precxf);
@@ -287,17 +287,17 @@ public unsafe partial class SpiceLib
         _EUL2XF_core(eulang, Arg(&_i1, 3), Arg(&_i2, 2), Arg(&_i3, 3), precxf);
     }
 
-    private void _ZZEPRC76_with_arena(double* et, double* precxf)
+    private void _ZZEPRC76_guarded(double* et, double* precxf)
     {
-        // ZZEPRC76 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEPRC76 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEPRC76_core(et, precxf);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

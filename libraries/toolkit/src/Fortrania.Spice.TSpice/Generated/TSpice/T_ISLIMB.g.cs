@@ -34,9 +34,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISLIMB(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _T_ISLIMB_with_arena(limb, a, b, c, viewpt, ok);
+            return _T_ISLIMB_guarded(limb, a, b, c, viewpt, ok);
         }
         return _T_ISLIMB_core(limb, a, b, c, viewpt, ok);
     }
@@ -167,17 +167,17 @@ public unsafe partial class TSpiceMain
         return t_islimb != 0;
     }
 
-    private bool _T_ISLIMB_with_arena(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
+    private bool _T_ISLIMB_guarded(double* limb, double* a, double* b, double* c, double* viewpt, int* ok)
     {
-        // T_ISLIMB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ISLIMB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _T_ISLIMB_core(limb, a, b, c, viewpt, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

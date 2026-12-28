@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKGPS(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* pos, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKGPS_with_arena(targ, et, @ref, ref_len, obs, pos, lt);
+            _SPKGPS_guarded(targ, et, @ref, ref_len, obs, pos, lt);
             return;
         }
         _SPKGPS_core(targ, et, @ref, ref_len, obs, pos, lt);
@@ -1141,17 +1141,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKGPS_with_arena(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* pos, double* lt)
+    private void _SPKGPS_guarded(int* targ, double* et, byte* @ref, int ref_len, int* obs, double* pos, double* lt)
     {
-        // SPKGPS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKGPS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKGPS_core(targ, et, @ref, ref_len, obs, pos, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -46,9 +46,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUM02(int* handle, int* dladsc, int* nsig)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SUM02_with_arena(handle, dladsc, nsig);
+            _SUM02_guarded(handle, dladsc, nsig);
             return;
         }
         _SUM02_core(handle, dladsc, nsig);
@@ -335,17 +335,17 @@ public unsafe partial class DskBriefMain
         _SpiceLib.CHKOUT(_text + 7896 /* "SUM02" */, 5);
     }
 
-    private void _SUM02_with_arena(int* handle, int* dladsc, int* nsig)
+    private void _SUM02_guarded(int* handle, int* dladsc, int* nsig)
     {
-        // SUM02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SUM02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SUM02_core(handle, dladsc, nsig);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

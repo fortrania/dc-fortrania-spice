@@ -42,9 +42,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ITHSYM(int* n, int* nmax, byte* name, int name_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_ITHSYM_with_arena(n, nmax, name, name_len);
+            _T_ITHSYM_guarded(n, nmax, name, name_len);
             return;
         }
         _T_ITHSYM_core(n, nmax, name, name_len);
@@ -122,17 +122,17 @@ public unsafe partial class TSpiceMain
         }
     }
 
-    private void _T_ITHSYM_with_arena(int* n, int* nmax, byte* name, int name_len)
+    private void _T_ITHSYM_guarded(int* n, int* nmax, byte* name, int name_len)
     {
-        // T_ITHSYM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ITHSYM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_ITHSYM_core(n, nmax, name, name_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

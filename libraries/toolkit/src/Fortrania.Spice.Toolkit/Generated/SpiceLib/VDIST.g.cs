@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double VDIST(double* v1, double* v2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _VDIST_with_arena(v1, v2);
+            return _VDIST_guarded(v1, v2);
         }
         return _VDIST_core(v1, v2);
     }
@@ -239,17 +239,17 @@ public unsafe partial class SpiceLib
         return vdist;
     }
 
-    private double _VDIST_with_arena(double* v1, double* v2)
+    private double _VDIST_guarded(double* v1, double* v2)
     {
-        // VDIST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // VDIST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _VDIST_core(v1, v2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

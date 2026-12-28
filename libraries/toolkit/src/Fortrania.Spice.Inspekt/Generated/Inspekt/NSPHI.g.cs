@@ -31,9 +31,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPHI(byte* versn, int versn_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPHI_with_arena(versn, versn_len);
+            _NSPHI_guarded(versn, versn_len);
             return;
         }
         _NSPHI_core(versn, versn_len);
@@ -144,17 +144,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPHI_with_arena(byte* versn, int versn_len)
+    private void _NSPHI_guarded(byte* versn, int versn_len)
     {
-        // NSPHI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPHI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPHI_core(versn, versn_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

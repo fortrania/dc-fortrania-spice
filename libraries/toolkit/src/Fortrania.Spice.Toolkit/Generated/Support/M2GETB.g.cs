@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void M2GETB(byte* name, int name_len, byte* @string, int string_len, int* found, int* @int)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _M2GETB_with_arena(name, name_len, @string, string_len, found, @int);
+            _M2GETB_guarded(name, name_len, @string, string_len, found, @int);
             return;
         }
         _M2GETB_core(name, name_len, @string, string_len, found, @int);
@@ -421,17 +421,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _M2GETB_with_arena(byte* name, int name_len, byte* @string, int string_len, int* found, int* @int)
+    private void _M2GETB_guarded(byte* name, int name_len, byte* @string, int string_len, int* found, int* @int)
     {
-        // M2GETB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // M2GETB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _M2GETB_core(name, name_len, @string, string_len, found, @int);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

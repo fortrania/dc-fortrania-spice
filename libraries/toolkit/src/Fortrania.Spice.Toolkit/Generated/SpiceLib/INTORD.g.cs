@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void INTORD(int* n, byte* @string, int string_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _INTORD_with_arena(n, @string, string_len);
+            _INTORD_guarded(n, @string, string_len);
             return;
         }
         _INTORD_core(n, @string, string_len);
@@ -288,17 +288,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _INTORD_with_arena(int* n, byte* @string, int string_len)
+    private void _INTORD_guarded(int* n, byte* @string, int string_len)
     {
-        // INTORD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // INTORD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _INTORD_core(n, @string, string_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

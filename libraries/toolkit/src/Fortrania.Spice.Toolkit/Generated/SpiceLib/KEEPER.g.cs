@@ -652,9 +652,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FURNSH(byte* file, int file_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _FURNSH_with_arena(file, file_len);
+            _FURNSH_guarded(file, file_len);
             return;
         }
         _FURNSH_core(file, file_len);
@@ -1739,17 +1739,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _FURNSH_with_arena(byte* file, int file_len)
+    private void _FURNSH_guarded(byte* file, int file_len)
     {
-        // FURNSH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // FURNSH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _FURNSH_core(file, file_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

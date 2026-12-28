@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REPMI(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* @out, int out_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _REPMI_with_arena(@in, in_len, marker, marker_len, value, @out, out_len);
+            _REPMI_guarded(@in, in_len, marker, marker_len, value, @out, out_len);
             return;
         }
         _REPMI_core(@in, in_len, marker, marker_len, value, @out, out_len);
@@ -357,17 +357,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _REPMI_with_arena(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* @out, int out_len)
+    private void _REPMI_guarded(byte* @in, int in_len, byte* marker, int marker_len, int* value, byte* @out, int out_len)
     {
-        // REPMI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // REPMI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _REPMI_core(@in, in_len, marker, marker_len, value, @out, out_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

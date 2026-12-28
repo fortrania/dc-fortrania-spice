@@ -42,7 +42,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure RDTEXT ( Read a line from a text file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDTEXT(byte* file, int file_len, byte* line, int line_len, int* eof)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _RDTEXT_guarded(file, file_len, line, line_len, eof);
+            return;
+        }
+        _RDTEXT_core(file, file_len, line, line_len, eof);
+    }
+
+    // What RDTEXT does, reached with its guards up.
+    private void _RDTEXT_core(byte* file, int file_len, byte* line, int line_len, int* eof)
     {
         // $ Abstract
         //
@@ -791,6 +803,20 @@ public unsafe partial class SpiceLib
         *n = n_value;
         *index = index_value;
         return;
+    }
+
+    private void _RDTEXT_guarded(byte* file, int file_len, byte* line, int line_len, int* eof)
+    {
+        // RDTEXT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _RDTEXT_core(file, file_len, line, line_len, eof);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     // $Procedure CLTEXT ( Close a text file opened by RDTEXT)

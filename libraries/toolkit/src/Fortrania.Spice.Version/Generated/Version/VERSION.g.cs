@@ -32,9 +32,9 @@ public unsafe partial class VersionMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VERSION()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _VERSION_with_arena();
+            _VERSION_guarded();
             return;
         }
         _VERSION_core();
@@ -321,17 +321,17 @@ public unsafe partial class VersionMain
         throw new FortranStopException(this, ProgramUnits.VERSION.Value, 0);
     }
 
-    private void _VERSION_with_arena()
+    private void _VERSION_guarded()
     {
-        // VERSION called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // VERSION called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _VERSION_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

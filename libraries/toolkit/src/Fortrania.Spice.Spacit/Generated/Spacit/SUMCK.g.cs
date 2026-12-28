@@ -63,7 +63,19 @@ public unsafe partial class SpacitMain
     }
 
     // $Procedure      SUMCK ( Summarize a CK file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUMCK(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _SUMCK_guarded(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
+            return;
+        }
+        _SUMCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
+    }
+
+    // What SUMCK does, reached with its guards up.
+    private void _SUMCK_core(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
     {
         // $ Abstract
         //
@@ -1385,5 +1397,19 @@ public unsafe partial class SpacitMain
         *segfnd = segfnd_value;
         *tryagn = tryagn_value;
         return;
+    }
+
+    private void _SUMCK_guarded(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, byte* sclfnm, int sclfnm_len, int* logfil, int* loglun)
+    {
+        // SUMCK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _SUMCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, sclfnm, sclfnm_len, logfil, loglun);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

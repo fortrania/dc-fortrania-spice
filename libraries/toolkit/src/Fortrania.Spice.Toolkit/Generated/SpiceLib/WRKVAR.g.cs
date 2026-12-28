@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRKVAR(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _WRKVAR_with_arena(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
+            _WRKVAR_guarded(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
             return;
         }
         _WRKVAR_core(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
@@ -326,17 +326,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRKVAR_with_arena(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
+    private void _WRKVAR_guarded(int* unit, byte* name, int name_len, byte* dirctv, int dirctv_len, byte* tabsym, int tabsym_len, int* tabptr, double* tabval)
     {
-        // WRKVAR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // WRKVAR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _WRKVAR_core(unit, name, name_len, dirctv, dirctv_len, tabsym, tabsym_len, tabptr, tabval);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

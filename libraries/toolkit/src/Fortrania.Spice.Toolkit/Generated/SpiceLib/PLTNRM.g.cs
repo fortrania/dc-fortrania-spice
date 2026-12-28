@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTNRM(double* v1, double* v2, double* v3, double* normal)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PLTNRM_with_arena(v1, v2, v3, normal);
+            _PLTNRM_guarded(v1, v2, v3, normal);
             return;
         }
         _PLTNRM_core(v1, v2, v3, normal);
@@ -234,17 +234,17 @@ public unsafe partial class SpiceLib
         _VCRSS_core(edge1, edge2, normal);
     }
 
-    private void _PLTNRM_with_arena(double* v1, double* v2, double* v3, double* normal)
+    private void _PLTNRM_guarded(double* v1, double* v2, double* v3, double* normal)
     {
-        // PLTNRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PLTNRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PLTNRM_core(v1, v2, v3, normal);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

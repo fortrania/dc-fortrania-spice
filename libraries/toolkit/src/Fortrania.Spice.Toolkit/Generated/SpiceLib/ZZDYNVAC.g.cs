@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNVAC(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDYNVAC_with_arena(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
+            _ZZDYNVAC_guarded(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
             return;
         }
         _ZZDYNVAC_core(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
@@ -485,17 +485,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNVAC_with_arena(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
+    private void _ZZDYNVAC_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* maxn, int* n, byte* values, int values_len)
     {
-        // ZZDYNVAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDYNVAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDYNVAC_core(frname, frname_len, frcode, item, item_len, maxn, n, values, values_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

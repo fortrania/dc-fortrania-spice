@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NICEIO_3(byte* @string, int string_len, int* unit, byte* style, int style_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NICEIO_3_with_arena(@string, string_len, unit, style, style_len);
+            _NICEIO_3_guarded(@string, string_len, unit, style, style_len);
             return;
         }
         _NICEIO_3_core(@string, string_len, unit, style, style_len);
@@ -1291,17 +1291,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NICEIO_3_with_arena(byte* @string, int string_len, int* unit, byte* style, int style_len)
+    private void _NICEIO_3_guarded(byte* @string, int string_len, int* unit, byte* style, int style_len)
     {
-        // NICEIO_3 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NICEIO_3 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NICEIO_3_core(@string, string_len, unit, style, style_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

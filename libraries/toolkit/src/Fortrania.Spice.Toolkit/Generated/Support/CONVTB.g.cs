@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CONVTB(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _CONVTB_with_arena(txtfil, txtfil_len, binfil, binfil_len);
+            _CONVTB_guarded(txtfil, txtfil_len, binfil, binfil_len);
             return;
         }
         _CONVTB_core(txtfil, txtfil_len, binfil, binfil_len);
@@ -280,7 +280,7 @@ public unsafe partial class Support
         //
         // Get the architecture and type of the file to be converted.
         //
-        _SpiceLib._GETFAT_core(txtfil, txtfil_len, arch, 3, type, 4);
+        _SpiceLib.GETFAT(txtfil, txtfil_len, arch, 3, type, 4);
 
         if (_SpiceLib.FAILED())
         {
@@ -347,7 +347,7 @@ public unsafe partial class Support
             //
             // Convert it.
             //
-            _SpiceLib._DAFTB_core(&txtlun, binfil, binfil_len);
+            _SpiceLib.DAFTB(&txtlun, binfil, binfil_len);
 
             if (_SpiceLib.FAILED())
             {
@@ -375,7 +375,7 @@ public unsafe partial class Support
             //
             // Convert it.
             //
-            _SpiceLib._DASTB_core(&txtlun, binfil, binfil_len);
+            _SpiceLib.DASTB(&txtlun, binfil, binfil_len);
 
             if (_SpiceLib.FAILED())
             {
@@ -446,7 +446,7 @@ public unsafe partial class Support
             //
             // Convert it.
             //
-            _SpiceLib._DAFT2B_core(&txtlun, binfil, binfil_len, Arg(&_i1, resrec));
+            _SpiceLib.DAFT2B(&txtlun, binfil, binfil_len, Arg(&_i1, resrec));
 
             if (_SpiceLib.FAILED())
             {
@@ -653,7 +653,7 @@ public unsafe partial class Support
                 return;
             }
 
-            _SpiceLib._SPCAC_core(&handle, &scrlun, _text + 48 /* " " */, 1, _text + 48 /* " " */, 1);
+            _SpiceLib.SPCAC(&handle, &scrlun, _text + 48 /* " " */, 1, _text + 48 /* " " */, 1);
 
             if (_SpiceLib.FAILED())
             {
@@ -686,17 +686,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _CONVTB_with_arena(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
+    private void _CONVTB_guarded(byte* txtfil, int txtfil_len, byte* binfil, int binfil_len)
     {
-        // CONVTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CONVTB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _CONVTB_core(txtfil, txtfil_len, binfil, binfil_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

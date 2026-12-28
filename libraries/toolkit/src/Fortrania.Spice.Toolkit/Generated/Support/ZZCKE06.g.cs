@@ -47,9 +47,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCKE06(double* record, double* qstate, double* clkout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCKE06_with_arena(record, qstate, clkout);
+            _ZZCKE06_guarded(record, qstate, clkout);
             return;
         }
         _ZZCKE06_core(record, qstate, clkout);
@@ -812,17 +812,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZCKE06_with_arena(double* record, double* qstate, double* clkout)
+    private void _ZZCKE06_guarded(double* record, double* qstate, double* clkout)
     {
-        // ZZCKE06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCKE06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCKE06_core(record, qstate, clkout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

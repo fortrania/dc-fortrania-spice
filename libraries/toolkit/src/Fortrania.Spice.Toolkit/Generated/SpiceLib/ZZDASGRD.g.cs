@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDASGRD(int* handle, int* recno, double* record)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZDASGRD_with_arena(handle, recno, record);
+            _ZZDASGRD_guarded(handle, recno, record);
             return;
         }
         _ZZDASGRD_core(handle, recno, record);
@@ -339,17 +339,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDASGRD_with_arena(int* handle, int* recno, double* record)
+    private void _ZZDASGRD_guarded(int* handle, int* recno, double* record)
     {
-        // ZZDASGRD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDASGRD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZDASGRD_core(handle, recno, record);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

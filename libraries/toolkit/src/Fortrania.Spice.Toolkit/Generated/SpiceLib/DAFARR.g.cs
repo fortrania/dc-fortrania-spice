@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFARR(int* handle, int* resv)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DAFARR_with_arena(handle, resv);
+            _DAFARR_guarded(handle, resv);
             return;
         }
         _DAFARR_core(handle, resv);
@@ -512,7 +512,7 @@ public unsafe partial class SpiceLib
         bward = bward + resv_value;
         free = free + incr;
 
-        _DAFWFR_core(handle, &nd, &ni, ifname, 60, &fward, &bward, &free);
+        DAFWFR(handle, &nd, &ni, ifname, 60, &fward, &bward, &free);
 
         //
         // Get the summary for each array, increment the addresses (stored
@@ -554,17 +554,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFARR_with_arena(int* handle, int* resv)
+    private void _DAFARR_guarded(int* handle, int* resv)
     {
-        // DAFARR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFARR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DAFARR_core(handle, resv);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

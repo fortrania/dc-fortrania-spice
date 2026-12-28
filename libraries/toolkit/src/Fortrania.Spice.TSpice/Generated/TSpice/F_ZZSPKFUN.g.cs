@@ -73,9 +73,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZSPKFUN(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_ZZSPKFUN_with_arena(ok);
+            _F_ZZSPKFUN_guarded(ok);
             return;
         }
         _F_ZZSPKFUN_core(ok);
@@ -308,7 +308,7 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTSPK_core(_text + 485704 /* "spkfun.bsp" */, 10, Arg(&_i1, 1), &handle);
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
-        _TestUtil._TSTPCK_core(_text + 485720 /* "spkfun.ker" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 485720 /* "spkfun.ker" */, 10, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _SpiceLib.TPARSE(_text + 98568 /* "1 JAN 1995" */, 10, &et, error, 320);
@@ -2083,17 +2083,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZSPKFUN_with_arena(int* ok)
+    private void _F_ZZSPKFUN_guarded(int* ok)
     {
-        // F_ZZSPKFUN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_ZZSPKFUN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_ZZSPKFUN_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

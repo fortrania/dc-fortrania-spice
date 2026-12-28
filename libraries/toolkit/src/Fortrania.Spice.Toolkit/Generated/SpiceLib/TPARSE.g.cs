@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TPARSE(byte* @string, int string_len, double* sp2000, byte* errmsg, int errmsg_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TPARSE_with_arena(@string, string_len, sp2000, errmsg, errmsg_len);
+            _TPARSE_guarded(@string, string_len, sp2000, errmsg, errmsg_len);
             return;
         }
         _TPARSE_core(@string, string_len, sp2000, errmsg, errmsg_len);
@@ -781,17 +781,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TPARSE_with_arena(byte* @string, int string_len, double* sp2000, byte* errmsg, int errmsg_len)
+    private void _TPARSE_guarded(byte* @string, int string_len, double* sp2000, byte* errmsg, int errmsg_len)
     {
-        // TPARSE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TPARSE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TPARSE_core(@string, string_len, sp2000, errmsg, errmsg_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EQNCPV(double* et, double* epoch, double* eqel, double* rapol, double* decpol, double* state)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EQNCPV_with_arena(et, epoch, eqel, rapol, decpol, state);
+            _EQNCPV_guarded(et, epoch, eqel, rapol, decpol, state);
             return;
         }
         _EQNCPV_core(et, epoch, eqel, rapol, decpol, state);
@@ -682,17 +682,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EQNCPV_with_arena(double* et, double* epoch, double* eqel, double* rapol, double* decpol, double* state)
+    private void _EQNCPV_guarded(double* et, double* epoch, double* eqel, double* rapol, double* decpol, double* state)
     {
-        // EQNCPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EQNCPV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EQNCPV_core(et, epoch, eqel, rapol, decpol, state);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

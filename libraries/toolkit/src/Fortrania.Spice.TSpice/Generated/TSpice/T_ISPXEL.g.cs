@@ -34,9 +34,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool T_ISPXEL(double* ellips, double* plane, int* n, double* xpts, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _T_ISPXEL_with_arena(ellips, plane, n, xpts, ok);
+            return _T_ISPXEL_guarded(ellips, plane, n, xpts, ok);
         }
         return _T_ISPXEL_core(ellips, plane, n, xpts, ok);
     }
@@ -222,17 +222,17 @@ public unsafe partial class TSpiceMain
         return t_ispxel != 0;
     }
 
-    private bool _T_ISPXEL_with_arena(double* ellips, double* plane, int* n, double* xpts, int* ok)
+    private bool _T_ISPXEL_guarded(double* ellips, double* plane, int* n, double* xpts, int* ok)
     {
-        // T_ISPXEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ISPXEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _T_ISPXEL_core(ellips, plane, n, xpts, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

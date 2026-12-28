@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STELAB(double* pobj, double* vobs, double* appobj)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _STELAB_with_arena(pobj, vobs, appobj);
+            _STELAB_guarded(pobj, vobs, appobj);
             return;
         }
         _STELAB_core(pobj, vobs, appobj);
@@ -481,17 +481,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STELAB_with_arena(double* pobj, double* vobs, double* appobj)
+    private void _STELAB_guarded(double* pobj, double* vobs, double* appobj)
     {
-        // STELAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // STELAB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _STELAB_core(pobj, vobs, appobj);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

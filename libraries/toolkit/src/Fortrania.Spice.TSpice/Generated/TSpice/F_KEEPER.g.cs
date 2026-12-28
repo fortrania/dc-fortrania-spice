@@ -42,9 +42,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_KEEPER(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_KEEPER_with_arena(ok);
+            _F_KEEPER_guarded(ok);
             return;
         }
         _F_KEEPER_core(ok);
@@ -340,8 +340,8 @@ public unsafe partial class TSpiceMain
         _TestUtil._TSTSPK_core(_text + 247320 /* "zz1spk.bsp" */, 10, Arg(&_i1, 0), handle);
         _TestUtil._TSTSPK_core(_text + 247336 /* "zz2spk.bsp" */, 10, Arg(&_i1, 0), handle);
         _TestUtil._TSTSPK_core(_text + 247352 /* "zz3spk.bsp" */, 10, Arg(&_i1, 0), handle);
-        _TestUtil._TSTCK3_core(_text + 247368 /* "zzck1.bc" */, 8, _text + 247400 /* "zzsclk1.ker" */, 11, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), handle);
-        _TestUtil._TSTCK3_core(_text + 247384 /* "zzck2.bc" */, 8, _text + 247416 /* "zzsclk2.ker" */, 11, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), handle);
+        _TestUtil.TSTCK3(_text + 247368 /* "zzck1.bc" */, 8, _text + 247400 /* "zzsclk1.ker" */, 11, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), handle);
+        _TestUtil.TSTCK3(_text + 247384 /* "zzck2.bc" */, 8, _text + 247416 /* "zzsclk2.ker" */, 11, Arg(&_i1, 0), Arg(&_i2, 0), Arg(&_i3, 1), handle);
         _TestUtil._TSTSPK_core(_text + 247528 /* "zztstek.be" */, 10, Arg(&_i1, 0), handle);
 
         _TestUtil.TSTTXT(_text + 247432 /* "zzleaps.ker" */, 11, zzleap, 80, Arg(&_i1, 29), Arg(&_i2, 0), Arg(&_i3, 1));
@@ -3744,17 +3744,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_KEEPER_with_arena(int* ok)
+    private void _F_KEEPER_guarded(int* ok)
     {
-        // F_KEEPER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_KEEPER called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_KEEPER_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

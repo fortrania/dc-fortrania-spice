@@ -212,9 +212,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TSTLOG(byte* messge, int messge_len, int* errlog)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TSTLOG_with_arena(messge, messge_len, errlog);
+            _TSTLOG_guarded(messge, messge_len, errlog);
             return;
         }
         _TSTLOG_core(messge, messge_len, errlog);
@@ -370,17 +370,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _TSTLOG_with_arena(byte* messge, int messge_len, int* errlog)
+    private void _TSTLOG_guarded(byte* messge, int messge_len, int* errlog)
     {
-        // TSTLOG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TSTLOG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TSTLOG_core(messge, messge_len, errlog);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -442,9 +442,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VRBLOG(byte* messge, int messge_len, int* errlog)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _VRBLOG_with_arena(messge, messge_len, errlog);
+            _VRBLOG_guarded(messge, messge_len, errlog);
             return;
         }
         _VRBLOG_core(messge, messge_len, errlog);
@@ -607,17 +607,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _VRBLOG_with_arena(byte* messge, int messge_len, int* errlog)
+    private void _VRBLOG_guarded(byte* messge, int messge_len, int* errlog)
     {
-        // VRBLOG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // VRBLOG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _VRBLOG_core(messge, messge_len, errlog);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

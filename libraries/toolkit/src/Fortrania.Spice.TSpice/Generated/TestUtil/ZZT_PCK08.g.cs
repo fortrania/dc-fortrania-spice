@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZT_PCK08(byte* namepc, int namepc_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZT_PCK08_with_arena(namepc, namepc_len);
+            _ZZT_PCK08_guarded(namepc, namepc_len);
             return;
         }
         _ZZT_PCK08_core(namepc, namepc_len);
@@ -2814,17 +2814,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZT_PCK08_with_arena(byte* namepc, int namepc_len)
+    private void _ZZT_PCK08_guarded(byte* namepc, int namepc_len)
     {
-        // ZZT_PCK08 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZT_PCK08 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZT_PCK08_core(namepc, namepc_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

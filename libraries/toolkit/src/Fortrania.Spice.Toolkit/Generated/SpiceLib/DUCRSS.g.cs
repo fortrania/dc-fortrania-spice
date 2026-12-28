@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DUCRSS(double* s1, double* s2, double* sout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DUCRSS_with_arena(s1, s2, sout);
+            _DUCRSS_guarded(s1, s2, sout);
             return;
         }
         _DUCRSS_core(s1, s2, sout);
@@ -426,17 +426,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DUCRSS_with_arena(double* s1, double* s2, double* sout)
+    private void _DUCRSS_guarded(double* s1, double* s2, double* sout)
     {
-        // DUCRSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DUCRSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DUCRSS_core(s1, s2, sout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

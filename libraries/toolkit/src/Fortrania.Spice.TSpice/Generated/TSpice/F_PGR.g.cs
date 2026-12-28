@@ -98,9 +98,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_PGR(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_PGR_with_arena(ok);
+            _F_PGR_guarded(ok);
             return;
         }
         _F_PGR_core(ok);
@@ -298,7 +298,7 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and delete a PCK kernel.
         //
-        _TestUtil._TSTPCK_core(_text + 270312 /* PCK = "f_recpgr.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 270312 /* PCK = "f_recpgr.tpc" */, 12, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         //
@@ -1055,17 +1055,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_PGR_with_arena(int* ok)
+    private void _F_PGR_guarded(int* ok)
     {
-        // F_PGR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_PGR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_PGR_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

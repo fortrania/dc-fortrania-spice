@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETMSG(byte* option, int option_len, byte* msg, int msg_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETMSG_with_arena(option, option_len, msg, msg_len);
+            _GETMSG_guarded(option, option_len, msg, msg_len);
             return;
         }
         _GETMSG_core(option, option_len, msg, msg_len);
@@ -328,17 +328,17 @@ public unsafe partial class SpiceLib
         }
     }
 
-    private void _GETMSG_with_arena(byte* option, int option_len, byte* msg, int msg_len)
+    private void _GETMSG_guarded(byte* option, int option_len, byte* msg, int msg_len)
     {
-        // GETMSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETMSG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETMSG_core(option, option_len, msg, msg_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

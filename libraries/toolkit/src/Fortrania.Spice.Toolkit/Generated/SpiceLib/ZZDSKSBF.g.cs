@@ -293,9 +293,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSBFXR(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSBFXR_with_arena(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
+            _ZZSBFXR_guarded(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
             return;
         }
         _ZZSBFXR_core(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
@@ -592,17 +592,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSBFXR_with_arena(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
+    private void _ZZSBFXR_guarded(int* bodyid, int* nsurf, int* srflst, double* et, int* fixfid, double* vertex, double* raydir, double* xpt, int* found)
     {
-        // ZZSBFXR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSBFXR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSBFXR_core(bodyid, nsurf, srflst, et, fixfid, vertex, raydir, xpt, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

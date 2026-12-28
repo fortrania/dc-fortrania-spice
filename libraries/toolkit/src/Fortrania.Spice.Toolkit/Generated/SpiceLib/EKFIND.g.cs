@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKFIND(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKFIND_with_arena(query, query_len, nmrows, error, errmsg, errmsg_len);
+            _EKFIND_guarded(query, query_len, nmrows, error, errmsg, errmsg_len);
             return;
         }
         _EKFIND_core(query, query_len, nmrows, error, errmsg, errmsg_len);
@@ -881,17 +881,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKFIND_with_arena(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
+    private void _EKFIND_guarded(byte* query, int query_len, int* nmrows, int* error, byte* errmsg, int errmsg_len)
     {
-        // EKFIND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKFIND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKFIND_core(query, query_len, nmrows, error, errmsg, errmsg_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

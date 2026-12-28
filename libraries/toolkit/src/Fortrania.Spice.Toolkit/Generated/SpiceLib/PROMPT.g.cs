@@ -29,7 +29,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure PROMPT ( Prompt a user for a string )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PROMPT(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _PROMPT_guarded(dspmsg, dspmsg_len, buffer, buffer_len);
+            return;
+        }
+        _PROMPT_core(dspmsg, dspmsg_len, buffer, buffer_len);
+    }
+
+    // What PROMPT does, reached with its guards up.
+    private void _PROMPT_core(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
     {
         // $ Abstract
         //
@@ -538,5 +550,19 @@ public unsafe partial class SpiceLib
         }
 
         return;
+    }
+
+    private void _PROMPT_guarded(byte* dspmsg, int dspmsg_len, byte* buffer, int buffer_len)
+    {
+        // PROMPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _PROMPT_core(dspmsg, dspmsg_len, buffer, buffer_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

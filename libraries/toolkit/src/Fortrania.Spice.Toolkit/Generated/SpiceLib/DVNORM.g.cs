@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double DVNORM(double* state)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _DVNORM_with_arena(state);
+            return _DVNORM_guarded(state);
         }
         return _DVNORM_core(state);
     }
@@ -332,17 +332,17 @@ public unsafe partial class SpiceLib
         return dvnorm;
     }
 
-    private double _DVNORM_with_arena(double* state)
+    private double _DVNORM_guarded(double* state)
     {
-        // DVNORM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DVNORM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _DVNORM_core(state);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

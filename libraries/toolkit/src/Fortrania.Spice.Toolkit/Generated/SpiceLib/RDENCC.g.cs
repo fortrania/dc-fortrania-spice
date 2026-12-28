@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDENCC(int* unit, int* n, byte* data, int data_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _RDENCC_with_arena(unit, n, data, data_len);
+            _RDENCC_guarded(unit, n, data, data_len);
             return;
         }
         _RDENCC_core(unit, n, data, data_len);
@@ -598,17 +598,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RDENCC_with_arena(int* unit, int* n, byte* data, int data_len)
+    private void _RDENCC_guarded(int* unit, int* n, byte* data, int data_len)
     {
-        // RDENCC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RDENCC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _RDENCC_core(unit, n, data, data_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

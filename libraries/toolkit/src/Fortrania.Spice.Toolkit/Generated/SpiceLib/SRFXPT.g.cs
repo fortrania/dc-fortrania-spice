@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SRFXPT(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SRFXPT_with_arena(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
+            _SRFXPT_guarded(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
             return;
         }
         _SRFXPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
@@ -2035,17 +2035,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SRFXPT_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
+    private void _SRFXPT_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* spoint, double* dist, double* trgepc, double* obspos, int* found)
     {
-        // SRFXPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SRFXPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SRFXPT_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, spoint, dist, trgepc, obspos, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

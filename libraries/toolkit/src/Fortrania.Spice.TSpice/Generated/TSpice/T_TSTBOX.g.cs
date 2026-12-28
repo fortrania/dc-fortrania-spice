@@ -36,9 +36,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_TSTBOX(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_TSTBOX_with_arena(bounds, center, lr, lt, lz, radius);
+            _T_TSTBOX_guarded(bounds, center, lr, lt, lz, radius);
             return;
         }
         _T_TSTBOX_core(bounds, center, lr, lt, lz, radius);
@@ -186,17 +186,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_TSTBOX_with_arena(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
+    private void _T_TSTBOX_guarded(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        // T_TSTBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_TSTBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_TSTBOX_core(bounds, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

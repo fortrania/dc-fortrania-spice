@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void XDDA(double* vertex, double* raydir, int* grdext, int* maxnvx, int* nvx, int* voxlst)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _XDDA_with_arena(vertex, raydir, grdext, maxnvx, nvx, voxlst);
+            _XDDA_guarded(vertex, raydir, grdext, maxnvx, nvx, voxlst);
             return;
         }
         _XDDA_core(vertex, raydir, grdext, maxnvx, nvx, voxlst);
@@ -871,17 +871,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _XDDA_with_arena(double* vertex, double* raydir, int* grdext, int* maxnvx, int* nvx, int* voxlst)
+    private void _XDDA_guarded(double* vertex, double* raydir, int* grdext, int* maxnvx, int* nvx, int* voxlst)
     {
-        // XDDA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // XDDA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _XDDA_core(vertex, raydir, grdext, maxnvx, nvx, voxlst);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

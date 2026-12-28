@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OSCELT(double* state, double* et, double* mu, double* elts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _OSCELT_with_arena(state, et, mu, elts);
+            _OSCELT_guarded(state, et, mu, elts);
             return;
         }
         _OSCELT_core(state, et, mu, elts);
@@ -1015,17 +1015,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _OSCELT_with_arena(double* state, double* et, double* mu, double* elts)
+    private void _OSCELT_guarded(double* state, double* et, double* mu, double* elts)
     {
-        // OSCELT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // OSCELT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _OSCELT_core(state, et, mu, elts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

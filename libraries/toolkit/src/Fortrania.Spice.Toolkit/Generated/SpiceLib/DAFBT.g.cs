@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFBT(byte* binfil, int binfil_len, int* xfrlun)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DAFBT_with_arena(binfil, binfil_len, xfrlun);
+            _DAFBT_guarded(binfil, binfil_len, xfrlun);
             return;
         }
         _DAFBT_core(binfil, binfil_len, xfrlun);
@@ -592,7 +592,7 @@ public unsafe partial class SpiceLib
         isumry[0] = nd;
         isumry[1] = ni;
 
-        _WRENCI_core(xfrlun, Arg(&_i1, 2), isumry);
+        WRENCI(xfrlun, Arg(&_i1, 2), isumry);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -746,7 +746,7 @@ public unsafe partial class SpiceLib
                 //
                 // Write out the double precision part of the summary.
                 //
-                _WRENCD_core(xfrlun, &nd, dsumry);
+                WRENCD(xfrlun, &nd, dsumry);
                 xfrlun_value = *xfrlun;
 
                 //
@@ -755,7 +755,7 @@ public unsafe partial class SpiceLib
                 // ISUMRY(NI-1) and ISUMRY(NI), since these values vary with
                 // the number of reserved records allocated.
                 //
-                _WRENCI_core(xfrlun, Arg(&_i1, ni - 2), isumry);
+                WRENCI(xfrlun, Arg(&_i1, ni - 2), isumry);
                 xfrlun_value = *xfrlun;
 
                 if (FAILED())
@@ -828,7 +828,7 @@ public unsafe partial class SpiceLib
                     // Encode and write out a buffer of double precision
                     // numbers.
                     //
-                    _WRENCD_core(xfrlun, &numdta, buffer);
+                    WRENCD(xfrlun, &numdta, buffer);
                     xfrlun_value = *xfrlun;
 
                     if (FAILED())
@@ -901,17 +901,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFBT_with_arena(byte* binfil, int binfil_len, int* xfrlun)
+    private void _DAFBT_guarded(byte* binfil, int binfil_len, int* xfrlun)
     {
-        // DAFBT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFBT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DAFBT_core(binfil, binfil_len, xfrlun);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void STLABX(double* pobj, double* vobs, double* corpos)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _STLABX_with_arena(pobj, vobs, corpos);
+            _STLABX_guarded(pobj, vobs, corpos);
             return;
         }
         _STLABX_core(pobj, vobs, corpos);
@@ -411,17 +411,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _STLABX_with_arena(double* pobj, double* vobs, double* corpos)
+    private void _STLABX_guarded(double* pobj, double* vobs, double* corpos)
     {
-        // STLABX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // STLABX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _STLABX_core(pobj, vobs, corpos);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

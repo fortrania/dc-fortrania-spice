@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SAELGV(double* vec1, double* vec2, double* smajor, double* sminor)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SAELGV_with_arena(vec1, vec2, smajor, sminor);
+            _SAELGV_guarded(vec1, vec2, smajor, sminor);
             return;
         }
         _SAELGV_core(vec1, vec2, smajor, sminor);
@@ -519,17 +519,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SAELGV_with_arena(double* vec1, double* vec2, double* smajor, double* sminor)
+    private void _SAELGV_guarded(double* vec1, double* vec2, double* smajor, double* sminor)
     {
-        // SAELGV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SAELGV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SAELGV_core(vec1, vec2, smajor, sminor);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

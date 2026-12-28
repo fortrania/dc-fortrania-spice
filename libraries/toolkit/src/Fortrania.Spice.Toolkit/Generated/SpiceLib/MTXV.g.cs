@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MTXV(double* m, double* vin, double* vout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MTXV_with_arena(m, vin, vout);
+            _MTXV_guarded(m, vin, vout);
             return;
         }
         _MTXV_core(m, vin, vout);
@@ -286,17 +286,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _MTXV_with_arena(double* m, double* vin, double* vout)
+    private void _MTXV_guarded(double* m, double* vin, double* vout)
     {
-        // MTXV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MTXV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MTXV_core(m, vin, vout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

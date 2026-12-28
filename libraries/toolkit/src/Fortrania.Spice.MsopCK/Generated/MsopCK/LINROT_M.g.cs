@@ -32,9 +32,9 @@ public unsafe partial class MsopCKMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LINROT_M(double* init, double* final, double* frac, double* r, double* scldav)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LINROT_M_with_arena(init, final, frac, r, scldav);
+            _LINROT_M_guarded(init, final, frac, r, scldav);
             return;
         }
         _LINROT_M_core(init, final, frac, r, scldav);
@@ -417,17 +417,17 @@ public unsafe partial class MsopCKMain
         return;
     }
 
-    private void _LINROT_M_with_arena(double* init, double* final, double* frac, double* r, double* scldav)
+    private void _LINROT_M_guarded(double* init, double* final, double* frac, double* r, double* scldav)
     {
-        // LINROT_M called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LINROT_M called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LINROT_M_core(init, final, frac, r, scldav);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFEC(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DAFEC_with_arena(handle, bufsiz, n, buffer, buffer_len, done);
+            _DAFEC_guarded(handle, bufsiz, n, buffer, buffer_len, done);
             return;
         }
         _DAFEC_core(handle, bufsiz, n, buffer, buffer_len, done);
@@ -1278,17 +1278,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFEC_with_arena(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
+    private void _DAFEC_guarded(int* handle, int* bufsiz, int* n, byte* buffer, int buffer_len, int* done)
     {
-        // DAFEC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFEC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DAFEC_core(handle, bufsiz, n, buffer, buffer_len, done);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

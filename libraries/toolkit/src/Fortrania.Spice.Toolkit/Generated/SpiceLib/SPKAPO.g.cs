@@ -57,9 +57,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKAPO(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* ptarg, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKAPO_with_arena(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
+            _SPKAPO_guarded(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
             return;
         }
         _SPKAPO_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
@@ -975,17 +975,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKAPO_with_arena(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* ptarg, double* lt)
+    private void _SPKAPO_guarded(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* ptarg, double* lt)
     {
-        // SPKAPO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKAPO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKAPO_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, ptarg, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

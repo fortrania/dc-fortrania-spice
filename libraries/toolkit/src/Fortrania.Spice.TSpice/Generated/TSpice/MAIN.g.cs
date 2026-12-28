@@ -31,9 +31,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MAIN()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MAIN_with_arena();
+            _MAIN_guarded();
             return;
         }
         _MAIN_core();
@@ -179,11 +179,11 @@ public unsafe partial class TSpiceMain
         _F_CYIP_core(&ok);
         _F_DAFAH_core(&ok);
         _F_DAFANA_core(&ok);
-        _F_DAFNN_core(&ok);
+        F_DAFNN(&ok);
         _F_DAS_core(&ok);
         F_DASA2L(&ok);
         _F_DASCUD_core(&ok);
-        _F_DASFR_core(&ok);
+        F_DASFR(&ok);
         F_DASMUL(&ok);
         _F_DDHCLS_core(&ok);
         _F_DDHCLU_core(&ok);
@@ -242,7 +242,7 @@ public unsafe partial class TSpiceMain
         F_FNDCMP(&ok);
         F_FOVRAY(&ok);
         F_FOVTRG(&ok);
-        _F_FRAMEX_core(&ok);
+        F_FRAMEX(&ok);
         F_FRFTCH(&ok);
         _F_FRMCHG_core(&ok);
         _F_FRMGET_core(&ok);
@@ -438,7 +438,7 @@ public unsafe partial class TSpiceMain
         _F_XFRAV_core(&ok);
         _F_XLATED_core(&ok);
         _F_XLATEI_core(&ok);
-        _F_ZZASC1_core(&ok);
+        F_ZZASC1(&ok);
         F_ZZASC2(&ok);
         _F_ZZASRYEL_core(&ok);
         F_ZZBDIN(&ok);
@@ -456,7 +456,7 @@ public unsafe partial class TSpiceMain
         _F_ZZCXBRUT_core(&ok);
         F_ZZDASGRC(&ok);
         F_ZZDDHNFC(&ok);
-        _F_ZZDGDR_core(&ok);
+        F_ZZDGDR(&ok);
         _F_ZZDGFR_core(&ok);
         _F_ZZDGSR_core(&ok);
         F_ZZDM(&ok);
@@ -533,7 +533,7 @@ public unsafe partial class TSpiceMain
         F_ZZRYTREC(&ok);
         F_ZZSC01(&ok);
         F_ZZSEGBOX(&ok);
-        _F_ZZSEPQ_core(&ok);
+        F_ZZSEPQ(&ok);
         _F_ZZSFXCOR_core(&ok);
         _F_ZZSGLATX_core(&ok);
         F_ZZSINUTL(&ok);
@@ -564,17 +564,17 @@ public unsafe partial class TSpiceMain
         }
     }
 
-    private void _MAIN_with_arena()
+    private void _MAIN_guarded()
     {
-        // MAIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MAIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MAIN_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

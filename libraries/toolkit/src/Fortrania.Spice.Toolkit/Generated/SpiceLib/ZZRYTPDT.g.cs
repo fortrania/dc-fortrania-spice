@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRYTPDT(double* vertex, double* raydir, double* bounds, double* corpar, double* margin, int* nxpts, double* xpt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZRYTPDT_with_arena(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
+            _ZZRYTPDT_guarded(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
             return;
         }
         _ZZRYTPDT_core(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
@@ -1211,17 +1211,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZRYTPDT_with_arena(double* vertex, double* raydir, double* bounds, double* corpar, double* margin, int* nxpts, double* xpt)
+    private void _ZZRYTPDT_guarded(double* vertex, double* raydir, double* bounds, double* corpar, double* margin, int* nxpts, double* xpt)
     {
-        // ZZRYTPDT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZRYTPDT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZRYTPDT_core(vertex, raydir, bounds, corpar, margin, nxpts, xpt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

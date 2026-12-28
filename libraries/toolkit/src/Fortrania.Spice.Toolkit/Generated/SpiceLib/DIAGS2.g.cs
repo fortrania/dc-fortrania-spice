@@ -45,9 +45,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DIAGS2(double* symmat, double* diag, double* rotate)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DIAGS2_with_arena(symmat, diag, rotate);
+            _DIAGS2_guarded(symmat, diag, rotate);
             return;
         }
         _DIAGS2_core(symmat, diag, rotate);
@@ -648,17 +648,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DIAGS2_with_arena(double* symmat, double* diag, double* rotate)
+    private void _DIAGS2_guarded(double* symmat, double* diag, double* rotate)
     {
-        // DIAGS2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DIAGS2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DIAGS2_core(symmat, diag, rotate);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

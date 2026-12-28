@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FRMGET(int* infrm, double* et, double* xform, int* outfrm, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _FRMGET_with_arena(infrm, et, xform, outfrm, found);
+            _FRMGET_guarded(infrm, et, xform, outfrm, found);
             return;
         }
         _FRMGET_core(infrm, et, xform, outfrm, found);
@@ -428,17 +428,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _FRMGET_with_arena(int* infrm, double* et, double* xform, int* outfrm, int* found)
+    private void _FRMGET_guarded(int* infrm, double* et, double* xform, int* outfrm, int* found)
     {
-        // FRMGET called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // FRMGET called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _FRMGET_core(infrm, et, xform, outfrm, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

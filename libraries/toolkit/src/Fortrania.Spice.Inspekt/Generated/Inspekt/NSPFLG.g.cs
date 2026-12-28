@@ -70,9 +70,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPFLG(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPFLG_with_arena(idlist, n, from, to, every, format, format_len);
+            _NSPFLG_guarded(idlist, n, from, to, every, format, format_len);
             return;
         }
         _NSPFLG_core(idlist, n, from, to, every, format, format_len);
@@ -328,17 +328,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPFLG_with_arena(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
+    private void _NSPFLG_guarded(int* idlist, int* n, int* from, int* to, int* every, byte* format, int format_len)
     {
-        // NSPFLG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPFLG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPFLG_core(idlist, n, from, to, every, format, format_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

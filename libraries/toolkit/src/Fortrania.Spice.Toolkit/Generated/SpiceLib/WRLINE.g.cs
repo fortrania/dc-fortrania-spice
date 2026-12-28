@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void WRLINE(byte* device, int device_len, byte* line, int line_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _WRLINE_with_arena(device, device_len, line, line_len);
+            _WRLINE_guarded(device, device_len, line, line_len);
             return;
         }
         _WRLINE_core(device, device_len, line, line_len);
@@ -744,22 +744,34 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _WRLINE_with_arena(byte* device, int device_len, byte* line, int line_len)
+    private void _WRLINE_guarded(byte* device, int device_len, byte* line, int line_len)
     {
-        // WRLINE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // WRLINE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _WRLINE_core(device, device_len, line, line_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
     // $Procedure CLLINE ( Close a device )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CLLINE(byte* device, int device_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _CLLINE_guarded(device, device_len);
+            return;
+        }
+        _CLLINE_core(device, device_len);
+    }
+
+    // What CLLINE does, reached with its guards up.
+    private void _CLLINE_core(byte* device, int device_len)
     {
         byte* _text = _textBlock;
         int iostat = 0;
@@ -974,5 +986,19 @@ public unsafe partial class SpiceLib
         _io.Require(_io.Close(ProgramUnits.WRLINE.Value, unit));
 
         return;
+    }
+
+    private void _CLLINE_guarded(byte* device, int device_len)
+    {
+        // CLLINE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _CLLINE_core(device, device_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

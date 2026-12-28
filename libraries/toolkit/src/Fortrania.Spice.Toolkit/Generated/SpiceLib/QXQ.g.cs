@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QXQ(double* q1, double* q2, double* qout)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _QXQ_with_arena(q1, q2, qout);
+            _QXQ_guarded(q1, q2, qout);
             return;
         }
         _QXQ_core(q1, q2, qout);
@@ -647,17 +647,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _QXQ_with_arena(double* q1, double* q2, double* qout)
+    private void _QXQ_guarded(double* q1, double* q2, double* qout)
     {
-        // QXQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // QXQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _QXQ_core(q1, q2, qout);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

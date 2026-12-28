@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKSC(byte* name, int name_len, byte* val, int val_len, byte* comp, int comp_len, byte* exp, int exp_len, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHCKSC_with_arena(name, name_len, val, val_len, comp, comp_len, exp, exp_len, ok);
+            _CHCKSC_guarded(name, name_len, val, val_len, comp, comp_len, exp, exp_len, ok);
             return;
         }
         _CHCKSC_core(name, name_len, val, val_len, comp, comp_len, exp, exp_len, ok);
@@ -355,17 +355,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKSC_with_arena(byte* name, int name_len, byte* val, int val_len, byte* comp, int comp_len, byte* exp, int exp_len, int* ok)
+    private void _CHCKSC_guarded(byte* name, int name_len, byte* val, int val_len, byte* comp, int comp_len, byte* exp, int exp_len, int* ok)
     {
-        // CHCKSC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHCKSC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHCKSC_core(name, name_len, val, val_len, comp, comp_len, exp, exp_len, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

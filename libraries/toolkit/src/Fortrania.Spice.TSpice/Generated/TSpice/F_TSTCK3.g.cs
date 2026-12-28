@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_TSTCK3(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_TSTCK3_with_arena(ok);
+            _F_TSTCK3_guarded(ok);
             return;
         }
         _F_TSTCK3_core(ok);
@@ -152,7 +152,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.TCASE(_text + 456096 /* "Check to make sure that we can get an attitude back from the C-kernel. " */, 71);
 
-        _TestUtil._TSTCK3_core(_text + 97640 /* "TEST.CK" */, 7, _text + 97648 /* "TEST.SCLK" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &ckhand);
+        _TestUtil.TSTCK3(_text + 97640 /* "TEST.CK" */, 7, _text + 97648 /* "TEST.SCLK" */, 9, Arg(&_i1, 1), Arg(&_i2, 1), Arg(&_i3, 0), &ckhand);
         sclkdp = 0.0;
 
         _SpiceLib.CKGPAV(Arg(&_i1, -9999), &sclkdp, Arg(&_d1, 0.0), _text /* "J2000" */, 5, rot, av, &cout, &fnd);
@@ -463,17 +463,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_TSTCK3_with_arena(int* ok)
+    private void _F_TSTCK3_guarded(int* ok)
     {
-        // F_TSTCK3 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_TSTCK3 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_TSTCK3_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

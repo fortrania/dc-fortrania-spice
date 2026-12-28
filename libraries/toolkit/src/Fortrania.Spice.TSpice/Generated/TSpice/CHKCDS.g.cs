@@ -35,9 +35,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHKCDS(int* cdrec, int* xcdrec, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHKCDS_with_arena(cdrec, xcdrec, ok);
+            _CHKCDS_guarded(cdrec, xcdrec, ok);
             return;
         }
         _CHKCDS_core(cdrec, xcdrec, ok);
@@ -87,17 +87,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _CHKCDS_with_arena(int* cdrec, int* xcdrec, int* ok)
+    private void _CHKCDS_guarded(int* cdrec, int* xcdrec, int* ok)
     {
-        // CHKCDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHKCDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHKCDS_core(cdrec, xcdrec, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

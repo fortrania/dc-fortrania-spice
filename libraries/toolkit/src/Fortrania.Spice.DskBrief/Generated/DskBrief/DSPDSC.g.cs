@@ -48,9 +48,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSPDSC(double* dskdsc, int* n, int* items, int* nsig)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSPDSC_with_arena(dskdsc, n, items, nsig);
+            _DSPDSC_guarded(dskdsc, n, items, nsig);
             return;
         }
         _DSPDSC_core(dskdsc, n, items, nsig);
@@ -662,17 +662,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _DSPDSC_with_arena(double* dskdsc, int* n, int* items, int* nsig)
+    private void _DSPDSC_guarded(double* dskdsc, int* n, int* items, int* nsig)
     {
-        // DSPDSC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSPDSC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSPDSC_core(dskdsc, n, items, nsig);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

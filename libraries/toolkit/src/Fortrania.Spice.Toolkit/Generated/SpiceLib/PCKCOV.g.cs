@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKCOV(byte* pckfnm, int pckfnm_len, int* idcode, double* cover)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKCOV_with_arena(pckfnm, pckfnm_len, idcode, cover);
+            _PCKCOV_guarded(pckfnm, pckfnm_len, idcode, cover);
             return;
         }
         _PCKCOV_core(pckfnm, pckfnm_len, idcode, cover);
@@ -636,7 +636,7 @@ public unsafe partial class SpiceLib
         // See whether GETFAT thinks we've got a binary PCK file.
         // If not, indicate the specific problem.
         //
-        _GETFAT_core(pckfnm, pckfnm_len, arch, 80, kertyp, 80);
+        GETFAT(pckfnm, pckfnm_len, arch, 80, kertyp, 80);
 
         if (FAILED())
         {
@@ -726,17 +726,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKCOV_with_arena(byte* pckfnm, int pckfnm_len, int* idcode, double* cover)
+    private void _PCKCOV_guarded(byte* pckfnm, int pckfnm_len, int* idcode, double* cover)
     {
-        // PCKCOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKCOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKCOV_core(pckfnm, pckfnm_len, idcode, cover);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

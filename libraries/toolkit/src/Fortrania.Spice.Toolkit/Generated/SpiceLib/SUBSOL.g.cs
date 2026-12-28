@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUBSOL(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SUBSOL_with_arena(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
+            _SUBSOL_guarded(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
             return;
         }
         _SUBSOL_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
@@ -756,17 +756,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SUBSOL_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
+    private void _SUBSOL_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint)
     {
-        // SUBSOL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SUBSOL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SUBSOL_core(method, method_len, target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

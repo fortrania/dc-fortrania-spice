@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZEKECMP(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZEKECMP_with_arena(hans, sgdscs, cldscs, rows, elts);
+            return _ZZEKECMP_guarded(hans, sgdscs, cldscs, rows, elts);
         }
         return _ZZEKECMP_core(hans, sgdscs, cldscs, rows, elts);
     }
@@ -635,17 +635,17 @@ public unsafe partial class SpiceLib
         return zzekecmp;
     }
 
-    private int _ZZEKECMP_with_arena(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
+    private int _ZZEKECMP_guarded(int* hans, int* sgdscs, int* cldscs, int* rows, int* elts)
     {
-        // ZZEKECMP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKECMP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZEKECMP_core(hans, sgdscs, cldscs, rows, elts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

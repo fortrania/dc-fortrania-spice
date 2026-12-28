@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSPKFAO(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt, double* dlt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSPKFAO_with_arena(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, dlt);
+            _ZZSPKFAO_guarded(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, dlt);
             return;
         }
         _ZZSPKFAO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, dlt);
@@ -590,17 +590,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSPKFAO_with_arena(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt, double* dlt)
+    private void _ZZSPKFAO_guarded(int* targ, double* et, byte* @ref, int ref_len, byte* abcorr, int abcorr_len, delegate*<object, double*, byte*, int, int*, double*, void> obssub, object obssub_target, double* starg, double* lt, double* dlt)
     {
-        // ZZSPKFAO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSPKFAO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSPKFAO_core(targ, et, @ref, ref_len, abcorr, abcorr_len, obssub, obssub_target, starg, lt, dlt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETNAM(int* idcode, byte* pattrn, int pattrn_len, byte* kertyp, int kertyp_len, byte* idtype, int idtype_len, byte* name, int name_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETNAM_with_arena(idcode, pattrn, pattrn_len, kertyp, kertyp_len, idtype, idtype_len, name, name_len);
+            _GETNAM_guarded(idcode, pattrn, pattrn_len, kertyp, kertyp_len, idtype, idtype_len, name, name_len);
             return;
         }
         _GETNAM_core(idcode, pattrn, pattrn_len, kertyp, kertyp_len, idtype, idtype_len, name, name_len);
@@ -241,17 +241,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _GETNAM_with_arena(int* idcode, byte* pattrn, int pattrn_len, byte* kertyp, int kertyp_len, byte* idtype, int idtype_len, byte* name, int name_len)
+    private void _GETNAM_guarded(int* idcode, byte* pattrn, int pattrn_len, byte* kertyp, int kertyp_len, byte* idtype, int idtype_len, byte* name, int name_len)
     {
-        // GETNAM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETNAM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETNAM_core(idcode, pattrn, pattrn_len, kertyp, kertyp_len, idtype, idtype_len, name, name_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

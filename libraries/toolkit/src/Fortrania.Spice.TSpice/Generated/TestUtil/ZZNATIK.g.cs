@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZNATIK(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZNATIK_with_arena(nameik, nameik_len, spk, spk_len, pck, pck_len);
+            _ZZNATIK_guarded(nameik, nameik_len, spk, spk_len, pck, pck_len);
             return;
         }
         _ZZNATIK_core(nameik, nameik_len, spk, spk_len, pck, pck_len);
@@ -827,17 +827,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZNATIK_with_arena(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
+    private void _ZZNATIK_guarded(byte* nameik, int nameik_len, byte* spk, int spk_len, byte* pck, int pck_len)
     {
-        // ZZNATIK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZNATIK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZNATIK_core(nameik, nameik_len, spk, spk_len, pck, pck_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

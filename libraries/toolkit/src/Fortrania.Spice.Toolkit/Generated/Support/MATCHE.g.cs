@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MATCHE(byte* word, int word_len, byte* guess, int guess_len, byte* transf, int transf_len, int* loc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MATCHE_with_arena(word, word_len, guess, guess_len, transf, transf_len, loc);
+            _MATCHE_guarded(word, word_len, guess, guess_len, transf, transf_len, loc);
             return;
         }
         _MATCHE_core(word, word_len, guess, guess_len, transf, transf_len, loc);
@@ -374,17 +374,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _MATCHE_with_arena(byte* word, int word_len, byte* guess, int guess_len, byte* transf, int transf_len, int* loc)
+    private void _MATCHE_guarded(byte* word, int word_len, byte* guess, int guess_len, byte* transf, int transf_len, int* loc)
     {
-        // MATCHE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MATCHE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MATCHE_core(word, word_len, guess, guess_len, transf, transf_len, loc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

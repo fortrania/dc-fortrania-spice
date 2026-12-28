@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZELLPLT(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZELLPLT_with_arena(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
+            _ZZELLPLT_guarded(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
             return;
         }
         _ZZELLPLT_core(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
@@ -502,17 +502,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _ZZELLPLT_with_arena(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
+    private void _ZZELLPLT_guarded(double* a, double* b, double* c, int* nlon, int* nlat, int* maxv, int* maxp, int* nv, double* verts, int* np, int* plates)
     {
-        // ZZELLPLT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZELLPLT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZELLPLT_core(a, b, c, nlon, nlat, maxv, maxp, nv, verts, np, plates);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

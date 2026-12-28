@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZRXR(double* matrix, int* n, double* output)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZRXR_with_arena(matrix, n, output);
+            _ZZRXR_guarded(matrix, n, output);
             return;
         }
         _ZZRXR_core(matrix, n, output);
@@ -299,17 +299,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZRXR_with_arena(double* matrix, int* n, double* output)
+    private void _ZZRXR_guarded(double* matrix, int* n, double* output)
     {
-        // ZZRXR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZRXR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZRXR_core(matrix, n, output);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_DAFWFR(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _T_DAFWFR_with_arena(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
+            _T_DAFWFR_guarded(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
             return;
         }
         _T_DAFWFR_core(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
@@ -457,17 +457,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_DAFWFR_with_arena(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
+    private void _T_DAFWFR_guarded(int* unit, int* outbff, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, int* addftp)
     {
-        // T_DAFWFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_DAFWFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _T_DAFWFR_core(unit, outbff, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, addftp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

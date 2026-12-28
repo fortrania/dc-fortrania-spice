@@ -32,9 +32,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LSTMID(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LSTMID_with_arena(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
+            _LSTMID_guarded(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
             return;
         }
         _LSTMID_core(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
@@ -404,17 +404,17 @@ public unsafe partial class ChronosMain
         return;
     }
 
-    private void _LSTMID_with_arena(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
+    private void _LSTMID_guarded(double* inpet, int* bodyid, double* lon, double* scrate, byte* mntype, int mntype_len, int* secoff, double* mnet)
     {
-        // LSTMID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LSTMID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LSTMID_core(inpet, bodyid, lon, scrate, mntype, mntype_len, secoff, mnet);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

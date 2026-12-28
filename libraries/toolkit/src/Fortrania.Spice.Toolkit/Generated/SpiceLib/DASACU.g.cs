@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASACU(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASACU_with_arena(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
+            _DASACU_guarded(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
             return;
         }
         _DASACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
@@ -848,17 +848,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASACU_with_arena(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
+    private void _DASACU_guarded(int* comlun, byte* begmrk, int begmrk_len, byte* endmrk, int endmrk_len, int* insbln, int* handle)
     {
-        // DASACU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASACU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASACU_core(comlun, begmrk, begmrk_len, endmrk, endmrk_len, insbln, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

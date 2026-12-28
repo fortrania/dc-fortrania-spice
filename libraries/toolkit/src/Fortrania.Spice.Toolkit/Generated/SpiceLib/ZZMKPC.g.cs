@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZMKPC(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZMKPC_with_arena(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
+            _ZZMKPC_guarded(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
             return;
         }
         _ZZMKPC_core(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
@@ -226,17 +226,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZMKPC_with_arena(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
+    private void _ZZMKPC_guarded(byte* pictur, int pictur_len, int* b, int* e, byte* mark, int mark_len, byte* pattrn, int pattrn_len)
     {
-        // ZZMKPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZMKPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZMKPC_core(pictur, pictur_len, b, e, mark, mark_len, pattrn, pattrn_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

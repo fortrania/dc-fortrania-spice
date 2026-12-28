@@ -29,7 +29,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure DASIOD ( DAS, Fortran I/O, double precision )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASIOD(byte* action, int action_len, int* unit, int* recno, double* record)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DASIOD_guarded(action, action_len, unit, recno, record);
+            return;
+        }
+        _DASIOD_core(action, action_len, unit, recno, record);
+    }
+
+    // What DASIOD does, reached with its guards up.
+    private void _DASIOD_core(byte* action, int action_len, int* unit, int* recno, double* record)
     {
         // $ Abstract
         //
@@ -311,5 +323,19 @@ public unsafe partial class SpiceLib
         }
 
         return;
+    }
+
+    private void _DASIOD_guarded(byte* action, int action_len, int* unit, int* recno, double* record)
+    {
+        // DASIOD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DASIOD_core(action, action_len, unit, recno, record);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

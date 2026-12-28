@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NPELPT(double* point, double* ellips, double* pnear, double* dist)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NPELPT_with_arena(point, ellips, pnear, dist);
+            _NPELPT_guarded(point, ellips, pnear, dist);
             return;
         }
         _NPELPT_core(point, ellips, pnear, dist);
@@ -407,17 +407,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NPELPT_with_arena(double* point, double* ellips, double* pnear, double* dist)
+    private void _NPELPT_guarded(double* point, double* ellips, double* pnear, double* dist)
     {
-        // NPELPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NPELPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NPELPT_core(point, ellips, pnear, dist);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNBID(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDYNBID_with_arena(frname, frname_len, frcode, item, item_len, idcode);
+            _ZZDYNBID_guarded(frname, frname_len, frcode, item, item_len, idcode);
             return;
         }
         _ZZDYNBID_core(frname, frname_len, frcode, item, item_len, idcode);
@@ -564,17 +564,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNBID_with_arena(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
+    private void _ZZDYNBID_guarded(byte* frname, int frname_len, int* frcode, byte* item, int item_len, int* idcode)
     {
-        // ZZDYNBID called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDYNBID called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDYNBID_core(frname, frname_len, frcode, item, item_len, idcode);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

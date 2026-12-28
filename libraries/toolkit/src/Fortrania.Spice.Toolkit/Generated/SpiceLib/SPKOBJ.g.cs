@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKOBJ(byte* spkfnm, int spkfnm_len, int* ids)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKOBJ_with_arena(spkfnm, spkfnm_len, ids);
+            _SPKOBJ_guarded(spkfnm, spkfnm_len, ids);
             return;
         }
         _SPKOBJ_core(spkfnm, spkfnm_len, ids);
@@ -474,7 +474,7 @@ public unsafe partial class SpiceLib
         //
         // See whether GETFAT thinks we've got an SPK file.
         //
-        _GETFAT_core(spkfnm, spkfnm_len, arch, 80, kertyp, 80);
+        GETFAT(spkfnm, spkfnm_len, arch, 80, kertyp, 80);
 
         if (FAILED())
         {
@@ -562,17 +562,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKOBJ_with_arena(byte* spkfnm, int spkfnm_len, int* ids)
+    private void _SPKOBJ_guarded(byte* spkfnm, int spkfnm_len, int* ids)
     {
-        // SPKOBJ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKOBJ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKOBJ_core(spkfnm, spkfnm_len, ids);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

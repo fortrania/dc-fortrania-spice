@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFDIQ(int* targid, double* et, byte* abcorr, int abcorr_len, int* obsid, double* dist)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFDIQ_with_arena(targid, et, abcorr, abcorr_len, obsid, dist);
+            _ZZGFDIQ_guarded(targid, et, abcorr, abcorr_len, obsid, dist);
             return;
         }
         _ZZGFDIQ_core(targid, et, abcorr, abcorr_len, obsid, dist);
@@ -245,17 +245,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFDIQ_with_arena(int* targid, double* et, byte* abcorr, int abcorr_len, int* obsid, double* dist)
+    private void _ZZGFDIQ_guarded(int* targid, double* et, byte* abcorr, int abcorr_len, int* obsid, double* dist)
     {
-        // ZZGFDIQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFDIQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFDIQ_core(targid, et, abcorr, abcorr_len, obsid, dist);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

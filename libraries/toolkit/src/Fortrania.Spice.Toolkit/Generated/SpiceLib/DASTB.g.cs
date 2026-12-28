@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASTB(int* xfrlun, byte* binfil, int binfil_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _DASTB_with_arena(xfrlun, binfil, binfil_len);
+            _DASTB_guarded(xfrlun, binfil, binfil_len);
             return;
         }
         _DASTB_core(xfrlun, binfil, binfil_len);
@@ -604,7 +604,7 @@ public unsafe partial class SpiceLib
         ncomc = 0;
         nresvr = 0;
         nresvc = 0;
-        _DASWFR_core(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
+        DASWFR(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
 
         if (FAILED())
         {
@@ -621,9 +621,9 @@ public unsafe partial class SpiceLib
         // Read and decode the number of reserved records and reserved
         // characters.
         //
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &nresvr);
+        RDENCI(xfrlun, Arg(&_i1, 1), &nresvr);
         xfrlun_value = *xfrlun;
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &nresvc);
+        RDENCI(xfrlun, Arg(&_i1, 1), &nresvc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -672,9 +672,9 @@ public unsafe partial class SpiceLib
         // Read and decode the number of comment records and comment
         // characters.
         //
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &ncomr);
+        RDENCI(xfrlun, Arg(&_i1, 1), &ncomr);
         xfrlun_value = *xfrlun;
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &ncomc);
+        RDENCI(xfrlun, Arg(&_i1, 1), &ncomc);
         xfrlun_value = *xfrlun;
 
         if (FAILED())
@@ -1108,7 +1108,7 @@ public unsafe partial class SpiceLib
                         // Read and decode a record of encoded comment data
                         // from the text file.
                         //
-                        _RDENCC_core(xfrlun, &numdta, crecrd, 1024);
+                        RDENCC(xfrlun, &numdta, crecrd, 1024);
                         xfrlun_value = *xfrlun;
 
                         //
@@ -1163,7 +1163,7 @@ public unsafe partial class SpiceLib
             // Write the file record to the DAS file, to update the number
             // of comment characters.
             //
-            _DASWFR_core(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
+            DASWFR(&handle, idword, 8, ifname, 60, &nresvr, &nresvc, &ncomr, &ncomc);
         }
 
         //
@@ -1171,11 +1171,11 @@ public unsafe partial class SpiceLib
         // useful in determining which data types to expect in the text file
         // when converting back to binary.
         //
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &ncdata);
+        RDENCI(xfrlun, Arg(&_i1, 1), &ncdata);
         xfrlun_value = *xfrlun;
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &nddata);
+        RDENCI(xfrlun, Arg(&_i1, 1), &nddata);
         xfrlun_value = *xfrlun;
-        _RDENCI_core(xfrlun, Arg(&_i1, 1), &nidata);
+        RDENCI(xfrlun, Arg(&_i1, 1), &nidata);
         xfrlun_value = *xfrlun;
 
         //
@@ -1540,7 +1540,7 @@ public unsafe partial class SpiceLib
                         // Read and decode a buffer of encoded character data
                         // from the text file.
                         //
-                        _RDENCC_core(xfrlun, &numdta, cbuffr, 4);
+                        RDENCC(xfrlun, &numdta, cbuffr, 4);
                         xfrlun_value = *xfrlun;
 
                         //
@@ -1957,7 +1957,7 @@ public unsafe partial class SpiceLib
                         // Read and decode a buffer of encoded double precision
                         // data from the text file.
                         //
-                        _RDENCD_core(xfrlun, &numdta, dbuffr);
+                        RDENCD(xfrlun, &numdta, dbuffr);
                         xfrlun_value = *xfrlun;
 
                         //
@@ -2373,7 +2373,7 @@ public unsafe partial class SpiceLib
                         // Read and decode a buffer of encoded integer data
                         // from the text file.
                         //
-                        _RDENCI_core(xfrlun, &numdta, ibuffr);
+                        RDENCI(xfrlun, &numdta, ibuffr);
                         xfrlun_value = *xfrlun;
 
                         //
@@ -2436,17 +2436,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASTB_with_arena(int* xfrlun, byte* binfil, int binfil_len)
+    private void _DASTB_guarded(int* xfrlun, byte* binfil, int binfil_len)
     {
-        // DASTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASTB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _DASTB_core(xfrlun, binfil, binfil_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

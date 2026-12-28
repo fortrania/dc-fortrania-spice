@@ -1312,9 +1312,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZDSKUMC(int* handle, int* dladsc, double* dskdsc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZDSKUMC_with_arena(handle, dladsc, dskdsc);
+            return _ZZDSKUMC_guarded(handle, dladsc, dskdsc);
         }
         return _ZZDSKUMC_core(handle, dladsc, dskdsc);
     }
@@ -1611,17 +1611,17 @@ public unsafe partial class SpiceLib
         return zzdskumc != 0;
     }
 
-    private bool _ZZDSKUMC_with_arena(int* handle, int* dladsc, double* dskdsc)
+    private bool _ZZDSKUMC_guarded(int* handle, int* dladsc, double* dskdsc)
     {
-        // ZZDSKUMC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDSKUMC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZDSKUMC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -1828,9 +1828,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZDSKMMC(int* handle, int* dladsc, double* dskdsc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZDSKMMC_with_arena(handle, dladsc, dskdsc);
+            return _ZZDSKMMC_guarded(handle, dladsc, dskdsc);
         }
         return _ZZDSKMMC_core(handle, dladsc, dskdsc);
     }
@@ -2189,17 +2189,17 @@ public unsafe partial class SpiceLib
         return zzdskmmc != 0;
     }
 
-    private bool _ZZDSKMMC_with_arena(int* handle, int* dladsc, double* dskdsc)
+    private bool _ZZDSKMMC_guarded(int* handle, int* dladsc, double* dskdsc)
     {
-        // ZZDSKMMC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDSKMMC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZDSKMMC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -2392,9 +2392,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ZZDSKMRC(int* handle, int* dladsc, double* dskdsc)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZDSKMRC_with_arena(handle, dladsc, dskdsc);
+            return _ZZDSKMRC_guarded(handle, dladsc, dskdsc);
         }
         return _ZZDSKMRC_core(handle, dladsc, dskdsc);
     }
@@ -2777,17 +2777,17 @@ public unsafe partial class SpiceLib
         return zzdskmrc != 0;
     }
 
-    private bool _ZZDSKMRC_with_arena(int* handle, int* dladsc, double* dskdsc)
+    private bool _ZZDSKMRC_guarded(int* handle, int* dladsc, double* dskdsc)
     {
-        // ZZDSKMRC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDSKMRC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZDSKMRC_core(handle, dladsc, dskdsc);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

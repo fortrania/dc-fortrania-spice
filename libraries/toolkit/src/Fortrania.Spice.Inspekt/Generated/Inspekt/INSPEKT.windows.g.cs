@@ -67,9 +67,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _INSPEKT_windows()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _INSPEKT_windows_with_arena();
+            _INSPEKT_windows_guarded();
             return;
         }
         _INSPEKT_windows_core();
@@ -367,17 +367,17 @@ public unsafe partial class InspektMain
         _SpiceLib.BYEBYE(_text + 4192 /* "SUCCESS" */, 7);
     }
 
-    private void _INSPEKT_windows_with_arena()
+    private void _INSPEKT_windows_guarded()
     {
-        // _INSPEKT_windows called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // _INSPEKT_windows called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _INSPEKT_windows_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

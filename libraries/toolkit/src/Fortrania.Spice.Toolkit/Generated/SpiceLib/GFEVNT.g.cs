@@ -294,9 +294,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFEVNT(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFEVNT_with_arena(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
+            _GFEVNT_guarded(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
             return;
         }
         _GFEVNT_core(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
@@ -2502,17 +2502,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFEVNT_with_arena(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
+    private void _GFEVNT_guarded(void* udstep, object udstep_target, void* udrefn, object udrefn_target, byte* gquant, int gquant_len, int* qnpars, byte* qpnams, int qpnams_len, byte* qcpars, int qcpars_len, double* qdpars, int* qipars, int* qlpars, byte* op, int op_len, double* refval, double* tol, double* adjust, double* cnfine, int* rpt, void* udrepi, object udrepi_target, void* udrepu, object udrepu_target, void* udrepf, object udrepf_target, int* mw, int* nw, double* work, int* bail, void* udbail, object udbail_target, double* result)
     {
-        // GFEVNT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFEVNT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFEVNT_core(udstep, udstep_target, udrefn, udrefn_target, gquant, gquant_len, qnpars, qpnams, qpnams_len, qcpars, qcpars_len, qdpars, qipars, qlpars, op, op_len, refval, tol, adjust, cnfine, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, mw, nw, work, bail, udbail, udbail_target, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

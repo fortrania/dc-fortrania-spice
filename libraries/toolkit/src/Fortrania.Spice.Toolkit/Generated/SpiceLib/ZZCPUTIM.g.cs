@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCPUTIM(double* tvec)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCPUTIM_with_arena(tvec);
+            _ZZCPUTIM_guarded(tvec);
             return;
         }
         _ZZCPUTIM_core(tvec);
@@ -511,17 +511,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCPUTIM_with_arena(double* tvec)
+    private void _ZZCPUTIM_guarded(double* tvec)
     {
-        // ZZCPUTIM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCPUTIM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCPUTIM_core(tvec);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NVP2PL(double* normal, double* point, double* plane)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NVP2PL_with_arena(normal, point, plane);
+            _NVP2PL_guarded(normal, point, plane);
             return;
         }
         _NVP2PL_core(normal, point, plane);
@@ -286,17 +286,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NVP2PL_with_arena(double* normal, double* point, double* plane)
+    private void _NVP2PL_guarded(double* normal, double* point, double* plane)
     {
-        // NVP2PL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NVP2PL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NVP2PL_core(normal, point, plane);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

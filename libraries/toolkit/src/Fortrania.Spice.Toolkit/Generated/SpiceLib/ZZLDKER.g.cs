@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZLDKER(byte* file, int file_len, byte* nofile, int nofile_len, byte* filtyp, int filtyp_len, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZLDKER_with_arena(file, file_len, nofile, nofile_len, filtyp, filtyp_len, handle);
+            _ZZLDKER_guarded(file, file_len, nofile, nofile_len, filtyp, filtyp_len, handle);
             return;
         }
         _ZZLDKER_core(file, file_len, nofile, nofile_len, filtyp, filtyp_len, handle);
@@ -321,7 +321,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        _GETFAT_core(file, file_len, arch, 32, mytype, 32);
+        GETFAT(file, file_len, arch, 32, mytype, 32);
 
         //
         // Possible values for the architecture are:
@@ -426,7 +426,7 @@ public unsafe partial class SpiceLib
             // detected with the one native to this platform and will
             // stop if they don't match.
             //
-            _ZZASCII_core(file, file_len, kerlin, 132, Arg(&_i1, 1), termin, 5);
+            ZZASCII(file, file_len, kerlin, 132, Arg(&_i1, 1), termin, 5);
 
             //
             // Load the file using the text file loader.
@@ -450,17 +450,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZLDKER_with_arena(byte* file, int file_len, byte* nofile, int nofile_len, byte* filtyp, int filtyp_len, int* handle)
+    private void _ZZLDKER_guarded(byte* file, int file_len, byte* nofile, int nofile_len, byte* filtyp, int filtyp_len, int* handle)
     {
-        // ZZLDKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZLDKER called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZLDKER_core(file, file_len, nofile, nofile_len, filtyp, filtyp_len, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ELAPSD(int* report, byte* title, int title_len, byte* kind, int kind_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_ELAPSD_with_arena(report, title, title_len, kind, kind_len);
+            _T_ELAPSD_guarded(report, title, title_len, kind, kind_len);
             return;
         }
         _T_ELAPSD_core(report, title, title_len, kind, kind_len);
@@ -246,17 +246,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_ELAPSD_with_arena(int* report, byte* title, int title_len, byte* kind, int kind_len)
+    private void _T_ELAPSD_guarded(int* report, byte* title, int title_len, byte* kind, int kind_len)
     {
-        // T_ELAPSD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ELAPSD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_ELAPSD_core(report, title, title_len, kind, kind_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

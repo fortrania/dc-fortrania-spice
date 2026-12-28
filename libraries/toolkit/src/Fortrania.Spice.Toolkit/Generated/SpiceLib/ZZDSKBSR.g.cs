@@ -1433,9 +1433,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDSKSNS(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDSKSNS_with_arena(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
+            _ZZDSKSNS_guarded(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
             return;
         }
         _ZZDSKSNS_core(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
@@ -2716,17 +2716,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDSKSNS_with_arena(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
+    private void _ZZDSKSNS_guarded(delegate*<object, int*, int*, double*, bool> cmpfun, object cmpfun_target, int* handle, int* dladsc, double* dskdsc, int* found)
     {
-        // ZZDSKSNS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDSKSNS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDSKSNS_core(cmpfun, cmpfun_target, handle, dladsc, dskdsc, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

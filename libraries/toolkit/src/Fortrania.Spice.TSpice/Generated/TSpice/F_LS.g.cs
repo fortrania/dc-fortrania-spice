@@ -47,9 +47,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_LS(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_LS_with_arena(ok);
+            _F_LS_guarded(ok);
             return;
         }
         _F_LS_core(ok);
@@ -160,7 +160,7 @@ public unsafe partial class TSpiceMain
         //
         // Create, load, and delete a PCK, an SPK and an LSK.
         //
-        _TestUtil._TSTPCK_core(_text + 255680 /* PCK = "f_ls.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
+        _TestUtil.TSTPCK(_text + 255680 /* PCK = "f_ls.tpc" */, 8, Arg(&_i1, 1), Arg(&_i2, 0));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTSPK_core(_text + 255696 /* SPK = "f_ls.bsp" */, 8, Arg(&_i1, 1), &handle);
@@ -226,17 +226,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_LS_with_arena(int* ok)
+    private void _F_LS_guarded(int* ok)
     {
-        // F_LS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_LS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_LS_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

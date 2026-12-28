@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NPEDLN(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NPEDLN_with_arena(a, b, c, linept, linedr, pnear, dist);
+            _NPEDLN_guarded(a, b, c, linept, linedr, pnear, dist);
             return;
         }
         _NPEDLN_core(a, b, c, linept, linedr, pnear, dist);
@@ -655,17 +655,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _NPEDLN_with_arena(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
+    private void _NPEDLN_guarded(double* a, double* b, double* c, double* linept, double* linedr, double* pnear, double* dist)
     {
-        // NPEDLN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NPEDLN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NPEDLN_core(a, b, c, linept, linedr, pnear, dist);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

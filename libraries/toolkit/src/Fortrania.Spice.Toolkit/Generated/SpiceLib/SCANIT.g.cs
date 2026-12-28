@@ -998,9 +998,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SCAN(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SCAN_with_arena(@string, string_len, marks, marks_len, mrklen, pnters, room, start, ntokns, ident, beg, end);
+            _SCAN_guarded(@string, string_len, marks, marks_len, mrklen, pnters, room, start, ntokns, ident, beg, end);
             return;
         }
         _SCAN_core(@string, string_len, marks, marks_len, mrklen, pnters, room, start, ntokns, ident, beg, end);
@@ -1675,17 +1675,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SCAN_with_arena(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
+    private void _SCAN_guarded(byte* @string, int string_len, byte* marks, int marks_len, int* mrklen, int* pnters, int* room, int* start, int* ntokns, int* ident, int* beg, int* end)
     {
-        // SCAN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SCAN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SCAN_core(@string, string_len, marks, marks_len, mrklen, pnters, room, start, ntokns, ident, beg, end);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

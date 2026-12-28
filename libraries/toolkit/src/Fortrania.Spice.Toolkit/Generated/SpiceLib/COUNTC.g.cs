@@ -29,7 +29,18 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure COUNTC ( Count characters in a text file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int COUNTC(int* unit, int* bline, int* eline, byte* line, int line_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            return _COUNTC_guarded(unit, bline, eline, line, line_len);
+        }
+        return _COUNTC_core(unit, bline, eline, line, line_len);
+    }
+
+    // What COUNTC does, reached with its guards up.
+    private int _COUNTC_core(int* unit, int* bline, int* eline, byte* line, int line_len)
     {
         // $ Abstract
         //
@@ -350,5 +361,19 @@ public unsafe partial class SpiceLib
 
         CHKOUT(_text + 18792 /* "COUNTC" */, 6);
         return countc;
+    }
+
+    private int _COUNTC_guarded(int* unit, int* bline, int* eline, byte* line, int line_len)
+    {
+        // COUNTC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            return _COUNTC_core(unit, bline, eline, line, line_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZSWFXFM(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZSWFXFM_with_arena(infrm, et, ndim, xform, outfrm, found);
+            _ZZSWFXFM_guarded(infrm, et, ndim, xform, outfrm, found);
             return;
         }
         _ZZSWFXFM_core(infrm, et, ndim, xform, outfrm, found);
@@ -939,17 +939,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZSWFXFM_with_arena(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
+    private void _ZZSWFXFM_guarded(int* infrm, double* et, int* ndim, double* xform, int* outfrm, int* found)
     {
-        // ZZSWFXFM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSWFXFM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZSWFXFM_core(infrm, et, ndim, xform, outfrm, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

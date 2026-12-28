@@ -32,9 +32,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MAKNAM(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _MAKNAM_with_arena(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
+            _MAKNAM_guarded(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
             return;
         }
         _MAKNAM_core(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
@@ -252,17 +252,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _MAKNAM_with_arena(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
+    private void _MAKNAM_guarded(int* @object, int* objsiz, int* namord, byte* kertyp, int kertyp_len, byte* objnam, int objnam_len)
     {
-        // MAKNAM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MAKNAM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _MAKNAM_core(@object, objsiz, namord, kertyp, kertyp_len, objnam, objnam_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

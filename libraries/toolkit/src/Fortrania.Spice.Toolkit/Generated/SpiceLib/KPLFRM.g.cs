@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void KPLFRM(int* frmcls, int* idset)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _KPLFRM_with_arena(frmcls, idset);
+            _KPLFRM_guarded(frmcls, idset);
             return;
         }
         _KPLFRM_core(frmcls, idset);
@@ -719,17 +719,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _KPLFRM_with_arena(int* frmcls, int* idset)
+    private void _KPLFRM_guarded(int* frmcls, int* idset)
     {
-        // KPLFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // KPLFRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _KPLFRM_core(frmcls, idset);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

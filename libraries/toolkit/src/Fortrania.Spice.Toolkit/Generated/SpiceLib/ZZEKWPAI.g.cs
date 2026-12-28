@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKWPAI(int* handle, int* segdsc, int* nvals, int* ivals, int* p, int* @base)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKWPAI_with_arena(handle, segdsc, nvals, ivals, p, @base);
+            _ZZEKWPAI_guarded(handle, segdsc, nvals, ivals, p, @base);
             return;
         }
         _ZZEKWPAI_core(handle, segdsc, nvals, ivals, p, @base);
@@ -270,17 +270,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKWPAI_with_arena(int* handle, int* segdsc, int* nvals, int* ivals, int* p, int* @base)
+    private void _ZZEKWPAI_guarded(int* handle, int* segdsc, int* nvals, int* ivals, int* p, int* @base)
     {
-        // ZZEKWPAI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKWPAI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKWPAI_core(handle, segdsc, nvals, ivals, p, @base);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

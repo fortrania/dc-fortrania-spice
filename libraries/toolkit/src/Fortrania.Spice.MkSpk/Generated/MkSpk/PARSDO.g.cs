@@ -32,9 +32,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PARSDO(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PARSDO_with_arena(line, line_len, doval, doval_len, nval, param, nparam);
+            _PARSDO_guarded(line, line_len, doval, doval_len, nval, param, nparam);
             return;
         }
         _PARSDO_core(line, line_len, doval, doval_len, nval, param, nparam);
@@ -294,17 +294,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _PARSDO_with_arena(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
+    private void _PARSDO_guarded(byte* line, int line_len, byte* doval, int doval_len, int* nval, int* param, int* nparam)
     {
-        // PARSDO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PARSDO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PARSDO_core(line, line_len, doval, doval_len, nval, param, nparam);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

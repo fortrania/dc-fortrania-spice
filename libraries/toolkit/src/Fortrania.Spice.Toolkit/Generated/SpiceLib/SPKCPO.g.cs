@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKCPO(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKCPO_with_arena(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
+            _SPKCPO_guarded(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
             return;
         }
         _SPKCPO_core(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
@@ -1437,17 +1437,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKCPO_with_arena(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
+    private void _SPKCPO_guarded(byte* target, int target_len, double* et, byte* outref, int outref_len, byte* refloc, int refloc_len, byte* abcorr, int abcorr_len, double* obspos, byte* obsctr, int obsctr_len, byte* obsref, int obsref_len, double* state, double* lt)
     {
-        // SPKCPO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKCPO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKCPO_core(target, target_len, et, outref, outref_len, refloc, refloc_len, abcorr, abcorr_len, obspos, obsctr, obsctr_len, obsref, obsref_len, state, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

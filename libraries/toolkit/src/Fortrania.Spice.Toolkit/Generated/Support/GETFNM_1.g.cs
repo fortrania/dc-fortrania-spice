@@ -44,9 +44,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETFNM_1(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GETFNM_1_with_arena(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid);
+            _GETFNM_1_guarded(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid);
             return;
         }
         _GETFNM_1_core(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid);
@@ -628,17 +628,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETFNM_1_with_arena(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid)
+    private void _GETFNM_1_guarded(byte* prmpt, int prmpt_len, byte* fstat, int fstat_len, byte* fname, int fname_len, int* valid)
     {
-        // GETFNM_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETFNM_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GETFNM_1_core(prmpt, prmpt_len, fstat, fstat_len, fname, fname_len, valid);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

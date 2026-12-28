@@ -1315,9 +1315,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGBWFS(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGBWFS_with_arena(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
+            _SGBWFS_guarded(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
             return;
         }
         _SGBWFS_core(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
@@ -1899,17 +1899,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGBWFS_with_arena(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
+    private void _SGBWFS_guarded(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* pktsiz, int* idxtyp)
     {
-        // SGBWFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGBWFS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGBWFS_core(handle, descr, segid, segid_len, nconst, @const, pktsiz, idxtyp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -1917,9 +1917,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGBWVS(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGBWVS_with_arena(handle, descr, segid, segid_len, nconst, @const, idxtyp);
+            _SGBWVS_guarded(handle, descr, segid, segid_len, nconst, @const, idxtyp);
             return;
         }
         _SGBWVS_core(handle, descr, segid, segid_len, nconst, @const, idxtyp);
@@ -2477,17 +2477,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGBWVS_with_arena(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
+    private void _SGBWVS_guarded(int* handle, double* descr, byte* segid, int segid_len, int* nconst, double* @const, int* idxtyp)
     {
-        // SGBWVS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGBWVS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGBWVS_core(handle, descr, segid, segid_len, nconst, @const, idxtyp);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -3736,9 +3736,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGWES(int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGWES_with_arena(handle);
+            _SGWES_guarded(handle);
             return;
         }
         _SGWES_core(handle);
@@ -4518,17 +4518,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGWES_with_arena(int* handle)
+    private void _SGWES_guarded(int* handle)
     {
-        // SGWES called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGWES called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGWES_core(handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPDTBOX(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPDTBOX_with_arena(bounds, corpar, center, lr, lt, lz, radius);
+            _ZZPDTBOX_guarded(bounds, corpar, center, lr, lt, lz, radius);
             return;
         }
         _ZZPDTBOX_core(bounds, corpar, center, lr, lt, lz, radius);
@@ -526,17 +526,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPDTBOX_with_arena(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
+    private void _ZZPDTBOX_guarded(double* bounds, double* corpar, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        // ZZPDTBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPDTBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPDTBOX_core(bounds, corpar, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

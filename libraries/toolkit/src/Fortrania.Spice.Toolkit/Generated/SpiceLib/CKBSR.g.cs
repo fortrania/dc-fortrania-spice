@@ -2430,9 +2430,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKSNS(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKSNS_with_arena(handle, descr, segid, segid_len, found);
+            _CKSNS_guarded(handle, descr, segid, segid_len, found);
             return;
         }
         _CKSNS_core(handle, descr, segid, segid_len, found);
@@ -4539,17 +4539,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKSNS_with_arena(int* handle, double* descr, byte* segid, int segid_len, int* found)
+    private void _CKSNS_guarded(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
-        // CKSNS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKSNS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKSNS_core(handle, descr, segid, segid_len, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

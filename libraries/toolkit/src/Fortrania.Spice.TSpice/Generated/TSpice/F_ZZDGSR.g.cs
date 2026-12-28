@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_ZZDGSR(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_ZZDGSR_with_arena(ok);
+            _F_ZZDGSR_guarded(ok);
             return;
         }
         _F_ZZDGSR_core(ok);
@@ -287,7 +287,7 @@ public unsafe partial class TSpiceMain
                     //
                     // Dump the semi-bogus file record into the new DAF.
                     //
-                    _T_DAFWFR_core(&unit, &supbff[i - 1], idword, 8, &j, &k, ifname, 60, &fward, &bward, &free, &addftp);
+                    T_DAFWFR(&unit, &supbff[i - 1], idword, 8, &j, &k, ifname, 60, &fward, &bward, &free, &addftp);
 
                     //
                     // Compute the maximum number of summaries each summary
@@ -358,7 +358,7 @@ public unsafe partial class TSpiceMain
                         //
                         // Write the summary record to the new DAF.
                         //
-                        _T_DAFWSR_core(&unit, Arg(&_i1, l + 2), &supbff[i - 1], &j, &k, &next, &prev, &nsum, paary);
+                        T_DAFWSR(&unit, Arg(&_i1, l + 2), &supbff[i - 1], &j, &k, &next, &prev, &nsum, paary);
                     }
 
                     //
@@ -486,17 +486,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZDGSR_with_arena(int* ok)
+    private void _F_ZZDGSR_guarded(int* ok)
     {
-        // F_ZZDGSR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_ZZDGSR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_ZZDGSR_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

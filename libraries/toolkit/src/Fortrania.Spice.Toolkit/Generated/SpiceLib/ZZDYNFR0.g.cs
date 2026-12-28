@@ -58,9 +58,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDYNFR0(int* infram, int* center, double* et, double* xform, int* basfrm)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDYNFR0_with_arena(infram, center, et, xform, basfrm);
+            _ZZDYNFR0_guarded(infram, center, et, xform, basfrm);
             return;
         }
         _ZZDYNFR0_core(infram, center, et, xform, basfrm);
@@ -2254,17 +2254,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDYNFR0_with_arena(int* infram, int* center, double* et, double* xform, int* basfrm)
+    private void _ZZDYNFR0_guarded(int* infram, int* center, double* et, double* xform, int* basfrm)
     {
-        // ZZDYNFR0 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDYNFR0 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDYNFR0_core(infram, center, et, xform, basfrm);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

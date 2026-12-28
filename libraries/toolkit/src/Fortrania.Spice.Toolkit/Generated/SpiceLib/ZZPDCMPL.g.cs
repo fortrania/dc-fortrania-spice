@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZPDCMPL(double* re, double* f, double* p, double* lat, int* rel)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZPDCMPL_with_arena(re, f, p, lat, rel);
+            _ZZPDCMPL_guarded(re, f, p, lat, rel);
             return;
         }
         _ZZPDCMPL_core(re, f, p, lat, rel);
@@ -494,17 +494,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZPDCMPL_with_arena(double* re, double* f, double* p, double* lat, int* rel)
+    private void _ZZPDCMPL_guarded(double* re, double* f, double* p, double* lat, int* rel)
     {
-        // ZZPDCMPL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZPDCMPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZPDCMPL_core(re, f, p, lat, rel);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

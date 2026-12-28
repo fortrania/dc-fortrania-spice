@@ -478,9 +478,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHKIN(byte* module, int module_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHKIN_with_arena(module, module_len);
+            _CHKIN_guarded(module, module_len);
             return;
         }
         _CHKIN_core(module, module_len);
@@ -839,8 +839,8 @@ public unsafe partial class SpiceLib
 
                 GETDEV(device, 255);
 
-                _WRLINE_core(device, 255, _text + 59280 /* "SPICE(TRACEBACKOVERFLOW)" */, 24);
-                _WRLINE_core(device, 255, _text + 144840 /* "CHKIN:  The trace storage is completely full.  No further module names can be added." */, 84);
+                WRLINE(device, 255, _text + 59280 /* "SPICE(TRACEBACKOVERFLOW)" */, 24);
+                WRLINE(device, 255, _text + 144840 /* "CHKIN:  The trace storage is completely full.  No further module names can be added." */, 84);
             }
 
             //
@@ -855,8 +855,8 @@ public unsafe partial class SpiceLib
         {
             GETDEV(device, 255);
 
-            _WRLINE_core(device, 255, _text + 56880 /* "SPICE(BLANKMODULENAME)" */, 22);
-            _WRLINE_core(device, 255, _text + 144928 /* "CHKIN:  An attempt to check in was made without supplying a module name." */, 72);
+            WRLINE(device, 255, _text + 56880 /* "SPICE(BLANKMODULENAME)" */, 22);
+            WRLINE(device, 255, _text + 144928 /* "CHKIN:  An attempt to check in was made without supplying a module name." */, 72);
         }
 
         //
@@ -868,17 +868,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHKIN_with_arena(byte* module, int module_len)
+    private void _CHKIN_guarded(byte* module, int module_len)
     {
-        // CHKIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHKIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHKIN_core(module, module_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -886,9 +886,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHKOUT(byte* module, int module_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHKOUT_with_arena(module, module_len);
+            _CHKOUT_guarded(module, module_len);
             return;
         }
         _CHKOUT_core(module, module_len);
@@ -1265,8 +1265,8 @@ public unsafe partial class SpiceLib
                 {
                     Assign(tmpnam, 80, module + first - 1, module_len - first + 1);
                     GETDEV(device, 255);
-                    _WRLINE_core(device, 255, _text + 145008 /* "SPICE(NAMESDONOTMATCH)" */, 22);
-                    _WRLINE_core(device, 255, Concat(_s1, 149).Add(_text + 145032 /* "CHKOUT:  Caller is " */, 19).Add(tmpnam, RTRIM(tmpnam, 80)).Add(_text + 145056 /* "; popped name is " */, 17).Add(stack + (modcnt_value - 1) * 32, RTRIM(stack + (modcnt_value - 1) * 32, 32)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+                    WRLINE(device, 255, _text + 145008 /* "SPICE(NAMESDONOTMATCH)" */, 22);
+                    WRLINE(device, 255, Concat(_s1, 149).Add(_text + 145032 /* "CHKOUT:  Caller is " */, 19).Add(tmpnam, RTRIM(tmpnam, 80)).Add(_text + 145056 /* "; popped name is " */, 17).Add(stack + (modcnt_value - 1) * 32, RTRIM(stack + (modcnt_value - 1) * 32, 32)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
                 }
 
                 modcnt_value = modcnt_value - 1;
@@ -1275,8 +1275,8 @@ public unsafe partial class SpiceLib
             {
                 GETDEV(device, 255);
 
-                _WRLINE_core(device, 255, _text + 145080 /* "SPICE(TRACESTACKEMPTY)" */, 22);
-                _WRLINE_core(device, 255, _text + 145104 /* "CHKOUT: An attempt to check out was made when no modules were checked in." */, 73);
+                WRLINE(device, 255, _text + 145080 /* "SPICE(TRACESTACKEMPTY)" */, 22);
+                WRLINE(device, 255, _text + 145104 /* "CHKOUT: An attempt to check out was made when no modules were checked in." */, 73);
             }
         }
         else
@@ -1295,17 +1295,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CHKOUT_with_arena(byte* module, int module_len)
+    private void _CHKOUT_guarded(byte* module, int module_len)
     {
-        // CHKOUT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHKOUT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHKOUT_core(module, module_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -1770,9 +1770,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TRCNAM(int* index, byte* name, int name_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TRCNAM_with_arena(index, name, name_len);
+            _TRCNAM_guarded(index, name, name_len);
             return;
         }
         _TRCNAM_core(index, name, name_len);
@@ -2125,10 +2125,10 @@ public unsafe partial class SpiceLib
                 // in this case:
                 //
                 GETDEV(device, 255);
-                _WRLINE_core(device, 255, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                WRLINE(device, 255, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
                 _INTSTR_core(index, @string, 11);
                 index_value = *index;
-                _WRLINE_core(device, 255, Concat(_s1, 64).Add(_text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+                WRLINE(device, 255, Concat(_s1, 64).Add(_text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
                 return;
             }
 
@@ -2159,10 +2159,10 @@ public unsafe partial class SpiceLib
                 // in this case:
                 //
                 GETDEV(device, 255);
-                _WRLINE_core(device, 255, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
+                WRLINE(device, 255, _text + 35752 /* "SPICE(INVALIDINDEX)" */, 19);
                 _INTSTR_core(index, @string, 11);
                 index_value = *index;
-                _WRLINE_core(device, 255, Concat(_s1, 64).Add(_text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
+                WRLINE(device, 255, Concat(_s1, 64).Add(_text + 145184 /* "TRCNAM: An invalid index was input.  The value was: " */, 52).Add(@string, RTRIM(@string, 11)).Add(_text + 2680 /* "." */, 1).End(&_i1), _i1);
                 return;
             }
 
@@ -2182,17 +2182,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TRCNAM_with_arena(int* index, byte* name, int name_len)
+    private void _TRCNAM_guarded(int* index, byte* name, int name_len)
     {
-        // TRCNAM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TRCNAM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TRCNAM_core(index, name, name_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -2200,9 +2200,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void QCKTRC(byte* trace, int trace_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _QCKTRC_with_arena(trace, trace_len);
+            _QCKTRC_guarded(trace, trace_len);
             return;
         }
         _QCKTRC_core(trace, trace_len);
@@ -2589,17 +2589,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _QCKTRC_with_arena(byte* trace, int trace_len)
+    private void _QCKTRC_guarded(byte* trace, int trace_len)
     {
-        // QCKTRC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // QCKTRC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _QCKTRC_core(trace, trace_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

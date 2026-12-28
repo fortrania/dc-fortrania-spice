@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCOREPC(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCOREPC_with_arena(abcorr, abcorr_len, et, lt, etcorr);
+            _ZZCOREPC_guarded(abcorr, abcorr_len, et, lt, etcorr);
             return;
         }
         _ZZCOREPC_core(abcorr, abcorr_len, et, lt, etcorr);
@@ -277,17 +277,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCOREPC_with_arena(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
+    private void _ZZCOREPC_guarded(byte* abcorr, int abcorr_len, double* et, double* lt, double* etcorr)
     {
-        // ZZCOREPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCOREPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCOREPC_core(abcorr, abcorr_len, et, lt, etcorr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

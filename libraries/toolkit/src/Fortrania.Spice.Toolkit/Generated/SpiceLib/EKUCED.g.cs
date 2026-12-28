@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EKUCED(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EKUCED_with_arena(handle, segno, recno, column, column_len, nvals, dvals, isnull);
+            _EKUCED_guarded(handle, segno, recno, column, column_len, nvals, dvals, isnull);
             return;
         }
         _EKUCED_core(handle, segno, recno, column, column_len, nvals, dvals, isnull);
@@ -384,17 +384,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EKUCED_with_arena(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
+    private void _EKUCED_guarded(int* handle, int* segno, int* recno, byte* column, int column_len, int* nvals, double* dvals, int* isnull)
     {
-        // EKUCED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EKUCED called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EKUCED_core(handle, segno, recno, column, column_len, nvals, dvals, isnull);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

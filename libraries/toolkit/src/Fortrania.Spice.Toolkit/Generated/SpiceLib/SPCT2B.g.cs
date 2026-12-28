@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCT2B(int* unit, byte* binary, int binary_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _SPCT2B_with_arena(unit, binary, binary_len);
+            _SPCT2B_guarded(unit, binary, binary_len);
             return;
         }
         _SPCT2B_core(unit, binary, binary_len);
@@ -325,7 +325,7 @@ public unsafe partial class SpiceLib
         // it reads from the text file, it will signal an error.
         // Initially, no records are reserved.
         //
-        _DAFT2B_core(unit, binary, binary_len, Arg(&_i1, 0));
+        DAFT2B(unit, binary, binary_len, Arg(&_i1, 0));
         unit_value = *unit;
 
         //
@@ -438,7 +438,7 @@ public unsafe partial class SpiceLib
         //
         DAFOPW(binary, binary_len, &handle);
 
-        _SPCAC_core(&handle, &scrtch, _text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
+        SPCAC(&handle, &scrtch, _text + 108440 /* BMARK = "~NAIF/SPC BEGIN COMMENTS~" */, 25, _text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23);
 
         //
         // Close the files.  The scratch file is automatically deleted.
@@ -451,17 +451,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPCT2B_with_arena(int* unit, byte* binary, int binary_len)
+    private void _SPCT2B_guarded(int* unit, byte* binary, int binary_len)
     {
-        // SPCT2B called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPCT2B called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _SPCT2B_core(unit, binary, binary_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

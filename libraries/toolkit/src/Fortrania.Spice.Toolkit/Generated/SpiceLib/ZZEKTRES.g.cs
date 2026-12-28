@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTRES(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKTRES_with_arena(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
+            _ZZEKTRES_guarded(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
             return;
         }
         _ZZEKTRES_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
@@ -401,17 +401,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTRES_with_arena(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
+    private void _ZZEKTRES_guarded(byte* query, int query_len, int* eqryi, byte* eqryc, int eqryc_len, double* eqryd, int* error, byte* errmsg, int errmsg_len, int* errptr)
     {
-        // ZZEKTRES called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKTRES called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKTRES_core(query, query_len, eqryi, eqryc, eqryc_len, eqryd, error, errmsg, errmsg_len, errptr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

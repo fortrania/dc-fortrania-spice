@@ -1977,7 +1977,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure DAFONW ( DAF, open new )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFONW(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DAFONW_guarded(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
+            return;
+        }
+        _DAFONW_core(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
+    }
+
+    // What DAFONW does, reached with its guards up.
+    private void _DAFONW_core(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         byte* _text = _textBlock;
         const int ftsize = 5000;
@@ -2755,8 +2767,34 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    private void _DAFONW_guarded(byte* fname, int fname_len, byte* ftype, int ftype_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
+    {
+        // DAFONW called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DAFONW_core(fname, fname_len, ftype, ftype_len, nd, ni, ifname, ifname_len, resv, handle);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
+    }
+
     // $Procedure DAFOPN ( DAF, open new )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFOPN(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DAFOPN_guarded(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
+            return;
+        }
+        _DAFOPN_core(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
+    }
+
+    // What DAFOPN does, reached with its guards up.
+    private void _DAFOPN_core(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
     {
         byte* _text = _textBlock;
         const int ftsize = 5000;
@@ -3420,6 +3458,20 @@ public unsafe partial class SpiceLib
         *iostat = iostat_value;
         *first = first_value;
         return;
+    }
+
+    private void _DAFOPN_guarded(byte* fname, int fname_len, int* nd, int* ni, byte* ifname, int ifname_len, int* resv, int* handle)
+    {
+        // DAFOPN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DAFOPN_core(fname, fname_len, nd, ni, ifname, ifname_len, resv, handle);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     // $Procedure DAFCLS ( DAF, close )

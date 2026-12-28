@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_BGODAF(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _T_BGODAF_with_arena(iname, iname_len, oname, oname_len, obff);
+            _T_BGODAF_guarded(iname, iname_len, oname, oname_len, obff);
             return;
         }
         _T_BGODAF_core(iname, iname_len, oname, oname_len, obff);
@@ -252,7 +252,7 @@ public unsafe partial class TSpiceMain
         // regardless... all new toolkits create files with the FTP
         // string.
         //
-        _T_DAFWFR_core(&unit, obff, idword, 8, &nd, &ni, ifname, 60, &fward, &bward, &free, Arg(&_i1, 1));
+        T_DAFWFR(&unit, obff, idword, 8, &nd, &ni, ifname, 60, &fward, &bward, &free, Arg(&_i1, 1));
 
         //
         // Now just copy all the records between the file record and
@@ -327,7 +327,7 @@ public unsafe partial class TSpiceMain
 
                 nxtdsc = (int)dprec[0];
 
-                _T_DAFWSR_core(&unit, &i, obff, &nd, &ni, Arg(&_i1, (int)dprec[0]), Arg(&_i2, (int)dprec[1]), Arg(&_i3, (int)dprec[2]), &dprec[3]);
+                T_DAFWSR(&unit, &i, obff, &nd, &ni, Arg(&_i1, (int)dprec[0]), Arg(&_i2, (int)dprec[1]), Arg(&_i3, (int)dprec[2]), &dprec[3]);
 
                 //
                 // Every summary record is followed by a name record...
@@ -383,7 +383,7 @@ public unsafe partial class TSpiceMain
                     return;
                 }
 
-                _T_DAFWDR_core(&unit, &i, obff, Arg(&_i1, 128), dprec);
+                T_DAFWDR(&unit, &i, obff, Arg(&_i1, 128), dprec);
             }
 
             //
@@ -405,7 +405,7 @@ public unsafe partial class TSpiceMain
         //
         if (found != 0)
         {
-            _T_DAFWDR_core(&unit, &i, obff, Arg(&_i1, word - 1), dprec);
+            T_DAFWDR(&unit, &i, obff, Arg(&_i1, word - 1), dprec);
         }
 
         //
@@ -430,17 +430,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_BGODAF_with_arena(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
+    private void _T_BGODAF_guarded(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        // T_BGODAF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_BGODAF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _T_BGODAF_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKSRF(byte* dskfnm, int dskfnm_len, int* bodyid, int* srfids)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSKSRF_with_arena(dskfnm, dskfnm_len, bodyid, srfids);
+            _DSKSRF_guarded(dskfnm, dskfnm_len, bodyid, srfids);
             return;
         }
         _DSKSRF_core(dskfnm, dskfnm_len, bodyid, srfids);
@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         //
         // See whether GETFAT thinks we've got a DSK file.
         //
-        _GETFAT_core(dskfnm, dskfnm_len, arch, 4, kertyp, 4);
+        GETFAT(dskfnm, dskfnm_len, arch, 4, kertyp, 4);
 
         if (FAILED())
         {
@@ -448,17 +448,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKSRF_with_arena(byte* dskfnm, int dskfnm_len, int* bodyid, int* srfids)
+    private void _DSKSRF_guarded(byte* dskfnm, int dskfnm_len, int* bodyid, int* srfids)
     {
-        // DSKSRF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSKSRF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSKSRF_core(dskfnm, dskfnm_len, bodyid, srfids);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

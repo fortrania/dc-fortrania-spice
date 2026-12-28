@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CTRBEQF()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_CTRBEQF_with_arena();
+            _T_CTRBEQF_guarded();
             return;
         }
         _T_CTRBEQF_core();
@@ -378,17 +378,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CTRBEQF_with_arena()
+    private void _T_CTRBEQF_guarded()
     {
-        // T_CTRBEQF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_CTRBEQF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_CTRBEQF_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

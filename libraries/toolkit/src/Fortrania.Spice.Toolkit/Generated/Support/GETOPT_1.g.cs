@@ -33,9 +33,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GETOPT_1(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, int* namlen, byte* opttxt, int opttxt_len, int* txtlen, byte* optval, int optval_len, byte* option, int option_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _GETOPT_1_with_arena(title, title_len, nopt, optnam, optnam_len, namlen, opttxt, opttxt_len, txtlen, optval, optval_len, option, option_len);
+            _GETOPT_1_guarded(title, title_len, nopt, optnam, optnam_len, namlen, opttxt, opttxt_len, txtlen, optval, optval_len, option, option_len);
             return;
         }
         _GETOPT_1_core(title, title_len, nopt, optnam, optnam_len, namlen, opttxt, opttxt_len, txtlen, optval, optval_len, option, option_len);
@@ -380,17 +380,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _GETOPT_1_with_arena(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, int* namlen, byte* opttxt, int opttxt_len, int* txtlen, byte* optval, int optval_len, byte* option, int option_len)
+    private void _GETOPT_1_guarded(byte* title, int title_len, int* nopt, byte* optnam, int optnam_len, int* namlen, byte* opttxt, int opttxt_len, int* txtlen, byte* optval, int optval_len, byte* option, int option_len)
     {
-        // GETOPT_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GETOPT_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _GETOPT_1_core(title, title_len, nopt, optnam, optnam_len, namlen, opttxt, opttxt_len, txtlen, optval, optval_len, option, option_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ILLUM(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ILLUM_with_arena(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
+            _ILLUM_guarded(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
             return;
         }
         _ILLUM_core(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
@@ -919,17 +919,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ILLUM_with_arena(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
+    private void _ILLUM_guarded(byte* target, int target_len, double* et, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* phase, double* solar, double* emissn)
     {
-        // ILLUM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ILLUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ILLUM_core(target, target_len, et, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, phase, solar, emissn);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

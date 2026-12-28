@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BODVAR(int* body, byte* item, int item_len, int* dim, double* values)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _BODVAR_with_arena(body, item, item_len, dim, values);
+            _BODVAR_guarded(body, item, item_len, dim, values);
             return;
         }
         _BODVAR_core(body, item, item_len, dim, values);
@@ -331,17 +331,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _BODVAR_with_arena(int* body, byte* item, int item_len, int* dim, double* values)
+    private void _BODVAR_guarded(int* body, byte* item, int item_len, int* dim, double* values)
     {
-        // BODVAR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // BODVAR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _BODVAR_core(body, item, item_len, dim, values);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

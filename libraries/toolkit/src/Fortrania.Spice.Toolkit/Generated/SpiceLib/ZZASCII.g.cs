@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZASCII(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZASCII_with_arena(file, file_len, line, line_len, check, termin, termin_len);
+            _ZZASCII_guarded(file, file_len, line, line_len, check, termin, termin_len);
             return;
         }
         _ZZASCII_core(file, file_len, line, line_len, check, termin, termin_len);
@@ -575,17 +575,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZASCII_with_arena(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
+    private void _ZZASCII_guarded(byte* file, int file_len, byte* line, int line_len, int* check, byte* termin, int termin_len)
     {
-        // ZZASCII called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZASCII called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZASCII_core(file, file_len, line, line_len, check, termin, termin_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

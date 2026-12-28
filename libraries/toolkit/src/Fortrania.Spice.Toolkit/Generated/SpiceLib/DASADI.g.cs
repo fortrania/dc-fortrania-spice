@@ -42,9 +42,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASADI(int* handle, int* n, int* data)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASADI_with_arena(handle, n, data);
+            _DASADI_guarded(handle, n, data);
             return;
         }
         _DASADI_core(handle, n, data);
@@ -565,17 +565,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASADI_with_arena(int* handle, int* n, int* data)
+    private void _DASADI_guarded(int* handle, int* n, int* data)
     {
-        // DASADI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASADI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASADI_core(handle, n, data);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

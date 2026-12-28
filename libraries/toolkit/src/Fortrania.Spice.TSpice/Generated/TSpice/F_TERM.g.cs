@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_TERM(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_TERM_with_arena(ok);
+            _F_TERM_guarded(ok);
             return;
         }
         _F_TERM_core(ok);
@@ -667,7 +667,7 @@ public unsafe partial class TSpiceMain
         //
         // We'll need a generic test PCK and an SPK file.
         //
-        _TestUtil._TSTPCK_core(_text + 402728 /* PCK = "edterm.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 402728 /* PCK = "edterm.tpc" */, 10, Arg(&_i1, 1), Arg(&_i2, 1));
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
 
         _TestUtil._TSTSPK_core(_text + 402744 /* SPK = "edterm.bsp" */, 10, Arg(&_i1, 1), &handle);
@@ -1052,17 +1052,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_TERM_with_arena(int* ok)
+    private void _F_TERM_guarded(int* ok)
     {
-        // F_TERM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_TERM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_TERM_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

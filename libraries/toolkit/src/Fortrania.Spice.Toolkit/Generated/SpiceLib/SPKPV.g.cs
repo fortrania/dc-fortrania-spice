@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKPV(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKPV_with_arena(handle, descr, et, @ref, ref_len, state, center);
+            _SPKPV_guarded(handle, descr, et, @ref, ref_len, state, center);
             return;
         }
         _SPKPV_core(handle, descr, et, @ref, ref_len, state, center);
@@ -379,17 +379,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKPV_with_arena(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
+    private void _SPKPV_guarded(int* handle, double* descr, double* et, byte* @ref, int ref_len, double* state, int* center)
     {
-        // SPKPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKPV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKPV_core(handle, descr, et, @ref, ref_len, state, center);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

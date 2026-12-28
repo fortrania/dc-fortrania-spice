@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool BADKPV(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _BADKPV_with_arena(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
+            return _BADKPV_guarded(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
         }
         return _BADKPV_core(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
     }
@@ -599,17 +599,17 @@ public unsafe partial class SpiceLib
         return badkpv != 0;
     }
 
-    private bool _BADKPV_with_arena(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
+    private bool _BADKPV_guarded(byte* caller, int caller_len, byte* name, int name_len, byte* comp, int comp_len, int* size, int* divby, byte* type, int type_len)
     {
-        // BADKPV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // BADKPV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _BADKPV_core(caller, caller_len, name, name_len, comp, comp_len, size, divby, type, type_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

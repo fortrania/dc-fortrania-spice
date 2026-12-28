@@ -40,9 +40,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFQ(double* et, double* value)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFQ_with_arena(et, value);
+            _GFQ_guarded(et, value);
             return;
         }
         _GFQ_core(et, value);
@@ -180,17 +180,17 @@ public unsafe partial class TSpiceMain
         *value = _SpiceLib.DVNORM(state);
     }
 
-    private void _GFQ_with_arena(double* et, double* value)
+    private void _GFQ_guarded(double* et, double* value)
     {
-        // GFQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFQ_core(et, value);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

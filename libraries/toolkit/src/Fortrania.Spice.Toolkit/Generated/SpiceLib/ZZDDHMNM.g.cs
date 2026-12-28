@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double ZZDDHMNM(int* unit)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            return _ZZDDHMNM_with_arena(unit);
+            return _ZZDDHMNM_guarded(unit);
         }
         return _ZZDDHMNM_core(unit);
     }
@@ -353,7 +353,7 @@ public unsafe partial class SpiceLib
                 //
                 // For DAF files, try to get the file's binary format.
                 //
-                _ZZDDHPPF_core(unit, Arg(&_i1, daf), &bff);
+                ZZDDHPPF(unit, Arg(&_i1, daf), &bff);
                 unit_value = *unit;
 
                 if (FAILED())
@@ -469,17 +469,17 @@ public unsafe partial class SpiceLib
         return zzddhmnm;
     }
 
-    private double _ZZDDHMNM_with_arena(int* unit)
+    private double _ZZDDHMNM_guarded(int* unit)
     {
-        // ZZDDHMNM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHMNM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             return _ZZDDHMNM_core(unit);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

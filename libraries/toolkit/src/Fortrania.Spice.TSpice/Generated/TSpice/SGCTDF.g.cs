@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGCTDF(byte* file, int file_len, int* nd, int* ni, double* value, int* cases, int* ncase, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGCTDF_with_arena(file, file_len, nd, ni, value, cases, ncase, handle);
+            _SGCTDF_guarded(file, file_len, nd, ni, value, cases, ncase, handle);
             return;
         }
         _SGCTDF_core(file, file_len, nd, ni, value, cases, ncase, handle);
@@ -241,17 +241,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _SGCTDF_with_arena(byte* file, int file_len, int* nd, int* ni, double* value, int* cases, int* ncase, int* handle)
+    private void _SGCTDF_guarded(byte* file, int file_len, int* nd, int* ni, double* value, int* cases, int* ncase, int* handle)
     {
-        // SGCTDF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGCTDF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGCTDF_core(file, file_len, nd, ni, value, cases, ncase, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

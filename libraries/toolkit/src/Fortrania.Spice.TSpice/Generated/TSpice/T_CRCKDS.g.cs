@@ -31,9 +31,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CRCKDS(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_CRCKDS_with_arena(segno, inst, start, stop, descr, gotav);
+            _T_CRCKDS_guarded(segno, inst, start, stop, descr, gotav);
             return;
         }
         _T_CRCKDS_core(segno, inst, start, stop, descr, gotav);
@@ -140,17 +140,17 @@ public unsafe partial class TSpiceMain
         _SpiceLib.CHKOUT(_text + 631704 /* "T_CRCKDS" */, 8);
     }
 
-    private void _T_CRCKDS_with_arena(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)
+    private void _T_CRCKDS_guarded(int* segno, int* inst, double* start, double* stop, double* descr, int* gotav)
     {
-        // T_CRCKDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_CRCKDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_CRCKDS_core(segno, inst, start, stop, descr, gotav);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

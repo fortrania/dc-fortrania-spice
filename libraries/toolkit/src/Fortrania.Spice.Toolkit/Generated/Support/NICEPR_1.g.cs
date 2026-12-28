@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NICEPR_1(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NICEPR_1_with_arena(@string, string_len, style, style_len, myio, myio_target);
+            _NICEPR_1_guarded(@string, string_len, style, style_len, myio, myio_target);
             return;
         }
         _NICEPR_1_core(@string, string_len, style, style_len, myio, myio_target);
@@ -1274,17 +1274,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NICEPR_1_with_arena(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
+    private void _NICEPR_1_guarded(byte* @string, int string_len, byte* style, int style_len, delegate*<object, byte*, int, void> myio, object myio_target)
     {
-        // NICEPR_1 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NICEPR_1 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NICEPR_1_core(@string, string_len, style, style_len, myio, myio_target);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

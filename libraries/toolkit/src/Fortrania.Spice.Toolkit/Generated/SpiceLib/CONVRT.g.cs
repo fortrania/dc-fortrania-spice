@@ -140,9 +140,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CONVRT(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CONVRT_with_arena(x, @in, in_len, @out, out_len, y);
+            _CONVRT_guarded(x, @in, in_len, @out, out_len, y);
             return;
         }
         _CONVRT_core(x, @in, in_len, @out, out_len, y);
@@ -550,17 +550,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CONVRT_with_arena(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
+    private void _CONVRT_guarded(double* x, byte* @in, int in_len, byte* @out, int out_len, double* y)
     {
-        // CONVRT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CONVRT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CONVRT_core(x, @in, in_len, @out, out_len, y);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKMAT(int* body, double* et, int* @ref, double* tsipm, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKMAT_with_arena(body, et, @ref, tsipm, found);
+            _PCKMAT_guarded(body, et, @ref, tsipm, found);
             return;
         }
         _PCKMAT_core(body, et, @ref, tsipm, found);
@@ -523,17 +523,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKMAT_with_arena(int* body, double* et, int* @ref, double* tsipm, int* found)
+    private void _PCKMAT_guarded(int* body, double* et, int* @ref, double* tsipm, int* found)
     {
-        // PCKMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKMAT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKMAT_core(body, et, @ref, tsipm, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

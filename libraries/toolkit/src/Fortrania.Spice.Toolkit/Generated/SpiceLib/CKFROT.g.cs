@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKFROT(int* inst, double* et, double* rotate, int* @ref, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKFROT_with_arena(inst, et, rotate, @ref, found);
+            _CKFROT_guarded(inst, et, rotate, @ref, found);
             return;
         }
         _CKFROT_core(inst, et, rotate, @ref, found);
@@ -544,17 +544,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKFROT_with_arena(int* inst, double* et, double* rotate, int* @ref, int* found)
+    private void _CKFROT_guarded(int* inst, double* et, double* rotate, int* @ref, int* found)
     {
-        // CKFROT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKFROT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKFROT_core(inst, et, rotate, @ref, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

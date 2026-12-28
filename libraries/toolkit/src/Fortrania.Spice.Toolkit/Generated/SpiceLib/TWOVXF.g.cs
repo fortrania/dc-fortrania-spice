@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TWOVXF(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TWOVXF_with_arena(axdef, indexa, plndef, indexp, xform);
+            _TWOVXF_guarded(axdef, indexa, plndef, indexp, xform);
             return;
         }
         _TWOVXF_core(axdef, indexa, plndef, indexp, xform);
@@ -556,17 +556,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TWOVXF_with_arena(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
+    private void _TWOVXF_guarded(double* axdef, int* indexa, double* plndef, int* indexp, double* xform)
     {
-        // TWOVXF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TWOVXF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TWOVXF_core(axdef, indexa, plndef, indexp, xform);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

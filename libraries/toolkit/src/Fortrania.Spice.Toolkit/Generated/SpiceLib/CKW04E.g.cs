@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKW04E(int* handle, double* endtim)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKW04E_with_arena(handle, endtim);
+            _CKW04E_guarded(handle, endtim);
             return;
         }
         _CKW04E_core(handle, endtim);
@@ -388,17 +388,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKW04E_with_arena(int* handle, double* endtim)
+    private void _CKW04E_guarded(int* handle, double* endtim)
     {
-        // CKW04E called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKW04E called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKW04E_core(handle, endtim);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

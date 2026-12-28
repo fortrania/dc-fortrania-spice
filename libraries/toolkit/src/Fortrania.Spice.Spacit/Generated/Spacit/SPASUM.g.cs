@@ -42,9 +42,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPASUM(int* logfil, int* loglun)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPASUM_with_arena(logfil, loglun);
+            _SPASUM_guarded(logfil, loglun);
             return;
         }
         _SPASUM_core(logfil, loglun);
@@ -485,17 +485,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SPASUM_with_arena(int* logfil, int* loglun)
+    private void _SPASUM_guarded(int* logfil, int* loglun)
     {
-        // SPASUM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPASUM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPASUM_core(logfil, loglun);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

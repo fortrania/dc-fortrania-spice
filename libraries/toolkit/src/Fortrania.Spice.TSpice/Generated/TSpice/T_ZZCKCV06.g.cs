@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_ZZCKCV06(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_ZZCKCV06_with_arena(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
+            _T_ZZCKCV06_guarded(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
             return;
         }
         _T_ZZCKCV06_core(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
@@ -418,17 +418,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_ZZCKCV06_with_arena(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
+    private void _T_ZZCKCV06_guarded(int* handle, double* descr, int* sclkid, double* tol, byte* timsys, int timsys_len, double* schedl)
     {
-        // T_ZZCKCV06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_ZZCKCV06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_ZZCKCV06_core(handle, descr, sclkid, tol, timsys, timsys_len, schedl);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

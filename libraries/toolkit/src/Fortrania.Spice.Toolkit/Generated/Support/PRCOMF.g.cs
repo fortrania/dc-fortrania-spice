@@ -503,7 +503,19 @@ public unsafe partial class Support
     //
     // $ Procedure PRREAD
     //
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PRREAD(byte* delim, int delim_len, byte* command, int command_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _PRREAD_guarded(delim, delim_len, command, command_len);
+            return;
+        }
+        _PRREAD_core(delim, delim_len, command, command_len);
+    }
+
+    // What PRREAD does, reached with its guards up.
+    private void _PRREAD_core(byte* delim, int delim_len, byte* command, int command_len)
     {
         byte* _text = _textBlock;
         byte* _state = _state_PRCOMF;
@@ -690,6 +702,20 @@ public unsafe partial class Support
         *i = i_value;
         *j = j_value;
         return;
+    }
+
+    private void _PRREAD_guarded(byte* delim, int delim_len, byte* command, int command_len)
+    {
+        // PRREAD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _PRREAD_core(delim, delim_len, command, command_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     //

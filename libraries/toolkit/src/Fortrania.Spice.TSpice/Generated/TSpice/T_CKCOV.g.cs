@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CKCOV(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_CKCOV_with_arena(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
+            _T_CKCOV_guarded(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
             return;
         }
         _T_CKCOV_core(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
@@ -950,17 +950,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CKCOV_with_arena(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
+    private void _T_CKCOV_guarded(byte* ck, int ck_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
-        // T_CKCOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_CKCOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_CKCOV_core(ck, ck_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

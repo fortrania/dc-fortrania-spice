@@ -32,9 +32,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCONVTB(byte* txtfil, int txtfil_len, byte* arch, int arch_len, byte* type, int type_len, byte* binfil, int binfil_len, int* number)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZCONVTB_with_arena(txtfil, txtfil_len, arch, arch_len, type, type_len, binfil, binfil_len, number);
+            _ZZCONVTB_guarded(txtfil, txtfil_len, arch, arch_len, type, type_len, binfil, binfil_len, number);
             return;
         }
         _ZZCONVTB_core(txtfil, txtfil_len, arch, arch_len, type, type_len, binfil, binfil_len, number);
@@ -594,17 +594,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _ZZCONVTB_with_arena(byte* txtfil, int txtfil_len, byte* arch, int arch_len, byte* type, int type_len, byte* binfil, int binfil_len, int* number)
+    private void _ZZCONVTB_guarded(byte* txtfil, int txtfil_len, byte* arch, int arch_len, byte* type, int type_len, byte* binfil, int binfil_len, int* number)
     {
-        // ZZCONVTB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCONVTB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZCONVTB_core(txtfil, txtfil_len, arch, arch_len, type, type_len, binfil, binfil_len, number);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

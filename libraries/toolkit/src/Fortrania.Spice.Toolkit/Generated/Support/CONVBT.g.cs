@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CONVBT(byte* binfil, int binfil_len, byte* txtfil, int txtfil_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _CONVBT_with_arena(binfil, binfil_len, txtfil, txtfil_len);
+            _CONVBT_guarded(binfil, binfil_len, txtfil, txtfil_len);
             return;
         }
         _CONVBT_core(binfil, binfil_len, txtfil, txtfil_len);
@@ -236,7 +236,7 @@ public unsafe partial class Support
         //
         // Get the architecture and type of the binary file.
         //
-        _SpiceLib._GETFAT_core(binfil, binfil_len, farch, 3, ftype, 4);
+        _SpiceLib.GETFAT(binfil, binfil_len, farch, 3, ftype, 4);
 
         if (_SpiceLib.FAILED())
         {
@@ -287,7 +287,7 @@ public unsafe partial class Support
             // We only support the latest and greatest text file format for
             // conversion of the binary files to text.
             //
-            _SpiceLib._DAFBT_core(binfil, binfil_len, &txtlun);
+            _SpiceLib.DAFBT(binfil, binfil_len, &txtlun);
 
             if (_SpiceLib.FAILED())
             {
@@ -356,7 +356,7 @@ public unsafe partial class Support
                 // Extract the comment area of the binary file to the text
                 // file.
                 //
-                _SpiceLib._SPCEC_core(&handle, &txtlun);
+                _SpiceLib.SPCEC(&handle, &txtlun);
 
                 if (_SpiceLib.FAILED())
                 {
@@ -413,7 +413,7 @@ public unsafe partial class Support
             // only support the latest and greatest text file format for
             // conversion of the binary files to text.
             //
-            _SpiceLib._DASBT_core(binfil, binfil_len, &txtlun);
+            _SpiceLib.DASBT(binfil, binfil_len, &txtlun);
 
             if (_SpiceLib.FAILED())
             {
@@ -479,17 +479,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _CONVBT_with_arena(byte* binfil, int binfil_len, byte* txtfil, int txtfil_len)
+    private void _CONVBT_guarded(byte* binfil, int binfil_len, byte* txtfil, int txtfil_len)
     {
-        // CONVBT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CONVBT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _CONVBT_core(binfil, binfil_len, txtfil, txtfil_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

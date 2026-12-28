@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKAC03(int* handle, int* segdsc, int* coldsc, byte* cvals, int cvals_len, int* nlflgs, int* rcptrs, int* wkindx)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKAC03_with_arena(handle, segdsc, coldsc, cvals, cvals_len, nlflgs, rcptrs, wkindx);
+            _ZZEKAC03_guarded(handle, segdsc, coldsc, cvals, cvals_len, nlflgs, rcptrs, wkindx);
             return;
         }
         _ZZEKAC03_core(handle, segdsc, coldsc, cvals, cvals_len, nlflgs, rcptrs, wkindx);
@@ -613,17 +613,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKAC03_with_arena(int* handle, int* segdsc, int* coldsc, byte* cvals, int cvals_len, int* nlflgs, int* rcptrs, int* wkindx)
+    private void _ZZEKAC03_guarded(int* handle, int* segdsc, int* coldsc, byte* cvals, int cvals_len, int* nlflgs, int* rcptrs, int* wkindx)
     {
-        // ZZEKAC03 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKAC03 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKAC03_core(handle, segdsc, coldsc, cvals, cvals_len, nlflgs, rcptrs, wkindx);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

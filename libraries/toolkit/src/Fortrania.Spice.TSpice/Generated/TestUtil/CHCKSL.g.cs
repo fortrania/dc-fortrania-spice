@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKSL(byte* name, int name_len, int* val, int* exp, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHCKSL_with_arena(name, name_len, val, exp, ok);
+            _CHCKSL_guarded(name, name_len, val, exp, ok);
             return;
         }
         _CHCKSL_core(name, name_len, val, exp, ok);
@@ -264,17 +264,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKSL_with_arena(byte* name, int name_len, int* val, int* exp, int* ok)
+    private void _CHCKSL_guarded(byte* name, int name_len, int* val, int* exp, int* ok)
     {
-        // CHCKSL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHCKSL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHCKSL_core(name, name_len, val, exp, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

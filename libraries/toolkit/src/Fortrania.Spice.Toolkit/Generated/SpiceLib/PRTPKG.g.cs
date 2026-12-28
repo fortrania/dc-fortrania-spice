@@ -52,9 +52,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool PRTPKG(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _PRTPKG_with_arena(@short, @long, expl, trace, dfault, type, type_len);
+            return _PRTPKG_guarded(@short, @long, expl, trace, dfault, type, type_len);
         }
         return _PRTPKG_core(@short, @long, expl, trace, dfault, type, type_len);
     }
@@ -409,26 +409,26 @@ public unsafe partial class SpiceLib
 
         GETDEV(device, 255);
 
-        _WRLINE_core(device, 255, _text + 95424 /* "PRTPKG:  You have called an entry point which has no run-time function; this may indicate a program bug.  Please check the PRTPKG documentation.  " */, 146);
+        WRLINE(device, 255, _text + 95424 /* "PRTPKG:  You have called an entry point which has no run-time function; this may indicate a program bug.  Please check the PRTPKG documentation.  " */, 146);
 
-        _WRLINE_core(device, 255, _text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
+        WRLINE(device, 255, _text + 5848 /* "SPICE(BOGUSENTRY)" */, 17);
 
         prtpkg = 0;
 
         return prtpkg != 0;
     }
 
-    private bool _PRTPKG_with_arena(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
+    private bool _PRTPKG_guarded(int* @short, int* @long, int* expl, int* trace, int* dfault, byte* type, int type_len)
     {
-        // PRTPKG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PRTPKG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _PRTPKG_core(@short, @long, expl, trace, dfault, type, type_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -709,9 +709,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool MSGSEL(byte* type, int type_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _MSGSEL_with_arena(type, type_len);
+            return _MSGSEL_guarded(type, type_len);
         }
         return _MSGSEL_core(type, type_len);
     }
@@ -957,9 +957,9 @@ public unsafe partial class SpiceLib
 
             GETDEV(device, 255);
 
-            _WRLINE_core(device, 255, _text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21);
+            WRLINE(device, 255, _text + 58120 /* "SPICE(INVALIDMSGTYPE)" */, 21);
 
-            _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, _text + 488 /* " " */, 1);
 
             Assign(loctyp, 10, type, type_len);
 
@@ -969,22 +969,22 @@ public unsafe partial class SpiceLib
             // the "word" 'specifiedwas'.
             //
 
-            _WRLINE_core(device, 255, Concat(_s1, 96).Add(_text + 95576 /* "MSGSEL:  An invalid error message type was supplied as input; the type specifiedwas:  " */, 86).Add(loctyp, 10).End(&_i1), _i1);
+            WRLINE(device, 255, Concat(_s1, 96).Add(_text + 95576 /* "MSGSEL:  An invalid error message type was supplied as input; the type specifiedwas:  " */, 86).Add(loctyp, 10).End(&_i1), _i1);
         }
         return msgsel != 0;
     }
 
-    private bool _MSGSEL_with_arena(byte* type, int type_len)
+    private bool _MSGSEL_guarded(byte* type, int type_len)
     {
-        // MSGSEL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // MSGSEL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _MSGSEL_core(type, type_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

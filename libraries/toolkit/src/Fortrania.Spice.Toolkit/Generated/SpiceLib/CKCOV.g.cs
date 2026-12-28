@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKCOV(byte* ckfnm, int ckfnm_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKCOV_with_arena(ckfnm, ckfnm_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
+            _CKCOV_guarded(ckfnm, ckfnm_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
             return;
         }
         _CKCOV_core(ckfnm, ckfnm_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
@@ -846,7 +846,7 @@ public unsafe partial class SpiceLib
         //
         // See whether GETFAT thinks we've got a CK file.
         //
-        _GETFAT_core(ckfnm, ckfnm_len, arch, 80, kertyp, 80);
+        GETFAT(ckfnm, ckfnm_len, arch, 80, kertyp, 80);
 
         if (FAILED())
         {
@@ -1081,17 +1081,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKCOV_with_arena(byte* ckfnm, int ckfnm_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
+    private void _CKCOV_guarded(byte* ckfnm, int ckfnm_len, int* idcode, int* needav, byte* level, int level_len, double* tol, byte* timsys, int timsys_len, double* cover)
     {
-        // CKCOV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKCOV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKCOV_core(ckfnm, ckfnm_len, idcode, needav, level, level_len, tol, timsys, timsys_len, cover);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

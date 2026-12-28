@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZNOFCON(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZNOFCON_with_arena(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
+            _ZZNOFCON_guarded(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
             return;
         }
         _ZZNOFCON_core(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
@@ -643,17 +643,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZNOFCON_with_arena(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
+    private void _ZZNOFCON_guarded(double* et, int* frame1, int* endp1, int* frame2, int* endp2, byte* errmsg, int errmsg_len)
     {
-        // ZZNOFCON called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZNOFCON called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZNOFCON_core(et, frame1, endp1, frame2, endp2, errmsg, errmsg_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -60,9 +60,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDDHGSD(byte* @class, int class_len, int* id, byte* label, int label_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDDHGSD_with_arena(@class, class_len, id, label, label_len);
+            _ZZDDHGSD_guarded(@class, class_len, id, label, label_len);
             return;
         }
         _ZZDDHGSD_core(@class, class_len, id, label, label_len);
@@ -283,17 +283,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDDHGSD_with_arena(byte* @class, int class_len, int* id, byte* label, int label_len)
+    private void _ZZDDHGSD_guarded(byte* @class, int class_len, int* id, byte* label, int label_len)
     {
-        // ZZDDHGSD called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDDHGSD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDDHGSD_core(@class, class_len, id, label, label_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZTSTSCLK(byte* sclknm, int sclknm_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZTSTSCLK_with_arena(sclknm, sclknm_len);
+            _ZZTSTSCLK_guarded(sclknm, sclknm_len);
             return;
         }
         _ZZTSTSCLK_core(sclknm, sclknm_len);
@@ -314,17 +314,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _ZZTSTSCLK_with_arena(byte* sclknm, int sclknm_len)
+    private void _ZZTSTSCLK_guarded(byte* sclknm, int sclknm_len)
     {
-        // ZZTSTSCLK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZTSTSCLK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZTSTSCLK_core(sclknm, sclknm_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

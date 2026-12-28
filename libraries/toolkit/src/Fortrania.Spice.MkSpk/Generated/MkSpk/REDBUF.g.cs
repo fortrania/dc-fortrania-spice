@@ -42,9 +42,9 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void REDBUF(int* inpunt, byte* endlin, int endlin_len, int* nlnrec, int* epocfl, byte* buffer, int buffer_len, int* lstbuf, byte* bufaux, int bufaux_len, int* eof)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _REDBUF_with_arena(inpunt, endlin, endlin_len, nlnrec, epocfl, buffer, buffer_len, lstbuf, bufaux, bufaux_len, eof);
+            _REDBUF_guarded(inpunt, endlin, endlin_len, nlnrec, epocfl, buffer, buffer_len, lstbuf, bufaux, bufaux_len, eof);
             return;
         }
         _REDBUF_core(inpunt, endlin, endlin_len, nlnrec, epocfl, buffer, buffer_len, lstbuf, bufaux, bufaux_len, eof);
@@ -433,17 +433,17 @@ public unsafe partial class MkSpkMain
         return;
     }
 
-    private void _REDBUF_with_arena(int* inpunt, byte* endlin, int endlin_len, int* nlnrec, int* epocfl, byte* buffer, int buffer_len, int* lstbuf, byte* bufaux, int bufaux_len, int* eof)
+    private void _REDBUF_guarded(int* inpunt, byte* endlin, int endlin_len, int* nlnrec, int* epocfl, byte* buffer, int buffer_len, int* lstbuf, byte* bufaux, int bufaux_len, int* eof)
     {
-        // REDBUF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // REDBUF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _REDBUF_core(inpunt, endlin, endlin_len, nlnrec, epocfl, buffer, buffer_len, lstbuf, bufaux, bufaux_len, eof);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

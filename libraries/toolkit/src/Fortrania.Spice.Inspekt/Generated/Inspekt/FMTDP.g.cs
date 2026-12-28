@@ -64,9 +64,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FMTDP(double* dpval, byte* format, int format_len, byte* @string, int string_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _FMTDP_with_arena(dpval, format, format_len, @string, string_len);
+            _FMTDP_guarded(dpval, format, format_len, @string, string_len);
             return;
         }
         _FMTDP_core(dpval, format, format_len, @string, string_len);
@@ -120,17 +120,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _FMTDP_with_arena(double* dpval, byte* format, int format_len, byte* @string, int string_len)
+    private void _FMTDP_guarded(double* dpval, byte* format, int format_len, byte* @string, int string_len)
     {
-        // FMTDP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // FMTDP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _FMTDP_core(dpval, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

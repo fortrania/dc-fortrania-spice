@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKTRPI(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKTRPI_with_arena(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
+            _ZZEKTRPI_guarded(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
             return;
         }
         _ZZEKTRPI_core(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
@@ -473,17 +473,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKTRPI_with_arena(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
+    private void _ZZEKTRPI_guarded(int* handle, int* tree, int* key, int* parent, int* pkey, int* poffst, int* lpidx, int* lpkey, int* lsib, int* rpidx, int* rpkey, int* rsib)
     {
-        // ZZEKTRPI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKTRPI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKTRPI_core(handle, tree, key, parent, pkey, poffst, lpidx, lpkey, lsib, rpidx, rpkey, rsib);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

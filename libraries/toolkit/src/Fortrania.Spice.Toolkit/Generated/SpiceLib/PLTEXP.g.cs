@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PLTEXP(double* iverts, double* delta, double* overts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PLTEXP_with_arena(iverts, delta, overts);
+            _PLTEXP_guarded(iverts, delta, overts);
             return;
         }
         _PLTEXP_core(iverts, delta, overts);
@@ -329,17 +329,17 @@ public unsafe partial class SpiceLib
         overts[8] = (s * iverts[8]) - sclctr[2];
     }
 
-    private void _PLTEXP_with_arena(double* iverts, double* delta, double* overts)
+    private void _PLTEXP_guarded(double* iverts, double* delta, double* overts)
     {
-        // PLTEXP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PLTEXP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PLTEXP_core(iverts, delta, overts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

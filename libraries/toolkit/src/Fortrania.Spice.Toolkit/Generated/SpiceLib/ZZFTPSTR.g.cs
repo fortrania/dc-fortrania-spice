@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZFTPSTR(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZFTPSTR_with_arena(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
+            _ZZFTPSTR_guarded(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
             return;
         }
         _ZZFTPSTR_core(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
@@ -463,17 +463,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZFTPSTR_with_arena(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
+    private void _ZZFTPSTR_guarded(byte* tstcom, int tstcom_len, byte* lend, int lend_len, byte* rend, int rend_len, byte* delim, int delim_len)
     {
-        // ZZFTPSTR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZFTPSTR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZFTPSTR_core(tstcom, tstcom_len, lend, lend_len, rend, rend_len, delim, delim_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

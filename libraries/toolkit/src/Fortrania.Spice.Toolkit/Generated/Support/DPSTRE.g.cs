@@ -49,9 +49,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DPSTRE(double* x, int* sigdig, byte* @string, int string_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DPSTRE_with_arena(x, sigdig, @string, string_len);
+            _DPSTRE_guarded(x, sigdig, @string, string_len);
             return;
         }
         _DPSTRE_core(x, sigdig, @string, string_len);
@@ -354,17 +354,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _DPSTRE_with_arena(double* x, int* sigdig, byte* @string, int string_len)
+    private void _DPSTRE_guarded(double* x, int* sigdig, byte* @string, int string_len)
     {
-        // DPSTRE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DPSTRE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DPSTRE_core(x, sigdig, @string, string_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

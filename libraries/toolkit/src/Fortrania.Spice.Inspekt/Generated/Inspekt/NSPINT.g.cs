@@ -56,9 +56,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPINT(byte* versn, int versn_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPINT_with_arena(versn, versn_len);
+            _NSPINT_guarded(versn, versn_len);
             return;
         }
         _NSPINT_core(versn, versn_len);
@@ -205,17 +205,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPINT_with_arena(byte* versn, int versn_len)
+    private void _NSPINT_guarded(byte* versn, int versn_len)
     {
-        // NSPINT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPINT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPINT_core(versn, versn_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

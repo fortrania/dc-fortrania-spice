@@ -29,7 +29,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure DAFWCR ( DAF, write character record )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFWCR(int* handle, int* recno, byte* crec, int crec_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DAFWCR_guarded(handle, recno, crec, crec_len);
+            return;
+        }
+        _DAFWCR_core(handle, recno, crec, crec_len);
+    }
+
+    // What DAFWCR does, reached with its guards up.
+    private void _DAFWCR_core(int* handle, int* recno, byte* crec, int crec_len)
     {
         // $ Abstract
         //
@@ -254,5 +266,19 @@ public unsafe partial class SpiceLib
 
         CHKOUT(_text + 26040 /* "DAFWCR" */, 6);
         return;
+    }
+
+    private void _DAFWCR_guarded(int* handle, int* recno, byte* crec, int crec_len)
+    {
+        // DAFWCR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DAFWCR_core(handle, recno, crec, crec_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

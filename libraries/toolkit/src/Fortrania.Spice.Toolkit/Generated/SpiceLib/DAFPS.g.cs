@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFPS(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DAFPS_with_arena(nd, ni, dc, ic, sum);
+            _DAFPS_guarded(nd, ni, dc, ic, sum);
             return;
         }
         _DAFPS_core(nd, ni, dc, ic, sum);
@@ -388,17 +388,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFPS_with_arena(int* nd, int* ni, double* dc, int* ic, double* sum)
+    private void _DAFPS_guarded(int* nd, int* ni, double* dc, int* ic, double* sum)
     {
-        // DAFPS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFPS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DAFPS_core(nd, ni, dc, ic, sum);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -406,9 +406,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFUS(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DAFUS_with_arena(sum, nd, ni, dc, ic);
+            _DAFUS_guarded(sum, nd, ni, dc, ic);
             return;
         }
         _DAFUS_core(sum, nd, ni, dc, ic);
@@ -749,17 +749,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DAFUS_with_arena(double* sum, int* nd, int* ni, double* dc, int* ic)
+    private void _DAFUS_guarded(double* sum, int* nd, int* ni, double* dc, int* ic)
     {
-        // DAFUS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFUS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DAFUS_core(sum, nd, ni, dc, ic);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

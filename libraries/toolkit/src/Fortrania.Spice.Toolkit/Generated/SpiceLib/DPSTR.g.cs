@@ -144,9 +144,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DPSTR(double* x, int* sigdig, byte* @string, int string_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DPSTR_with_arena(x, sigdig, @string, string_len);
+            _DPSTR_guarded(x, sigdig, @string, string_len);
             return;
         }
         _DPSTR_core(x, sigdig, @string, string_len);
@@ -641,17 +641,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DPSTR_with_arena(double* x, int* sigdig, byte* @string, int string_len)
+    private void _DPSTR_guarded(double* x, int* sigdig, byte* @string, int string_len)
     {
-        // DPSTR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DPSTR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DPSTR_core(x, sigdig, @string, string_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

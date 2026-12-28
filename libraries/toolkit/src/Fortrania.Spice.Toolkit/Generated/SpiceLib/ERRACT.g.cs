@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRACT(byte* op, int op_len, byte* action, int action_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ERRACT_with_arena(op, op_len, action, action_len);
+            _ERRACT_guarded(op, op_len, action, action_len);
             return;
         }
         _ERRACT_core(op, op_len, action, action_len);
@@ -547,17 +547,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ERRACT_with_arena(byte* op, int op_len, byte* action, int action_len)
+    private void _ERRACT_guarded(byte* op, int op_len, byte* action, int action_len)
     {
-        // ERRACT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ERRACT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ERRACT_core(op, op_len, action, action_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

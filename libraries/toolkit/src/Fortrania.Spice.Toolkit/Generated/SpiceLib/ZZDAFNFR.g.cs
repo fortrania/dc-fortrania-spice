@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDAFNFR(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _ZZDAFNFR_with_arena(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
+            _ZZDAFNFR_guarded(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
             return;
         }
         _ZZDAFNFR_core(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
@@ -392,17 +392,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDAFNFR_with_arena(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
+    private void _ZZDAFNFR_guarded(int* lun, byte* idword, int idword_len, int* nd, int* ni, byte* ifname, int ifname_len, int* fward, int* bward, int* free, byte* format, int format_len)
     {
-        // ZZDAFNFR called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDAFNFR called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _ZZDAFNFR_core(lun, idword, idword_len, nd, ni, ifname, ifname_len, fward, bward, free, format, format_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

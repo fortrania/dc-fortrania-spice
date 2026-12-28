@@ -44,9 +44,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EDTERM(byte* trmtyp, int trmtyp_len, byte* source, int source_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, int* npts, double* trgepc, double* obspos, double* trmpts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EDTERM_with_arena(trmtyp, trmtyp_len, source, source_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, npts, trgepc, obspos, trmpts);
+            _EDTERM_guarded(trmtyp, trmtyp_len, source, source_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, npts, trgepc, obspos, trmpts);
             return;
         }
         _EDTERM_core(trmtyp, trmtyp_len, source, source_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, npts, trgepc, obspos, trmpts);
@@ -1074,17 +1074,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _EDTERM_with_arena(byte* trmtyp, int trmtyp_len, byte* source, int source_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, int* npts, double* trgepc, double* obspos, double* trmpts)
+    private void _EDTERM_guarded(byte* trmtyp, int trmtyp_len, byte* source, int source_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, int* npts, double* trgepc, double* obspos, double* trmpts)
     {
-        // EDTERM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EDTERM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EDTERM_core(trmtyp, trmtyp_len, source, source_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, npts, trgepc, obspos, trmpts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

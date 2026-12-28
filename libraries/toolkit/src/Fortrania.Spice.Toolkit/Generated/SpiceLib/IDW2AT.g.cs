@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void IDW2AT(byte* idword, int idword_len, byte* arch, int arch_len, byte* type, int type_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _IDW2AT_with_arena(idword, idword_len, arch, arch_len, type, type_len);
+            _IDW2AT_guarded(idword, idword_len, arch, arch_len, type, type_len);
             return;
         }
         _IDW2AT_core(idword, idword_len, arch, arch_len, type, type_len);
@@ -476,17 +476,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _IDW2AT_with_arena(byte* idword, int idword_len, byte* arch, int arch_len, byte* type, int type_len)
+    private void _IDW2AT_guarded(byte* idword, int idword_len, byte* arch, int arch_len, byte* type, int type_len)
     {
-        // IDW2AT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // IDW2AT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _IDW2AT_core(idword, idword_len, arch, arch_len, type, type_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

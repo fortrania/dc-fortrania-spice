@@ -70,9 +70,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ISO2UTC(byte* tstrng, int tstrng_len, byte* utcstr, int utcstr_len, byte* error, int error_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ISO2UTC_with_arena(tstrng, tstrng_len, utcstr, utcstr_len, error, error_len);
+            _ISO2UTC_guarded(tstrng, tstrng_len, utcstr, utcstr_len, error, error_len);
             return;
         }
         _ISO2UTC_core(tstrng, tstrng_len, utcstr, utcstr_len, error, error_len);
@@ -434,17 +434,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ISO2UTC_with_arena(byte* tstrng, int tstrng_len, byte* utcstr, int utcstr_len, byte* error, int error_len)
+    private void _ISO2UTC_guarded(byte* tstrng, int tstrng_len, byte* utcstr, int utcstr_len, byte* error, int error_len)
     {
-        // ISO2UTC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ISO2UTC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ISO2UTC_core(tstrng, tstrng_len, utcstr, utcstr_len, error, error_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

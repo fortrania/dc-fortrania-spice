@@ -39,7 +39,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure SPCRFL ( SPK and CK, read first line of comments )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCRFL(int* handle, byte* line, int line_len, int* eoc)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _SPCRFL_guarded(handle, line, line_len, eoc);
+            return;
+        }
+        _SPCRFL_core(handle, line, line_len, eoc);
+    }
+
+    // What SPCRFL does, reached with its guards up.
+    private void _SPCRFL_core(int* handle, byte* line, int line_len, int* eoc)
     {
         // $ Abstract
         //
@@ -467,8 +479,34 @@ public unsafe partial class SpiceLib
         return;
     }
 
+    private void _SPCRFL_guarded(int* handle, byte* line, int line_len, int* eoc)
+    {
+        // SPCRFL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _SPCRFL_core(handle, line, line_len, eoc);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
+    }
+
     // $Procedure SPCRNL ( SPK and CK, read next line of comments )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPCRNL(byte* line, int line_len, int* eoc)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _SPCRNL_guarded(line, line_len, eoc);
+            return;
+        }
+        _SPCRNL_core(line, line_len, eoc);
+    }
+
+    // What SPCRNL does, reached with its guards up.
+    private void _SPCRNL_core(byte* line, int line_len, int* eoc)
     {
         byte* _text = _textBlock;
         const int maxcpr = 1000;
@@ -1053,5 +1091,19 @@ public unsafe partial class SpiceLib
         *tmplen = tmplen_value;
         *eocsav = eocsav_value;
         return;
+    }
+
+    private void _SPCRNL_guarded(byte* line, int line_len, int* eoc)
+    {
+        // SPCRNL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _SPCRNL_core(line, line_len, eoc);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

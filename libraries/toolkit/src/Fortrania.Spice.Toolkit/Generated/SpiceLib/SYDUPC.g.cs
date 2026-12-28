@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SYDUPC(byte* name, int name_len, byte* copy, int copy_len, byte* tabsym, int tabsym_len, int* tabptr, byte* tabval, int tabval_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SYDUPC_with_arena(name, name_len, copy, copy_len, tabsym, tabsym_len, tabptr, tabval, tabval_len);
+            _SYDUPC_guarded(name, name_len, copy, copy_len, tabsym, tabsym_len, tabptr, tabval, tabval_len);
             return;
         }
         _SYDUPC_core(name, name_len, copy, copy_len, tabsym, tabsym_len, tabptr, tabval, tabval_len);
@@ -395,17 +395,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SYDUPC_with_arena(byte* name, int name_len, byte* copy, int copy_len, byte* tabsym, int tabsym_len, int* tabptr, byte* tabval, int tabval_len)
+    private void _SYDUPC_guarded(byte* name, int name_len, byte* copy, int copy_len, byte* tabsym, int tabsym_len, int* tabptr, byte* tabval, int tabval_len)
     {
-        // SYDUPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SYDUPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SYDUPC_core(name, name_len, copy, copy_len, tabsym, tabsym_len, tabptr, tabval, tabval_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

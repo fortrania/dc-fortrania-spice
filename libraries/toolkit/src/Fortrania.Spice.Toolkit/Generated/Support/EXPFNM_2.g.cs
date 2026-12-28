@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void EXPFNM_2(byte* instr, int instr_len, byte* outfil, int outfil_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _EXPFNM_2_with_arena(instr, instr_len, outfil, outfil_len);
+            _EXPFNM_2_guarded(instr, instr_len, outfil, outfil_len);
             return;
         }
         _EXPFNM_2_core(instr, instr_len, outfil, outfil_len);
@@ -455,17 +455,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _EXPFNM_2_with_arena(byte* instr, int instr_len, byte* outfil, int outfil_len)
+    private void _EXPFNM_2_guarded(byte* instr, int instr_len, byte* outfil, int outfil_len)
     {
-        // EXPFNM_2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // EXPFNM_2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _EXPFNM_2_core(instr, instr_len, outfil, outfil_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

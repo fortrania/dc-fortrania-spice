@@ -48,9 +48,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NATSPK(byte* file, int file_len, int* load, int* handle)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NATSPK_with_arena(file, file_len, load, handle);
+            _NATSPK_guarded(file, file_len, load, handle);
             return;
         }
         _NATSPK_core(file, file_len, load, handle);
@@ -649,17 +649,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _NATSPK_with_arena(byte* file, int file_len, int* load, int* handle)
+    private void _NATSPK_guarded(byte* file, int file_len, int* load, int* handle)
     {
-        // NATSPK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NATSPK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NATSPK_core(file, file_len, load, handle);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

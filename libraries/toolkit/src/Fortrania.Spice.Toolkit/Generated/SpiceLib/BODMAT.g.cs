@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void BODMAT(int* body, double* et, double* tipm)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _BODMAT_with_arena(body, et, tipm);
+            _BODMAT_guarded(body, et, tipm);
             return;
         }
         _BODMAT_core(body, et, tipm);
@@ -462,17 +462,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _BODMAT_with_arena(int* body, double* et, double* tipm)
+    private void _BODMAT_guarded(int* body, double* et, double* tipm)
     {
-        // BODMAT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // BODMAT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _BODMAT_core(body, et, tipm);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

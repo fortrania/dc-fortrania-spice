@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void LTIME(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _LTIME_with_arena(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
+            _LTIME_guarded(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
             return;
         }
         _LTIME_core(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
@@ -430,17 +430,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _LTIME_with_arena(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
+    private void _LTIME_guarded(double* etobs, int* obs, byte* dir, int dir_len, int* targ, double* ettarg, double* elapsd)
     {
-        // LTIME called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // LTIME called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _LTIME_core(etobs, obs, dir, dir_len, targ, ettarg, elapsd);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

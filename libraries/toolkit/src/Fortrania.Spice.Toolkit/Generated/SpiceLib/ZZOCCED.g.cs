@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int ZZOCCED(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZOCCED_with_arena(viewpt, centr1, semax1, centr2, semax2);
+            return _ZZOCCED_guarded(viewpt, centr1, semax1, centr2, semax2);
         }
         return _ZZOCCED_core(viewpt, centr1, semax1, centr2, semax2);
     }
@@ -1535,17 +1535,17 @@ public unsafe partial class SpiceLib
         return zzocced;
     }
 
-    private int _ZZOCCED_with_arena(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
+    private int _ZZOCCED_guarded(double* viewpt, double* centr1, double* semax1, double* centr2, double* semax2)
     {
-        // ZZOCCED called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZOCCED called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZOCCED_core(viewpt, centr1, semax1, centr2, semax2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

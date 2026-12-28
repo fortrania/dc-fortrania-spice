@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKRD06(int* handle, int* segdsc, int* coldsc, int* recptr, int* beg, int* end, byte* cvals, int cvals_len, int* isnull, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKRD06_with_arena(handle, segdsc, coldsc, recptr, beg, end, cvals, cvals_len, isnull, found);
+            _ZZEKRD06_guarded(handle, segdsc, coldsc, recptr, beg, end, cvals, cvals_len, isnull, found);
             return;
         }
         _ZZEKRD06_core(handle, segdsc, coldsc, recptr, beg, end, cvals, cvals_len, isnull, found);
@@ -572,17 +572,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKRD06_with_arena(int* handle, int* segdsc, int* coldsc, int* recptr, int* beg, int* end, byte* cvals, int cvals_len, int* isnull, int* found)
+    private void _ZZEKRD06_guarded(int* handle, int* segdsc, int* coldsc, int* recptr, int* beg, int* end, byte* cvals, int cvals_len, int* isnull, int* found)
     {
-        // ZZEKRD06 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKRD06 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKRD06_core(handle, segdsc, coldsc, recptr, beg, end, cvals, cvals_len, isnull, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DAFECU(int* handle, int* comlun, int* comnts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DAFECU_with_arena(handle, comlun, comnts);
+            _DAFECU_guarded(handle, comlun, comnts);
             return;
         }
         _DAFECU_core(handle, comlun, comnts);
@@ -309,7 +309,7 @@ public unsafe partial class Support
             // While we have not reached the end of the comments, get some
             // more.
             //
-            _SpiceLib._DAFEC_core(handle, Arg(&_i1, bufsiz), &numcom, combuf, 1000, &eoc);
+            _SpiceLib.DAFEC(handle, Arg(&_i1, bufsiz), &numcom, combuf, 1000, &eoc);
 
             if (_SpiceLib.FAILED())
             {
@@ -348,17 +348,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _DAFECU_with_arena(int* handle, int* comlun, int* comnts)
+    private void _DAFECU_guarded(int* handle, int* comlun, int* comnts)
     {
-        // DAFECU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DAFECU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DAFECU_core(handle, comlun, comnts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -33,9 +33,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHCKSI(byte* name, int name_len, int* val, byte* comp, int comp_len, int* exp, int* tol, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHCKSI_with_arena(name, name_len, val, comp, comp_len, exp, tol, ok);
+            _CHCKSI_guarded(name, name_len, val, comp, comp_len, exp, tol, ok);
             return;
         }
         _CHCKSI_core(name, name_len, val, comp, comp_len, exp, tol, ok);
@@ -332,17 +332,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _CHCKSI_with_arena(byte* name, int name_len, int* val, byte* comp, int comp_len, int* exp, int* tol, int* ok)
+    private void _CHCKSI_guarded(byte* name, int name_len, int* val, byte* comp, int comp_len, int* exp, int* tol, int* ok)
     {
-        // CHCKSI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHCKSI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHCKSI_core(name, name_len, val, comp, comp_len, exp, tol, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

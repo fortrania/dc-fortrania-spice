@@ -2781,7 +2781,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure DASONW ( DAS, open new file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASONW(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DASONW_guarded(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
+            return;
+        }
+        _DASONW_core(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
+    }
+
+    // What DASONW does, reached with its guards up.
+    private void _DASONW_core(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
     {
         byte* _text = _textBlock;
         const int ftsize = 5000;
@@ -3422,6 +3434,20 @@ public unsafe partial class SpiceLib
         *iostat = iostat_value;
         *pass1 = pass1_value;
         return;
+    }
+
+    private void _DASONW_guarded(byte* fname, int fname_len, byte* ftype, int ftype_len, byte* ifname, int ifname_len, int* ncomr, int* handle)
+    {
+        // DASONW called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DASONW_core(fname, fname_len, ftype, ftype_len, ifname, ifname_len, ncomr, handle);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     // $Procedure DASOPN ( DAS, open new )
@@ -5680,7 +5706,19 @@ public unsafe partial class SpiceLib
     }
 
     // $Procedure DASUFS ( DAS, update file summary )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASUFS(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _DASUFS_guarded(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
+            return;
+        }
+        _DASUFS_core(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
+    }
+
+    // What DASUFS does, reached with its guards up.
+    private void _DASUFS_core(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
     {
         byte* _text = _textBlock;
         const int ftsize = 5000;
@@ -6230,6 +6268,20 @@ public unsafe partial class SpiceLib
         *found = found_value;
         *pass1 = pass1_value;
         return;
+    }
+
+    private void _DASUFS_guarded(int* handle, int* nresvr, int* nresvc, int* ncomr, int* ncomc, int* free, int* lastla, int* lastrc, int* lastwd)
+    {
+        // DASUFS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _DASUFS_core(handle, nresvr, nresvc, ncomr, ncomc, free, lastla, lastrc, lastwd);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     // $Procedure DASHLU ( DAS, handle to logical unit )

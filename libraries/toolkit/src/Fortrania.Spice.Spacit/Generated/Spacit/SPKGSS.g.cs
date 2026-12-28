@@ -32,9 +32,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKGSS(byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm, int* segbad, int* segead)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKGSS_with_arena(segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm, segbad, segead);
+            _SPKGSS_guarded(segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm, segbad, segead);
             return;
         }
         _SPKGSS_core(segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm, segbad, segead);
@@ -278,17 +278,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SPKGSS_with_arena(byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm, int* segbad, int* segead)
+    private void _SPKGSS_guarded(byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm, int* segbad, int* segead)
     {
-        // SPKGSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKGSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKGSS_core(segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm, segbad, segead);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

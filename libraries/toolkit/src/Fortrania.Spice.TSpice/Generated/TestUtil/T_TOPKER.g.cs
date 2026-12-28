@@ -32,9 +32,9 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_TOPKER(byte* fk, int fk_len, byte* spk, int spk_len, byte* target, int target_len, byte* trgref, int trgref_len, int* nsites, int* sitids, byte* sitnms, int sitnms_len, double* sitpos, byte* sitfnm, int sitfnm_len, int* sitfid, double* first, double* last, int* axes, double* angles)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_TOPKER_with_arena(fk, fk_len, spk, spk_len, target, target_len, trgref, trgref_len, nsites, sitids, sitnms, sitnms_len, sitpos, sitfnm, sitfnm_len, sitfid, first, last, axes, angles);
+            _T_TOPKER_guarded(fk, fk_len, spk, spk_len, target, target_len, trgref, trgref_len, nsites, sitids, sitnms, sitnms_len, sitpos, sitfnm, sitfnm_len, sitfid, first, last, axes, angles);
             return;
         }
         _T_TOPKER_core(fk, fk_len, spk, spk_len, target, target_len, trgref, trgref_len, nsites, sitids, sitnms, sitnms_len, sitpos, sitfnm, sitfnm_len, sitfid, first, last, axes, angles);
@@ -716,17 +716,17 @@ public unsafe partial class TestUtil
         return;
     }
 
-    private void _T_TOPKER_with_arena(byte* fk, int fk_len, byte* spk, int spk_len, byte* target, int target_len, byte* trgref, int trgref_len, int* nsites, int* sitids, byte* sitnms, int sitnms_len, double* sitpos, byte* sitfnm, int sitfnm_len, int* sitfid, double* first, double* last, int* axes, double* angles)
+    private void _T_TOPKER_guarded(byte* fk, int fk_len, byte* spk, int spk_len, byte* target, int target_len, byte* trgref, int trgref_len, int* nsites, int* sitids, byte* sitnms, int sitnms_len, double* sitpos, byte* sitfnm, int sitfnm_len, int* sitfid, double* first, double* last, int* axes, double* angles)
     {
-        // T_TOPKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_TOPKER called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_TOPKER_core(fk, fk_len, spk, spk_len, target, target_len, trgref, trgref_len, nsites, sitids, sitnms, sitnms_len, sitpos, sitfnm, sitfnm_len, sitfid, first, last, axes, angles);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

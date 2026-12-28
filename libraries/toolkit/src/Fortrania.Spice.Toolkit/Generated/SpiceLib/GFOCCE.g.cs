@@ -46,9 +46,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void GFOCCE(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* tol, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, double* cnfine, double* result)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _GFOCCE_with_arena(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, tol, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, cnfine, result);
+            _GFOCCE_guarded(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, tol, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, cnfine, result);
             return;
         }
         _GFOCCE_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, tol, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, cnfine, result);
@@ -1416,17 +1416,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _GFOCCE_with_arena(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* tol, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, double* cnfine, double* result)
+    private void _GFOCCE_guarded(byte* occtyp, int occtyp_len, byte* front, int front_len, byte* fshape, int fshape_len, byte* fframe, int fframe_len, byte* back, int back_len, byte* bshape, int bshape_len, byte* bframe, int bframe_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* tol, void* udstep, object udstep_target, void* udrefn, object udrefn_target, int* rpt, delegate*<object, double*, byte*, int, byte*, int, void> udrepi, object udrepi_target, void* udrepu, object udrepu_target, delegate*<object, void> udrepf, object udrepf_target, int* bail, delegate*<object, bool> udbail, object udbail_target, double* cnfine, double* result)
     {
-        // GFOCCE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // GFOCCE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _GFOCCE_core(occtyp, occtyp_len, front, front_len, fshape, fshape_len, fframe, fframe_len, back, back_len, bshape, bshape_len, bframe, bframe_len, abcorr, abcorr_len, obsrvr, obsrvr_len, tol, udstep, udstep_target, udrefn, udrefn_target, rpt, udrepi, udrepi_target, udrepu, udrepu_target, udrepf, udrepf_target, bail, udbail, udbail_target, cnfine, result);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

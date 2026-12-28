@@ -65,9 +65,9 @@ public unsafe partial class SpacitMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKWSS(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKWSS_with_arena(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
+            _SPKWSS_guarded(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
             return;
         }
         _SPKWSS_core(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
@@ -460,17 +460,17 @@ public unsafe partial class SpacitMain
         return;
     }
 
-    private void _SPKWSS_with_arena(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
+    private void _SPKWSS_guarded(int* unit, byte* segid, int segid_len, int* segtgt, int* segcen, int* segfrm, int* segtyp, double* segbtm, double* segetm)
     {
-        // SPKWSS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKWSS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKWSS_core(unit, segid, segid_len, segtgt, segcen, segfrm, segtyp, segbtm, segetm);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

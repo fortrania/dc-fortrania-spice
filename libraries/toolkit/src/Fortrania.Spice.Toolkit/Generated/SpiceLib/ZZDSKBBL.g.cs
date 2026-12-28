@@ -58,9 +58,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZDSKBBL(int* bodyid)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZDSKBBL_with_arena(bodyid);
+            _ZZDSKBBL_guarded(bodyid);
             return;
         }
         _ZZDSKBBL_core(bodyid);
@@ -303,17 +303,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZDSKBBL_with_arena(int* bodyid)
+    private void _ZZDSKBBL_guarded(int* bodyid)
     {
-        // ZZDSKBBL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZDSKBBL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZDSKBBL_core(bodyid);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

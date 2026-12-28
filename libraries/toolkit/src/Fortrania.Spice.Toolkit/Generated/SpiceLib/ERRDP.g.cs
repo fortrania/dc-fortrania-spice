@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ERRDP(byte* marker, int marker_len, double* dpnum)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ERRDP_with_arena(marker, marker_len, dpnum);
+            _ERRDP_guarded(marker, marker_len, dpnum);
             return;
         }
         _ERRDP_core(marker, marker_len, dpnum);
@@ -399,17 +399,17 @@ public unsafe partial class SpiceLib
         }
     }
 
-    private void _ERRDP_with_arena(byte* marker, int marker_len, double* dpnum)
+    private void _ERRDP_guarded(byte* marker, int marker_len, double* dpnum)
     {
-        // ERRDP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ERRDP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ERRDP_core(marker, marker_len, dpnum);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

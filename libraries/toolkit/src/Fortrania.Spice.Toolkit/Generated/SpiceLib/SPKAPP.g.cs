@@ -57,9 +57,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKAPP(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKAPP_with_arena(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
+            _SPKAPP_guarded(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
             return;
         }
         _SPKAPP_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
@@ -1049,17 +1049,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SPKAPP_with_arena(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
+    private void _SPKAPP_guarded(int* targ, double* et, byte* @ref, int ref_len, double* sobs, byte* abcorr, int abcorr_len, double* starg, double* lt)
     {
-        // SPKAPP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKAPP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKAPP_core(targ, et, @ref, ref_len, sobs, abcorr, abcorr_len, starg, lt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

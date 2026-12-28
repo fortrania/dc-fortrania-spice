@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DXTRCT(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DXTRCT_with_arena(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
+            _DXTRCT_guarded(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
             return;
         }
         _DXTRCT_core(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
@@ -441,17 +441,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DXTRCT_with_arena(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
+    private void _DXTRCT_guarded(byte* keywd, int keywd_len, int* maxwds, byte* @string, int string_len, int* nfound, int* parsed, double* values)
     {
-        // DXTRCT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DXTRCT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DXTRCT_core(keywd, keywd_len, maxwds, @string, string_len, nfound, parsed, values);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

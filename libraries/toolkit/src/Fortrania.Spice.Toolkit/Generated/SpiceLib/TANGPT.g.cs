@@ -49,9 +49,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TANGPT(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* tanpt, double* alt, double* range, double* srfpt, double* trgepc, double* srfvec)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _TANGPT_with_arena(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, dref, dref_len, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
+            _TANGPT_guarded(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, dref, dref_len, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
             return;
         }
         _TANGPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, dref, dref_len, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
@@ -3428,17 +3428,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _TANGPT_with_arena(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* tanpt, double* alt, double* range, double* srfpt, double* trgepc, double* srfvec)
+    private void _TANGPT_guarded(byte* method, int method_len, byte* target, int target_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* corloc, int corloc_len, byte* obsrvr, int obsrvr_len, byte* dref, int dref_len, double* dvec, double* tanpt, double* alt, double* range, double* srfpt, double* trgepc, double* srfvec)
     {
-        // TANGPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // TANGPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _TANGPT_core(method, method_len, target, target_len, et, fixref, fixref_len, abcorr, abcorr_len, corloc, corloc_len, obsrvr, obsrvr_len, dref, dref_len, dvec, tanpt, alt, range, srfpt, trgepc, srfvec);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

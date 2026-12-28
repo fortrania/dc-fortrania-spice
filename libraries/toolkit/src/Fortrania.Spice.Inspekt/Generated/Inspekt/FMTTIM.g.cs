@@ -65,9 +65,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FMTTIM(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _FMTTIM_with_arena(et, format, format_len, @string, string_len);
+            _FMTTIM_guarded(et, format, format_len, @string, string_len);
             return;
         }
         _FMTTIM_core(et, format, format_len, @string, string_len);
@@ -215,17 +215,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _FMTTIM_with_arena(double* et, byte* format, int format_len, byte* @string, int string_len)
+    private void _FMTTIM_guarded(double* et, byte* format, int format_len, byte* @string, int string_len)
     {
-        // FMTTIM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // FMTTIM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _FMTTIM_core(et, format, format_len, @string, string_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

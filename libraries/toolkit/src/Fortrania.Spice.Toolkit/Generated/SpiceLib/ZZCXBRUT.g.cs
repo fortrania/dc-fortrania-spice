@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZCXBRUT(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZCXBRUT_with_arena(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
+            _ZZCXBRUT_guarded(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
             return;
         }
         _ZZCXBRUT_core(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
@@ -380,17 +380,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZCXBRUT_with_arena(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
+    private void _ZZCXBRUT_guarded(double* apex, double* axis, double* angle, double* endpt1, double* endpt2, double* xpt, int* isbrck)
     {
-        // ZZCXBRUT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZCXBRUT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZCXBRUT_core(apex, axis, angle, endpt1, endpt2, xpt, isbrck);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

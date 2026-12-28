@@ -70,9 +70,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPOPL(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPOPL_with_arena(lognam, lognam_len, versn, versn_len);
+            _NSPOPL_guarded(lognam, lognam_len, versn, versn_len);
             return;
         }
         _NSPOPL_core(lognam, lognam_len, versn, versn_len);
@@ -213,17 +213,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _NSPOPL_with_arena(byte* lognam, int lognam_len, byte* versn, int versn_len)
+    private void _NSPOPL_guarded(byte* lognam, int lognam_len, byte* versn, int versn_len)
     {
-        // NSPOPL called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPOPL called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPOPL_core(lognam, lognam_len, versn, versn_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

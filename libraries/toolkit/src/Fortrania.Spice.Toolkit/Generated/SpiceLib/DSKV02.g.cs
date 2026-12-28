@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKV02(int* handle, int* dladsc, int* start, int* room, int* n, double* vrtces)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSKV02_with_arena(handle, dladsc, start, room, n, vrtces);
+            _DSKV02_guarded(handle, dladsc, start, room, n, vrtces);
             return;
         }
         _DSKV02_core(handle, dladsc, start, room, n, vrtces);
@@ -526,17 +526,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DSKV02_with_arena(int* handle, int* dladsc, int* start, int* room, int* n, double* vrtces)
+    private void _DSKV02_guarded(int* handle, int* dladsc, int* start, int* room, int* n, double* vrtces)
     {
-        // DSKV02 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSKV02 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSKV02_core(handle, dladsc, start, room, n, vrtces);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

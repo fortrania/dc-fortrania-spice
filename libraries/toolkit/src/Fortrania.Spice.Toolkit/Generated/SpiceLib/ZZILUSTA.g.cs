@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZILUSTA(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZILUSTA_with_arena(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
+            _ZZILUSTA_guarded(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
             return;
         }
         _ZZILUSTA_core(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
@@ -441,17 +441,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZILUSTA_with_arena(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
+    private void _ZZILUSTA_guarded(byte* method, int method_len, byte* target, int target_len, byte* illum, int illum_len, double* et, byte* fixref, int fixref_len, byte* abcorr, int abcorr_len, byte* obsrvr, int obsrvr_len, double* spoint, double* normal, double* phssta, double* incsta, double* emista)
     {
-        // ZZILUSTA called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZILUSTA called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZILUSTA_core(method, method_len, target, target_len, illum, illum_len, et, fixref, fixref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, spoint, normal, phssta, incsta, emista);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RECGEO(double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _RECGEO_with_arena(rectan, re, f, lon, lat, alt);
+            _RECGEO_guarded(rectan, re, f, lon, lat, alt);
             return;
         }
         _RECGEO_core(rectan, re, f, lon, lat, alt);
@@ -552,17 +552,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RECGEO_with_arena(double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
+    private void _RECGEO_guarded(double* rectan, double* re, double* f, double* lon, double* lat, double* alt)
     {
-        // RECGEO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RECGEO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _RECGEO_core(rectan, re, f, lon, lat, alt);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -42,9 +42,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_PRDFRM(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_PRDFRM_with_arena(ok);
+            _F_PRDFRM_guarded(ok);
             return;
         }
         _F_PRDFRM_core(ok);
@@ -408,7 +408,7 @@ public unsafe partial class TSpiceMain
             _TestUtil.KILFIL(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16);
         }
 
-        _TestUtil._TSTPCK_core(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
+        _TestUtil.TSTPCK(_text + 293504 /* PCK0 = "PRDFRM_test0.tpc" */, 16, Arg(&_i1, 0), Arg(&_i2, 1));
         *step = step_value;
         *i = i_value;
         _TestUtil._CHCKXC_core(Arg(&_i1, 0), _text + 1072 /* " " */, 1, ok);
@@ -786,17 +786,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_PRDFRM_with_arena(int* ok)
+    private void _F_PRDFRM_guarded(int* ok)
     {
-        // F_PRDFRM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_PRDFRM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_PRDFRM_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

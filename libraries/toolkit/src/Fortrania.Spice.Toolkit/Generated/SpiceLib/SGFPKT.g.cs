@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SGFPKT(int* handle, double* descr, int* first, int* last, double* values, int* ends)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SGFPKT_with_arena(handle, descr, first, last, values, ends);
+            _SGFPKT_guarded(handle, descr, first, last, values, ends);
             return;
         }
         _SGFPKT_core(handle, descr, first, last, values, ends);
@@ -506,17 +506,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SGFPKT_with_arena(int* handle, double* descr, int* first, int* last, double* values, int* ends)
+    private void _SGFPKT_guarded(int* handle, double* descr, int* first, int* last, double* values, int* ends)
     {
-        // SGFPKT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SGFPKT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SGFPKT_core(handle, descr, first, last, values, ends);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

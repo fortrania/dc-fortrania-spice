@@ -56,9 +56,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void FLGRPT(int* nitems, byte* names, int names_len, byte* values, int values_len, void* myio, object myio_target)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _FLGRPT_with_arena(nitems, names, names_len, values, values_len, myio, myio_target);
+            _FLGRPT_guarded(nitems, names, names_len, values, values_len, myio, myio_target);
             return;
         }
         _FLGRPT_core(nitems, names, names_len, values, values_len, myio, myio_target);
@@ -222,17 +222,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _FLGRPT_with_arena(int* nitems, byte* names, int names_len, byte* values, int values_len, void* myio, object myio_target)
+    private void _FLGRPT_guarded(int* nitems, byte* names, int names_len, byte* values, int values_len, void* myio, object myio_target)
     {
-        // FLGRPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // FLGRPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _FLGRPT_core(nitems, names, names_len, values, values_len, myio, myio_target);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZLATBOX(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZLATBOX_with_arena(bounds, center, lr, lt, lz, radius);
+            _ZZLATBOX_guarded(bounds, center, lr, lt, lz, radius);
             return;
         }
         _ZZLATBOX_core(bounds, center, lr, lt, lz, radius);
@@ -439,17 +439,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZLATBOX_with_arena(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
+    private void _ZZLATBOX_guarded(double* bounds, double* center, double* lr, double* lt, double* lz, double* radius)
     {
-        // ZZLATBOX called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZLATBOX called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZLATBOX_core(bounds, center, lr, lt, lz, radius);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

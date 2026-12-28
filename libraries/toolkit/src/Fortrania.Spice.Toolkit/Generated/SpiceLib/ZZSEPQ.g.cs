@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double ZZSEPQ(double* et, int* bod1, int* bod2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _ZZSEPQ_with_arena(et, bod1, bod2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len);
+            return _ZZSEPQ_guarded(et, bod1, bod2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len);
         }
         return _ZZSEPQ_core(et, bod1, bod2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len);
     }
@@ -410,17 +410,17 @@ public unsafe partial class SpiceLib
         return zzsepq;
     }
 
-    private double _ZZSEPQ_with_arena(double* et, int* bod1, int* bod2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len)
+    private double _ZZSEPQ_guarded(double* et, int* bod1, int* bod2, double* r1, double* r2, int* obs, byte* abcorr, int abcorr_len, byte* @ref, int ref_len)
     {
-        // ZZSEPQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZSEPQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _ZZSEPQ_core(et, bod1, bod2, r1, r2, obs, abcorr, abcorr_len, @ref, ref_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

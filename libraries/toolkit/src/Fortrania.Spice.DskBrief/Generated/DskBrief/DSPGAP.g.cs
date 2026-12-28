@@ -32,9 +32,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSPGAP(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSPGAP_with_arena(gap, corsys, nsig, ncomp, bds1, bds2);
+            _DSPGAP_guarded(gap, corsys, nsig, ncomp, bds1, bds2);
             return;
         }
         _DSPGAP_core(gap, corsys, nsig, ncomp, bds1, bds2);
@@ -419,17 +419,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _DSPGAP_with_arena(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
+    private void _DSPGAP_guarded(int* gap, int* corsys, int* nsig, int* ncomp, double* bds1, double* bds2)
     {
-        // DSPGAP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSPGAP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSPGAP_core(gap, corsys, nsig, ncomp, bds1, bds2);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

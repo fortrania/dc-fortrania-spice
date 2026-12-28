@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double KEPLEQ(double* ml, double* h, double* k)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            return _KEPLEQ_with_arena(ml, h, k);
+            return _KEPLEQ_guarded(ml, h, k);
         }
         return _KEPLEQ_core(ml, h, k);
     }
@@ -289,17 +289,17 @@ public unsafe partial class SpiceLib
         return kepleq;
     }
 
-    private double _KEPLEQ_with_arena(double* ml, double* h, double* k)
+    private double _KEPLEQ_guarded(double* ml, double* h, double* k)
     {
-        // KEPLEQ called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // KEPLEQ called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             return _KEPLEQ_core(ml, h, k);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

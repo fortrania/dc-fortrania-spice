@@ -26,9 +26,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void _F_ZZASC2_windows(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _F_ZZASC2_windows_with_arena(ok);
+            _F_ZZASC2_windows_guarded(ok);
             return;
         }
         _F_ZZASC2_windows_core(ok);
@@ -541,17 +541,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_ZZASC2_windows_with_arena(int* ok)
+    private void _F_ZZASC2_windows_guarded(int* ok)
     {
-        // _F_ZZASC2_windows called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // _F_ZZASC2_windows called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _F_ZZASC2_windows_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

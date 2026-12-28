@@ -637,9 +637,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZBODLST(byte* device, int device_len, byte* reqst, int reqst_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZBODLST_with_arena(device, device_len, reqst, reqst_len);
+            _ZZBODLST_guarded(device, device_len, reqst, reqst_len);
             return;
         }
         _ZZBODLST_core(device, device_len, reqst, reqst_len);
@@ -866,7 +866,7 @@ public unsafe partial class SpiceLib
 
         Concat(zzline, 75).Add(_text + 153760 /* "Total number of name/ID mappings: " */, 34).Add(zzint, 36).Pad();
 
-        _WRLINE_core(device, device_len, zzline, LASTNB(zzline, 75));
+        WRLINE(device, device_len, zzline, LASTNB(zzline, 75));
 
         //
         // Retrieve the current set of name/ID mappings
@@ -880,8 +880,8 @@ public unsafe partial class SpiceLib
         {
             ORDERI(bltcod, Arg(&_i1, nperm), zzocod);
 
-            _WRLINE_core(device, device_len, _text + 488 /* " " */, 1);
-            _WRLINE_core(device, device_len, _text + 153808 /* "ID to name mappings." */, 20);
+            WRLINE(device, device_len, _text + 488 /* " " */, 1);
+            WRLINE(device, device_len, _text + 153808 /* "ID to name mappings." */, 20);
 
             for (i = 1; i <= nperm; i += 1)
             {
@@ -889,7 +889,7 @@ public unsafe partial class SpiceLib
 
                 Concat(zzline, 75).Add(zzint, 36).Add(_text + 153832 /* " | " */, 3).Add(bltnam + (zzocod[i - 1] - 1) * 36, 36).Pad();
 
-                _WRLINE_core(device, device_len, zzline, LASTNB(zzline, 75));
+                WRLINE(device, device_len, zzline, LASTNB(zzline, 75));
             }
         }
 
@@ -900,8 +900,8 @@ public unsafe partial class SpiceLib
         {
             ORDERC(bltnam, 36, Arg(&_i1, nperm), zzonam);
 
-            _WRLINE_core(device, device_len, _text + 488 /* " " */, 1);
-            _WRLINE_core(device, device_len, _text + 153848 /* "Name to ID mappings." */, 20);
+            WRLINE(device, device_len, _text + 488 /* " " */, 1);
+            WRLINE(device, device_len, _text + 153848 /* "Name to ID mappings." */, 20);
 
             for (i = 1; i <= nperm; i += 1)
             {
@@ -909,7 +909,7 @@ public unsafe partial class SpiceLib
 
                 Concat(zzline, 75).Add(bltnam + (zzonam[i - 1] - 1) * 36, 36).Add(_text + 153832 /* " | " */, 3).Add(zzint, 36).Pad();
 
-                _WRLINE_core(device, device_len, zzline, LASTNB(zzline, 75));
+                WRLINE(device, device_len, zzline, LASTNB(zzline, 75));
             }
         }
 
@@ -917,17 +917,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZBODLST_with_arena(byte* device, int device_len, byte* reqst, int reqst_len)
+    private void _ZZBODLST_guarded(byte* device, int device_len, byte* reqst, int reqst_len)
     {
-        // ZZBODLST called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZBODLST called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZBODLST_core(device, device_len, reqst, reqst_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

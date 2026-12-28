@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_BINGO(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena | CallGuards.StatementScope, _region))
         {
-            _T_BINGO_with_arena(iname, iname_len, oname, oname_len, obff);
+            _T_BINGO_guarded(iname, iname_len, oname, oname_len, obff);
             return;
         }
         _T_BINGO_core(iname, iname_len, oname, oname_len, obff);
@@ -315,7 +315,7 @@ public unsafe partial class TSpiceMain
         //
         if (iarc == daf)
         {
-            _T_BGODAF_core(iname, iname_len, oname, oname_len, obff);
+            T_BGODAF(iname, iname_len, oname, oname_len, obff);
         }
         else if (iarc == das)
         {
@@ -333,17 +333,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_BINGO_with_arena(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
+    private void _T_BINGO_guarded(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        // T_BINGO called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_BINGO called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena | CallGuards.StatementScope, _region);
         try
         {
             _T_BINGO_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

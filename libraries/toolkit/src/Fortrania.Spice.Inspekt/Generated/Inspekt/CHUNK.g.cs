@@ -92,9 +92,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CHUNK(byte* buffer, int buffer_len, int* first, int* last)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CHUNK_with_arena(buffer, buffer_len, first, last);
+            _CHUNK_guarded(buffer, buffer_len, first, last);
             return;
         }
         _CHUNK_core(buffer, buffer_len, first, last);
@@ -263,17 +263,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _CHUNK_with_arena(byte* buffer, int buffer_len, int* first, int* last)
+    private void _CHUNK_guarded(byte* buffer, int buffer_len, int* first, int* last)
     {
-        // CHUNK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CHUNK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CHUNK_core(buffer, buffer_len, first, last);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

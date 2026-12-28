@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_DAFAH(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_DAFAH_with_arena(ok);
+            _F_DAFAH_guarded(ok);
             return;
         }
         _F_DAFAH_core(ok);
@@ -209,7 +209,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil.KILFIL(dasnam, 255);
 
-        _T_CPTFIL_core(dasnam, 255, Arg(&_i1, das), Arg(&_i2, 2), _text + 103568 /* "        " */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 0), Arg(&_i4, 0), _text + 1072 /* " " */, 1);
+        T_CPTFIL(dasnam, 255, Arg(&_i1, das), Arg(&_i2, 2), _text + 103568 /* "        " */, 8, _text + 103584 /* "ABCD" */, 4, _text + 103592 /* "EFGH" */, 4, _text + 103600 /* "IJKL" */, 4, Arg(&_i3, 0), Arg(&_i4, 0), _text + 1072 /* " " */, 1);
 
         //
         // --- Case: ------------------------------------------------------
@@ -506,17 +506,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_DAFAH_with_arena(int* ok)
+    private void _F_DAFAH_guarded(int* ok)
     {
-        // F_DAFAH called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_DAFAH called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_DAFAH_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

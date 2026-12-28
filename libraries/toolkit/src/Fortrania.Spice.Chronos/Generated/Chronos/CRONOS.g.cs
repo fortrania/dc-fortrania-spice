@@ -44,9 +44,9 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CRONOS(byte* cmdlin, int cmdlin_len, int* ntimes, byte* inptim, int inptim_len, byte* outtim, int outtim_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CRONOS_with_arena(cmdlin, cmdlin_len, ntimes, inptim, inptim_len, outtim, outtim_len);
+            _CRONOS_guarded(cmdlin, cmdlin_len, ntimes, inptim, inptim_len, outtim, outtim_len);
             return;
         }
         _CRONOS_core(cmdlin, cmdlin_len, ntimes, inptim, inptim_len, outtim, outtim_len);
@@ -3108,17 +3108,17 @@ public unsafe partial class ChronosMain
         return;
     }
 
-    private void _CRONOS_with_arena(byte* cmdlin, int cmdlin_len, int* ntimes, byte* inptim, int inptim_len, byte* outtim, int outtim_len)
+    private void _CRONOS_guarded(byte* cmdlin, int cmdlin_len, int* ntimes, byte* inptim, int inptim_len, byte* outtim, int outtim_len)
     {
-        // CRONOS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CRONOS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CRONOS_core(cmdlin, cmdlin_len, ntimes, inptim, inptim_len, outtim, outtim_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

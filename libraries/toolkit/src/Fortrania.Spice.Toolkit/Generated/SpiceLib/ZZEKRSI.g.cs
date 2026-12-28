@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZEKRSI(int* handle, int* segdsc, int* coldsc, int* recptr, int* eltidx, int* ival, int* isnull, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZEKRSI_with_arena(handle, segdsc, coldsc, recptr, eltidx, ival, isnull, found);
+            _ZZEKRSI_guarded(handle, segdsc, coldsc, recptr, eltidx, ival, isnull, found);
             return;
         }
         _ZZEKRSI_core(handle, segdsc, coldsc, recptr, eltidx, ival, isnull, found);
@@ -309,17 +309,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZEKRSI_with_arena(int* handle, int* segdsc, int* coldsc, int* recptr, int* eltidx, int* ival, int* isnull, int* found)
+    private void _ZZEKRSI_guarded(int* handle, int* segdsc, int* coldsc, int* recptr, int* eltidx, int* ival, int* isnull, int* found)
     {
-        // ZZEKRSI called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZEKRSI called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZEKRSI_core(handle, segdsc, coldsc, recptr, eltidx, ival, isnull, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -55,7 +55,19 @@ public unsafe partial class SpkMergeMain
     }
 
     // $Procedure      RDCMD (Read command file)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RDCMD(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _RDCMD_guarded(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
+            return;
+        }
+        _RDCMD_core(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
+    }
+
+    // What RDCMD does, reached with its guards up.
+    private void _RDCMD_core(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
     {
         // $ Abstract
         //
@@ -291,5 +303,19 @@ public unsafe partial class SpkMergeMain
         *eof = eof_value;
         *err = err_value;
         return;
+    }
+
+    private void _RDCMD_guarded(byte* cmdfil, int cmdfil_len, byte* cmdsym, int cmdsym_len, int* cmdptr, byte* cmdval, int cmdval_len)
+    {
+        // RDCMD called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _RDCMD_core(cmdfil, cmdfil_len, cmdsym, cmdsym_len, cmdptr, cmdval, cmdval_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

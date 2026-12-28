@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void VROTV(double* v, double* axis, double* theta, double* r)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _VROTV_with_arena(v, axis, theta, r);
+            _VROTV_guarded(v, axis, theta, r);
             return;
         }
         _VROTV_core(v, axis, theta, r);
@@ -286,17 +286,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _VROTV_with_arena(double* v, double* axis, double* theta, double* r)
+    private void _VROTV_guarded(double* v, double* axis, double* theta, double* r)
     {
-        // VROTV called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // VROTV called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _VROTV_core(v, axis, theta, r);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

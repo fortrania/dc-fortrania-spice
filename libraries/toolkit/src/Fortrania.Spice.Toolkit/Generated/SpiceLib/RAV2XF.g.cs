@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RAV2XF(double* rot, double* av, double* xform)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _RAV2XF_with_arena(rot, av, xform);
+            _RAV2XF_guarded(rot, av, xform);
             return;
         }
         _RAV2XF_core(rot, av, xform);
@@ -481,17 +481,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _RAV2XF_with_arena(double* rot, double* av, double* xform)
+    private void _RAV2XF_guarded(double* rot, double* av, double* xform)
     {
-        // RAV2XF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // RAV2XF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _RAV2XF_core(rot, av, xform);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

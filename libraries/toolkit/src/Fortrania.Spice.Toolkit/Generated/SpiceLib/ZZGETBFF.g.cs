@@ -48,9 +48,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGETBFF(int* bffid)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGETBFF_with_arena(bffid);
+            _ZZGETBFF_guarded(bffid);
             return;
         }
         _ZZGETBFF_core(bffid);
@@ -267,17 +267,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGETBFF_with_arena(int* bffid)
+    private void _ZZGETBFF_guarded(int* bffid)
     {
-        // ZZGETBFF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGETBFF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGETBFF_core(bffid);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -43,9 +43,9 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SPKMERGE()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SPKMERGE_with_arena();
+            _SPKMERGE_guarded();
             return;
         }
         _SPKMERGE_core();
@@ -1966,17 +1966,17 @@ public unsafe partial class SpkMergeMain
         *used = used_value;
     }
 
-    private void _SPKMERGE_with_arena()
+    private void _SPKMERGE_guarded()
     {
-        // SPKMERGE called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SPKMERGE called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SPKMERGE_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

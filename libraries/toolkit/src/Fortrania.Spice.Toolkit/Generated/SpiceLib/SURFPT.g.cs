@@ -51,9 +51,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SURFPT(double* positn, double* u, double* a, double* b, double* c, double* point, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SURFPT_with_arena(positn, u, a, b, c, point, found);
+            _SURFPT_guarded(positn, u, a, b, c, point, found);
             return;
         }
         _SURFPT_core(positn, u, a, b, c, point, found);
@@ -576,17 +576,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SURFPT_with_arena(double* positn, double* u, double* a, double* b, double* c, double* point, int* found)
+    private void _SURFPT_guarded(double* positn, double* u, double* a, double* b, double* c, double* point, int* found)
     {
-        // SURFPT called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SURFPT called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SURFPT_core(positn, u, a, b, c, point, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

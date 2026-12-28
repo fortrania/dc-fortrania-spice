@@ -58,9 +58,9 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OBJFND(int* @object, int* start, int* objlis, int* obj, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _OBJFND_with_arena(@object, start, objlis, obj, found);
+            _OBJFND_guarded(@object, start, objlis, obj, found);
             return;
         }
         _OBJFND_core(@object, start, objlis, obj, found);
@@ -131,17 +131,17 @@ public unsafe partial class BriefMain
         return;
     }
 
-    private void _OBJFND_with_arena(int* @object, int* start, int* objlis, int* obj, int* found)
+    private void _OBJFND_guarded(int* @object, int* start, int* objlis, int* obj, int* found)
     {
-        // OBJFND called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // OBJFND called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _OBJFND_core(@object, start, objlis, obj, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

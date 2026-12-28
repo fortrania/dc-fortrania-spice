@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SWAPC(byte* a, int a_len, byte* b, int b_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SWAPC_with_arena(a, a_len, b, b_len);
+            _SWAPC_guarded(a, a_len, b, b_len);
             return;
         }
         _SWAPC_core(a, a_len, b, b_len);
@@ -225,17 +225,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SWAPC_with_arena(byte* a, int a_len, byte* b, int b_len)
+    private void _SWAPC_guarded(byte* a, int a_len, byte* b, int b_len)
     {
-        // SWAPC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SWAPC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SWAPC_core(a, a_len, b, b_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

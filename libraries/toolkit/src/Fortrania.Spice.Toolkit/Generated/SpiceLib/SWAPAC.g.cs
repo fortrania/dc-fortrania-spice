@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SWAPAC(int* n, int* locn, int* m, int* locm, byte* array, int array_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _SWAPAC_with_arena(n, locn, m, locm, array, array_len);
+            _SWAPAC_guarded(n, locn, m, locm, array, array_len);
             return;
         }
         _SWAPAC_core(n, locn, m, locm, array, array_len);
@@ -527,17 +527,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _SWAPAC_with_arena(int* n, int* locn, int* m, int* locm, byte* array, int array_len)
+    private void _SWAPAC_guarded(int* n, int* locn, int* m, int* locm, byte* array, int array_len)
     {
-        // SWAPAC called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // SWAPAC called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _SWAPAC_core(n, locn, m, locm, array, array_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

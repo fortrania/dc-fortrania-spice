@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void PCKW20(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* ascale, double* tscale, double* initjd, double* initfr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _PCKW20_with_arena(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, ascale, tscale, initjd, initfr);
+            _PCKW20_guarded(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, ascale, tscale, initjd, initfr);
             return;
         }
         _PCKW20_core(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, ascale, tscale, initjd, initfr);
@@ -785,17 +785,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _PCKW20_with_arena(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* ascale, double* tscale, double* initjd, double* initfr)
+    private void _PCKW20_guarded(int* handle, int* clssid, byte* frame, int frame_len, double* first, double* last, byte* segid, int segid_len, double* intlen, int* n, int* polydg, double* cdata, double* ascale, double* tscale, double* initjd, double* initfr)
     {
-        // PCKW20 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // PCKW20 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _PCKW20_core(handle, clssid, frame, frame_len, first, last, segid, segid_len, intlen, n, polydg, cdata, ascale, tscale, initjd, initfr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

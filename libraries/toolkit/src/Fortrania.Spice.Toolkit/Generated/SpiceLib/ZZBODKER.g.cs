@@ -47,9 +47,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZBODKER(byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals, int* extker, int* bnmlst, int* bnmpol, byte* bnmnms, int bnmnms_len, int* bnmidx, int* bidlst, int* bidpol, int* bidids, int* bididx)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZBODKER_with_arena(names, names_len, nornam, nornam_len, codes, nvals, extker, bnmlst, bnmpol, bnmnms, bnmnms_len, bnmidx, bidlst, bidpol, bidids, bididx);
+            _ZZBODKER_guarded(names, names_len, nornam, nornam_len, codes, nvals, extker, bnmlst, bnmpol, bnmnms, bnmnms_len, bnmidx, bidlst, bidpol, bidids, bididx);
             return;
         }
         _ZZBODKER_core(names, names_len, nornam, nornam_len, codes, nvals, extker, bnmlst, bnmpol, bnmnms, bnmnms_len, bnmidx, bidlst, bidpol, bidids, bididx);
@@ -465,17 +465,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZBODKER_with_arena(byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals, int* extker, int* bnmlst, int* bnmpol, byte* bnmnms, int bnmnms_len, int* bnmidx, int* bidlst, int* bidpol, int* bidids, int* bididx)
+    private void _ZZBODKER_guarded(byte* names, int names_len, byte* nornam, int nornam_len, int* codes, int* nvals, int* extker, int* bnmlst, int* bnmpol, byte* bnmnms, int bnmnms_len, int* bnmidx, int* bidlst, int* bidpol, int* bidids, int* bididx)
     {
-        // ZZBODKER called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZBODKER called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZBODKER_core(names, names_len, nornam, nornam_len, codes, nvals, extker, bnmlst, bnmpol, bnmnms, bnmnms_len, bnmidx, bidlst, bidpol, bidids, bididx);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

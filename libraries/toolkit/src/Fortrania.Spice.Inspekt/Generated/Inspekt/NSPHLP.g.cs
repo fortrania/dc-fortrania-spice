@@ -56,9 +56,9 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void NSPHLP(byte* commnd, int commnd_len, byte* error, int error_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _NSPHLP_with_arena(commnd, commnd_len, error, error_len);
+            _NSPHLP_guarded(commnd, commnd_len, error, error_len);
             return;
         }
         _NSPHLP_core(commnd, commnd_len, error, error_len);
@@ -87,17 +87,17 @@ public unsafe partial class InspektMain
         return;
     }
 
-    private void _NSPHLP_with_arena(byte* commnd, int commnd_len, byte* error, int error_len)
+    private void _NSPHLP_guarded(byte* commnd, int commnd_len, byte* error, int error_len)
     {
-        // NSPHLP called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // NSPHLP called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _NSPHLP_core(commnd, commnd_len, error, error_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

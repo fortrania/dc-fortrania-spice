@@ -548,21 +548,21 @@
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.304, )"
+          "Fortrania.Runtime": "[0.1.0-ci.315, )"
         }
       },
       "fortrania.spice.tspice": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.304, )",
+          "Fortrania.Runtime": "[0.1.0-ci.315, )",
           "Fortrania.Spice.Toolkit": "[67.0.0-dev, )"
         }
       },
       "Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.304, )",
-        "resolved": "0.1.0-ci.304",
-        "contentHash": "IwJFJRaA+Y30FM+Y2hSZOlJVw/R5IkmPiuv8UfpW2OHLJhaMeW82Z6N9OntXQsZQ6hpa0MUabnwx7Cy5/fwepA==",
+        "requested": "[0.1.0-ci.315, )",
+        "resolved": "0.1.0-ci.315",
+        "contentHash": "QOAeCS/eOHGScIkSWZulx6MVxNg7AWwBzFgT/rZivFIyLQkvCg3yVLigOxA6iwnpILQR/4JIeyl7pfNLKKyjow==",
         "dependencies": {
           "Dracocephalum.Numerics": "0.1.0-ci.16"
         }

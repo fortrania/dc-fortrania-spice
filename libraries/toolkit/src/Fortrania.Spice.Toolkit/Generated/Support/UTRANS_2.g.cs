@@ -32,9 +32,9 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UTRANS_2(byte* @string, int string_len, double* places)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _UTRANS_2_with_arena(@string, string_len, places);
+            _UTRANS_2_guarded(@string, string_len, places);
             return;
         }
         _UTRANS_2_core(@string, string_len, places);
@@ -395,17 +395,17 @@ public unsafe partial class Support
         return;
     }
 
-    private void _UTRANS_2_with_arena(byte* @string, int string_len, double* places)
+    private void _UTRANS_2_guarded(byte* @string, int string_len, double* places)
     {
-        // UTRANS_2 called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // UTRANS_2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _UTRANS_2_core(@string, string_len, places);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

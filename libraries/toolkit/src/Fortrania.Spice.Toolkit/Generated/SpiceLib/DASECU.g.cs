@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DASECU(int* handle, int* comlun, int* comnts)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DASECU_with_arena(handle, comlun, comnts);
+            _DASECU_guarded(handle, comlun, comnts);
             return;
         }
         _DASECU_core(handle, comlun, comnts);
@@ -297,17 +297,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _DASECU_with_arena(int* handle, int* comlun, int* comnts)
+    private void _DASECU_guarded(int* handle, int* comlun, int* comnts)
     {
-        // DASECU called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DASECU called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DASECU_core(handle, comlun, comnts);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -60,7 +60,19 @@ public unsafe partial class SpacitMain
     }
 
     // $Procedure      SUMPCK ( Summarize an PCK file )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SUMPCK(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _SUMPCK_guarded(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+            return;
+        }
+        _SUMPCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+    }
+
+    // What SUMPCK does, reached with its guards up.
+    private void _SUMPCK_core(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
     {
         // $ Abstract
         //
@@ -867,5 +879,19 @@ public unsafe partial class SpacitMain
         *segfnd = segfnd_value;
         *tryagn = tryagn_value;
         return;
+    }
+
+    private void _SUMPCK_guarded(int* handle, byte* binfnm, int binfnm_len, byte* lpsfnm, int lpsfnm_len, int* logfil, int* loglun)
+    {
+        // SUMPCK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _SUMPCK_core(handle, binfnm, binfnm_len, lpsfnm, lpsfnm_len, logfil, loglun);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 }

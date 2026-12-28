@@ -56,9 +56,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_BGODAS(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_BGODAS_with_arena(iname, iname_len, oname, oname_len, obff);
+            _T_BGODAS_guarded(iname, iname_len, oname, oname_len, obff);
             return;
         }
         _T_BGODAS_core(iname, iname_len, oname, oname_len, obff);
@@ -370,7 +370,7 @@ public unsafe partial class TSpiceMain
             // This is a non-native write. We always add the FTP
             // string to the output file record.
             //
-            _T_DASWFR_core(&unit, obff, idword, 8, ifname, 60, &nrr, &nrc, &ncr, &ncc, Arg(&_i1, 1));
+            T_DASWFR(&unit, obff, idword, 8, ifname, 60, &nrr, &nrc, &ncr, &ncc, Arg(&_i1, 1));
             obff_value = *obff;
         }
 
@@ -618,17 +618,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_BGODAS_with_arena(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
+    private void _T_BGODAS_guarded(byte* iname, int iname_len, byte* oname, int oname_len, int* obff)
     {
-        // T_BGODAS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_BGODAS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_BGODAS_core(iname, iname_len, oname, oname_len, obff);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

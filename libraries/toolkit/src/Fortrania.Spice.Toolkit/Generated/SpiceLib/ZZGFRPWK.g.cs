@@ -281,9 +281,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFTSWK(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFTSWK_with_arena(total, wait, tcheck, begin, begin_len, end, end_len);
+            _ZZGFTSWK_guarded(total, wait, tcheck, begin, begin_len, end, end_len);
             return;
         }
         _ZZGFTSWK_core(total, wait, tcheck, begin, begin_len, end, end_len);
@@ -561,7 +561,7 @@ public unsafe partial class SpiceLib
         //
         if (*svunit == *stdout)
         {
-            _ZZGFDSPS_core(Arg(&_i1, 1), messge, 78, _text /* "A" */, 1, Arg(&_i2, 0));
+            ZZGFDSPS(Arg(&_i1, 1), messge, 78, _text /* "A" */, 1, Arg(&_i2, 0));
         }
         else
         {
@@ -579,17 +579,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFTSWK_with_arena(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
+    private void _ZZGFTSWK_guarded(double* total, double* wait, int* tcheck, byte* begin, int begin_len, byte* end, int end_len)
     {
-        // ZZGFTSWK called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFTSWK called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFTSWK_core(total, wait, tcheck, begin, begin_len, end, end_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 
@@ -597,9 +597,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ZZGFWKIN(double* incr)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _ZZGFWKIN_with_arena(incr);
+            _ZZGFWKIN_guarded(incr);
             return;
         }
         _ZZGFWKIN_core(incr);
@@ -808,7 +808,7 @@ public unsafe partial class SpiceLib
 
                 if (*svunit == *stdout)
                 {
-                    _ZZGFDSPS_core(Arg(&_i1, 0), messge, 78, _text /* "A" */, 1, Arg(&_i2, 0));
+                    ZZGFDSPS(Arg(&_i1, 0), messge, 78, _text /* "A" */, 1, Arg(&_i2, 0));
                 }
                 else
                 {
@@ -827,17 +827,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _ZZGFWKIN_with_arena(double* incr)
+    private void _ZZGFWKIN_guarded(double* incr)
     {
-        // ZZGFWKIN called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // ZZGFWKIN called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _ZZGFWKIN_core(incr);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 

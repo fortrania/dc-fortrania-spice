@@ -55,7 +55,19 @@ public unsafe partial class Support
     }
 
     // $Procedure      META_2 ( Percy's interface to META_0 )
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void META_2(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
+    {
+        if (_context.NeedsGuards(CallGuards.StatementScope, _region))
+        {
+            _META_2_guarded(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
+            return;
+        }
+        _META_2_core(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
+    }
+
+    // What META_2 does, reached with its guards up.
+    private void _META_2_core(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
     {
         // $ Abstract
         //
@@ -572,6 +584,20 @@ public unsafe partial class Support
         *fixit = fixit_value;
         *pass1 = pass1_value;
         return;
+    }
+
+    private void _META_2_guarded(byte* command, int command_len, byte* temps, int temps_len, int* ntemps, byte* temp, int temp_len, int* btemp, byte* error, int error_len)
+    {
+        // META_2 called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.StatementScope, _region);
+        try
+        {
+            _META_2_core(command, command_len, temps, temps_len, ntemps, temp, temp_len, btemp, error, error_len);
+        }
+        finally
+        {
+            _context.LeaveGuards(_guards);
+        }
     }
 
     //

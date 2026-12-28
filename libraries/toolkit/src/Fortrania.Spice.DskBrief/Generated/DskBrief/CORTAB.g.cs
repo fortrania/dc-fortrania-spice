@@ -32,9 +32,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CORTAB(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CORTAB_with_arena(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
+            _CORTAB_guarded(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
             return;
         }
         _CORTAB_core(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
@@ -407,17 +407,17 @@ public unsafe partial class DskBriefMain
         return;
     }
 
-    private void _CORTAB_with_arena(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
+    private void _CORTAB_guarded(int* n, byte* labels, int labels_len, int* start1, int* nsig, int* ncols, double* values, int* starts, byte* table, int table_len)
     {
-        // CORTAB called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CORTAB called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CORTAB_core(n, labels, labels_len, start1, nsig, ncols, values, starts, table, table_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

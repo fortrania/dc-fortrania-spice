@@ -32,9 +32,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void F_CKFXFM(int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _F_CKFXFM_with_arena(ok);
+            _F_CKFXFM_guarded(ok);
             return;
         }
         _F_CKFXFM_core(ok);
@@ -226,7 +226,7 @@ public unsafe partial class TSpiceMain
         //
         _TestUtil.TCASE(_text + 98448 /* "Make sure nothing is found if we don't have a C-kernel loaded. " */, 63);
 
-        _TestUtil._TSTCK3_core(_text + 97640 /* "TEST.CK" */, 7, _text + 97648 /* "TEST.SCLK" */, 9, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 1), &handle);
+        _TestUtil.TSTCK3(_text + 97640 /* "TEST.CK" */, 7, _text + 97648 /* "TEST.SCLK" */, 9, Arg(&_i1, 0), Arg(&_i2, 1), Arg(&_i3, 1), &handle);
 
         _SpiceLib.TPARSE(_text + 97752 /* "1-JAN-1990" */, 10, &et, error, 80);
         _SpiceLib.CKFXFM(Arg(&_i1, -9998), &et, xform, &frame, &found);
@@ -327,17 +327,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _F_CKFXFM_with_arena(int* ok)
+    private void _F_CKFXFM_guarded(int* ok)
     {
-        // F_CKFXFM called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // F_CKFXFM called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _F_CKFXFM_core(ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

@@ -68,9 +68,9 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void DSKBRIEF()
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _DSKBRIEF_with_arena();
+            _DSKBRIEF_guarded();
             return;
         }
         _DSKBRIEF_core();
@@ -1388,17 +1388,17 @@ public unsafe partial class DskBriefMain
         *ust = ust_value;
     }
 
-    private void _DSKBRIEF_with_arena()
+    private void _DSKBRIEF_guarded()
     {
-        // DSKBRIEF called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // DSKBRIEF called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _DSKBRIEF_core();
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

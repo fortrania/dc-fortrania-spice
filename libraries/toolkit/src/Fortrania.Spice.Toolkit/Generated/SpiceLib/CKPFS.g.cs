@@ -32,9 +32,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CKPFS(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* cmat, double* av, double* clkout, int* found)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _CKPFS_with_arena(handle, descr, sclkdp, tol, needav, cmat, av, clkout, found);
+            _CKPFS_guarded(handle, descr, sclkdp, tol, needav, cmat, av, clkout, found);
             return;
         }
         _CKPFS_core(handle, descr, sclkdp, tol, needav, cmat, av, clkout, found);
@@ -580,17 +580,17 @@ public unsafe partial class SpiceLib
         return;
     }
 
-    private void _CKPFS_with_arena(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* cmat, double* av, double* clkout, int* found)
+    private void _CKPFS_guarded(int* handle, double* descr, double* sclkdp, double* tol, int* needav, double* cmat, double* av, double* clkout, int* found)
     {
-        // CKPFS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // CKPFS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _CKPFS_core(handle, descr, sclkdp, tol, needav, cmat, av, clkout, found);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

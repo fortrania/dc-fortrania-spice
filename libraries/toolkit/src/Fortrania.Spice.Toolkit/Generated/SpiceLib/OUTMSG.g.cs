@@ -58,9 +58,9 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void OUTMSG(byte* list, int list_len)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _OUTMSG_with_arena(list, list_len);
+            _OUTMSG_guarded(list, list_len);
             return;
         }
         _OUTMSG_core(list, list_len);
@@ -691,10 +691,10 @@ public unsafe partial class SpiceLib
                 //
                 GETDEV(device, 255);
 
-                _WRLINE_core(device, 255, _text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22);
-                _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
-                _WRLINE_core(device, 255, _text + 87240 /* "OUTMSG:  An invalid message type was specified in the type list. " */, 65);
-                _WRLINE_core(device, 255, Concat(_s1, 38).Add(_text + 87312 /* "The invalid message type was " */, 29).Add(words + (i - 1) * 9, 9).End(&_i1), _i1);
+                WRLINE(device, 255, _text + 54904 /* "SPICE(INVALIDLISTITEM)" */, 22);
+                WRLINE(device, 255, _text + 488 /* " " */, 1);
+                WRLINE(device, 255, _text + 87240 /* "OUTMSG:  An invalid message type was specified in the type list. " */, 65);
+                WRLINE(device, 255, Concat(_s1, 38).Add(_text + 87312 /* "The invalid message type was " */, 29).Add(words + (i - 1) * 9, 9).End(&_i1), _i1);
             }
         }
 
@@ -732,9 +732,9 @@ public unsafe partial class SpiceLib
         // Write the starting border: skip a line, write the border,
         // skip a line.
         //
-        _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
-        _WRLINE_core(device, 255, border, 80);
-        _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+        WRLINE(device, 255, _text + 488 /* " " */, 1);
+        WRLINE(device, 255, border, 80);
+        WRLINE(device, 255, _text + 488 /* " " */, 1);
 
         //
         // Output the toolkit version and skip a line.
@@ -743,8 +743,8 @@ public unsafe partial class SpiceLib
 
         Concat(line, 80).Add(_text + 87352 /* "Toolkit version: " */, 17).Add(versn, 80).Pad();
 
-        _WRLINE_core(device, 255, line, 80);
-        _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+        WRLINE(device, 255, line, 80);
+        WRLINE(device, 255, _text + 488 /* " " */, 1);
 
         //
         // Next, we output the messages specified in the list
@@ -765,8 +765,8 @@ public unsafe partial class SpiceLib
 
             Concat(tmpmsg, 105).Add(smsg, RTRIM(smsg, 25)).Add(_text + 87376 /* " -- " */, 4).Add(xmsg, 80).Pad();
 
-            _WRLINE_core(device, 255, tmpmsg, 105);
-            _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, tmpmsg, 105);
+            WRLINE(device, 255, _text + 488 /* " " */, 1);
         }
         else if (@short != 0 && _MSGSEL_core(_text + 54696 /* "SHORT" */, 5))
         {
@@ -775,8 +775,8 @@ public unsafe partial class SpiceLib
             //
             GETSMS(smsg, 25);
 
-            _WRLINE_core(device, 255, smsg, 25);
-            _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, smsg, 25);
+            WRLINE(device, 255, _text + 488 /* " " */, 1);
         }
         else if (expl != 0 && _MSGSEL_core(_text + 54712 /* "EXPLAIN" */, 7))
         {
@@ -787,8 +787,8 @@ public unsafe partial class SpiceLib
             GETSMS(smsg, 25);
             EXPLN(smsg, 25, xmsg, 80);
 
-            _WRLINE_core(device, 255, xmsg, 80);
-            _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, xmsg, 80);
+            WRLINE(device, 255, _text + 488 /* " " */, 1);
         }
 
         if (@long != 0 && _MSGSEL_core(_text + 54704 /* "LONG" */, 4))
@@ -830,7 +830,7 @@ public unsafe partial class SpiceLib
                         // We had a short word, so just write the line and
                         // continue.
                         //
-                        _WRLINE_core(device, 255, line, 80);
+                        WRLINE(device, 255, line, 80);
                         start = wrdlen + 2;
                         Assign(line, 80, outwrd, 1840);
                     }
@@ -866,7 +866,7 @@ public unsafe partial class SpiceLib
                         //
                         if (remain < 10)
                         {
-                            _WRLINE_core(device, 255, line, 80);
+                            WRLINE(device, 255, line, 80);
                             Assign(line, 80, _text + 488 /* " " */, 1);
                             remain = ll;
                             start = 1;
@@ -881,7 +881,7 @@ public unsafe partial class SpiceLib
                         while (wrdlen > ll)
                         {
                             Assign(line + start - 1, 80 - start + 1, outwrd, remain);
-                            _WRLINE_core(device, 255, line, 80);
+                            WRLINE(device, 255, line, 80);
 
                             Assign(outwrd, remain, _text + 488 /* " " */, 1);
 
@@ -913,10 +913,10 @@ public unsafe partial class SpiceLib
             //
             if (!IsEqual(line, 80, _text + 488 /* " " */, 1))
             {
-                _WRLINE_core(device, 255, line, 80);
+                WRLINE(device, 255, line, 80);
             }
 
-            _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, _text + 488 /* " " */, 1);
         }
 
         if (trace != 0 && _MSGSEL_core(_text + 54720 /* "TRACEBACK" */, 9))
@@ -933,7 +933,7 @@ public unsafe partial class SpiceLib
                 // We know we'll be outputting some trace information.
                 // So, write a line telling the reader what's coming.
                 //
-                _WRLINE_core(device, 255, _text + 87384 /* "A traceback follows.  The name of the highest level module is first." */, 68);
+                WRLINE(device, 255, _text + 87384 /* "A traceback follows.  The name of the highest level module is first." */, 68);
 
                 //
                 // While there are more names in the traceback
@@ -983,7 +983,7 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            _WRLINE_core(device, 255, line, 80);
+                            WRLINE(device, 255, line, 80);
                             Assign(line, 80, _text + 87456 /* "-->" */, 3);
                             remain = ll - 3;
                         }
@@ -1000,7 +1000,7 @@ public unsafe partial class SpiceLib
                         }
                         else
                         {
-                            _WRLINE_core(device, 255, line, 80);
+                            WRLINE(device, 255, line, 80);
                             Assign(line, 80, name, 32);
                             remain = ll - length;
                         }
@@ -1015,10 +1015,10 @@ public unsafe partial class SpiceLib
                 //
                 if (!IsEqual(line, 80, _text + 488 /* " " */, 1))
                 {
-                    _WRLINE_core(device, 255, line, 80);
+                    WRLINE(device, 255, line, 80);
                 }
 
-                _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+                WRLINE(device, 255, _text + 488 /* " " */, 1);
             }
 
             //
@@ -1035,10 +1035,10 @@ public unsafe partial class SpiceLib
             //
             for (i = 1; i <= deflen; i += 1)
             {
-                _WRLINE_core(device, 255, defmsg + (i - 1) * 80, 80);
+                WRLINE(device, 255, defmsg + (i - 1) * 80, 80);
             }
 
-            _WRLINE_core(device, 255, _text + 488 /* " " */, 1);
+            WRLINE(device, 255, _text + 488 /* " " */, 1);
         }
 
         //
@@ -1048,23 +1048,23 @@ public unsafe partial class SpiceLib
         //
         // Write the ending border out:
         //
-        _WRLINE_core(device, 255, border, 80);
+        WRLINE(device, 255, border, 80);
 
         *first = first_value;
         return;
     }
 
-    private void _OUTMSG_with_arena(byte* list, int list_len)
+    private void _OUTMSG_guarded(byte* list, int list_len)
     {
-        // OUTMSG called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // OUTMSG called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _OUTMSG_core(list, list_len);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }

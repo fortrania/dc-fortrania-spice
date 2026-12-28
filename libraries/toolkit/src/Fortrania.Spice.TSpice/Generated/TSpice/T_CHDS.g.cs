@@ -56,9 +56,9 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void T_CHDS(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
-        if (_region.CurrentSource == BufferSource.None)
+        if (_context.NeedsGuards(CallGuards.Arena, _region))
         {
-            _T_CHDS_with_arena(name, name_len, array, comp, comp_len, exp, size, tol, ok);
+            _T_CHDS_guarded(name, name_len, array, comp, comp_len, exp, size, tol, ok);
             return;
         }
         _T_CHDS_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
@@ -118,17 +118,17 @@ public unsafe partial class TSpiceMain
         return;
     }
 
-    private void _T_CHDS_with_arena(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
+    private void _T_CHDS_guarded(byte* name, int name_len, double* array, byte* comp, int comp_len, double* exp, int* size, double* tol, int* ok)
     {
-        // T_CHDS called from outside, with a copy of the arena open for it, closed however the call ends.
-        _context.StaticLayoutArena.Push();
+        // T_CHDS called with a guard it needs not up: those that are not are put up, and taken down however the call ends.
+        var _guards = _context.EnterGuards(CallGuards.Arena, _region);
         try
         {
             _T_CHDS_core(name, name_len, array, comp, comp_len, exp, size, tol, ok);
         }
         finally
         {
-            _context.StaticLayoutArena.Pop();
+            _context.LeaveGuards(_guards);
         }
     }
 }
