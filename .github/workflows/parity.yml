@@ -102,7 +102,7 @@ jobs:
       # is made from them. What it translates again is not kept.
       - name: Download NAIF's sources
         if: env.KEEP == 'true'
-        run: dotnet build libraries/toolkit/src/Fortrania.Spice.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
+        run: dotnet build libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
       - name: Build
         run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
       # A level of optimization that has nothing to be compared with fails

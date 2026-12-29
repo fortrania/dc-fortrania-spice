@@ -542,7 +542,7 @@
       "fortrania.spice.testrunner": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Spice.TSpice": "[67.0.0-dev, )"
+          "Fortrania.Spice.Toolkit.TSpice": "[67.0.0-dev, )"
         }
       },
       "fortrania.spice.toolkit": {
@@ -551,7 +551,7 @@
           "Fortrania.Runtime": "[0.1.0-ci.319, )"
         }
       },
-      "fortrania.spice.tspice": {
+      "fortrania.spice.toolkit.tspice": {
         "type": "Project",
         "dependencies": {
           "Fortrania.Runtime": "[0.1.0-ci.319, )",

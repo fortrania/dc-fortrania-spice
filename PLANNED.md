@@ -52,7 +52,7 @@ waits for that pipeline.
 - **Each program is a project of `libraries/toolkit` that builds a
   program**, as the test program is, twenty-one beside it: the seventeen
   utility programs, and the four of the cookbook. Each is named for its
-  program, and so is its file for now, `Fortrania.Spice.Brief`; what
+  program, and so is its file for now, `Fortrania.Spice.Toolkit.Brief`; what
   a program is called in the archive is to be said when that is made. The
   library's package holds the library alone.
 - **The archive holds every program with what it needs of ours**, the

@@ -18,7 +18,7 @@
          kernels the program reads, and the library through it. Both
          translate as they build from NAIF's sources: this project is in no
          solution, so that no build of a solution downloads them. -->
-    <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
+    <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice/Fortrania.Spice.Toolkit.TSpice.csproj" />
   </ItemGroup>
 
   <ItemGroup>
